@@ -1,4 +1,4 @@
-[根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/README) / [Root(en_us)](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/README-en_us)
+[根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki) / [Root(en_us)](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/README-en_us)
 * :ledger: 核心模块
   * :bookmark: [ArrayExtension 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicsarrayextension-%E7%B1%BB)
   * :bookmark: [BaseConverter 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicsbaseconverter-%E7%B1%BB)
