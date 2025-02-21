@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[统计模块](Module_Statistics.md)/[IComparableExtension](Module_Statistics_IComparableExtension.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[IComparableExtension](Module_Statistics_IComparableExtension)
 
 # 统计模块 - Statistics Module
 ## IComparableExtension
