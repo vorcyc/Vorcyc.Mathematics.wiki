@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[统计模块](Module_Statistics.md)/[其他统计函数](Module_Statistics_Others.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[其他统计函数](Module_Statistics_Others)
 
 # 统计模块 - Statistics Module
 ## 其他统计函数 - Others Statistics Functions
