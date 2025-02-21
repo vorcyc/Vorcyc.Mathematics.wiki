@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[深度学习模块](Module_DeepLearning.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[深度学习模块](Module_DeepLearning)
 
 # 深度学习模块 - Deep Learning Module
 
