@@ -68,7 +68,7 @@
   * :bookmark: [Int24 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#4-vorcycmathematicsnumericsint24-%E7%BB%93%E6%9E%84%E4%BD%93)
   * :bookmark: [IntRange 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#5-vorcycmathematicsnumericsintrange-%E7%BB%93%E6%9E%84%E4%BD%93)
   * :bookmark: [Number 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#6-vorcycmathematicsnumericsnumber-%E7%B1%BB)
-  * :bookmark: [Point 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#7-vorcycmathematicsnumericspointt-%E7%BB%93%E6%9E%84%E4%BD%93)
+  * :bookmark: [Point&lt;T> 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#7-vorcycmathematicsnumericspointt-%E7%BB%93%E6%9E%84%E4%BD%93)
   * :bookmark: [PointFp32 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#8-vorcycmathematicsnumericspointfp32-%E7%BB%93%E6%9E%84%E4%BD%93)
   * :bookmark: [Range&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#9-vorcycmathematicsnumericsranget-%E7%B1%BB)
   * :bookmark: [Rational&lt;T> 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#10-vorcycmathematicsnumericsrationalt-%E7%BB%93%E6%9E%84%E4%BD%93)
