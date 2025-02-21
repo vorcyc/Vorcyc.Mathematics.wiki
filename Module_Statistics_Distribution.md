@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[统计模块](Module_Statistics.md)/[分布计算](Module_Statistics_Distribution.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[分布计算](Module_Statistics_Distribution)
 
 # 统计模块 - Statistics Module
 ## 分布计算 - Distribution
