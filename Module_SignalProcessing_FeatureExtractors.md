@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[信号处理模块](Module_SignalProcessing.md)/[音频特征提取](Module_SignalProcessing_FeatureExtractors.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[音频特征提取](Module_SignalProcessing_FeatureExtractors.md)
 
 # 信号处理模块 - Signal Processing Module
 ## 音频特征提取 - Feature Extractors
