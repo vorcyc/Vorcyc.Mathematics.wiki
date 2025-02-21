@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[信号处理模块](Module_SignalProcessing.md)/[信号定义和相关操作](Module_SignalProcessing_Signals.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[信号定义和相关操作](Module_SignalProcessing_Signals)
 
 # 信号处理模块 - Signal Processing Module
 ## 信号定义和相关操作 - Signals
