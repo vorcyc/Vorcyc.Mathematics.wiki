@@ -7,7 +7,7 @@
   * :bookmark: [ConstantsFp32 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicsconstantsfp32-%E7%B1%BB)
   * :bookmark: [NumberMapper 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicsnumbermapper-%E7%B1%BB)
   * :bookmark: [PinnableArray 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicspinnablearray-%E7%B1%BB)
-  * :bookmark: [SimpleRNG_Fp32 和 Vorcyc.Mathematics.SimpleRNG_Fp64 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#simplerng_fp32-%E5%92%8C-simplerng_fp64-%E7%B1%BB)
+  * :bookmark: [SimpleRNG_Fp32 和 SimpleRNG_Fp64 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#simplerng_fp32-%E5%92%8C-simplerng_fp64-%E7%B1%BB)
   * :bookmark: [TrigonometryHelper 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicstrigonometryhelper-%E7%B1%BB)
   * :bookmark: [VMath 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vmath-%E7%B1%BB)
 * :ledger: [深度学习模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_DeepLearning)
