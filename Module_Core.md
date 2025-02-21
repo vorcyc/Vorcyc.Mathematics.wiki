@@ -1,146 +1,146 @@
-µ±Ç°Î»ÖÃ : [¸ùÄ¿Â¼](README.md)/[ºËĞÄÄ£¿é](Module_Core.md)
+å½“å‰ä½ç½® : [æ ¹ç›®å½•](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[æ ¸å¿ƒæ¨¡å—](Module_Core)
 
-# ºËĞÄÄ£¿é - Core Module
+# æ ¸å¿ƒæ¨¡å— - Core Module
 
-±¾Ä£¿éÌá¹©ÁË»ù±¾µÄÊıÑ§ÔËËã¡¢³£ÓÃº¯ÊıºÍÀ©Õ¹·½·¨£¬º­¸ÇÊı×é²Ù×÷¡¢½øÖÆ×ª»»¡¢Î»ÔËËã¡¢×éºÏÊıÑ§¡¢³£Á¿¶¨Òå¡¢ÊıÖµÓ³Éä¡¢¿É¹Ì¶¨Êı×é¡¢Ëæ»úÊıÉú³É¡¢Èı½ÇÔËËãºÍ¶àÖÖÊıÑ§º¯Êı¡£
+æœ¬æ¨¡å—æä¾›äº†åŸºæœ¬çš„æ•°å­¦è¿ç®—ã€å¸¸ç”¨å‡½æ•°å’Œæ‰©å±•æ–¹æ³•ï¼Œæ¶µç›–æ•°ç»„æ“ä½œã€è¿›åˆ¶è½¬æ¢ã€ä½è¿ç®—ã€ç»„åˆæ•°å­¦ã€å¸¸é‡å®šä¹‰ã€æ•°å€¼æ˜ å°„ã€å¯å›ºå®šæ•°ç»„ã€éšæœºæ•°ç”Ÿæˆã€ä¸‰è§’è¿ç®—å’Œå¤šç§æ•°å­¦å‡½æ•°ã€‚
 
-> ÒÔÏÂËùÓĞÀàĞÍ¶¼Î»ÓÚÃüÃû¿Õ¼ä £ºVorcyc.Mathematics
+> ä»¥ä¸‹æ‰€æœ‰ç±»å‹éƒ½ä½äºå‘½åç©ºé—´ ï¼šVorcyc.Mathematics
 
-:ledger:Ä¿Â¼  
-- :bookmark: [Vorcyc.Mathematics.ArrayExtension Àà](#vorcycmathematicsarrayextension-Àà)  
-- :bookmark: [Vorcyc.Mathematics.BaseConverter Àà](#vorcycmathematicsbaseconverter-Àà)
-- :bookmark: [Vorcyc.Mathematics.BitMathExtension Àà](#vorcycmathematicsbitmathextension-Àà)
-- :bookmark: [Vorcyc.Mathematics.Combinatorics Àà](#VorcycMathematicsCombinatorics-Àà)
-- :bookmark: [Vorcyc.Mathematics.ConstantsFp32 Àà](#vorcycmathematicsconstantsfp32-Àà)
-- :bookmark: [Vorcyc.Mathematics.NumberMapper Àà](#vorcycmathematicsnumbermapper-Àà)
-- :bookmark: [Vorcyc.Mathematics.PinnableArray Àà](#vorcycmathematicspinnablearray-Àà)
-- :bookmark: [Vorcyc.Mathematics.SimpleRNG_Fp32 ºÍ Vorcyc.Mathematics.SimpleRNG_Fp64 Àà](#simplerng_fp32-ºÍ-simplerng_fp64-Àà)
-- :bookmark: [Vorcyc.Mathematics.TrigonometryHelper Àà](#vorcycmathematicstrigonometryhelper-Àà)
-- :bookmark: [Vorcyc.Mathematics.VMath Àà](#vmath-Àà)
+:ledger:ç›®å½•  
+- :bookmark: [Vorcyc.Mathematics.ArrayExtension ç±»](#vorcycmathematicsarrayextension-ç±»)  
+- :bookmark: [Vorcyc.Mathematics.BaseConverter ç±»](#vorcycmathematicsbaseconverter-ç±»)
+- :bookmark: [Vorcyc.Mathematics.BitMathExtension ç±»](#vorcycmathematicsbitmathextension-ç±»)
+- :bookmark: [Vorcyc.Mathematics.Combinatorics ç±»](#VorcycMathematicsCombinatorics-ç±»)
+- :bookmark: [Vorcyc.Mathematics.ConstantsFp32 ç±»](#vorcycmathematicsconstantsfp32-ç±»)
+- :bookmark: [Vorcyc.Mathematics.NumberMapper ç±»](#vorcycmathematicsnumbermapper-ç±»)
+- :bookmark: [Vorcyc.Mathematics.PinnableArray ç±»](#vorcycmathematicspinnablearray-ç±»)
+- :bookmark: [Vorcyc.Mathematics.SimpleRNG_Fp32 å’Œ Vorcyc.Mathematics.SimpleRNG_Fp64 ç±»](#simplerng_fp32-å’Œ-simplerng_fp64-ç±»)
+- :bookmark: [Vorcyc.Mathematics.TrigonometryHelper ç±»](#vorcycmathematicstrigonometryhelper-ç±»)
+- :bookmark: [Vorcyc.Mathematics.VMath ç±»](#vmath-ç±»)
 
 ---
 
-## Vorcyc.Mathematics.ArrayExtension Àà
+## Vorcyc.Mathematics.ArrayExtension ç±»
 
-Vorcyc.Mathematics.ArrayExtension ÀàÌá¹©ÁËÒ»ÏµÁĞÓÃÓÚÊı×é²Ù×÷µÄÀ©Õ¹·½·¨£¬°üÀ¨Êı×éµÄ·Ö¸î£¨Split ºÍ Zip ·½·¨£©¡¢Êı×éµÄ¸´ÖÆ¡¢³õÊ¼»¯¡¢Ìî³ä¡¢Ëæ»úÊıÌî³ä¡¢»ñÈ¡ÄÚ²¿Æ¬¶Î¡¢ÒÆ³ıÆ¬¶Î¡¢ºÏ²¢¡¢×ª»»Îª×Ö·û´®¡¢¿ìËÙ¸´ÖÆÆ¬¶Î¡¢ÖØ¸´Êı×é¡¢ÁãÌî³ä¡¢»ñÈ¡Êı×éµÄµÚÒ»¸öºÍ×îºóÒ»¸öÔªËØµÈ¡£ÕâĞ©·½·¨Ö¼ÔÚ¼ò»¯ºÍÓÅ»¯Êı×éµÄ¸÷ÖÖ²Ù×÷£¬ÊÊÓÃÓÚ²»Í¬µÄÓ¦ÓÃ³¡¾°¡£
+Vorcyc.Mathematics.ArrayExtension ç±»æä¾›äº†ä¸€ç³»åˆ—ç”¨äºæ•°ç»„æ“ä½œçš„æ‰©å±•æ–¹æ³•ï¼ŒåŒ…æ‹¬æ•°ç»„çš„åˆ†å‰²ï¼ˆSplit å’Œ Zip æ–¹æ³•ï¼‰ã€æ•°ç»„çš„å¤åˆ¶ã€åˆå§‹åŒ–ã€å¡«å……ã€éšæœºæ•°å¡«å……ã€è·å–å†…éƒ¨ç‰‡æ®µã€ç§»é™¤ç‰‡æ®µã€åˆå¹¶ã€è½¬æ¢ä¸ºå­—ç¬¦ä¸²ã€å¿«é€Ÿå¤åˆ¶ç‰‡æ®µã€é‡å¤æ•°ç»„ã€é›¶å¡«å……ã€è·å–æ•°ç»„çš„ç¬¬ä¸€ä¸ªå’Œæœ€åä¸€ä¸ªå…ƒç´ ç­‰ã€‚è¿™äº›æ–¹æ³•æ—¨åœ¨ç®€åŒ–å’Œä¼˜åŒ–æ•°ç»„çš„å„ç§æ“ä½œï¼Œé€‚ç”¨äºä¸åŒçš„åº”ç”¨åœºæ™¯ã€‚
 
-·½·¨Çåµ¥¼°ËµÃ÷  
-### Í¨ÓÃ·½·¨
+æ–¹æ³•æ¸…å•åŠè¯´æ˜  
+### é€šç”¨æ–¹æ³•
 #### 1.	Copy
 - `public static T[] Copy<T>(this T[] source)`  
-¸´ÖÆÕû¸öÊı×é¡£
+å¤åˆ¶æ•´ä¸ªæ•°ç»„ã€‚
 - `public static T[] Copy<T>(this T[] source, int length)`  
-¸´ÖÆÊı×éµÄÖ¸¶¨³¤¶È¡£
+å¤åˆ¶æ•°ç»„çš„æŒ‡å®šé•¿åº¦ã€‚
 #### 2.	InitializeArray
 - `public static T[]? InitializeArray<T>(int length, T initialValue = default)`  
-³õÊ¼»¯Ò»¸öÖ¸¶¨³¤¶ÈµÄÊı×é£¬²¢ÓÃ³õÊ¼ÖµÌî³ä¡£
+åˆå§‹åŒ–ä¸€ä¸ªæŒ‡å®šé•¿åº¦çš„æ•°ç»„ï¼Œå¹¶ç”¨åˆå§‹å€¼å¡«å……ã€‚
 #### 3.	Fill
 - `public static void Fill<T>(this T[] array, T value)`  
-ÓÃÖ¸¶¨ÖµÌî³äÕû¸öÊı×é¡£
+ç”¨æŒ‡å®šå€¼å¡«å……æ•´ä¸ªæ•°ç»„ã€‚
 - `public static void Fill<T>(this T[] array, int start, int end, T value)`  
-ÓÃÖ¸¶¨ÖµÌî³äÊı×éµÄÖ¸¶¨·¶Î§¡£
+ç”¨æŒ‡å®šå€¼å¡«å……æ•°ç»„çš„æŒ‡å®šèŒƒå›´ã€‚
 - `public static void Fill<T>(this T[] array, Range range, T value)`  
-ÓÃÖ¸¶¨ÖµÌî³äÊı×éµÄÖ¸¶¨·¶Î§¡£
+ç”¨æŒ‡å®šå€¼å¡«å……æ•°ç»„çš„æŒ‡å®šèŒƒå›´ã€‚
 - `public static void Fill<T>(this Span<T> values, T value)`  
-ÓÃÖ¸¶¨ÖµÌî³äSpan&lt;T&gt;¡£
+ç”¨æŒ‡å®šå€¼å¡«å……Span&lt;T&gt;ã€‚
 #### 4.	FillWithRandomNumber
 - `public static void FillWithRandomNumber(this Span<float> span)`  
-ÓÃËæ»ú¸¡µãÊıÌî³äÊı×é¡£
+ç”¨éšæœºæµ®ç‚¹æ•°å¡«å……æ•°ç»„ã€‚
 - `public static void FillWithRandomNumber<T>(this T[] array) where T : IFloatingPointIeee754<T>`  
-ÓÃËæ»úÊıÌî³äÊı×é¡£
+ç”¨éšæœºæ•°å¡«å……æ•°ç»„ã€‚
 - `public static void FillWithRandomNumber<T>(this T[] array, Range range) where T : IFloatingPointIeee754<T>`  
-ÓÃËæ»úÊıÌî³äÊı×éµÄÖ¸¶¨·¶Î§¡£
+ç”¨éšæœºæ•°å¡«å……æ•°ç»„çš„æŒ‡å®šèŒƒå›´ã€‚
 - `public static void FillWithRandomNumber(this int[] array, (int max, int min)? limit = null)`  
-ÓÃËæ»úÊıÌî³äÊı×é¡£
+ç”¨éšæœºæ•°å¡«å……æ•°ç»„ã€‚
 - `public static void FillWithRandomNumber(this int[] array, Range range)`  
-ÓÃËæ»úÊıÌî³äÊı×éµÄÖ¸¶¨·¶Î§¡£
+ç”¨éšæœºæ•°å¡«å……æ•°ç»„çš„æŒ‡å®šèŒƒå›´ã€‚
 - `public static void FillWithRandomNumber(this long[] array)`  
-ÓÃËæ»úÊıÌî³äÊı×é¡£
+ç”¨éšæœºæ•°å¡«å……æ•°ç»„ã€‚
 - `public static void FillWithRandomNumber(this long[] array, Range range)`  
-ÓÃËæ»úÊıÌî³äÊı×éµÄÖ¸¶¨·¶Î§¡£
+ç”¨éšæœºæ•°å¡«å……æ•°ç»„çš„æŒ‡å®šèŒƒå›´ã€‚
 #### 5. GetInner
 - `public static IEnumerable<T> GetInner<T>(this T[] array, int start, int length)`
-»ñÈ¡Êı×éµÄÄÚ²¿Æ¬¶Î£¬·µ»ØÒ»¸ö¿ÉÃ¶¾Ù¶ÔÏó¡£
+è·å–æ•°ç»„çš„å†…éƒ¨ç‰‡æ®µï¼Œè¿”å›ä¸€ä¸ªå¯æšä¸¾å¯¹è±¡ã€‚
 #### 6. GetInnerArray
 - `public static T[] GetInnerArray<T>(this T[] array, int start, int length)`
-»ñÈ¡Êı×éµÄÄÚ²¿Æ¬¶Î£¬·µ»ØÒ»¸öĞÂµÄÊı×é¡£
+è·å–æ•°ç»„çš„å†…éƒ¨ç‰‡æ®µï¼Œè¿”å›ä¸€ä¸ªæ–°çš„æ•°ç»„ã€‚
 #### 7. RemoveSegment
 - `public static T[] RemoveSegment<T>(this T[] array, int start, int length)`
-ÒÆ³ıÊı×éÖĞµÄÒ»²¿·Ö£¬²¢·µ»ØÒÆ³ıºóµÄĞÂÊı×é¡£
+ç§»é™¤æ•°ç»„ä¸­çš„ä¸€éƒ¨åˆ†ï¼Œå¹¶è¿”å›ç§»é™¤åçš„æ–°æ•°ç»„ã€‚
 #### 8. Merge
 - `public static T[] Merge<T>(this T[] leading, T[] following)`
-ºÏ²¢Á½¸öÊı×é£¬·µ»ØºÏ²¢ºóµÄĞÂÊı×é¡£
+åˆå¹¶ä¸¤ä¸ªæ•°ç»„ï¼Œè¿”å›åˆå¹¶åçš„æ–°æ•°ç»„ã€‚
 #### 9. ToString
 - `public static string ToString<T>(this IEnumerable<T> collection)`
-½«¼¯ºÏ×ª»»Îª×Ö·û´®±íÊ¾¡£
+å°†é›†åˆè½¬æ¢ä¸ºå­—ç¬¦ä¸²è¡¨ç¤ºã€‚
 #### 10. FastCopyFragment
 - `public static T[] FastCopyFragment<T>(this T[] source, int size, int sourceOffset = 0, int destinationOffset = 0) where T : unmanaged`  
-¿ìËÙ¸´ÖÆÊı×éµÄÆ¬¶Îµ½Ò»¸öĞÂÊı×é¡£
+å¿«é€Ÿå¤åˆ¶æ•°ç»„çš„ç‰‡æ®µåˆ°ä¸€ä¸ªæ–°æ•°ç»„ã€‚
 #### 11.	FastCopyTo
 - `public static void FastCopyTo<T>(this T[] source, T[] destination, int size, int sourceOffset = 0, int destinationOffset = 0)`  
-¿ìËÙ¸´ÖÆÊı×éµÄÔªËØµ½ÁíÒ»¸öÊı×é¡£
+å¿«é€Ÿå¤åˆ¶æ•°ç»„çš„å…ƒç´ åˆ°å¦ä¸€ä¸ªæ•°ç»„ã€‚
 #### 12.	Repeat
 - `public static T[] Repeat<T>(this T[] source, int n)`  
-´´½¨Ò»¸ö°üº¬Ô´Êı×éÖØ¸´Ö¸¶¨´ÎÊıµÄĞÂÊı×é¡£
+åˆ›å»ºä¸€ä¸ªåŒ…å«æºæ•°ç»„é‡å¤æŒ‡å®šæ¬¡æ•°çš„æ–°æ•°ç»„ã€‚
 
 
-### µ¥¾«¶È·½·¨
+### å•ç²¾åº¦æ–¹æ³•
 #### 13.	FastCopy
 - `public static float[] FastCopy(this float[] source)`
-´´½¨Ò»¸öµ¥¾«¶È¸¡µãÊı×éµÄ¿ìËÙ¸±±¾¡£
+åˆ›å»ºä¸€ä¸ªå•ç²¾åº¦æµ®ç‚¹æ•°ç»„çš„å¿«é€Ÿå‰¯æœ¬ã€‚
 #### 14.	FastCopyTo
 - `public static void FastCopyTo(this float[] source, float[] destination, int size, int sourceOffset = 0, int destinationOffset = 0)`  
-¿ìËÙ¸´ÖÆµ¥¾«¶È¸¡µãÊı×éµÄÔªËØµ½ÁíÒ»¸öÊı×é¡£
+å¿«é€Ÿå¤åˆ¶å•ç²¾åº¦æµ®ç‚¹æ•°ç»„çš„å…ƒç´ åˆ°å¦ä¸€ä¸ªæ•°ç»„ã€‚
 #### 15.	FastCopyFragment
 - `public static float[] FastCopyFragment(this float[] source, int size, int sourceOffset = 0, int destinationOffset = 0)`  
-¿ìËÙ¸´ÖÆµ¥¾«¶È¸¡µãÊı×éµÄÆ¬¶Îµ½Ò»¸öĞÂÊı×é¡£
+å¿«é€Ÿå¤åˆ¶å•ç²¾åº¦æµ®ç‚¹æ•°ç»„çš„ç‰‡æ®µåˆ°ä¸€ä¸ªæ–°æ•°ç»„ã€‚
 #### 16.	Merge
 - `public static float[] Merge(this float[] source, float[] another)`  
-ºÏ²¢Á½¸öµ¥¾«¶È¸¡µãÊı×é£¬·µ»ØºÏ²¢ºóµÄĞÂÊı×é¡£
+åˆå¹¶ä¸¤ä¸ªå•ç²¾åº¦æµ®ç‚¹æ•°ç»„ï¼Œè¿”å›åˆå¹¶åçš„æ–°æ•°ç»„ã€‚
 #### 17.	Repeat
 `public static float[] Repeat(this float[] source, int n)`
-´´½¨Ò»¸ö°üº¬Ô´µ¥¾«¶È¸¡µãÊı×éÖØ¸´Ö¸¶¨´ÎÊıµÄĞÂÊı×é¡£
+åˆ›å»ºä¸€ä¸ªåŒ…å«æºå•ç²¾åº¦æµ®ç‚¹æ•°ç»„é‡å¤æŒ‡å®šæ¬¡æ•°çš„æ–°æ•°ç»„ã€‚
 #### 18.	PadZeros
 - `public static float[] PadZeros(this float[] source, int size)`  
-ÔÚÔ­Êı×éµÄ»ù´¡ÉÏ½«Êı×é²¹0ÖÁÄ¿±ê³¤¶È£¬ÒÔ´´½¨Ò»¸öÖ¸¶¨´óĞ¡µÄÁãÌî³äµ¥¾«¶È¸¡µãÊı×é¡£
+åœ¨åŸæ•°ç»„çš„åŸºç¡€ä¸Šå°†æ•°ç»„è¡¥0è‡³ç›®æ ‡é•¿åº¦ï¼Œä»¥åˆ›å»ºä¸€ä¸ªæŒ‡å®šå¤§å°çš„é›¶å¡«å……å•ç²¾åº¦æµ®ç‚¹æ•°ç»„ã€‚
 - `public static T[] PadZeros<T>(this T[] source, int size)`  
-ÔÚÔ­Êı×éµÄ»ù´¡ÉÏ½«Êı×é²¹0ÖÁÄ¿±ê³¤¶È£¬ÒÔ´´½¨Ò»¸öÖ¸¶¨´óĞ¡µÄÁãÌî³äÊı×é¡£
+åœ¨åŸæ•°ç»„çš„åŸºç¡€ä¸Šå°†æ•°ç»„è¡¥0è‡³ç›®æ ‡é•¿åº¦ï¼Œä»¥åˆ›å»ºä¸€ä¸ªæŒ‡å®šå¤§å°çš„é›¶å¡«å……æ•°ç»„ã€‚
 
-### Ë«¾«¶È·½·¨
+### åŒç²¾åº¦æ–¹æ³•
 #### 19.	FastCopy
 - `public static double[] FastCopy(this double[] source)`  
-´´½¨Ò»¸öË«¾«¶È¸¡µãÊı×éµÄ¿ìËÙ¸±±¾¡£
+åˆ›å»ºä¸€ä¸ªåŒç²¾åº¦æµ®ç‚¹æ•°ç»„çš„å¿«é€Ÿå‰¯æœ¬ã€‚
 #### 20.	FastCopyTo
 - `public static void FastCopyTo(this double[] source, double[] destination, int size, int sourceOffset = 0, int destinationOffset = 0)`  
-¿ìËÙ¸´ÖÆË«¾«¶È¸¡µãÊı×éµÄÔªËØµ½ÁíÒ»¸öÊı×é¡£
+å¿«é€Ÿå¤åˆ¶åŒç²¾åº¦æµ®ç‚¹æ•°ç»„çš„å…ƒç´ åˆ°å¦ä¸€ä¸ªæ•°ç»„ã€‚
 #### 21.	FastCopyFragment
 - `public static double[] FastCopyFragment(this double[] source, int size, int sourceOffset = 0, int destinationOffset = 0)`  
-¿ìËÙ¸´ÖÆË«¾«¶È¸¡µãÊı×éµÄÆ¬¶Îµ½Ò»¸öĞÂÊı×é¡£
+å¿«é€Ÿå¤åˆ¶åŒç²¾åº¦æµ®ç‚¹æ•°ç»„çš„ç‰‡æ®µåˆ°ä¸€ä¸ªæ–°æ•°ç»„ã€‚
 #### 22.	Merge
 - `public static double[] Merge(this double[] source, double[] another)`  
-ºÏ²¢Á½¸öË«¾«¶È¸¡µãÊı×é£¬·µ»ØºÏ²¢ºóµÄĞÂÊı×é¡£
+åˆå¹¶ä¸¤ä¸ªåŒç²¾åº¦æµ®ç‚¹æ•°ç»„ï¼Œè¿”å›åˆå¹¶åçš„æ–°æ•°ç»„ã€‚
 #### 23.	Repeat
 - `public static double[] Repeat(this double[] source, int n)`  
-´´½¨Ò»¸ö°üº¬Ô´Ë«¾«¶È¸¡µãÊı×éÖØ¸´Ö¸¶¨´ÎÊıµÄĞÂÊı×é¡£
+åˆ›å»ºä¸€ä¸ªåŒ…å«æºåŒç²¾åº¦æµ®ç‚¹æ•°ç»„é‡å¤æŒ‡å®šæ¬¡æ•°çš„æ–°æ•°ç»„ã€‚
 #### 24.	PadZeros
 - `public static double[] PadZeros(this double[] source, int size)`  
-´´½¨Ò»¸öÖ¸¶¨´óĞ¡µÄÁãÌî³äË«¾«¶È¸¡µãÊı×é¡£
+åˆ›å»ºä¸€ä¸ªæŒ‡å®šå¤§å°çš„é›¶å¡«å……åŒç²¾åº¦æµ®ç‚¹æ•°ç»„ã€‚
 
-### ÆäËû·½·¨
+### å…¶ä»–æ–¹æ³•
 #### 25.	ToFloats
 - `public static float[] ToFloats(this IEnumerable<double> values)`  
-½«Ë«¾«¶ÈÖµµÄ¿ÉÃ¶¾Ù¶ÔÏó×ª»»Îªµ¥¾«¶ÈÊı×é¡£
+å°†åŒç²¾åº¦å€¼çš„å¯æšä¸¾å¯¹è±¡è½¬æ¢ä¸ºå•ç²¾åº¦æ•°ç»„ã€‚
 #### 26.	ToDoubles
 - `public static double[] ToDoubles(this IEnumerable<float> values)`  
-½«µ¥¾«¶ÈÖµµÄ¿ÉÃ¶¾Ù¶ÔÏó×ª»»ÎªË«¾«¶ÈÊı×é¡£
+å°†å•ç²¾åº¦å€¼çš„å¯æšä¸¾å¯¹è±¡è½¬æ¢ä¸ºåŒç²¾åº¦æ•°ç»„ã€‚
 #### 27.	Last
 - `public static T Last<T>(this T[] array)`  
-»ñÈ¡Êı×éµÄ×îºóÒ»¸öÔªËØ¡£
+è·å–æ•°ç»„çš„æœ€åä¸€ä¸ªå…ƒç´ ã€‚
 #### 28.	First
 - `public static T First<T>(this T[] array)`  
-»ñÈ¡Êı×éµÄµÚÒ»¸öÔªËØ¡£
+è·å–æ•°ç»„çš„ç¬¬ä¸€ä¸ªå…ƒç´ ã€‚
 
-### ´úÂëÊ¾Àı
+### ä»£ç ç¤ºä¾‹
 ```csharp
 using System;
 using System.Linq;
@@ -150,50 +150,50 @@ public class ArrayExtensionExample
 {
 	public static void Main()
 	{
-		// ´´½¨Ò»¸öÕûÊıÊı×é
+		// åˆ›å»ºä¸€ä¸ªæ•´æ•°æ•°ç»„
 		int[] array = { 1, 2, 3, 4, 5 };
 
-		// ¸´ÖÆÊı×é
+		// å¤åˆ¶æ•°ç»„
 		int[] copiedArray = array.Copy();
 		Console.WriteLine("Copied Array: " + string.Join(", ", copiedArray));
 
-		// ³õÊ¼»¯Ò»¸ö³¤¶ÈÎª5£¬³õÊ¼ÖµÎª10µÄÊı×é
+		// åˆå§‹åŒ–ä¸€ä¸ªé•¿åº¦ä¸º5ï¼Œåˆå§‹å€¼ä¸º10çš„æ•°ç»„
 		int[] initializedArray = ArrayExtension.InitializeArray(5, 10);
 		Console.WriteLine("Initialized Array: " + string.Join(", ", initializedArray));
 
-		// ÓÃÖ¸¶¨ÖµÌî³äÊı×é
+		// ç”¨æŒ‡å®šå€¼å¡«å……æ•°ç»„
 		array.Fill(9);
 		Console.WriteLine("Filled Array: " + string.join(", ", array));
 
-		// ÓÃËæ»úÊıÌî³äÊı×é
+		// ç”¨éšæœºæ•°å¡«å……æ•°ç»„
 		array.FillWithRandomNumber((max: 100, min: 1));
 		Console.WriteLine("Array Filled with Random Numbers: " + string.Join(", ", array));
 
-		// »ñÈ¡Êı×éµÄÄÚ²¿Æ¬¶Î
+		// è·å–æ•°ç»„çš„å†…éƒ¨ç‰‡æ®µ
 		int[] innerArray = array.GetInnerArray(1, 3);
 		Console.WriteLine("Inner Array: " + string.Join(", ", innerArray));
 
-		// ÒÆ³ıÊı×éÖĞµÄÒ»²¿·Ö
+		// ç§»é™¤æ•°ç»„ä¸­çš„ä¸€éƒ¨åˆ†
 		int[] removedSegmentArray = array.RemoveSegment(1, 2);
 		Console.WriteLine("Array after Removing Segment: " + string.Join(", ", removedSegmentArray));
 
-		// ºÏ²¢Á½¸öÊı×é
+		// åˆå¹¶ä¸¤ä¸ªæ•°ç»„
 		int[] mergedArray = array.Merge(new int[] { 6, 7, 8 });
 		Console.WriteLine("Merged Array: " + string.Join(", ", mergedArray));
 
-		// ½«Êı×é×ª»»Îª×Ö·û´®
+		// å°†æ•°ç»„è½¬æ¢ä¸ºå­—ç¬¦ä¸²
 		string arrayString = array.ToString();
 		Console.WriteLine("Array as String: " + arrayString);
 
-		// ¿ìËÙ¸´ÖÆÊı×éµÄÆ¬¶Î
+		// å¿«é€Ÿå¤åˆ¶æ•°ç»„çš„ç‰‡æ®µ
 		int[] fastCopiedFragment = array.FastCopyFragment(3, 1);
 		Console.WriteLine("Fast Copied Fragment: " + string.Join(", ", fastCopiedFragment));
 
-		// ´´½¨Ò»¸ö°üº¬Ô´Êı×éÖØ¸´3´ÎµÄĞÂÊı×é
+		// åˆ›å»ºä¸€ä¸ªåŒ…å«æºæ•°ç»„é‡å¤3æ¬¡çš„æ–°æ•°ç»„
 		int[] repeatedArray = array.Repeat(3);
 		Console.WriteLine("Repeated Array: " + string.Join(", ", repeatedArray));
 
-		// ½«Êı×é·Ö¸î³ÉÖ¸¶¨³¤¶ÈµÄ¶Î
+		// å°†æ•°ç»„åˆ†å‰²æˆæŒ‡å®šé•¿åº¦çš„æ®µ
 		var segments = array.Split(2);
 		Console.WriteLine("Array Segments:");
 		foreach (var segment in segments)
@@ -201,7 +201,7 @@ public class ArrayExtensionExample
 			Console.WriteLine(string.Join(", ", segment));
 		}
 
-		// Ñ¹ËõÊı×é²¢Éú³ÉÊı×éÆ¬¶ÎĞòÁĞ
+		// å‹ç¼©æ•°ç»„å¹¶ç”Ÿæˆæ•°ç»„ç‰‡æ®µåºåˆ—
 		var zippedSegments = array.Zip(3);
 		Console.WriteLine("Zipped Array Segments:");
 		foreach (var segment in zippedSegments)
@@ -209,7 +209,7 @@ public class ArrayExtensionExample
 			Console.WriteLine(string.Join(", ", segment));
 		}
 
-		// Í¨¹ıÆ½¾ùÔ­Êı×éµÄÆ¬¶Î£¬½«µ¥¾«¶È¸¡µãÊı×é×ª»»ÎªÖ¸¶¨³¤¶ÈµÄĞÂÊı×é
+		// é€šè¿‡å¹³å‡åŸæ•°ç»„çš„ç‰‡æ®µï¼Œå°†å•ç²¾åº¦æµ®ç‚¹æ•°ç»„è½¬æ¢ä¸ºæŒ‡å®šé•¿åº¦çš„æ–°æ•°ç»„
 		float[] floatArray = { 1.1f, 2.2f, 3.3f, 4.4f, 5.5f };
 		float[] transformedArray = floatArray.TransformToArray(3);
 		Console.WriteLine("Transformed Array: " + string.Join(", ", transformedArray));
@@ -219,31 +219,31 @@ public class ArrayExtensionExample
 ```
 
 
-## Vorcyc.Mathematics.BaseConverter Àà
+## Vorcyc.Mathematics.BaseConverter ç±»
 
-Vorcyc.Mathematics.BaseConverter ÊÇÒ»¸ö¾²Ì¬Àà£¬Ìá¹©ÁË½«ÈÎÒâÊµÏÖÁË IBinaryInteger<TSelf> ½Ó¿ÚµÄÕûÊıÀàĞÍ×ª»»ÎªÖ¸¶¨½øÖÆµÄ×Ö·û´®±íÊ¾ºÍ´ÓÖ¸¶¨½øÖÆµÄ×Ö·û´®±íÊ¾×ª»»ÎªÕûÊıµÄ·½·¨¡£¸ÃÀà°üº¬ÒÔÏÂÖ÷Òª¹¦ÄÜ£º
-·½·¨Çåµ¥¼°ËµÃ÷
+Vorcyc.Mathematics.BaseConverter æ˜¯ä¸€ä¸ªé™æ€ç±»ï¼Œæä¾›äº†å°†ä»»æ„å®ç°äº† IBinaryInteger<TSelf> æ¥å£çš„æ•´æ•°ç±»å‹è½¬æ¢ä¸ºæŒ‡å®šè¿›åˆ¶çš„å­—ç¬¦ä¸²è¡¨ç¤ºå’Œä»æŒ‡å®šè¿›åˆ¶çš„å­—ç¬¦ä¸²è¡¨ç¤ºè½¬æ¢ä¸ºæ•´æ•°çš„æ–¹æ³•ã€‚è¯¥ç±»åŒ…å«ä»¥ä¸‹ä¸»è¦åŠŸèƒ½ï¼š
+æ–¹æ³•æ¸…å•åŠè¯´æ˜
 #### 1.	ToBaseString
 - `public static string ToBaseString<TSelf>(this TSelf integer, TSelf baseNumber) where TSelf : IBinaryInteger<TSelf>`
-½«ÈÎÒâÊµÏÖÁË IBinaryInteger<TSelf> ½Ó¿ÚµÄÕûÊıÀàĞÍ×ª»»ÎªÖ¸¶¨½øÖÆµÄ×Ö·û´®±íÊ¾¡£½øÖÆµÄ·¶Î§ÔÚ2µ½94Ö®¼ä¡£  
-- ²ÎÊı:
-	- integer: Òª×ª»»µÄÕûÊı¡£
-	- baseNumber: ½øÖÆÊı¡£ÒªÇó´óÓÚ»òµÈÓÚ2£¬Ğ¡ÓÚ»òµÈÓÚ94¡£
--	·µ»ØÖµ: ×Ö·û´®ĞÎÊ½µÄ½øÖÆÊı¡£
--	Òì³£:
-	1.	ArgumentOutOfRangeException: µ±ÕûÊıÎª¸ºÊı»ò½øÖÆÊı²»ÔÚ2µ½94Ö®¼äÊ±Å×³ö¡£
+å°†ä»»æ„å®ç°äº† IBinaryInteger<TSelf> æ¥å£çš„æ•´æ•°ç±»å‹è½¬æ¢ä¸ºæŒ‡å®šè¿›åˆ¶çš„å­—ç¬¦ä¸²è¡¨ç¤ºã€‚è¿›åˆ¶çš„èŒƒå›´åœ¨2åˆ°94ä¹‹é—´ã€‚  
+- å‚æ•°:
+	- integer: è¦è½¬æ¢çš„æ•´æ•°ã€‚
+	- baseNumber: è¿›åˆ¶æ•°ã€‚è¦æ±‚å¤§äºæˆ–ç­‰äº2ï¼Œå°äºæˆ–ç­‰äº94ã€‚
+-	è¿”å›å€¼: å­—ç¬¦ä¸²å½¢å¼çš„è¿›åˆ¶æ•°ã€‚
+-	å¼‚å¸¸:
+	1.	ArgumentOutOfRangeException: å½“æ•´æ•°ä¸ºè´Ÿæ•°æˆ–è¿›åˆ¶æ•°ä¸åœ¨2åˆ°94ä¹‹é—´æ—¶æŠ›å‡ºã€‚
 
 #### 2. FromBaseString
 - `public static TSelf FromBaseString<TSelf>(this string value, TSelf baseNumber) where TSelf : IBinaryInteger<TSelf>`
-- ½«Ö¸¶¨½øÖÆµÄ×Ö·û´®±íÊ¾×ª»»ÎªÈÎÒâÊµÏÖÁË IBinaryInteger<TSelf> ½Ó¿ÚµÄÕûÊıÀàĞÍ¡£½øÖÆµÄ·¶Î§ÔÚ2µ½94Ö®¼ä¡£
-- ²ÎÊı:
-	1.	value: Òª×ª»»µÄ×Ö·û´®¡£
-	2.	baseNumber: ½øÖÆÊı¡£ÒªÇó´óÓÚ»òµÈÓÚ2£¬Ğ¡ÓÚ»òµÈÓÚ94¡£
-- ·µ»ØÖµ: ×ª»»ºóµÄÕûÊı¡£
-- Òì³£:
-	1. ArgumentOutOfRangeException: µ±½øÖÆÊı²»ÔÚ2µ½94Ö®¼ä»ò×Ö·û´®°üº¬ÎŞĞ§×Ö·ûÊ±Å×³ö¡£
+- å°†æŒ‡å®šè¿›åˆ¶çš„å­—ç¬¦ä¸²è¡¨ç¤ºè½¬æ¢ä¸ºä»»æ„å®ç°äº† IBinaryInteger<TSelf> æ¥å£çš„æ•´æ•°ç±»å‹ã€‚è¿›åˆ¶çš„èŒƒå›´åœ¨2åˆ°94ä¹‹é—´ã€‚
+- å‚æ•°:
+	1.	value: è¦è½¬æ¢çš„å­—ç¬¦ä¸²ã€‚
+	2.	baseNumber: è¿›åˆ¶æ•°ã€‚è¦æ±‚å¤§äºæˆ–ç­‰äº2ï¼Œå°äºæˆ–ç­‰äº94ã€‚
+- è¿”å›å€¼: è½¬æ¢åçš„æ•´æ•°ã€‚
+- å¼‚å¸¸:
+	1. ArgumentOutOfRangeException: å½“è¿›åˆ¶æ•°ä¸åœ¨2åˆ°94ä¹‹é—´æˆ–å­—ç¬¦ä¸²åŒ…å«æ— æ•ˆå­—ç¬¦æ—¶æŠ›å‡ºã€‚
 		
-### ´úÂëÊ¾Àı
+### ä»£ç ç¤ºä¾‹
 ```csharp
 using System;
 using Vorcyc.Mathematics;
@@ -252,16 +252,16 @@ public class BaseConverterExample
 {
 	public static void Main()
 	{
-		// ½«ÕûÊı×ª»»ÎªÖ¸¶¨½øÖÆµÄ×Ö·û´®±íÊ¾
+		// å°†æ•´æ•°è½¬æ¢ä¸ºæŒ‡å®šè¿›åˆ¶çš„å­—ç¬¦ä¸²è¡¨ç¤º
 		int number = 100;
 		int baseNumber = 16;
-		// Ê¹ÓÃ ToBaseString ·½·¨½«ÕûÊı 100 ×ª»»Îª 16 ½øÖÆµÄ×Ö·û´®±íÊ¾
+		// ä½¿ç”¨ ToBaseString æ–¹æ³•å°†æ•´æ•° 100 è½¬æ¢ä¸º 16 è¿›åˆ¶çš„å­—ç¬¦ä¸²è¡¨ç¤º
 		string baseString = number.ToBaseString(baseNumber);
 		Console.WriteLine($"Number {number} in base {baseNumber} is: {baseString}");
 
-		// ½«Ö¸¶¨½øÖÆµÄ×Ö·û´®±íÊ¾×ª»»ÎªÕûÊı
+		// å°†æŒ‡å®šè¿›åˆ¶çš„å­—ç¬¦ä¸²è¡¨ç¤ºè½¬æ¢ä¸ºæ•´æ•°
 		string value = "64";
-		// Ê¹ÓÃ FromBaseString ·½·¨½« 16 ½øÖÆµÄ×Ö·û´® "64" ×ª»»ÎªÕûÊı
+		// ä½¿ç”¨ FromBaseString æ–¹æ³•å°† 16 è¿›åˆ¶çš„å­—ç¬¦ä¸² "64" è½¬æ¢ä¸ºæ•´æ•°
 		int convertedNumber = value.FromBaseString(baseNumber);
 		Console.WriteLine($"String {value} in base {baseNumber} is: {convertedNumber}");
 	}
@@ -270,76 +270,76 @@ public class BaseConverterExample
 
 
 
-## Vorcyc.Mathematics.BitMathExtension Àà
+## Vorcyc.Mathematics.BitMathExtension ç±»
 
-Vorcyc.Mathematics.BitMathExtension ÊÇÒ»¸ö¾²Ì¬Àà£¬Ìá¹©ÁË¶àÖÖÓÃÓÚÎ»ÔËËãµÄÀ©Õ¹·½·¨¡£¸ÃÀà°üº¬ÒÔÏÂÖ÷Òª¹¦ÄÜ£º
-### ·½·¨Çåµ¥¼°ËµÃ÷
+Vorcyc.Mathematics.BitMathExtension æ˜¯ä¸€ä¸ªé™æ€ç±»ï¼Œæä¾›äº†å¤šç§ç”¨äºä½è¿ç®—çš„æ‰©å±•æ–¹æ³•ã€‚è¯¥ç±»åŒ…å«ä»¥ä¸‹ä¸»è¦åŠŸèƒ½ï¼š
+### æ–¹æ³•æ¸…å•åŠè¯´æ˜
 #### 1.	IsPowerOf2
 - public static bool IsPowerOf2(this uint x)
 - public static bool IsPowerOf2(this ulong x)
 - public static bool IsPowerOf2(this int x)
 - public static bool IsPowerOf2(this long x)
-- ÑéÖ¤Ò»¸öÊıÊÇ·ñÊÇ2µÄÃİ¡£
+- éªŒè¯ä¸€ä¸ªæ•°æ˜¯å¦æ˜¯2çš„å¹‚ã€‚
 #### 2.	NextPowerOf2
 - public static int NextPowerOf2(this int x)
 - public static ulong NextPowerOf2(this ulong value)
 - public static uint NextPowerOf2(this uint value)
-- »ñÈ¡ÏÂÒ»¸ö2µÄÃİ¡£
+- è·å–ä¸‹ä¸€ä¸ª2çš„å¹‚ã€‚
 #### 3.	PreviousPowerOf2
 - public static int PreviousPowerOf2(this int x)
 - public static ulong PreviousPowerOf2(this ulong value)
 - public static uint PreviousPowerOf2(this uint value)
-- »ñÈ¡ÉÏÒ»¸ö2µÄÃİ¡£
+- è·å–ä¸Šä¸€ä¸ª2çš„å¹‚ã€‚
 #### 4.	CountBitsSet
 - public static int CountBitsSet(this uint value)
 - public static int CountBitsSet(this ulong value)
-- ¼ÆËãÉèÖÃµÄÎ»Êı¡£
+- è®¡ç®—è®¾ç½®çš„ä½æ•°ã€‚
 #### 5.	CountBitsCleared
 - public static int CountBitsCleared(this uint value)
 - public static int CountBitsCleared(this ulong value)
-- ¼ÆËãÎ´ÉèÖÃµÄÎ»Êı¡£
+- è®¡ç®—æœªè®¾ç½®çš„ä½æ•°ã€‚
 #### 6.	CreateBitMask
 - public static ulong CreateBitMask(this int bitCount)
-- ´´½¨Ò»¸ö¾ßÓĞ¸ø¶¨Î»ÊıµÄÎ»ÑÚÂë¡£
+- åˆ›å»ºä¸€ä¸ªå…·æœ‰ç»™å®šä½æ•°çš„ä½æ©ç ã€‚
 #### 7.	CountTrailingZeros
 - public static int CountTrailingZeros(this uint value)
 - public static int CountTrailingZeros(this ulong value)
-- ¼ÆËã´Ó×îµÍÎ»¿ªÊ¼µÄÁ¬Ğø0µÄ¸öÊı¡£
+- è®¡ç®—ä»æœ€ä½ä½å¼€å§‹çš„è¿ç»­0çš„ä¸ªæ•°ã€‚
 #### 8.	CountLeadingZeros
 - public static int CountLeadingZeros(this uint value)
 - public static int CountLeadingZeros(this ulong value)
-- ¼ÆËã´Ó×î¸ßÎ»¿ªÊ¼µÄÁ¬Ğø0µÄ¸öÊı¡£
+- è®¡ç®—ä»æœ€é«˜ä½å¼€å§‹çš„è¿ç»­0çš„ä¸ªæ•°ã€‚
 #### 9.	CountTrailingOnes
 - public static int CountTrailingOnes(this uint value)
 - public static int CountTrailingOnes(this ulong value)
-- ¼ÆËã´Ó×îµÍÎ»¿ªÊ¼µÄÁ¬Ğø1µÄ¸öÊı¡£
+- è®¡ç®—ä»æœ€ä½ä½å¼€å§‹çš„è¿ç»­1çš„ä¸ªæ•°ã€‚
 #### 10.	CountLeadingOnes
 - public static int CountLeadingOnes(this uint value)
 - public static int CountLeadingOnes(this ulong value)
-- ¼ÆËã´Ó×î¸ßÎ»¿ªÊ¼µÄÁ¬Ğø1µÄ¸öÊı¡£
+- è®¡ç®—ä»æœ€é«˜ä½å¼€å§‹çš„è¿ç»­1çš„ä¸ªæ•°ã€‚
 #### 11.	GetSetBitPositions
 - public static IEnumerable<int> GetSetBitPositions(this ulong value)
 - public static IEnumerable<int> GetSetBitPositions(this uint value)
-- ·µ»ØÉèÖÃÎ»µÄÎ»ÖÃ¡£
+- è¿”å›è®¾ç½®ä½çš„ä½ç½®ã€‚
 #### 12.	GetClearedBitPositions
 - public static IEnumerable<int> GetClearedBitPositions(this uint value)
 - public static IEnumerable<int> GetClearedBitPositions(this ulong value)
-- ·µ»ØÎ´ÉèÖÃÎ»µÄÎ»ÖÃ¡£
+- è¿”å›æœªè®¾ç½®ä½çš„ä½ç½®ã€‚
 #### 13.	IsOdd
 - public static bool IsOdd(this long value)
 - public static bool IsOdd(this ulong value)
 - public static bool IsOdd(this int value)
 - public static bool IsOdd(this uint value)
-- ÅĞ¶ÏÊÇ·ñÊÇÆæÊı¡£
+- åˆ¤æ–­æ˜¯å¦æ˜¯å¥‡æ•°ã€‚
 #### 14.	IsEven
 - public static bool IsEven(this long value)
 - public static bool IsEven(this ulong value)
 - public static bool IsEven(this int value)
 - public static bool IsEven(this uint value)
-- ÅĞ¶ÏÊÇ·ñÊÇÅ¼Êı¡£
+- åˆ¤æ–­æ˜¯å¦æ˜¯å¶æ•°ã€‚
 
-### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ BitMathExtension ÀàÖĞ¶à¸ö·½·¨µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ BitMathExtension ç±»ä¸­å¤šä¸ªæ–¹æ³•çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 
 ```csharp
 using System;
@@ -349,46 +349,46 @@ public class BitMathExtensionExample
 {
 	public static void Main()
 	{
-		// ÑéÖ¤Ò»¸öÊıÊÇ·ñÊÇ2µÄÃİ
+		// éªŒè¯ä¸€ä¸ªæ•°æ˜¯å¦æ˜¯2çš„å¹‚
 		int number = 16;
 		bool isPowerOf2 = number.IsPowerOf2();
 		Console.WriteLine($"{number} is power of 2: {isPowerOf2}");
 
-		// »ñÈ¡ÏÂÒ»¸ö2µÄÃİ
+		// è·å–ä¸‹ä¸€ä¸ª2çš„å¹‚
 		int nextPowerOf2 = number.NextPowerOf2();
 		Console.WriteLine($"Next power of 2 after {number} is: {nextPowerOf2}");
 
-		// »ñÈ¡ÉÏÒ»¸ö2µÄÃİ
+		// è·å–ä¸Šä¸€ä¸ª2çš„å¹‚
 		int previousPowerOf2 = number.PreviousPowerOf2();
 		Console.WriteLine($"Previous power of 2 before {number} is: {previousPowerOf2}");
 
-		// ¼ÆËãÉèÖÃµÄÎ»Êı
+		// è®¡ç®—è®¾ç½®çš„ä½æ•°
 		uint value = 29;
 		int bitsSet = value.CountBitsSet();
 		Console.WriteLine($"Number of bits set in {value} is: {bitsSet}");
 
-		// ¼ÆËãÎ´ÉèÖÃµÄÎ»Êı
+		// è®¡ç®—æœªè®¾ç½®çš„ä½æ•°
 		int bitsCleared = value.CountBitsCleared();
 		Console.WriteLine($"Number of bits cleared in {value} is: {bitsCleared}");
 
-		// ´´½¨Ò»¸ö¾ßÓĞ¸ø¶¨Î»ÊıµÄÎ»ÑÚÂë
+		// åˆ›å»ºä¸€ä¸ªå…·æœ‰ç»™å®šä½æ•°çš„ä½æ©ç 
 		int bitCount = 5;
 		ulong bitMask = bitCount.CreateBitMask();
 		Console.WriteLine($"Bit mask with {bitCount} bits is: {bitMask}");
 
-		// ¼ÆËã´Ó×îµÍÎ»¿ªÊ¼µÄÁ¬Ğø0µÄ¸öÊı
+		// è®¡ç®—ä»æœ€ä½ä½å¼€å§‹çš„è¿ç»­0çš„ä¸ªæ•°
 		int trailingZeros = value.CountTrailingZeros();
 		Console.WriteLine($"Number of trailing zeros in {value} is: {trailingZeros}");
 
-		// ¼ÆËã´Ó×î¸ßÎ»¿ªÊ¼µÄÁ¬Ğø0µÄ¸öÊı
+		// è®¡ç®—ä»æœ€é«˜ä½å¼€å§‹çš„è¿ç»­0çš„ä¸ªæ•°
 		int leadingZeros = value.CountLeadingZeros();
 		Console.WriteLine($"Number of leading zeros in {value} is: {leadingZeros}");
 
-		// ÅĞ¶ÏÊÇ·ñÊÇÆæÊı
+		// åˆ¤æ–­æ˜¯å¦æ˜¯å¥‡æ•°
 		bool isOdd = number.IsOdd();
 		Console.WriteLine($"{number} is odd: {isOdd}");
 
-		// ÅĞ¶ÏÊÇ·ñÊÇÅ¼Êı
+		// åˆ¤æ–­æ˜¯å¦æ˜¯å¶æ•°
 		bool isEven = number.IsEven();
 		Console.WriteLine($"{number} is even: {isEven}");
 	}
@@ -398,31 +398,31 @@ public class BitMathExtensionExample
 
 
 
-## Vorcyc.Mathematics.Combinatorics Àà
+## Vorcyc.Mathematics.Combinatorics ç±»
 
-Vorcyc.Mathematics.Combinatorics ÊÇÒ»¸ö¾²Ì¬Àà£¬Ìá¹©ÁË¶àÖÖ×éºÏÊıÑ§º¯Êı¡£¸ÃÀà°üº¬ÒÔÏÂÖ÷Òª¹¦ÄÜ£º
-### ·½·¨Çåµ¥¼°ËµÃ÷
+Vorcyc.Mathematics.Combinatorics æ˜¯ä¸€ä¸ªé™æ€ç±»ï¼Œæä¾›äº†å¤šç§ç»„åˆæ•°å­¦å‡½æ•°ã€‚è¯¥ç±»åŒ…å«ä»¥ä¸‹ä¸»è¦åŠŸèƒ½ï¼š
+### æ–¹æ³•æ¸…å•åŠè¯´æ˜
 #### 1.	TruthTable
 - public static int[][] TruthTable(int length)
 - public static int[][] TruthTable(int symbols, int length)
 - public static int[][] TruthTable(this int[] symbols)
-- Éú³ÉËùÓĞ¿ÉÄÜµÄÓĞĞòÅÅÁĞ£¬ÔÊĞíÖØ¸´£¨ÕæÖµ±í£©¡£
+- ç”Ÿæˆæ‰€æœ‰å¯èƒ½çš„æœ‰åºæ’åˆ—ï¼Œå…è®¸é‡å¤ï¼ˆçœŸå€¼è¡¨ï¼‰ã€‚
 #### 2.	Sequences
 - public static IEnumerable<int[]> Sequences(int length, bool inPlace = false)
 - public static IEnumerable<int[]> Sequences(int symbols, int length, bool inPlace = false)
 - public static IEnumerable<int[]> Sequences(this int[] symbols, bool inPlace = false)
-- Ìá¹©Ò»ÖÖ·½·¨À´Ã¶¾ÙËùÓĞ¿ÉÄÜµÄÓĞĞòÅÅÁĞ£¬ÔÊĞíÖØ¸´£¨ÕæÖµ±í£©£¬¶ø²»Ê¹ÓÃ´óÁ¿ÄÚ´æ·ÖÅä¡£
+- æä¾›ä¸€ç§æ–¹æ³•æ¥æšä¸¾æ‰€æœ‰å¯èƒ½çš„æœ‰åºæ’åˆ—ï¼Œå…è®¸é‡å¤ï¼ˆçœŸå€¼è¡¨ï¼‰ï¼Œè€Œä¸ä½¿ç”¨å¤§é‡å†…å­˜åˆ†é…ã€‚
 #### 3.	Combinations
 - public static IEnumerable<T[]> Combinations<T>(this T[] values, bool inPlace = false)
 - public static IEnumerable<T[]> Combinations<T>(this T[] values, int k, bool inPlace = false)
-- Ã¶¾Ù¸ø¶¨Êı×éµÄËùÓĞ¿ÉÄÜÖµ×éºÏ¡£
+- æšä¸¾ç»™å®šæ•°ç»„çš„æ‰€æœ‰å¯èƒ½å€¼ç»„åˆã€‚
 #### 4.	Subsets
 - public static IEnumerable<SortedSet<T>> Subsets<T>(this ISet<T> set, bool inPlace = false)
 - public static IEnumerable<SortedSet<T>> Subsets<T>(this ISet<T> set, int k, bool inPlace = false)
-- Éú³É¸ø¶¨¼¯ºÏµÄËùÓĞ¿ÉÄÜ×Ó¼¯¡£
+- ç”Ÿæˆç»™å®šé›†åˆçš„æ‰€æœ‰å¯èƒ½å­é›†ã€‚
 
-### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ Combinatorics ÀàÖĞ¶à¸ö·½·¨µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ Combinatorics ç±»ä¸­å¤šä¸ªæ–¹æ³•çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -432,7 +432,7 @@ public class CombinatoricsExample
 {
 	public static void Main()
 	{
-		// Éú³ÉÕæÖµ±í
+		// ç”ŸæˆçœŸå€¼è¡¨
 		int length = 3;
 		int[][] truthTable = Combinatorics.TruthTable(length);
 		Console.WriteLine("Truth Table:");
@@ -441,14 +441,14 @@ public class CombinatoricsExample
 			Console.WriteLine(string.Join(", ", row));
 		}
 
-		// Ã¶¾ÙËùÓĞ¿ÉÄÜµÄÓĞĞòÅÅÁĞ
+		// æšä¸¾æ‰€æœ‰å¯èƒ½çš„æœ‰åºæ’åˆ—
 		Console.WriteLine("\nSequences:");
 		foreach (var sequence in Combinatorics.Sequences(length))
 		{
 			Console.WriteLine(string.Join(", ", sequence));
 		}
 
-		// Ã¶¾Ù¸ø¶¨Êı×éµÄËùÓĞ¿ÉÄÜÖµ×éºÏ
+		// æšä¸¾ç»™å®šæ•°ç»„çš„æ‰€æœ‰å¯èƒ½å€¼ç»„åˆ
 		int[] values = { 1, 2, 3 };
 		Console.WriteLine("\nCombinations:");
 		foreach (var combination in Combinatorics.Combinations(values))
@@ -456,7 +456,7 @@ public class CombinatoricsExample
 			Console.WriteLine(string.Join(", ", combination));
 		}
 
-		// Éú³É¸ø¶¨¼¯ºÏµÄËùÓĞ¿ÉÄÜ×Ó¼¯
+		// ç”Ÿæˆç»™å®šé›†åˆçš„æ‰€æœ‰å¯èƒ½å­é›†
 		ISet<int> set = new HashSet<int> { 1, 2, 3 };
 		Console.WriteLine("\nSubsets:");
 		foreach (var subset in Combinatorics.Subsets(set))
@@ -468,66 +468,66 @@ public class CombinatoricsExample
 
 ```
 
-## Vorcyc.Mathematics.ConstantsFp32 Àà
+## Vorcyc.Mathematics.ConstantsFp32 ç±»
 
-Vorcyc.Mathematics.ConstantsFp32 ÊÇÒ»¸ö¾²Ì¬Àà£¬¶¨ÒåÁËÒ»×é³£ÓÃµÄµ¥¾«¶È¸¡µãÊı³£Á¿¡£ÕâĞ©³£Á¿ÔÚÊıÑ§¼ÆËãÖĞ·Ç³£ÓĞÓÃ¡£ÒÔÏÂÊÇÃ¿¸ö³£Á¿µÄÏêÏ¸ËµÃ÷£º
-³£Á¿Çåµ¥¼°ËµÃ÷
+Vorcyc.Mathematics.ConstantsFp32 æ˜¯ä¸€ä¸ªé™æ€ç±»ï¼Œå®šä¹‰äº†ä¸€ç»„å¸¸ç”¨çš„å•ç²¾åº¦æµ®ç‚¹æ•°å¸¸é‡ã€‚è¿™äº›å¸¸é‡åœ¨æ•°å­¦è®¡ç®—ä¸­éå¸¸æœ‰ç”¨ã€‚ä»¥ä¸‹æ˜¯æ¯ä¸ªå¸¸é‡çš„è¯¦ç»†è¯´æ˜ï¼š
+å¸¸é‡æ¸…å•åŠè¯´æ˜
 #### 1.	E
 - public const float E = 2.71828182845904523536f;
-- ×ÔÈ»¶ÔÊıµÄµ×Êı e¡£
+- è‡ªç„¶å¯¹æ•°çš„åº•æ•° eã€‚
 #### 2.	LOG2E
 - public const float LOG2E = 1.44269504088896340736f;
-- ÒÔ 2 Îªµ×µÄ e µÄ¶ÔÊı¡£
+- ä»¥ 2 ä¸ºåº•çš„ e çš„å¯¹æ•°ã€‚
 #### 3.	LOG10E
 - public const float LOG10E = 0.434294481903251827651f;
-- ÒÔ 10 Îªµ×µÄ e µÄ¶ÔÊı¡£
+- ä»¥ 10 ä¸ºåº•çš„ e çš„å¯¹æ•°ã€‚
 #### 4.	LN2
 - public const float LN2 = 0.693147180559945309417f;
-- 2 µÄ×ÔÈ»¶ÔÊı¡£
+- 2 çš„è‡ªç„¶å¯¹æ•°ã€‚
 #### 5.	LN10
 - public const float LN10 = 2.30258509299404568402f;
-- 10 µÄ×ÔÈ»¶ÔÊı¡£
+- 10 çš„è‡ªç„¶å¯¹æ•°ã€‚
 #### 6.	PI
 - public const float PI = 3.1415926535897932384626433832795f;
-- Ô²ÖÜÂÊ ¦Ğ¡£
+- åœ†å‘¨ç‡ Ï€ã€‚
 #### 7.	PI_2
 - public const float PI_2 = 1.57079632679489661923f;
-- ¦Ğ µÄÒ»°ë¡£
+- Ï€ çš„ä¸€åŠã€‚
 #### 8.	PI_4
 - public const float PI_4 = 0.785398163397448309616f;
-- ¦Ğ µÄËÄ·ÖÖ®Ò»¡£
+- Ï€ çš„å››åˆ†ä¹‹ä¸€ã€‚
 #### 9.	_1_PI
 - public const float _1_PI = 0.318309886183790671538f;
-- 1 ³ıÒÔ ¦Ğ¡£
+- 1 é™¤ä»¥ Ï€ã€‚
 #### 10.	_2_PI
 - public const float _2_PI = 0.636619772367581343076f;
-- 2 ³ıÒÔ ¦Ğ¡£
+- 2 é™¤ä»¥ Ï€ã€‚
 #### 11.	_2_SQRT_PI
 - public const float _2_SQRT_PI = 1.12837916709551257390f;
-- 2 ³ıÒÔ ¦Ğ µÄÆ½·½¸ù¡£
+- 2 é™¤ä»¥ Ï€ çš„å¹³æ–¹æ ¹ã€‚
 #### 12.	_SQRT2
 - public const float _SQRT2 = 1.41421356237309504880f;
-- 2 µÄÆ½·½¸ù¡£
+- 2 çš„å¹³æ–¹æ ¹ã€‚
 #### 13.	_SQRT1_2
 - public const float _SQRT1_2 = 0.707106781186547524401f;
-- 1 ³ıÒÔ 2 µÄÆ½·½¸ù¡£
+- 1 é™¤ä»¥ 2 çš„å¹³æ–¹æ ¹ã€‚
 #### 14.	TWO_PI
 - public const float TWO_PI = 6.28318530717958647692f;
-- 2 ±¶µÄ ¦Ğ¡£
+- 2 å€çš„ Ï€ã€‚
 #### 15.	TOLERANCE
 - public const float TOLERANCE = 1E-09f;
-- ¹«²î£¬ÓÃÓÚ±È½Ï¸¡µãÊıµÄ¾«¶È¡£
+- å…¬å·®ï¼Œç”¨äºæ¯”è¾ƒæµ®ç‚¹æ•°çš„ç²¾åº¦ã€‚
 #### 16.	RADIANS_PER_DEGREE
 - public const float RADIANS_PER_DEGREE = 0.01745329f;
-- Ã¿¶ÈµÄ»¡¶ÈÊı¡£
+- æ¯åº¦çš„å¼§åº¦æ•°ã€‚
 #### 17.	DEGREES_PER_RADIAN
 - public const float DEGREES_PER_RADIAN = 57.29578f;
-- Ã¿»¡¶ÈµÄ¶ÈÊı¡£
+- æ¯å¼§åº¦çš„åº¦æ•°ã€‚
 #### 18.	EPSILON
 - public const float EPSILON = 0.001f;
-- ÓÃÓÚ¸¡µãÊı±È½ÏµÄ¼«Ğ¡Öµ¡£
-### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ ConstantsFp32 ÀàÖĞ³£Á¿µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+- ç”¨äºæµ®ç‚¹æ•°æ¯”è¾ƒçš„æå°å€¼ã€‚
+### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ ConstantsFp32 ç±»ä¸­å¸¸é‡çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 ```csharp
 using System;
 using Vorcyc.Mathematics;
@@ -536,27 +536,27 @@ public class ConstantsFp32Example
 {
 	public static void Main()
 	{
-		// Ê¹ÓÃ×ÔÈ»¶ÔÊıµÄµ×Êı e
+		// ä½¿ç”¨è‡ªç„¶å¯¹æ•°çš„åº•æ•° e
 		float e = ConstantsFp32.E;
 		Console.WriteLine($"e: {e}");
 
-		// Ê¹ÓÃÔ²ÖÜÂÊ ¦Ğ
+		// ä½¿ç”¨åœ†å‘¨ç‡ Ï€
 		float pi = ConstantsFp32.PI;
-		Console.WriteLine($"¦Ğ: {pi}");
+		Console.WriteLine($"Ï€: {pi}");
 
-		// Ê¹ÓÃÃ¿¶ÈµÄ»¡¶ÈÊı
+		// ä½¿ç”¨æ¯åº¦çš„å¼§åº¦æ•°
 		float radiansPerDegree = ConstantsFp32.RADIANS_PER_DEGREE;
 		Console.WriteLine($"Radians per degree: {radiansPerDegree}");
 
-		// Ê¹ÓÃÃ¿»¡¶ÈµÄ¶ÈÊı
+		// ä½¿ç”¨æ¯å¼§åº¦çš„åº¦æ•°
 		float degreesPerRadian = ConstantsFp32.DEGREES_PER_RADIAN;
 		Console.WriteLine($"Degrees per radian: {degreesPerRadian}");
 
-		// Ê¹ÓÃ¹«²î
+		// ä½¿ç”¨å…¬å·®
 		float tolerance = ConstantsFp32.TOLERANCE;
 		Console.WriteLine($"Tolerance: {tolerance}");
 
-		// Ê¹ÓÃ epsilon
+		// ä½¿ç”¨ epsilon
 		float epsilon = ConstantsFp32.EPSILON;
 		Console.WriteLine($"Epsilon: {epsilon}");
 	}
@@ -565,42 +565,42 @@ public class ConstantsFp32Example
 
 
 
-## Vorcyc.Mathematics.NumberMapper Àà
-Vorcyc.Mathematics.NumberMapper ÊÇÒ»¸ö¾²Ì¬Àà£¬Ìá¹©ÁË½«Ò»¸öÖµ´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§µÄ·½·¨¡£¸ÃÀà°üº¬ÒÔÏÂÖ÷Òª¹¦ÄÜ£º
-·½·¨Çåµ¥¼°ËµÃ÷
+## Vorcyc.Mathematics.NumberMapper ç±»
+Vorcyc.Mathematics.NumberMapper æ˜¯ä¸€ä¸ªé™æ€ç±»ï¼Œæä¾›äº†å°†ä¸€ä¸ªå€¼ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´çš„æ–¹æ³•ã€‚è¯¥ç±»åŒ…å«ä»¥ä¸‹ä¸»è¦åŠŸèƒ½ï¼š
+æ–¹æ³•æ¸…å•åŠè¯´æ˜
 #### 1.	Map
-- ½«ÊäÈëÖµ´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§¡£
+- å°†è¾“å…¥å€¼ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´ã€‚
 - `public static TNumber Map<TNumber>(this TNumber number, TNumber inMin, TNumber inMax, TNumber outMin, TNumber outMax, InputValueOutOfRangeHandleBehavior handleBehavior = InputValueOutOfRangeHandleBehavior.Saturating) where TNumber : unmanaged, INumber<TNumber>`
-	-   ²ÎÊı:
-		1.	number: ÒªÓ³ÉäµÄÊäÈëÖµ¡£
-		2.	inMin: ÊäÈë·¶Î§µÄ×îĞ¡Öµ¡£
-		3.	inMax: ÊäÈë·¶Î§µÄ×î´óÖµ¡£
-		4.	outMin: Êä³ö·¶Î§µÄ×îĞ¡Öµ¡£
-		5.	outMax: Êä³ö·¶Î§µÄ×î´óÖµ¡£
-		6.	handleBehavior: Ö¸¶¨µ±ÊäÈëÖµ³¬³ö·¶Î§Ê±µÄ´¦ÀíĞĞÎª¡£Ä¬ÈÏÖµÎª InputValueOutOfRangeHandleBehavior.Saturating¡£
-	-	·µ»ØÖµ: Ó³Éäµ½Êä³ö·¶Î§µÄÖµ¡£
-	-	Òì³£:
-		1.	ArgumentOutOfRangeException: µ± inMin ´óÓÚ»òµÈÓÚ inMax£¬»ò outMin ´óÓÚ»òµÈÓÚ outMax Ê±Å×³ö¡£
-		2.	ArgumentException: µ± number ³¬³öÊäÈë·¶Î§ÇÒ handleBehavior Îª InputValueOutOfRangeHandleBehavior.ThrowException Ê±Å×³ö¡£
+	-   å‚æ•°:
+		1.	number: è¦æ˜ å°„çš„è¾“å…¥å€¼ã€‚
+		2.	inMin: è¾“å…¥èŒƒå›´çš„æœ€å°å€¼ã€‚
+		3.	inMax: è¾“å…¥èŒƒå›´çš„æœ€å¤§å€¼ã€‚
+		4.	outMin: è¾“å‡ºèŒƒå›´çš„æœ€å°å€¼ã€‚
+		5.	outMax: è¾“å‡ºèŒƒå›´çš„æœ€å¤§å€¼ã€‚
+		6.	handleBehavior: æŒ‡å®šå½“è¾“å…¥å€¼è¶…å‡ºèŒƒå›´æ—¶çš„å¤„ç†è¡Œä¸ºã€‚é»˜è®¤å€¼ä¸º InputValueOutOfRangeHandleBehavior.Saturatingã€‚
+	-	è¿”å›å€¼: æ˜ å°„åˆ°è¾“å‡ºèŒƒå›´çš„å€¼ã€‚
+	-	å¼‚å¸¸:
+		1.	ArgumentOutOfRangeException: å½“ inMin å¤§äºæˆ–ç­‰äº inMaxï¼Œæˆ– outMin å¤§äºæˆ–ç­‰äº outMax æ—¶æŠ›å‡ºã€‚
+		2.	ArgumentException: å½“ number è¶…å‡ºè¾“å…¥èŒƒå›´ä¸” handleBehavior ä¸º InputValueOutOfRangeHandleBehavior.ThrowException æ—¶æŠ›å‡ºã€‚
 #### 2.	Map
-- ½«¸¡µãÊı´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§£¬²¢·µ»ØÒ»¸ö²¼¶ûÖµÖ¸Ê¾ÊÇ·ñ³É¹¦¡£
+- å°†æµ®ç‚¹æ•°ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´ï¼Œå¹¶è¿”å›ä¸€ä¸ªå¸ƒå°”å€¼æŒ‡ç¤ºæ˜¯å¦æˆåŠŸã€‚
 - `public static bool Map<TFloatingNumber>(TFloatingNumber input, TFloatingNumber inputMin, TFloatingNumber inputMax, TFloatingNumber outputMin, TFloatingNumber outputMax, out TFloatingNumber result) where TFloatingNumber : unmanaged, IFloatingPointIeee754<TFloatingNumber>`
-	-	²ÎÊı:
-		1.	input: ÒªÓ³ÉäµÄ¸¡µãÊı¡£
-		2.	inputMin: ÊäÈë·¶Î§µÄ×îĞ¡Öµ¡£
-		3.	inputMax: ÊäÈë·¶Î§µÄ×î´óÖµ¡£
-		4.	outputMin: Êä³ö·¶Î§µÄ×îĞ¡Öµ¡£
-		5.	outputMax: Êä³ö·¶Î§µÄ×î´óÖµ¡£
-		6.	result: Èç¹ûÓ³Éä³É¹¦£¬ÔòÎªÓ³ÉäºóµÄ¸¡µãÊı£»·ñÔòÎª NaN¡£
-	-	·µ»ØÖµ: Èç¹ûÓ³Éä³É¹¦£¬ÔòÎª true£»·ñÔòÎª false¡£
-### 3. Ã¶¾Ù
+	-	å‚æ•°:
+		1.	input: è¦æ˜ å°„çš„æµ®ç‚¹æ•°ã€‚
+		2.	inputMin: è¾“å…¥èŒƒå›´çš„æœ€å°å€¼ã€‚
+		3.	inputMax: è¾“å…¥èŒƒå›´çš„æœ€å¤§å€¼ã€‚
+		4.	outputMin: è¾“å‡ºèŒƒå›´çš„æœ€å°å€¼ã€‚
+		5.	outputMax: è¾“å‡ºèŒƒå›´çš„æœ€å¤§å€¼ã€‚
+		6.	result: å¦‚æœæ˜ å°„æˆåŠŸï¼Œåˆ™ä¸ºæ˜ å°„åçš„æµ®ç‚¹æ•°ï¼›å¦åˆ™ä¸º NaNã€‚
+	-	è¿”å›å€¼: å¦‚æœæ˜ å°„æˆåŠŸï¼Œåˆ™ä¸º trueï¼›å¦åˆ™ä¸º falseã€‚
+### 3. æšä¸¾
 	- InputValueOutOfRangeHandleBehavior
-	- ¶¨Òåµ±ÊäÈëÖµ³¬³öÖ¸¶¨·¶Î§Ê±µÄ´¦ÀíĞĞÎª¡£	Öµ:
-		1.	Saturating: ½«ÊäÈëÖµ¼Ğ½ôµ½×î½üµÄ±ß½çÖµ¡£
-		2.	ThrowException: µ±ÊäÈëÖµ³¬³ö·¶Î§Ê±Å×³öÒì³£¡£
+	- å®šä¹‰å½“è¾“å…¥å€¼è¶…å‡ºæŒ‡å®šèŒƒå›´æ—¶çš„å¤„ç†è¡Œä¸ºã€‚	å€¼:
+		1.	Saturating: å°†è¾“å…¥å€¼å¤¹ç´§åˆ°æœ€è¿‘çš„è¾¹ç•Œå€¼ã€‚
+		2.	ThrowException: å½“è¾“å…¥å€¼è¶…å‡ºèŒƒå›´æ—¶æŠ›å‡ºå¼‚å¸¸ã€‚
 			
-### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ NumberMapper ÀàÖĞ·½·¨µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ NumberMapper ç±»ä¸­æ–¹æ³•çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 
 ```csharp
 using System;
@@ -610,7 +610,7 @@ public class NumberMapperExample
 {
 	public static void Main()
 	{
-		// ½«ÕûÊı´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§
+		// å°†æ•´æ•°ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´
 		int number = 5;
 		int inMin = 0;
 		int inMax = 10;
@@ -619,7 +619,7 @@ public class NumberMapperExample
 		int mappedValue = number.Map(inMin, inMax, outMin, outMax);
 		Console.WriteLine($"Mapped value: {mappedValue}");
 
-		// ½«¸¡µãÊı´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§£¬²¢·µ»ØÒ»¸ö²¼¶ûÖµÖ¸Ê¾ÊÇ·ñ³É¹¦
+		// å°†æµ®ç‚¹æ•°ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´ï¼Œå¹¶è¿”å›ä¸€ä¸ªå¸ƒå°”å€¼æŒ‡ç¤ºæ˜¯å¦æˆåŠŸ
 		float input = 0.5f;
 		float inputMin = 0.0f;
 		float inputMax = 1.0f;
@@ -633,103 +633,103 @@ public class NumberMapperExample
 ```
 
 
-## Vorcyc.Mathematics.PinnableArray Àà
+## Vorcyc.Mathematics.PinnableArray ç±»
 
-Vorcyc.Mathematics.PinnableArray ÊÇÒ»¸ö·ºĞÍÀà£¬±íÊ¾Ò»¸ö¿É¹Ì¶¨ÄÚ´æµÄÒ»Î¬Êı×é£¬ÓÃÒÔÌá¹©¸ßĞÔÄÜÄÚ´æ·ÃÎÊ»úÖÆºÍÊı×éµÄ²Ù×÷¡£¸ÃÀàÌá¹©ÁË¶àÖÖ·½·¨ºÍÊôĞÔÀ´²Ù×÷Êı×é£¬²¢ÇÒ¿ÉÒÔ½«Êı×é¹Ì¶¨ÔÚÄÚ´æÖĞ£¬ÒÔ±ãÓë·ÇÍĞ¹Ü´úÂë½øĞĞ½»»¥¡£¸ÃÀà°üº¬ÒÔÏÂÖ÷Òª¹¦ÄÜ£º
-### ·½·¨Çåµ¥¼°ËµÃ÷
-#### 1.	¹¹Ôìº¯Êı
+Vorcyc.Mathematics.PinnableArray æ˜¯ä¸€ä¸ªæ³›å‹ç±»ï¼Œè¡¨ç¤ºä¸€ä¸ªå¯å›ºå®šå†…å­˜çš„ä¸€ç»´æ•°ç»„ï¼Œç”¨ä»¥æä¾›é«˜æ€§èƒ½å†…å­˜è®¿é—®æœºåˆ¶å’Œæ•°ç»„çš„æ“ä½œã€‚è¯¥ç±»æä¾›äº†å¤šç§æ–¹æ³•å’Œå±æ€§æ¥æ“ä½œæ•°ç»„ï¼Œå¹¶ä¸”å¯ä»¥å°†æ•°ç»„å›ºå®šåœ¨å†…å­˜ä¸­ï¼Œä»¥ä¾¿ä¸éæ‰˜ç®¡ä»£ç è¿›è¡Œäº¤äº’ã€‚è¯¥ç±»åŒ…å«ä»¥ä¸‹ä¸»è¦åŠŸèƒ½ï¼š
+### æ–¹æ³•æ¸…å•åŠè¯´æ˜
+#### 1.	æ„é€ å‡½æ•°
 - `public PinnableArray(ArraySegment<T> segment, bool pin = false)`
-	Ê¹ÓÃ ArraySegment&lt;T> ³õÊ¼»¯ PinnableArray ÊµÀı¡£
+	ä½¿ç”¨ ArraySegment&lt;T> åˆå§‹åŒ– PinnableArray å®ä¾‹ã€‚
 - `public PinnableArray(Span<T> span, bool pin = false)`
-	Ê¹ÓÃ Span&lt;T> ³õÊ¼»¯ PinnableArray ÊµÀı¡£
+	ä½¿ç”¨ Span&lt;T> åˆå§‹åŒ– PinnableArray å®ä¾‹ã€‚
 - `public PinnableArray(T[] array, bool pin = false)`
-	Ê¹ÓÃÊı×é³õÊ¼»¯ PinnableArray ÊµÀı¡£
+	ä½¿ç”¨æ•°ç»„åˆå§‹åŒ– PinnableArray å®ä¾‹ã€‚
 - `public PinnableArray(T[] array, int offset, int count, bool pin = false)`
-	Ê¹ÓÃÊı×éµÄ²¿·ÖÄÚÈİ³õÊ¼»¯ PinnableArray ÊµÀı¡£
+	ä½¿ç”¨æ•°ç»„çš„éƒ¨åˆ†å†…å®¹åˆå§‹åŒ– PinnableArray å®ä¾‹ã€‚
 - `public PinnableArray(int count, bool pin = false)`
-	Ê¹ÓÃÖ¸¶¨³¤¶È³õÊ¼»¯ PinnableArray ÊµÀı¡£
+	ä½¿ç”¨æŒ‡å®šé•¿åº¦åˆå§‹åŒ– PinnableArray å®ä¾‹ã€‚
 #### 2.	Pin
 -	`public void Pin()`
-	½« PinnableArray ¹Ì¶¨ÔÚÄÚ´æÖĞ£¬ÒÔ±ãÓë·ÇÍĞ¹Ü´úÂë½øĞĞ½»»¥¡£
+	å°† PinnableArray å›ºå®šåœ¨å†…å­˜ä¸­ï¼Œä»¥ä¾¿ä¸éæ‰˜ç®¡ä»£ç è¿›è¡Œäº¤äº’ã€‚
 #### 3.	Unpin
 -	`public void Unpin()`
-	È¡Ïû¹Ì¶¨ PinnableArray£¬Ê¹Æä¿ÉÒÔ±»À¬»ø»ØÊÕ¡£
+	å–æ¶ˆå›ºå®š PinnableArrayï¼Œä½¿å…¶å¯ä»¥è¢«åƒåœ¾å›æ”¶ã€‚
 #### 4.	AsSpan
 -	`public Span<T> AsSpan()`
-	·µ»Ø±íÊ¾µ±Ç°Êı×éµÄ Span&lt;T>¡£
+	è¿”å›è¡¨ç¤ºå½“å‰æ•°ç»„çš„ Span&lt;T>ã€‚
 -	`public Span<T> AsSpan(int start, int length)`
-	·µ»Ø±íÊ¾µ±Ç°Êı×é²¿·ÖÄÚÈİµÄ Span&lt;T>¡£
+	è¿”å›è¡¨ç¤ºå½“å‰æ•°ç»„éƒ¨åˆ†å†…å®¹çš„ Span&lt;T>ã€‚
 -	`public Span<T> AsSpan(int start)`
-	·µ»Ø±íÊ¾µ±Ç°Êı×é´ÓÖ¸¶¨Î»ÖÃ¿ªÊ¼µÄ Span&lt;T>¡£
+	è¿”å›è¡¨ç¤ºå½“å‰æ•°ç»„ä»æŒ‡å®šä½ç½®å¼€å§‹çš„ Span&lt;T>ã€‚
 -	`public Span<T> AsSpan(System.Index startIndex)`
-	·µ»Ø±íÊ¾µ±Ç°Êı×é´ÓÖ¸¶¨Ë÷Òı¿ªÊ¼µÄ Span&lt;T>¡£
+	è¿”å›è¡¨ç¤ºå½“å‰æ•°ç»„ä»æŒ‡å®šç´¢å¼•å¼€å§‹çš„ Span&lt;T>ã€‚
 -	`public Span<T> AsSpan(Range range)`
-	·µ»Ø±íÊ¾µ±Ç°Êı×éÖ¸¶¨·¶Î§µÄ Span&lt;T>¡£
+	è¿”å›è¡¨ç¤ºå½“å‰æ•°ç»„æŒ‡å®šèŒƒå›´çš„ Span&lt;T>ã€‚
 #### 5.	Fill
 -	`public void Fill(T value)`
-	ÓÃÖ¸¶¨ÖµÌî³äÕû¸öÊı×é¡£
+	ç”¨æŒ‡å®šå€¼å¡«å……æ•´ä¸ªæ•°ç»„ã€‚
 -	`public void Fill(T startValue, T step)`
-	ÓÃÖ¸¶¨µÄÆğÊ¼ÖµºÍ²½³¤Ìî³äÊı×é¡£
+	ç”¨æŒ‡å®šçš„èµ·å§‹å€¼å’Œæ­¥é•¿å¡«å……æ•°ç»„ã€‚
 -   `public void FillWith<TNumber>(TNumber number) where TNumber : unmanaged`
-	ÓÃÁíÒ»¸ö·ÇÍĞ¹ÜÀàĞÍµÄÖµÌî³äÊı×é¡£
+	ç”¨å¦ä¸€ä¸ªéæ‰˜ç®¡ç±»å‹çš„å€¼å¡«å……æ•°ç»„ã€‚
 -   `public void FillWithRandomNumber()`
-	ÓÃËæ»úÊıÌî³äÊı×é¡£
+	ç”¨éšæœºæ•°å¡«å……æ•°ç»„ã€‚
 #### 6.	Each
 -   `public void Each(Func<int, T, T> func)`
-	Ê¹ÓÃÖ¸¶¨µÄº¯Êı±éÀúÊı×éµÄÃ¿¸öÔªËØ¡£
+	ä½¿ç”¨æŒ‡å®šçš„å‡½æ•°éå†æ•°ç»„çš„æ¯ä¸ªå…ƒç´ ã€‚
 -   `public void Each(Func<int, T?, T, T?, T> func, Direction direction = Direction.Forward)`
-	Ê¹ÓÃÖ¸¶¨µÄº¯Êı±éÀúÊı×éµÄÃ¿¸öÔªËØ£¬²¢Ö¸¶¨±éÀú·½Ïò¡£
+	ä½¿ç”¨æŒ‡å®šçš„å‡½æ•°éå†æ•°ç»„çš„æ¯ä¸ªå…ƒç´ ï¼Œå¹¶æŒ‡å®šéå†æ–¹å‘ã€‚
 #### 7.	Max
 -   `public T Max()`
-	·µ»ØÊı×éÖĞµÄ×î´óÖµ¡£
+	è¿”å›æ•°ç»„ä¸­çš„æœ€å¤§å€¼ã€‚
 -   `public T Max(int start, int length)`
-	·µ»ØÊı×éÖ¸¶¨·¶Î§ÄÚµÄ×î´óÖµ¡£
+	è¿”å›æ•°ç»„æŒ‡å®šèŒƒå›´å†…çš„æœ€å¤§å€¼ã€‚
 -   `public async Task<T> MaxAsync(int? numberOfWorkers = null, bool useTPL = false)`
-	Òì²½·µ»ØÊı×éÖĞµÄ×î´óÖµ¡£
+	å¼‚æ­¥è¿”å›æ•°ç»„ä¸­çš„æœ€å¤§å€¼ã€‚
 -   `public async Task<T> MaxAsync(int start, int length, int? numberOfWorkers = null, bool useTPL = false)`
-	Òì²½·µ»ØÊı×éÖ¸¶¨·¶Î§ÄÚµÄ×î´óÖµ¡£
+	å¼‚æ­¥è¿”å›æ•°ç»„æŒ‡å®šèŒƒå›´å†…çš„æœ€å¤§å€¼ã€‚
 #### 8.	Min
 -   `public T Min()`
-	·µ»ØÊı×éÖĞµÄ×îĞ¡Öµ¡£
+	è¿”å›æ•°ç»„ä¸­çš„æœ€å°å€¼ã€‚
 -   `public T Min(int start, int length)`
-	·µ»ØÊı×éÖ¸¶¨·¶Î§ÄÚµÄ×îĞ¡Öµ¡£
+	è¿”å›æ•°ç»„æŒ‡å®šèŒƒå›´å†…çš„æœ€å°å€¼ã€‚
 - 	`public async Task<T> MinAsync(int? numberOfWorkers = null, bool useTPL = false)`
-	Òì²½·µ»ØÊı×éÖĞµÄ×îĞ¡Öµ¡£¸Ã·½·¨Í¨¹ı²¢ĞĞÖ´ĞĞ£¬Õë¶Ô´ó¹æÄ£¹æ¾ØĞ§¹û¸ü¼Ñ¡£
+	å¼‚æ­¥è¿”å›æ•°ç»„ä¸­çš„æœ€å°å€¼ã€‚è¯¥æ–¹æ³•é€šè¿‡å¹¶è¡Œæ‰§è¡Œï¼Œé’ˆå¯¹å¤§è§„æ¨¡è§„çŸ©æ•ˆæœæ›´ä½³ã€‚
 -   `public async Task<T> MinAsync(int start, int length, int? numberOfWorkers = null, bool useTPL = false)`
-	Òì²½·µ»ØÊı×éÖ¸¶¨·¶Î§ÄÚµÄ×îĞ¡Öµ¡£¸Ã·½·¨Í¨¹ı²¢ĞĞÖ´ĞĞ£¬Õë¶Ô´ó¹æÄ£¹æ¾ØĞ§¹û¸ü¼Ñ¡£
+	å¼‚æ­¥è¿”å›æ•°ç»„æŒ‡å®šèŒƒå›´å†…çš„æœ€å°å€¼ã€‚è¯¥æ–¹æ³•é€šè¿‡å¹¶è¡Œæ‰§è¡Œï¼Œé’ˆå¯¹å¤§è§„æ¨¡è§„çŸ©æ•ˆæœæ›´ä½³ã€‚
 #### 9.	Map
 -    `public void MapIn(T fromMin, T fromMax, T toMin, T toMax)`
-	½«Êı×éÖĞµÄÖµ´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§¡£
+	å°†æ•°ç»„ä¸­çš„å€¼ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´ã€‚
 -   `public void MapIn(T toMin, T toMax)`
-	½«Êı×éÖĞµÄÖµ´Óµ±Ç°·¶Î§Ó³Éäµ½Ö¸¶¨·¶Î§¡£
+	å°†æ•°ç»„ä¸­çš„å€¼ä»å½“å‰èŒƒå›´æ˜ å°„åˆ°æŒ‡å®šèŒƒå›´ã€‚
 -    `public PinnableArray<T> Map(T fromMin, T fromMax, T toMin, T toMax)`
-	·µ»ØÒ»¸öĞÂµÄ PinnableArray£¬ÆäÖĞµÄÖµ´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§¡£
+	è¿”å›ä¸€ä¸ªæ–°çš„ PinnableArrayï¼Œå…¶ä¸­çš„å€¼ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´ã€‚
 -    `public PinnableArray<T> Map(T toMin, T toMax)`
-	·µ»ØÒ»¸öĞÂµÄ PinnableArray£¬ÆäÖĞµÄÖµ´Óµ±Ç°·¶Î§Ó³Éäµ½Ö¸¶¨·¶Î§¡£
+	è¿”å›ä¸€ä¸ªæ–°çš„ PinnableArrayï¼Œå…¶ä¸­çš„å€¼ä»å½“å‰èŒƒå›´æ˜ å°„åˆ°æŒ‡å®šèŒƒå›´ã€‚
 #### 10.	Dot
 -    `public T Dot(PinnableArray<T> another)`
-	¼ÆËãµ±Ç°Êı×éÓëÁíÒ»¸ö PinnableArray µÄµã»ı¡£
+	è®¡ç®—å½“å‰æ•°ç»„ä¸å¦ä¸€ä¸ª PinnableArray çš„ç‚¹ç§¯ã€‚
 #### 11.	Dispose
 -    `public void Dispose()`
-	ÊÍ·Å PinnableArray Õ¼ÓÃµÄ×ÊÔ´¡£
-### Ã¶¾Ù
+	é‡Šæ”¾ PinnableArray å ç”¨çš„èµ„æºã€‚
+### æšä¸¾
 #### 12.	`Direction`
--    ¶¨Òå±éÀúÊı×éµÄ·½Ïò¡£
--    Öµ:
-	1.	`Forward`: ´ÓÇ°Ïòºó±éÀú¡£
-	2.	`Inverse`: ´ÓºóÏòÇ°±éÀú¡£
+-    å®šä¹‰éå†æ•°ç»„çš„æ–¹å‘ã€‚
+-    å€¼:
+	1.	`Forward`: ä»å‰å‘åéå†ã€‚
+	2.	`Inverse`: ä»åå‘å‰éå†ã€‚
 	
-### ÊôĞÔ  
+### å±æ€§  
 #### 13.	IsPinned
 -    `public bool IsPinned { get; }`
-	»ñÈ¡µ±Ç°Êı×éÊÇ·ñÒÑ¹Ì¶¨ÔÚÄÚ´æÖĞ¡£
+	è·å–å½“å‰æ•°ç»„æ˜¯å¦å·²å›ºå®šåœ¨å†…å­˜ä¸­ã€‚
 #### 14.	Length
 -    `public int Length { get; }`
-	»ñÈ¡µ±Ç°Êı×éµÄ³¤¶È¡£
+	è·å–å½“å‰æ•°ç»„çš„é•¿åº¦ã€‚
 #### 15.	Values
 -    `public T[] Values { get; }`
-	»ñÈ¡µ±Ç°Êı×éµÄÆÕÍ¨Êı×éĞÎÊ½¡£
-### ²Ù×÷·ûÖØÔØ
+	è·å–å½“å‰æ•°ç»„çš„æ™®é€šæ•°ç»„å½¢å¼ã€‚
+### æ“ä½œç¬¦é‡è½½
 #### 16.	 +
 -    `public static PinnableArray<T> operator +(PinnableArray<T> left, PinnableArray<T> right)`
 -    `public static PinnableArray<T> operator +(PinnableArray<T> left, T right)`
@@ -747,8 +747,8 @@ Vorcyc.Mathematics.PinnableArray ÊÇÒ»¸ö·ºĞÍÀà£¬±íÊ¾Ò»¸ö¿É¹Ì¶¨ÄÚ´æµÄÒ»Î¬Êı×é£¬ÓÃÒ
 -    `public static PinnableArray<T> operator /(PinnableArray<T> left, T right)`
 -    `public static PinnableArray<T> operator /(T left, PinnableArray<T> right)`
 
-#### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ PinnableArray ÀàÖĞ¶à¸ö·½·¨µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+#### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ PinnableArray ç±»ä¸­å¤šä¸ªæ–¹æ³•çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 ```csharp
 using System;
 using System.Threading.Tasks;
@@ -758,186 +758,186 @@ public class PinnableArrayExample
 {
 	public static async Task Main()
 	{
-		// Ê¹ÓÃÊı×é³õÊ¼»¯ PinnableArray ÊµÀı
+		// ä½¿ç”¨æ•°ç»„åˆå§‹åŒ– PinnableArray å®ä¾‹
 		int[] array = { 1, 2, 3, 4, 5 };
 		PinnableArray<int> pinnableArray = new PinnableArray<int>(array);
 
-		// ½«Êı×é¹Ì¶¨ÔÚÄÚ´æÖĞ
+		// å°†æ•°ç»„å›ºå®šåœ¨å†…å­˜ä¸­
 		pinnableArray.Pin();
 		Console.WriteLine($"IsPinned: {pinnableArray.IsPinned}");
 
-		// »ñÈ¡Êı×éµÄ³¤¶È
+		// è·å–æ•°ç»„çš„é•¿åº¦
 		int length = pinnableArray.Length;
 		Console.WriteLine($"Length: {length}");
 
-		// »ñÈ¡Êı×éµÄÆÕÍ¨Êı×éĞÎÊ½
+		// è·å–æ•°ç»„çš„æ™®é€šæ•°ç»„å½¢å¼
 		int[] values = pinnableArray;
 		Console.WriteLine($"Values: {string.Join(", ", values)}");
 
-		// ÓÃÖ¸¶¨ÖµÌî³äÕû¸öÊı×é
+		// ç”¨æŒ‡å®šå€¼å¡«å……æ•´ä¸ªæ•°ç»„
 		pinnableArray.Fill(10);
 		Console.WriteLine($"Filled Values: {string.Join(", ", pinnableArray.Values)}");
 
-		// ÓÃÖ¸¶¨µÄÆğÊ¼ÖµºÍ²½³¤Ìî³äÊı×é
+		// ç”¨æŒ‡å®šçš„èµ·å§‹å€¼å’Œæ­¥é•¿å¡«å……æ•°ç»„
 		pinnableArray.Fill(1, 2);
 		Console.WriteLine($"Filled with step Values: {string.Join(", ", pinnableArray.Values)}");
 
-		// ÓÃËæ»úÊıÌî³äÊı×é
+		// ç”¨éšæœºæ•°å¡«å……æ•°ç»„
 		pinnableArray.FillWithRandomNumber();
 		Console.WriteLine($"Filled with random numbers: {string.Join(", ", pinnableArray.Values)}");
 
-		// ±éÀúÊı×éµÄÃ¿¸öÔªËØ²¢½øĞĞ²Ù×÷
+		// éå†æ•°ç»„çš„æ¯ä¸ªå…ƒç´ å¹¶è¿›è¡Œæ“ä½œ
 		pinnableArray.Each((index, value) => value * 2);
 		Console.WriteLine($"Each element multiplied by 2: {string.Join(", ", pinnableArray.Values)}");
 
-		// »ñÈ¡Êı×éÖĞµÄ×î´óÖµ
+		// è·å–æ•°ç»„ä¸­çš„æœ€å¤§å€¼
 		int maxValue = pinnableArray.Max();
 		Console.WriteLine($"Max value: {maxValue}");
 
-		// »ñÈ¡Êı×éÖĞµÄ×îĞ¡Öµ
+		// è·å–æ•°ç»„ä¸­çš„æœ€å°å€¼
 		int minValue = pinnableArray.Min();
 		Console.WriteLine($"Min value: {minValue}");
 
-		// Òì²½»ñÈ¡Êı×éÖĞµÄ×î´óÖµ
+		// å¼‚æ­¥è·å–æ•°ç»„ä¸­çš„æœ€å¤§å€¼
 		int maxAsyncValue = await pinnableArray.MaxAsync();
 		Console.WriteLine($"Max async value: {maxAsyncValue}");
 
-		// Òì²½»ñÈ¡Êı×éÖĞµÄ×îĞ¡Öµ
+		// å¼‚æ­¥è·å–æ•°ç»„ä¸­çš„æœ€å°å€¼
 		int minAsyncValue = await pinnableArray.MinAsync();
 		Console.WriteLine($"Min async value: {minAsyncValue}");
 
-		// ½«Êı×éÖĞµÄÖµ´ÓÒ»¸ö·¶Î§Ó³Éäµ½ÁíÒ»¸ö·¶Î§
+		// å°†æ•°ç»„ä¸­çš„å€¼ä»ä¸€ä¸ªèŒƒå›´æ˜ å°„åˆ°å¦ä¸€ä¸ªèŒƒå›´
 		pinnableArray.MapIn(0, 1, 0, 100);
 		Console.WriteLine($"Mapped values: {string.Join(", ", pinnableArray.Values)}");
 
-		// ¼ÆËãµ±Ç°Êı×éÓëÁíÒ»¸ö PinnableArray µÄµã»ı
+		// è®¡ç®—å½“å‰æ•°ç»„ä¸å¦ä¸€ä¸ª PinnableArray çš„ç‚¹ç§¯
 		PinnableArray<int> anotherArray = new PinnableArray<int>(new int[] { 1, 2, 3, 4, 5 });
 		int dotProduct = pinnableArray.Dot(anotherArray);
 		Console.WriteLine($"Dot product: {dotProduct}");
 
-		// Ê¹ÓÃË÷ÒıÆ÷·ÃÎÊºÍĞŞ¸ÄÊı×éÔªËØ
+		// ä½¿ç”¨ç´¢å¼•å™¨è®¿é—®å’Œä¿®æ”¹æ•°ç»„å…ƒç´ 
 		pinnableArray[0] = 42;
 		Console.WriteLine($"First element after modification: {pinnableArray[0]}");
 
-		// »ñÈ¡Êı×éµÄ Span ±íÊ¾
+		// è·å–æ•°ç»„çš„ Span è¡¨ç¤º
 		Span<int> span = pinnableArray.AsSpan();
 		Console.WriteLine($"Span values: {string.Join(", ", span.ToArray())}");
 
-		// È¡Ïû¹Ì¶¨Êı×é
+		// å–æ¶ˆå›ºå®šæ•°ç»„
 		pinnableArray.Unpin();
 		Console.WriteLine($"IsPinned: {pinnableArray.IsPinned}");
 
-		// ÊÍ·Å×ÊÔ´
+		// é‡Šæ”¾èµ„æº
 		pinnableArray.Dispose();
 	}
 }
 ```
 
 
-## SimpleRNG_Fp32 ºÍ SimpleRNG_Fp64 Àà
+## SimpleRNG_Fp32 å’Œ SimpleRNG_Fp64 ç±»
 
-Vorcyc.Mathematics.SimpleRNG_Fp32 ºÍ Vorcyc.Mathematics.SimpleRNG_Fp64 ÊÇÁ½¸ö¾²Ì¬Àà£¬·Ö±ğÓÃÓÚÉú³É 32 Î»ºÍ 64 Î»¸¡µãÊıµÄËæ»úÊı¡£ËüÃÇ»ùÓÚ George Marsaglia µÄ MWC£¨³Ë·¨Óë½øÎ»£©Ëã·¨£¬ÄÜ¹»Éú³ÉÍ¨¹ı Marsaglia µÄ DIEHARD Ëæ»úÊıÉú³ÉÆ÷²âÊÔµÄËæ»úÊı¡£
-### ·½·¨Çåµ¥¼°ËµÃ÷
+Vorcyc.Mathematics.SimpleRNG_Fp32 å’Œ Vorcyc.Mathematics.SimpleRNG_Fp64 æ˜¯ä¸¤ä¸ªé™æ€ç±»ï¼Œåˆ†åˆ«ç”¨äºç”Ÿæˆ 32 ä½å’Œ 64 ä½æµ®ç‚¹æ•°çš„éšæœºæ•°ã€‚å®ƒä»¬åŸºäº George Marsaglia çš„ MWCï¼ˆä¹˜æ³•ä¸è¿›ä½ï¼‰ç®—æ³•ï¼Œèƒ½å¤Ÿç”Ÿæˆé€šè¿‡ Marsaglia çš„ DIEHARD éšæœºæ•°ç”Ÿæˆå™¨æµ‹è¯•çš„éšæœºæ•°ã€‚
+### æ–¹æ³•æ¸…å•åŠè¯´æ˜
 #### 1. SetSeed
 - `public static void SetSeed(uint u, uint v)`
-  - ÉèÖÃËæ»úÊıÉú³ÉÆ÷µÄÖÖ×Ó¡£
-  - ²ÎÊı:
-	- `u`: µÚÒ»¸öÖÖ×ÓÖµ¡£
-	- `v`: µÚ¶ş¸öÖÖ×ÓÖµ¡£
+  - è®¾ç½®éšæœºæ•°ç”Ÿæˆå™¨çš„ç§å­ã€‚
+  - å‚æ•°:
+	- `u`: ç¬¬ä¸€ä¸ªç§å­å€¼ã€‚
+	- `v`: ç¬¬äºŒä¸ªç§å­å€¼ã€‚
 
 - `public static void SetSeed(uint u)`
-  - ÉèÖÃËæ»úÊıÉú³ÉÆ÷µÄÖÖ×Ó¡£
-  - ²ÎÊı:
-	- `u`: ÖÖ×ÓÖµ¡£
+  - è®¾ç½®éšæœºæ•°ç”Ÿæˆå™¨çš„ç§å­ã€‚
+  - å‚æ•°:
+	- `u`: ç§å­å€¼ã€‚
 
 - `public static void SetSeedFromSystemTime()`
-  - Ê¹ÓÃÏµÍ³Ê±¼äÉèÖÃËæ»úÊıÉú³ÉÆ÷µÄÖÖ×Ó¡£
+  - ä½¿ç”¨ç³»ç»Ÿæ—¶é—´è®¾ç½®éšæœºæ•°ç”Ÿæˆå™¨çš„ç§å­ã€‚
 
 #### 2. GetUniform
 - `public static double GetUniform()`
-  - Éú³ÉÒ»¸ö (0, 1) Çø¼äÄÚµÄ¾ùÔÈ·Ö²¼Ëæ»úÊı¡£
+  - ç”Ÿæˆä¸€ä¸ª (0, 1) åŒºé—´å†…çš„å‡åŒ€åˆ†å¸ƒéšæœºæ•°ã€‚
 
 #### 3. GetNormal
 - `public static double GetNormal()`
-  - Éú³ÉÒ»¸ö¾ùÖµÎª 0£¬±ê×¼²îÎª 1 µÄÕıÌ¬·Ö²¼Ëæ»úÊı¡£
+  - ç”Ÿæˆä¸€ä¸ªå‡å€¼ä¸º 0ï¼Œæ ‡å‡†å·®ä¸º 1 çš„æ­£æ€åˆ†å¸ƒéšæœºæ•°ã€‚
 
 - `public static double GetNormal(double mean, double standardDeviation)`
-  - Éú³ÉÒ»¸öÖ¸¶¨¾ùÖµºÍ±ê×¼²îµÄÕıÌ¬·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `mean`: ¾ùÖµ¡£
-	- `standardDeviation`: ±ê×¼²î¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šå‡å€¼å’Œæ ‡å‡†å·®çš„æ­£æ€åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `mean`: å‡å€¼ã€‚
+	- `standardDeviation`: æ ‡å‡†å·®ã€‚
 
 #### 4. GetExponential
 - `public static double GetExponential()`
-  - Éú³ÉÒ»¸ö¾ùÖµÎª 1 µÄÖ¸Êı·Ö²¼Ëæ»úÊı¡£
+  - ç”Ÿæˆä¸€ä¸ªå‡å€¼ä¸º 1 çš„æŒ‡æ•°åˆ†å¸ƒéšæœºæ•°ã€‚
 
 - `public static double GetExponential(double mean)`
-  - Éú³ÉÒ»¸öÖ¸¶¨¾ùÖµµÄÖ¸Êı·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `mean`: ¾ùÖµ¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šå‡å€¼çš„æŒ‡æ•°åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `mean`: å‡å€¼ã€‚
 
 #### 5. GetGamma
 - `public static double GetGamma(double shape, double scale)`
-  - Éú³ÉÒ»¸öÖ¸¶¨ĞÎ×´ºÍ³ß¶È²ÎÊıµÄÙ¤Âí·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `shape`: ĞÎ×´²ÎÊı¡£
-	- `scale`: ³ß¶È²ÎÊı¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šå½¢çŠ¶å’Œå°ºåº¦å‚æ•°çš„ä¼½é©¬åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `shape`: å½¢çŠ¶å‚æ•°ã€‚
+	- `scale`: å°ºåº¦å‚æ•°ã€‚
 
 #### 6. GetChiSquare
 - `public static double GetChiSquare(double degreesOfFreedom)`
-  - Éú³ÉÒ»¸öÖ¸¶¨×ÔÓÉ¶ÈµÄ¿¨·½·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `degreesOfFreedom`: ×ÔÓÉ¶È¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šè‡ªç”±åº¦çš„å¡æ–¹åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `degreesOfFreedom`: è‡ªç”±åº¦ã€‚
 
 #### 7. GetInverseGamma
 - `public static double GetInverseGamma(double shape, double scale)`
-  - Éú³ÉÒ»¸öÖ¸¶¨ĞÎ×´ºÍ³ß¶È²ÎÊıµÄÄæÙ¤Âí·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `shape`: ĞÎ×´²ÎÊı¡£
-	- `scale`: ³ß¶È²ÎÊı¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šå½¢çŠ¶å’Œå°ºåº¦å‚æ•°çš„é€†ä¼½é©¬åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `shape`: å½¢çŠ¶å‚æ•°ã€‚
+	- `scale`: å°ºåº¦å‚æ•°ã€‚
 
 #### 8. GetWeibull
 - `public static double GetWeibull(double shape, double scale)`
-  - Éú³ÉÒ»¸öÖ¸¶¨ĞÎ×´ºÍ³ß¶È²ÎÊıµÄÍş²¼¶û·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `shape`: ĞÎ×´²ÎÊı¡£
-	- `scale`: ³ß¶È²ÎÊı¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šå½¢çŠ¶å’Œå°ºåº¦å‚æ•°çš„å¨å¸ƒå°”åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `shape`: å½¢çŠ¶å‚æ•°ã€‚
+	- `scale`: å°ºåº¦å‚æ•°ã€‚
 
 #### 9. GetCauchy
 - `public static double GetCauchy(double median, double scale)`
-  - Éú³ÉÒ»¸öÖ¸¶¨ÖĞÎ»ÊıºÍ³ß¶È²ÎÊıµÄ¿ÂÎ÷·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `median`: ÖĞÎ»Êı¡£
-	- `scale`: ³ß¶È²ÎÊı¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šä¸­ä½æ•°å’Œå°ºåº¦å‚æ•°çš„æŸ¯è¥¿åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `median`: ä¸­ä½æ•°ã€‚
+	- `scale`: å°ºåº¦å‚æ•°ã€‚
 
 #### 10. GetStudentT
 - `public static double GetStudentT(double degreesOfFreedom)`
-  - Éú³ÉÒ»¸öÖ¸¶¨×ÔÓÉ¶ÈµÄ t ·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `degreesOfFreedom`: ×ÔÓÉ¶È¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šè‡ªç”±åº¦çš„ t åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `degreesOfFreedom`: è‡ªç”±åº¦ã€‚
 
 #### 11. GetLaplace
 - `public static double GetLaplace(double mean, double scale)`
-  - Éú³ÉÒ»¸öÖ¸¶¨¾ùÖµºÍ³ß¶È²ÎÊıµÄÀ­ÆÕÀ­Ë¹·Ö²¼£¨Ë«Ö¸Êı·Ö²¼£©Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `mean`: ¾ùÖµ¡£
-	- `scale`: ³ß¶È²ÎÊı¡£
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šå‡å€¼å’Œå°ºåº¦å‚æ•°çš„æ‹‰æ™®æ‹‰æ–¯åˆ†å¸ƒï¼ˆåŒæŒ‡æ•°åˆ†å¸ƒï¼‰éšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `mean`: å‡å€¼ã€‚
+	- `scale`: å°ºåº¦å‚æ•°ã€‚
 
 #### 12. GetLogNormal
 - `public static double GetLogNormal(double mu, double sigma)`
-  - Éú³ÉÒ»¸ö¶ÔÊıÕıÌ¬·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `mu`: ¶ÔÊıÕıÌ¬·Ö²¼µÄ¾ùÖµ¡£
-	- `sigma`: ¶ÔÊıÕıÌ¬·Ö²¼µÄ±ê×¼²î¡£
+  - ç”Ÿæˆä¸€ä¸ªå¯¹æ•°æ­£æ€åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `mu`: å¯¹æ•°æ­£æ€åˆ†å¸ƒçš„å‡å€¼ã€‚
+	- `sigma`: å¯¹æ•°æ­£æ€åˆ†å¸ƒçš„æ ‡å‡†å·®ã€‚
 
 #### 13. GetBeta
 - `public static double GetBeta(double a, double b)`
-  - Éú³ÉÒ»¸öÖ¸¶¨²ÎÊıµÄ±´Ëş·Ö²¼Ëæ»úÊı¡£
-  - ²ÎÊı:
-	- `a`: ±´Ëş·Ö²¼µÄµÚÒ»¸ö²ÎÊı¡£
-	- `b`: ±´Ëş·Ö²¼µÄµÚ¶ş¸ö²ÎÊı¡£
-### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ SimpleRNG_Fp32 ºÍ SimpleRNG_Fp64 ÀàÖĞ¶à¸ö·½·¨µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+  - ç”Ÿæˆä¸€ä¸ªæŒ‡å®šå‚æ•°çš„è´å¡”åˆ†å¸ƒéšæœºæ•°ã€‚
+  - å‚æ•°:
+	- `a`: è´å¡”åˆ†å¸ƒçš„ç¬¬ä¸€ä¸ªå‚æ•°ã€‚
+	- `b`: è´å¡”åˆ†å¸ƒçš„ç¬¬äºŒä¸ªå‚æ•°ã€‚
+### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ SimpleRNG_Fp32 å’Œ SimpleRNG_Fp64 ç±»ä¸­å¤šä¸ªæ–¹æ³•çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 ```csharp
 using System;
 using Vorcyc.Mathematics;
@@ -946,7 +946,7 @@ public class SimpleRNGExample
 {
 	public static void Main()
 	{
-		// Ê¹ÓÃ SimpleRNG_Fp64 Éú³ÉËæ»úÊı
+		// ä½¿ç”¨ SimpleRNG_Fp64 ç”Ÿæˆéšæœºæ•°
 		SimpleRNG_Fp64.SetSeedFromSystemTime();
 		double uniform64 = SimpleRNG_Fp64.GetUniform();
 		double normal64 = SimpleRNG_Fp64.GetNormal();
@@ -975,7 +975,7 @@ public class SimpleRNGExample
 		Console.WriteLine($"LogNormal: {logNormal64}");
 		Console.WriteLine($"Beta: {beta64}");
 
-		// Ê¹ÓÃ SimpleRNG_Fp32 Éú³ÉËæ»úÊı
+		// ä½¿ç”¨ SimpleRNG_Fp32 ç”Ÿæˆéšæœºæ•°
 		SimpleRNG_Fp32.SetSeedFromSystemTime();
 		float uniform32 = SimpleRNG_Fp32.GetUniform();
 		float normal32 = SimpleRNG_Fp32.GetNormal();
@@ -1008,48 +1008,48 @@ public class SimpleRNGExample
 ```
 
 
-## Vorcyc.Mathematics.TrigonometryHelper Àà
-Vorcyc.Mathematics.TrigonometryHelper ÊÇÒ»¸ö¾²Ì¬Àà£¬Ìá¹©ÁË¶àÖÖÓÃÓÚÈı½ÇÔËËãµÄ¸¨Öú·½·¨¡£¸ÃÀà°üº¬ÒÔÏÂÖ÷Òª¹¦ÄÜ£º
-### ·½·¨Çåµ¥¼°ËµÃ÷
+## Vorcyc.Mathematics.TrigonometryHelper ç±»
+Vorcyc.Mathematics.TrigonometryHelper æ˜¯ä¸€ä¸ªé™æ€ç±»ï¼Œæä¾›äº†å¤šç§ç”¨äºä¸‰è§’è¿ç®—çš„è¾…åŠ©æ–¹æ³•ã€‚è¯¥ç±»åŒ…å«ä»¥ä¸‹ä¸»è¦åŠŸèƒ½ï¼š
+### æ–¹æ³•æ¸…å•åŠè¯´æ˜
 #### 1.	RadiansToDegrees
 `public static double RadiansToDegrees(double a)`  
 `public static float RadiansToDegrees(float radians)`  
-½«½Ç¶È´Ó»¡¶È×ª»»Îª¶È¡£
+å°†è§’åº¦ä»å¼§åº¦è½¬æ¢ä¸ºåº¦ã€‚
 #### 2.	DegreesToRadians
 `public static double DegreesToRadians(double a)`  
 `public static float DegreesToRadians(float degrees)`  
-½«½Ç¶È´Ó¶È×ª»»Îª»¡¶È¡£
+å°†è§’åº¦ä»åº¦è½¬æ¢ä¸ºå¼§åº¦ã€‚
 #### 3.	GetAngleDifference
 `public static float GetAngleDifference(float radianAngle1, float radianAngle2)`  
-»ñÈ¡Á½¸ö½Ç¶ÈÖ®¼äµÄ²îÖµ£¬µ¥Î»Îª»¡¶È¡£
+è·å–ä¸¤ä¸ªè§’åº¦ä¹‹é—´çš„å·®å€¼ï¼Œå•ä½ä¸ºå¼§åº¦ã€‚
 #### 4.	RadianMin
 `public static float RadianMin(float radianAngle)`
 `public static double RadianMin(double radianAngle)`
-½«½Ç¶È¼õÉÙµ½ÆäµÈĞ§µÄ -¦Ğ ºÍ ¦Ğ Ö®¼ä¡£
+å°†è§’åº¦å‡å°‘åˆ°å…¶ç­‰æ•ˆçš„ -Ï€ å’Œ Ï€ ä¹‹é—´ã€‚
 #### 5.	Angle
 `public static float Angle(float x, float y)`  
 `public static double Angle(double x, double y)`  
-»ñÈ¡ÓÉÏòÁ¿ [x,y] ĞÎ³ÉµÄ½Ç¶È£¬µ¥Î»Îª»¡¶È¡£
+è·å–ç”±å‘é‡ [x,y] å½¢æˆçš„è§’åº¦ï¼Œå•ä½ä¸ºå¼§åº¦ã€‚
 #### 6.	Acosh
 `public static double Acosh(double x)`  
 `public static float Acosh(float x)`  
-·µ»ØÖ¸¶¨ÖµµÄË«ÇúÓàÏÒ¡£
+è¿”å›æŒ‡å®šå€¼çš„åŒæ›²ä½™å¼¦ã€‚
 #### 7.	Asinh
 `public static double Asinh(double d)`  
 `public static float Asinh(float d)`  
 `public static T Asinh<T>(T x) where T : struct, IFloatingPointIeee754<T>`  
-·µ»ØÖ¸¶¨ÖµµÄË«ÇúÕıÏÒ¡£
+è¿”å›æŒ‡å®šå€¼çš„åŒæ›²æ­£å¼¦ã€‚
 #### 8.	Atanh
 `public static double Atanh(double d)`  
 `public static float Atanh(float d)`  
-·µ»ØÖ¸¶¨ÖµµÄË«ÇúÕıÇĞ¡£
+è¿”å›æŒ‡å®šå€¼çš„åŒæ›²æ­£åˆ‡ã€‚
 #### 9.	Sinc
 `public static double Sinc(double x)`  
 `public static float Sinc(float x)`  
 `public static T Sinc<T>(T x) where T : IFloatingPointIeee754<T>`  
-¼ÆËã Sinc º¯Êı¡£
-### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ TrigonometryHelper ÀàÖĞ¶à¸ö·½·¨µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+è®¡ç®— Sinc å‡½æ•°ã€‚
+### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ TrigonometryHelper ç±»ä¸­å¤šä¸ªæ–¹æ³•çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 ```csharp
 using System;
 using Vorcyc.Mathematics;
@@ -1058,49 +1058,49 @@ public class TrigonometryHelperExample
 {
 	public static void Main()
 	{
-		// ½«½Ç¶È´Ó»¡¶È×ª»»Îª¶È
+		// å°†è§’åº¦ä»å¼§åº¦è½¬æ¢ä¸ºåº¦
 		double radians = Math.PI;
 		double degrees = TrigonometryHelper.RadiansToDegrees(radians);
 		Console.WriteLine($"Radians: {radians}, Degrees: {degrees}");
 
-		// ½«½Ç¶È´Ó¶È×ª»»Îª»¡¶È
+		// å°†è§’åº¦ä»åº¦è½¬æ¢ä¸ºå¼§åº¦
 		degrees = 180.0;
 		radians = TrigonometryHelper.DegreesToRadians(degrees);
 		Console.WriteLine($"Degrees: {degrees}, Radians: {radians}");
 
-		// »ñÈ¡Á½¸ö½Ç¶ÈÖ®¼äµÄ²îÖµ£¬µ¥Î»Îª»¡¶È
+		// è·å–ä¸¤ä¸ªè§’åº¦ä¹‹é—´çš„å·®å€¼ï¼Œå•ä½ä¸ºå¼§åº¦
 		float angle1 = 1.0f;
 		float angle2 = 2.0f;
 		float angleDifference = TrigonometryHelper.GetAngleDifference(angle1, angle2);
 		Console.WriteLine($"Angle1: {angle1}, Angle2: {angle2}, Difference: {angleDifference}");
 
-		// ½«½Ç¶È¼õÉÙµ½ÆäµÈĞ§µÄ -¦Ğ ºÍ ¦Ğ Ö®¼ä
+		// å°†è§’åº¦å‡å°‘åˆ°å…¶ç­‰æ•ˆçš„ -Ï€ å’Œ Ï€ ä¹‹é—´
 		float radianAngle = 4.0f;
 		float reducedAngle = TrigonometryHelper.RadianMin(radianAngle);
 		Console.WriteLine($"Radian Angle: {radianAngle}, Reduced Angle: {reducedAngle}");
 
-		// »ñÈ¡ÓÉÏòÁ¿ [x,y] ĞÎ³ÉµÄ½Ç¶È£¬µ¥Î»Îª»¡¶È
+		// è·å–ç”±å‘é‡ [x,y] å½¢æˆçš„è§’åº¦ï¼Œå•ä½ä¸ºå¼§åº¦
 		float x = 1.0f;
 		float y = 1.0f;
 		float vectorAngle = TrigonometryHelper.Angle(x, y);
 		Console.WriteLine($"Vector [x,y]: [{x},{y}], Angle: {vectorAngle}");
 
-		// ·µ»ØÖ¸¶¨ÖµµÄË«ÇúÓàÏÒ
+		// è¿”å›æŒ‡å®šå€¼çš„åŒæ›²ä½™å¼¦
 		double value = 2.0;
 		double acoshValue = TrigonometryHelper.Acosh(value);
 		Console.WriteLine($"Value: {value}, Acosh: {acoshValue}");
 
-		// ·µ»ØÖ¸¶¨ÖµµÄË«ÇúÕıÏÒ
+		// è¿”å›æŒ‡å®šå€¼çš„åŒæ›²æ­£å¼¦
 		value = 1.0;
 		double asinhValue = TrigonometryHelper.Asinh(value);
 		Console.WriteLine($"Value: {value}, Asinh: {asinhValue}");
 
-		// ·µ»ØÖ¸¶¨ÖµµÄË«ÇúÕıÇĞ
+		// è¿”å›æŒ‡å®šå€¼çš„åŒæ›²æ­£åˆ‡
 		value = 0.5;
 		double atanhValue = TrigonometryHelper.Atanh(value);
 		Console.WriteLine($"Value: {value}, Atanh: {atanhValue}");
 
-		// ¼ÆËã Sinc º¯Êı
+		// è®¡ç®— Sinc å‡½æ•°
 		double sincValue = TrigonometryHelper.Sinc(value);
 		Console.WriteLine($"Sinc({value}) = {sincValue}");
 	}
@@ -1109,141 +1109,141 @@ public class TrigonometryHelperExample
 ```
 
 
-## Vorcyc.Mathematics.VMath Àà
+## Vorcyc.Mathematics.VMath ç±»
 
-Vorcyc.Mathematics.VMath ÊÇÒ»¸ö¾²Ì¬Àà£¬Ìá¹©ÁË¶àÖÖÊıÑ§º¯ÊıºÍ²Ù×÷¡£¸ÃÀà°üº¬ÒÔÏÂÖ÷Òª¹¦ÄÜ£º
-### ·½·¨Çåµ¥¼°ËµÃ÷
+Vorcyc.Mathematics.VMath æ˜¯ä¸€ä¸ªé™æ€ç±»ï¼Œæä¾›äº†å¤šç§æ•°å­¦å‡½æ•°å’Œæ“ä½œã€‚è¯¥ç±»åŒ…å«ä»¥ä¸‹ä¸»è¦åŠŸèƒ½ï¼š
+### æ–¹æ³•æ¸…å•åŠè¯´æ˜
 #### 1.	BinomialCoefficient
 `public static float BinomialCoefficient(int k, int n)`  
-¼ÆËã¶şÏîÊ½ÏµÊı¡£
+è®¡ç®—äºŒé¡¹å¼ç³»æ•°ã€‚
 #### 2.	Diff
 `public static void Diff(float[] samples, float[] diff)`  
-¼ÆËãÀëÉ¢²î·Ö¡£
+è®¡ç®—ç¦»æ•£å·®åˆ†ã€‚
 #### 3.	InterpolateLinear
 `public static void InterpolateLinear(float[] x, float[] y, float[] arg, float[] interp)`  
-½øĞĞÏßĞÔ²åÖµ¡£
+è¿›è¡Œçº¿æ€§æ’å€¼ã€‚
 #### 4.	BilinearTransform
 `public static void BilinearTransform(double[] re, double[] im)`  
 `public static void BilinearTransform(float[] re, float[] im)`  
-½øĞĞË«ÏßĞÔ±ä»»¡£
+è¿›è¡ŒåŒçº¿æ€§å˜æ¢ã€‚
 #### 5.	Unwrap
 `public static double[] Unwrap(double[] phase, double tolerance = Math.PI)`  
 `public static float[] Unwrap(float[] phase, float tolerance = ConstantsFp32.PI)`  
 `public static T[] Unwrap<T>(T[] phase, T? tolerance = null) where T : unmanaged, IFloatingPointIeee754<T>`  
-½øĞĞÏàÎ»Õ¹¿ª¡£
+è¿›è¡Œç›¸ä½å±•å¼€ã€‚
 #### 6.	Wrap
 `public static double[] Wrap(double[] phase, double tolerance = Math.PI)`  
 `public static float[] Wrap(float[] phase, float tolerance = ConstantsFp32.PI)`  
-½øĞĞÏàÎ»°ü¹ü¡£
+è¿›è¡Œç›¸ä½åŒ…è£¹ã€‚
 #### 7.	FindNth
 `public static float FindNth(float[] a, int n, int start, int end)`  
 `public static T FindNth<T>(Span<T> values, int n) where T : INumber<T>`  
-²éÕÒÊı×éÖĞµÄµÚ n ¸öË³ĞòÍ³¼ÆÁ¿¡£
+æŸ¥æ‰¾æ•°ç»„ä¸­çš„ç¬¬ n ä¸ªé¡ºåºç»Ÿè®¡é‡ã€‚
 #### 8.	I0
 `public static double I0(double x)`  
 `public static float I0(float x)`  
 `public static T I0<T>(T x) where T : IFloatingPointIeee754<T>`  
 `public static Complex<T> I0<T>(Complex<T> x) where T : struct, INumberBase<T>, IFloatingPointIeee754<T>, IMinMaxValue<T>`  
-¼ÆËãµÚÒ»ÀàĞŞÕı±´Èû¶ûº¯Êı I0¡£
+è®¡ç®—ç¬¬ä¸€ç±»ä¿®æ­£è´å¡å°”å‡½æ•° I0ã€‚
 #### 9.	PolynomialRoots
 `public static Complex[]? PolynomialRoots(double[] a, int maxIterations = PolyRootsIterations)`  
 `public static ComplexFp32[]? PolynomialRoots(float[] a, int maxIterations = PolyRootsIterations)`  
-Ê¹ÓÃ Durand-Kerner Ëã·¨¼ÆËã¶àÏîÊ½µÄ¸´Êı¸ù¡£
+ä½¿ç”¨ Durand-Kerner ç®—æ³•è®¡ç®—å¤šé¡¹å¼çš„å¤æ•°æ ¹ã€‚
 #### 10.	EvaluatePolynomial
 `public static Complex EvaluatePolynomial(double[] a, Complex x)`  
 `public static ComplexFp32 EvaluatePolynomial(float[] a, ComplexFp32 x)`  
-Ê¹ÓÃ Horner ·½°¸¼ÆËã¶àÏîÊ½¡£
+ä½¿ç”¨ Horner æ–¹æ¡ˆè®¡ç®—å¤šé¡¹å¼ã€‚
 #### 11.	MultiplyPolynomials
 `public static Complex[] MultiplyPolynomials(Complex[] poly1, Complex[] poly2)`  
 `public static ComplexFp32[] MultiplyPolynomials(ComplexFp32[] poly1, ComplexFp32[] poly2)`  
-³Ë·¨¶àÏîÊ½¡£
+ä¹˜æ³•å¤šé¡¹å¼ã€‚
 #### 12.	DividePolynomial
 `public static Complex[][] DividePolynomial(Complex[] dividend, Complex[] divisor)`  
 `public static ComplexFp32[][] DividePolynomial(ComplexFp32[] dividend, ComplexFp32[] divisor)`  
-³ı·¨¶àÏîÊ½¡£
+é™¤æ³•å¤šé¡¹å¼ã€‚
 #### 13.	Gcd
 `public static int Gcd(int n, int m)`  
 `public static T Gcd<T>(this T a, T b) where T : IBinaryInteger<T>`  
-Ê¹ÓÃÅ·¼¸ÀïµÃËã·¨¼ÆËãÁ½¸öÕûÊıµÄ×î´ó¹«Ô¼Êı£¨GCD£©¡£
+ä½¿ç”¨æ¬§å‡ é‡Œå¾—ç®—æ³•è®¡ç®—ä¸¤ä¸ªæ•´æ•°çš„æœ€å¤§å…¬çº¦æ•°ï¼ˆGCDï¼‰ã€‚
 #### 14.	Hcf
 `public static int Hcf(int a, int b)`  
-¼ÆËãÁ½¸öÕûÊıµÄ×î´ó¹«Ô¼Êı£¨HCF£©£¬Ê¹ÓÃµİ¹é·½·¨¡£
+è®¡ç®—ä¸¤ä¸ªæ•´æ•°çš„æœ€å¤§å…¬çº¦æ•°ï¼ˆHCFï¼‰ï¼Œä½¿ç”¨é€’å½’æ–¹æ³•ã€‚
 #### 15.	Lcm
 `public static int Lcm(int a, int b)`  
-¼ÆËãÁ½¸öÕûÊıµÄ×îĞ¡¹«±¶Êı£¨LCM£©¡£
+è®¡ç®—ä¸¤ä¸ªæ•´æ•°çš„æœ€å°å…¬å€æ•°ï¼ˆLCMï¼‰ã€‚
 #### 16.	SimplestIntegerRatioOfFraction
 `public static (int numerator, int denominator) SimplestIntegerRatioOfFraction(int numerator, int denominator)`  
-È¡·ÖÊıµÄ×î¼òÕûÊı±È¡£
+å–åˆ†æ•°çš„æœ€ç®€æ•´æ•°æ¯”ã€‚
 #### 17.	Hypotenuse
 `public static double Hypotenuse(double a, double b)`  
 `public static float Hypotenuse(float a, float b)`  
-¼ÆËãÈı½ÇĞÎĞ±±ß¡£
+è®¡ç®—ä¸‰è§’å½¢æ–œè¾¹ã€‚
 #### 18.	Mod
 `public static int Mod(int x, int m)`  
 `public static double Mod(double x, double m)`  
 `public static float Mod(float x, float m)`  
-»ñÈ¡ÕûÊı»òÊµÊıµÄÄ£¡£
+è·å–æ•´æ•°æˆ–å®æ•°çš„æ¨¡ã€‚
 #### 19.	FactorialPower
 `public static int FactorialPower(int value, int degree)`  
-·µ»ØÖ¸¶¨ÖµµÄ½×³ËÃİ¡£
+è¿”å›æŒ‡å®šå€¼çš„é˜¶ä¹˜å¹‚ã€‚
 #### 20.	TruncatedPower
 `public static double TruncatedPower(double value, double degree)`  
-½Ø¶ÏÃİº¯Êı¡£
+æˆªæ–­å¹‚å‡½æ•°ã€‚
 #### 21.	InvSqrt
 `public static float InvSqrt(float f)`  
 `public static double InvSqrt(double f)`  
-¿ìËÙÄæ¸¡µãÊıÆ½·½¸ù¡£
+å¿«é€Ÿé€†æµ®ç‚¹æ•°å¹³æ–¹æ ¹ã€‚
 #### 22.	Max
 `public static float Max(float a, float b, float c)`  
 `public static double Max(double a, double b, double c)`  
-»ñÈ¡Èı¸öÖµÖĞµÄ×î´óÖµ¡£
+è·å–ä¸‰ä¸ªå€¼ä¸­çš„æœ€å¤§å€¼ã€‚
 #### 23.	Min
 `public static float Min(float a, float b, float c)`  
 `public static double Min(double a, double b, double c)`  
-»ñÈ¡Èı¸öÖµÖĞµÄ×îĞ¡Öµ¡£
+è·å–ä¸‰ä¸ªå€¼ä¸­çš„æœ€å°å€¼ã€‚
 #### 24.	Pow2
 `public static int Pow2(int power)`  
-¼ÆËã 2 µÄÃİ¡£
+è®¡ç®— 2 çš„å¹‚ã€‚
 #### 25.	Log2
 `public static int Log2(int x)`  
 `public static T Log2<T>(int x) where T : IBinaryInteger<T>`  
-»ñÈ¡¶ş½øÖÆ¶ÔÊıµÄ»ùÊı¡£
+è·å–äºŒè¿›åˆ¶å¯¹æ•°çš„åŸºæ•°ã€‚
 #### 26.	Factorial
 `public static int Factorial(int n)`  
 `public static T Factorial<T>(T n) where T : INumber<T>`  
-¼ÆËã½×³Ë¡£
+è®¡ç®—é˜¶ä¹˜ã€‚
 #### 27.	Gamma
 `public static double Gamma(double x)`  
 `public static float Gamma(float x)`  
 `public static T Gamma<T>(T x) where T : IFloatingPointIeee754<T>`  
-Ê¹ÓÃ½üËÆ¹«Ê½¼ÆËãGammaº¯Êı¡£
+ä½¿ç”¨è¿‘ä¼¼å…¬å¼è®¡ç®—Gammaå‡½æ•°ã€‚
 #### 28.	GammaLog
 `public static double GammaLog(double x)`  
 `public static float GammaLog(float x)`  
 `public static T GammaLog<T>(T x) where T : IFloatingPointIeee754<T>`  
-¼ÆËãGammaº¯ÊıµÄ×ÔÈ»¶ÔÊı¡£
+è®¡ç®—Gammaå‡½æ•°çš„è‡ªç„¶å¯¹æ•°ã€‚
 #### 29.	Erf
 `public static T Erf<T>(T x) where T : IFloatingPointIeee754<T>`  
-¼ÆËãÎó²îº¯Êı£¨Error Function£©¡£
+è®¡ç®—è¯¯å·®å‡½æ•°ï¼ˆError Functionï¼‰ã€‚
 #### 30.	LowerIncompleteGamma
 `public static T LowerIncompleteGamma<T>(T s, T x) where T : IFloatingPointIeee754<T>`  
-Ê¹ÓÃ½üËÆ¹«Ê½¼ÆËãÏÂ²»ÍêÈ«Gammaº¯Êı¡£
+ä½¿ç”¨è¿‘ä¼¼å…¬å¼è®¡ç®—ä¸‹ä¸å®Œå…¨Gammaå‡½æ•°ã€‚
 #### 31.	Beta
 `public static T Beta<T>(T alpha, T beta) where T : IFloatingPointIeee754<T>`  
-¼ÆËã Beta º¯ÊıµÄÖµ¡£
+è®¡ç®— Beta å‡½æ•°çš„å€¼ã€‚
 #### 32.	RegularizedIncompleteBeta
 `public static T RegularizedIncompleteBeta<T>(T x, T alpha, T beta) where T : IFloatingPointIeee754<T>`  
-¼ÆËãÕıÔò»¯²»ÍêÈ« Beta º¯ÊıµÄÖµ¡£
+è®¡ç®—æ­£åˆ™åŒ–ä¸å®Œå…¨ Beta å‡½æ•°çš„å€¼ã€‚
 #### 33.	Sqrt
 `public static decimal Sqrt(decimal x, decimal epsilon = 0.0M)`  
-·µ»ØÖ¸¶¨ decimal ÊıµÄÆ½·½¸ù¡£
+è¿”å›æŒ‡å®š decimal æ•°çš„å¹³æ–¹æ ¹ã€‚
 #### 34.	Ulp
 `public static double Ulp(double value)`  
 `public static float Ulp(float value)`  
 `public static Half Ulp(Half value)`  
-¼ÆËãÊäÈëÖµµÄ×îºóÒ»Î»µ¥Î»£¨ULP£©¡£
-### ´úÂëÊ¾Àı
-ÒÔÏÂÊÇÒ»¸öÊ¹ÓÃ VMath ÀàÖĞ¶à¸ö·½·¨µÄÊ¾Àı£¬²¢ÔÚÊ¾ÀıÖĞ¼ÓÈëÁË×¢ÊÍ£º
+è®¡ç®—è¾“å…¥å€¼çš„æœ€åä¸€ä½å•ä½ï¼ˆULPï¼‰ã€‚
+### ä»£ç ç¤ºä¾‹
+ä»¥ä¸‹æ˜¯ä¸€ä¸ªä½¿ç”¨ VMath ç±»ä¸­å¤šä¸ªæ–¹æ³•çš„ç¤ºä¾‹ï¼Œå¹¶åœ¨ç¤ºä¾‹ä¸­åŠ å…¥äº†æ³¨é‡Šï¼š
 
 ```csharp
 using System;
@@ -1253,18 +1253,18 @@ public class VMathExample
 {
 	public static void Main()
 	{
-		// ¼ÆËã¶şÏîÊ½ÏµÊı
+		// è®¡ç®—äºŒé¡¹å¼ç³»æ•°
 		int k = 3; int n = 5;
 		float binomialCoefficient = VMath.BinomialCoefficient(k, n);
 		Console.WriteLine($"BinomialCoefficient({k}, {n}) = {binomialCoefficient}");
 
-		// ¼ÆËãÀëÉ¢²î·Ö
+		// è®¡ç®—ç¦»æ•£å·®åˆ†
 		float[] samples = { 1.0f, 2.0f, 4.0f, 7.0f };
 		float[] diff = new float[samples.Length];
 		VMath.Diff(samples, diff);
 		Console.WriteLine($"Diff: {string.Join(", ", diff)}");
 
-		// ½øĞĞÏßĞÔ²åÖµ
+		// è¿›è¡Œçº¿æ€§æ’å€¼
 		float[] xValues = { 0.0f, 1.0f, 2.0f };
 		float[] yValues = { 0.0f, 1.0f, 4.0f };
 		float[] arg = { 0.5f, 1.5f };
@@ -1272,74 +1272,74 @@ public class VMathExample
 		VMath.InterpolateLinear(xValues, yValues, arg, interp);
 		Console.WriteLine($"InterpolateLinear: {string.Join(", ", interp)}");
 
-		// ½øĞĞË«ÏßĞÔ±ä»»
+		// è¿›è¡ŒåŒçº¿æ€§å˜æ¢
 		double[] re = { 0.5, 0.6 };
 		double[] im = { 0.5, 0.6 };
 		VMath.BilinearTransform(re, im);
 		Console.WriteLine($"BilinearTransform: re = {string.join(", ", re)}, im = {string.join(", ", im)}");
 
-		// ½øĞĞÏàÎ»Õ¹¿ª
+		// è¿›è¡Œç›¸ä½å±•å¼€
 		double[] phase = { 0.0, Math.PI, 2 * Math.PI, 3 * Math.PI };
 		double[] unwrappedPhase = VMath.Unwrap(phase);
 		Console.WriteLine($"Unwrap: {string.Join(", ", unwrappedPhase)}");
 
-		// ²éÕÒÊı×éÖĞµÄµÚ n ¸öË³ĞòÍ³¼ÆÁ¿
+		// æŸ¥æ‰¾æ•°ç»„ä¸­çš„ç¬¬ n ä¸ªé¡ºåºç»Ÿè®¡é‡
 		float[] array = { 3.0f, 1.0f, 4.0f, 1.5f };
 		float nthValue = VMath.FindNth(array, 2, 0, array.Length - 1);
 		Console.WriteLine($"FindNth: {nthValue}");
 
-		// ¼ÆËãµÚÒ»ÀàĞŞÕı±´Èû¶ûº¯Êı I0
+		// è®¡ç®—ç¬¬ä¸€ç±»ä¿®æ­£è´å¡å°”å‡½æ•° I0
 		double x = 1.0;
 		double i0Value = VMath.I0(x);
 		Console.WriteLine($"I0({x}) = {i0Value}");
 
-		// Ê¹ÓÃ Durand-Kerner Ëã·¨¼ÆËã¶àÏîÊ½µÄ¸´Êı¸ù
+		// ä½¿ç”¨ Durand-Kerner ç®—æ³•è®¡ç®—å¤šé¡¹å¼çš„å¤æ•°æ ¹
 		double[] coefficients = { 1.0, -6.0, 11.0, -6.0 };
 		var roots = VMath.PolynomialRoots(coefficients);
 		Console.WriteLine($"PolynomialRoots: {string.Join(", ", roots)}");
 
-		// ¼ÆËã¶àÏîÊ½
+		// è®¡ç®—å¤šé¡¹å¼
 		var complexX = new Complex(1.0, 1.0);
 		var polynomialValue = VMath.EvaluatePolynomial(coefficients, complexX);
 		Console.WriteLine($"EvaluatePolynomial: {polynomialValue}");
 
-		// ³Ë·¨¶àÏîÊ½
+		// ä¹˜æ³•å¤šé¡¹å¼
 		var poly1 = new Complex[] { new Complex(1.0, 0.0), new Complex(2.0, 0.0) };
 		var poly2 = new Complex[] { new Complex(3.0, 0.0), new Complex(4.0, 0.0) };
 		var multipliedPoly = VMath.MultiplyPolynomials(poly1, poly2);
 		Console.WriteLine($"MultiplyPolynomials: {string.Join(", ", multipliedPoly)}");
 
-		// ³ı·¨¶àÏîÊ½
+		// é™¤æ³•å¤šé¡¹å¼
 		var dividend = new Complex[] { new Complex(1.0, 0.0), new Complex(2.0, 0.0), new Complex(1.0, 0.0) };
 		var divisor = new Complex[] { new Complex(1.0, 0.0), new Complex(1.0, 0.0) };
 		var dividedPoly = VMath.DividePolynomial(dividend, divisor);
 		Console.WriteLine($"DividePolynomial: quotient = {string.Join(", ", dividedPoly[0])}, remainder = {string.Join(", ", dividedPoly[1])}");
 
-		// ¼ÆËã×î´ó¹«Ô¼Êı
+		// è®¡ç®—æœ€å¤§å…¬çº¦æ•°
 		int gcdValue = VMath.Gcd(48, 18);
 		Console.WriteLine($"Gcd(48, 18) = {gcdValue}");
 
-		// ¼ÆËã×îĞ¡¹«±¶Êı
+		// è®¡ç®—æœ€å°å…¬å€æ•°
 		int lcmValue = VMath.Lcm(4, 5);
 		Console.WriteLine($"Lcm(4, 5) = {lcmValue}");
 
-		// ¼ÆËãÈı½ÇĞÎĞ±±ß
+		// è®¡ç®—ä¸‰è§’å½¢æ–œè¾¹
 		double hypotenuseValue = VMath.Hypotenuse(3.0, 4.0);
 		Console.WriteLine($"Hypotenuse(3.0, 4.0) = {hypotenuseValue}");
 
-		// »ñÈ¡ÕûÊıµÄÄ£
+		// è·å–æ•´æ•°çš„æ¨¡
 		int modValue = VMath.Mod(10, 3);
 		Console.WriteLine($"Mod(10, 3) = {modValue}");
 
-		// ¼ÆËã½×³Ë
+		// è®¡ç®—é˜¶ä¹˜
 		int factorialValue = VMath.Factorial(5);
 		Console.WriteLine($"Factorial(5) = {factorialValue}");
 
-		// ¼ÆËãÆ½·½¸ù
+		// è®¡ç®—å¹³æ–¹æ ¹
 		decimal sqrtValue = VMath.Sqrt(16.0M);
 		Console.WriteLine($"Sqrt(16.0) = {sqrtValue}");
 
-		// ¼ÆËãÊäÈëÖµµÄ×îºóÒ»Î»µ¥Î»£¨ULP£©
+		// è®¡ç®—è¾“å…¥å€¼çš„æœ€åä¸€ä½å•ä½ï¼ˆULPï¼‰
 		double ulpValue = VMath.Ulp(1.0);
 		Console.WriteLine($"Ulp(1.0) = {ulpValue}");
 	}
