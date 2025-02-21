@@ -11,7 +11,16 @@
   * :bookmark: [TrigonometryHelper 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicstrigonometryhelper-%E7%B1%BB)
   * :bookmark: [VMath 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vmath-%E7%B1%BB)
 * :ledger: 深度学习模块
+  * :bookmark: [Layers.Layers 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_DeepLearning#vorcycmathematicsdeeplearninglayerslayers-%E7%B1%BB)
 * :ledger: 实验性模块
+  * :bookmark: [ExtendedKalmanFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#extendedkalmanfilter1dt-%E7%B1%BB)
+  * :bookmark: [ExtendedKalmanFilter2D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#extendedkalmanfilter2dt-%E7%B1%BB)
+  * :bookmark: [InformationFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#informationfilter1dt-%E7%B1%BB)
+  * :bookmark: [ParticleFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#particlefilter1dt-%E7%B1%BB)
+  * :bookmark: [SquareRootKalmanFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#squarerootkalmanfilter1dt-%E7%B1%BB)
+  * :bookmark: [StandardKalmanFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#standardkalmanfilter1dt-%E7%B1%BB)
+  * :bookmark: [StandardKalmanFilter2D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#standardkalmanfilter2dt-%E7%B1%BB)
+  * :bookmark: [UnscentedKalmanFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#unscentedkalmanfilter1dt-%E7%B1%BB)
 * :ledger: 线性代数模块
   * :bookmark: [BasisTransformation 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebrabasistransformation-%E7%B1%BB)
   * :bookmark: [LinearEquationSolver 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebralinearequationsolver-%E7%B1%BB)
