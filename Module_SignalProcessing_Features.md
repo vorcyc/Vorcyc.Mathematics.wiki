@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[信号处理模块](Module_SignalProcessing.md)/[其他音频特征计算](Module_SignalProcessing_Features.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[其他音频特征计算](Module_SignalProcessing_Features)
 
 # 信号处理模块 - Signal Processing Module
 ## 其他音频特征计算 - Features
