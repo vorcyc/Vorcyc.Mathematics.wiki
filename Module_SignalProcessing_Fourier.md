@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[信号处理模块](Module_SignalProcessing.md)/[傅立叶变换](Module_SignalProcessing_Fourier.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[傅立叶变换](Module_SignalProcessing_Fourier)
 
 # 信号处理模块 - Signal Processing Module
 ## 傅立叶变换 - Fourier Transform
