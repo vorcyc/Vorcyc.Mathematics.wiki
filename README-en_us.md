@@ -6,7 +6,7 @@
 
 Vorcyc® Mathematics is a math library mainly for .NET, designed to fully leverage the latest features of .NET and provide high-performance and accurate mathematical functions and operations. It is written in C# and can be used in any .NET application.
 
-[Goto Chinese Edition](README.md)
+[Goto Chinese Edition](README)
 
 The main significance is:
 1. Fully leverage the latest features of .NET for optimal performance.
