@@ -31,7 +31,7 @@
   * :bookmark: [Quaternion 结构](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebraquaternion-%E7%BB%93%E6%9E%84)
   * :bookmark: [Tensor 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebratensor-%E7%B1%BB)
   * :bookmark: [Tensor&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebratensort-%E7%B1%BB)
-  * :bookmark: [&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebravectort-%E7%B1%BB)
+  * :bookmark: [Vector&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebravectort-%E7%B1%BB)
 * :ledger: [机器学习模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_MachineLearning)
   * :bookmark: [DecisionTree 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_MachineLearning#vorcycmathematicsmachinelearningdecisiontree-%E7%B1%BB)
   * :bookmark: [KNN&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_MachineLearning#vorcycmathematicsmachinelearningknnt-%E7%B1%BB)
