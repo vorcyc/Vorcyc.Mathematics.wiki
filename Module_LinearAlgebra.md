@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[线性代数模块](Module_LinearAlgebra.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[线性代数模块](Module_LinearAlgebra)
 
 # 线性代数模块 - Linear Algebra Module
 
