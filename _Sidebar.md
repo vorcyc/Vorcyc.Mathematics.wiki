@@ -6,13 +6,13 @@
 * 机器学习模块
 * 信号处理模块
 * 数值模块
-* 📒 统计模块
-  * 🔖 [基础统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Basic.md)
-  * 🔖 [高级统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Advanced.md)
-  * 🔖 [其它统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Others.md)
-  * 🔖 [分布相关函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Distribution.md)
-  * 🔖 [时间序列分析](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_TimeSeriesAnalysis.md)
-  * 🔖 [IComparable 扩展](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_IComparableExtension.md)
-  * 🔖 [ExtremeValueFinder](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_ExtremeValueFinder.md)
-  * 🔖 [INumber 扩展](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_INumberExtension.md)
+* :ledger: 统计模块
+  * :bookmark: [基础统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Basic.md)
+  * :bookmark: [高级统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Advanced.md)
+  * :bookmark: [其它统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Others.md)
+  * :bookmark: [分布相关函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Distribution.md)
+  * :bookmark: [时间序列分析](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_TimeSeriesAnalysis.md)
+  * :bookmark: [IComparable 扩展](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_IComparableExtension.md)
+  * :bookmark: [ExtremeValueFinder](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_ExtremeValueFinder.md)
+  * :bookmark: [INumber 扩展](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_INumberExtension.md)
 
