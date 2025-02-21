@@ -1,11 +1,11 @@
 - 目录 / Contents(en_us)
 * 核心模块
-  * 深度学习模块
-  * 实验性模块
-  * 线性代数模块
-  * 机器学习模块
-  * 信号处理模块
-  * 数值模块
+  * :ledger: 深度学习模块
+  * :ledger: 实验性模块
+  * :ledger: 线性代数模块
+  * :ledger: 机器学习模块
+  * :ledger: 信号处理模块
+  * :ledger: 数值模块
   * :ledger: 统计模块
      * :bookmark: [基础统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Basic.md)
      * :bookmark: [高级统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/blob/master/docs/Module_Statistics_Advanced.md)
