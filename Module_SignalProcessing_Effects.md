@@ -1,4 +1,4 @@
-﻿> 当前位置 : [根目录](README.md)/[信号处理模块](Module_SignalProcessing.md)/[音效处理](Module_SignalProcessing_Effects.md)
+﻿> 当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[音效处理](Module_SignalProcessing_Effects)
 
 # 信号处理模块 - Signal Processing Module
 ## 音效处理 - Audio Effect
