@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[统计模块](Module_Statistics.md)/[基础统计函数](Module_Statistics_Basic.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[基础统计函数](Module_Statistics_Basic)
 
 # 统计模块 - Statistics Module
 ## 基础统计函数 - Basic Statistics Functions
