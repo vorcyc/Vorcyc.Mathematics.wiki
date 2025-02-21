@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[实验性模块](Module_Experimental.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[实验性模块](Module_Experimental)
 
 # 实验性模块 - Experimental Module
 
