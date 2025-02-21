@@ -1,4 +1,4 @@
-﻿当前位置 : [根目录](README.md)/[统计模块](Module_Statistics.md)/[时间序列分析](Module_Statistics_TimeSeriesAnalysis.md)
+﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[时间序列分析](Module_Statistics_TimeSeriesAnalysis)
 
 # 统计模块 - Statistics Module
 ## 时间序列分析 - Time Series Analysis
