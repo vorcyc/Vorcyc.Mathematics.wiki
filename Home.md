@@ -1,5 +1,3 @@
-Welcome to the Vorcyc.Mathematics wiki!
-
 # Vorcyc.Mathematics
 
 ## A high performance math library.
