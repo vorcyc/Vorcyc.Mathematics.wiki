@@ -1,4 +1,5 @@
 [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki) / [Root(en_us)](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/README-en_us)
+
 * :ledger: [核心模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core)
   * :bookmark: [ArrayExtension 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicsarrayextension-%E7%B1%BB)
   * :bookmark: [BaseConverter 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicsbaseconverter-%E7%B1%BB)
@@ -10,8 +11,10 @@
   * :bookmark: [SimpleRNG_Fp32 和 SimpleRNG_Fp64 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#simplerng_fp32-%E5%92%8C-simplerng_fp64-%E7%B1%BB)
   * :bookmark: [TrigonometryHelper 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vorcycmathematicstrigonometryhelper-%E7%B1%BB)
   * :bookmark: [VMath 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Core#vmath-%E7%B1%BB)
+
 * :ledger: [深度学习模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_DeepLearning)
   * :bookmark: [Layers.Layers 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_DeepLearning#vorcycmathematicsdeeplearninglayerslayers-%E7%B1%BB)
+
 * :ledger: [实验性模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental)
   * :bookmark: [ExtendedKalmanFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#extendedkalmanfilter1dt-%E7%B1%BB)
   * :bookmark: [ExtendedKalmanFilter2D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#extendedkalmanfilter2dt-%E7%B1%BB)
@@ -21,6 +24,7 @@
   * :bookmark: [StandardKalmanFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#standardkalmanfilter1dt-%E7%B1%BB)
   * :bookmark: [StandardKalmanFilter2D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#standardkalmanfilter2dt-%E7%B1%BB)
   * :bookmark: [UnscentedKalmanFilter1D&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Experimental#unscentedkalmanfilter1dt-%E7%B1%BB)
+
 * :ledger: [线性代数模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra)
   * :bookmark: [BasisTransformation 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebrabasistransformation-%E7%B1%BB)
   * :bookmark: [LinearEquationSolver 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebralinearequationsolver-%E7%B1%BB)
@@ -32,6 +36,7 @@
   * :bookmark: [Tensor 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebratensor-%E7%B1%BB)
   * :bookmark: [Tensor&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebratensort-%E7%B1%BB)
   * :bookmark: [Vector&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_LinearAlgebra#vorcycmathematicslinearalgebravectort-%E7%B1%BB)
+
 * :ledger: [机器学习模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_MachineLearning)
   * :bookmark: [DecisionTree 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_MachineLearning#vorcycmathematicsmachinelearningdecisiontree-%E7%B1%BB)
   * :bookmark: [KNN&lt;T> 类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_MachineLearning#vorcycmathematicsmachinelearningknnt-%E7%B1%BB)
@@ -52,16 +57,16 @@
   * :bookmark: [距离度量类](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_MachineLearning#%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E7%B1%BB)
 
 * :ledger: [信号处理模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing)
-  * :bookmark: [音效处理](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Effects.md)
-  * :bookmark: [特征提取器](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_FeatureExtractors.md)
-  * :bookmark: [其他音频特征计算](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Features.md)
-  * :bookmark: [滤波器](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Filters.md)
-  * :bookmark: [傅立叶变换](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Fourier.md)
-  * :bookmark: [常用操作](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Operations.md)
-  * :bookmark: [信号定义和相关操作](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Signals.md)
-  * :bookmark: [变换操作](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Transforms.md)
-  * :bookmark: [窗函数](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Windowing.md)
-  * :bookmark: [其它](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Others.md)
+  * :bookmark: [音效处理](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Effects)
+  * :bookmark: [特征提取器](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_FeatureExtractors)
+  * :bookmark: [其他音频特征计算](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Features)
+  * :bookmark: [滤波器](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Filters)
+  * :bookmark: [傅立叶变换](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Fourier)
+  * :bookmark: [常用操作](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Operations)
+  * :bookmark: [信号定义和相关操作](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Signals)
+  * :bookmark: [变换操作](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Transforms)
+  * :bookmark: [窗函数](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Windowing)
+  * :bookmark: [其它](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_SignalProcessing_Others)
 
 * :ledger: [数值模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics)
   * :bookmark: [BigFloat 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#1-vorcycmathematicsnumericsbigfloat-%E7%BB%93%E6%9E%84%E4%BD%93)
@@ -78,6 +83,7 @@
   * :bookmark: [Size&lt;T> 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#12-vorcycmathematicsnumericssizet-%E7%BB%93%E6%9E%84%E4%BD%93)
   * :bookmark: [SizeFp32 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#13-vorcycmathematicsnumericssizefp32-%E7%BB%93%E6%9E%84%E4%BD%93)
   * :bookmark: [UInt24 结构体](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Numerics#14-vorcycmathematicsnumericsuint24-%E7%BB%93%E6%9E%84%E4%BD%93)
+
 * :ledger: [统计模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Statistics)
   * :bookmark: [基础统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Statistics_Basic)
   * :bookmark: [高级统计函数](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Statistics_Advanced)
