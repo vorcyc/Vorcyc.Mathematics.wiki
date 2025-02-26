@@ -86,3 +86,11 @@
   * :bookmark: [ExtremeValueFinder](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Statistics_ExtremeValueFinder.md)
   * :bookmark: [INumber 扩展](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Statistics_INumberExtension.md)
 
+* :ledger:[微积分模块](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_Calculus)
+  - :bookmark: [Limits 类](#vorcycmathematicscalculuslimits-类)
+  - :bookmark: [Integration 类](#vorcycmathematicscalculusintegration-类)
+  - :bookmark: [Derivative 类](#vorcycmathematicscalculusderivative-类)
+  - :bookmark: [Series.TaylorSeries 类](#vorcycmathematicscalculusseriestaylorseries-类)
+  - :bookmark: [Series.FourierSeries 类](#vorcycmathematicscalculusseriesfourierseries-类)
+  - :bookmark: [NumericalMethods.RungeKutta 类](#vorcycmathematicscalculusnumericalmethodsrungekutta-类)
+  - :bookmark: [NumericalMethods.NewtonRaphson 类](#vorcycmathematicscalculusnumericalmethodsnewtonraphson-类)
