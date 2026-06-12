@@ -1,0 +1,27 @@
+
+当前位置 : [首页](HOME_zh.md)/[信号处理模块](Module_SignalProcessing_zh.md)
+
+# 信号处理模块 - Signal Processing Module
+
+该模块提供了丰富的信号处理功能，涵盖了音效处理、特征提取、滤波、傅里叶变换、常用操作、信号定义与操作、变换操作和窗函数等多个方面，适用于各种信号处理需求。
+
+> **0.9 迁移提示**：时域实信号请优先使用 `Signal`（`Vorcyc.Mathematics.SignalProcessing.Signals`）。滤波、变换、调制、特征提取、音效等子模块均已提供 `Signal` 重载；旧版 `DiscreteSignal` API 仍可用但已 `[Obsolete]`。操作与扩展方法见 [Signals](Module_SignalProcessing_Signals_zh.md) 与 [Operations](Module_SignalProcessing_Operations_zh.md)。
+
+
+> 本模块的所有类型均的根命名空间为：Vorcyc.Mathematics.SignalProcessing
+
+---
+
+:ledger: 分成如下几个大类别：
+- :bookmark: [音效处理](Module_SignalProcessing_Effects_zh.md)
+- :bookmark: [特征提取器](Module_SignalProcessing_FeatureExtractors_zh.md)
+- :bookmark: [其他音频特征计算](Module_SignalProcessing_Features_zh.md)
+- :bookmark: [滤波器](Module_SignalProcessing_Filters_zh.md)
+- :bookmark: [傅立叶变换](Module_SignalProcessing_Fourier_zh.md)
+- :bookmark: [常用操作](Module_SignalProcessing_Operations_zh.md)
+- :bookmark: [信号定义和相关操作](Module_SignalProcessing_Signals_zh.md)
+- :bookmark: [变换操作](Module_SignalProcessing_Transforms_zh.md)
+- :bookmark: [窗函数](Module_SignalProcessing_Windowing_zh.md)
+- :bookmark: [其它](Module_SignalProcessing_Others_zh.md)
+
+---
