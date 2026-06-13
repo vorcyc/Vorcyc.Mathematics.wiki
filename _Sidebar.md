@@ -1,7 +1,7 @@
 [Home](HOME.md)
 
 * :ledger: [GPU policy](Module_GPU_Policy.md)
-  * :bookmark: [Why the main package drops GPU](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_GPU_Policy.md#why-the-main-package-drops-gpu)
+  * :bookmark: [Why the main package drops GPU](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_GPU_Policy.md)
   * :bookmark: [Current performance path](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_GPU_Policy.md#current-performance-path)
   * :bookmark: [If you still need more compute](https://github.com/vorcyc/Vorcyc.Mathematics/wiki/Module_GPU_Policy.md#if-you-still-need-more-compute)
 
