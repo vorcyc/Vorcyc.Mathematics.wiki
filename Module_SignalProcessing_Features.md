@@ -1,85 +1,85 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[其他音频特征计算](Module_SignalProcessing_Features)
+Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Features](Module_SignalProcessing_Features.md)
 
-# 信号处理模块 - Signal Processing Module
-## 其他音频特征计算 - Features
+# Signal Processing Module
+## Features
 
-`Vorcyc.Mathematics.SignalProcessing.Features` 命名空间包含多种音频特征计算类，包括 `Harmonic`、`Perceptual`、`Pitch` 和 `Spectral`。这些类提供了丰富的音频特征计算功能，如谐波特征、感知特征、音高估计和谱特征，适用于各种音频信号处理需求。
+The `Vorcyc.Mathematics.SignalProcessing.Features` namespace contains `Harmonic`, `Perceptual`, `Pitch`, and `Spectral` for harmonic, perceptual, pitch estimation, and spectral audio features.
 
-> 以下类型均位于 Vorcyc.Mathematics.SignalProcessing.Features 命名空间。
-
----
-
-:ledger:目录  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Harmonic 类](#vorcycmathematicssignalprocessingfeaturesharmonic-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Perceptual 类](#vorcycmathematicssignalprocessingfeaturesperceptual-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Pitch 类](#vorcycmathematicssignalprocessingfeaturespitch-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Spectral 类](#vorcycmathematicssignalprocessingfeaturesspectral-类)  
+> All types below are in Vorcyc.Mathematics.SignalProcessing.Features namespace。
 
 ---
 
+:ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Harmonic class](#vorcycmathematicssignalprocessingfeaturesharmonic-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Perceptual class](#vorcycmathematicssignalprocessingfeaturesperceptual-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Pitch class](#vorcycmathematicssignalprocessingfeaturespitch-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Features.Spectral class](#vorcycmathematicssignalprocessingfeaturesspectral-class)  
 
-## Vorcyc.Mathematics.SignalProcessing.Features.Harmonic 类
+---
 
-Vorcyc.Mathematics.SignalProcessing.Features.Harmonic 是一个静态类，提供计算谐波谱特征的方法。
 
-### 方法
+## Vorcyc.Mathematics.SignalProcessing.Features.Harmonic class
+
+Vorcyc.Mathematics.SignalProcessing.Features.Harmonic is a static class providing harmonic spectral feature computation.
+
+### Methods
 
 #### 1. Peaks
 - `public static void Peaks(float[] spectrum, int[] peaks, float[] peakFrequencies, int samplingRate, float pitch = -1)`
-  - 查找频谱中的谐波峰值（峰值索引和频率）。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `peaks`: 用于存储计算的峰值位置的数组。
-    - `peakFrequencies`: 用于存储计算的峰值频率的数组。
-    - `samplingRate`: 采样率。
-    - `pitch`: 以 Hz 为单位的音高，如果音高未知，则为负数。
+  - Finds harmonic peaks (peak indices and frequencies) in the spectrum.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `peaks`: Array to store computed peak positions.
+    - `peakFrequencies`: Array to store computed peak frequencies.
+    - `samplingRate`: Sampling rate.
+    - `pitch`: Pitch in Hz; negative if unknown.
 
 #### 2. Centroid
 - `public static float Centroid(float[] spectrum, int[] peaks, float[] peakFrequencies)`
-  - 计算谐波质心。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `peaks`: 峰值位置（频谱中的索引）。
-    - `peakFrequencies`: 峰值频率。
-  - 返回值: 谐波质心。
+  - Computes harmonic centroid.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `peaks`: Peak positions (indices in spectrum).
+    - `peakFrequencies`: Peak frequencies.
+  - Returns: Harmonic centroid.
 
 #### 3. Spread
 - `public static float Spread(float[] spectrum, int[] peaks, float[] peakFrequencies)`
-  - 计算谐波扩展。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `peaks`: 峰值位置（频谱中的索引）。
-    - `peakFrequencies`: 峰值频率。
-  - 返回值: 谐波扩展。
+  - Computes harmonic spread.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `peaks`: Peak positions (indices in spectrum).
+    - `peakFrequencies`: Peak frequencies.
+  - Returns: Harmonic spread.
 
 #### 4. Inharmonicity
 - `public static float Inharmonicity(float[] spectrum, int[] peaks, float[] peakFrequencies)`
-  - 计算非谐性。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `peaks`: 峰值位置（频谱中的索引）。
-    - `peakFrequencies`: 峰值频率。
-  - 返回值: 非谐性。
+  - Computes inharmonicity.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `peaks`: Peak positions (indices in spectrum).
+    - `peakFrequencies`: Peak frequencies.
+  - Returns: Inharmonicity.
 
 #### 5. OddToEvenRatio
 - `public static float OddToEvenRatio(float[] spectrum, int[] peaks)`
-  - 计算奇偶比。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `peaks`: 峰值位置（频谱中的索引）。
-  - 返回值: 奇偶比。
+  - Computes odd-to-even ratio.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `peaks`: Peak positions (indices in spectrum).
+  - Returns: Odd-to-even ratio.
 
 #### 6. Tristimulus
 - `public static float Tristimulus(float[] spectrum, int[] peaks, int n)`
-  - 计算三刺激（第 n 个分量）。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `peaks`: 峰值位置（频谱中的索引）。
-    - `n`: 三刺激分量索引：1、2 或 3。
-  - 返回值: 三刺激分量。
+  - Computes tristimulus (component n).
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `peaks`: Peak positions (indices in spectrum).
+    - `n`: Tristimulus component index: 1, 2, or 3.
+  - Returns: Tristimulus component.
 
-### 代码示例
-以下是一个使用 Harmonic 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Harmonic with comments:
 
 ```csharp
 using System;
@@ -89,29 +89,29 @@ public class HarmonicExample
 {
     public static void Main()
     {
-        // 定义频谱
+        // Define spectrum
         float[] spectrum = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f, 0.85f, 1.0f }; int[] peaks = new int[5];
         float[] peakFrequencies = new float[5]; int samplingRate = 44100;
-        // 查找谐波峰值
+        // Find harmonic peaks
         Harmonic.Peaks(spectrum, peaks, peakFrequencies, samplingRate);
 
-        // 计算谐波质心
+        // Compute harmonic centroid
         float centroid = Harmonic.Centroid(spectrum, peaks, peakFrequencies);
         Console.WriteLine($"Harmonic Centroid: {centroid}");
 
-        // 计算谐波扩展
+        // Compute harmonic spread
         float spread = Harmonic.Spread(spectrum, peaks, peakFrequencies);
         Console.WriteLine($"Harmonic Spread: {spread}");
 
-        // 计算非谐性
+        // Compute inharmonicity
         float inharmonicity = Harmonic.Inharmonicity(spectrum, peaks, peakFrequencies);
         Console.WriteLine($"Inharmonicity: {inharmonicity}");
 
-        // 计算奇偶比
+        // Compute odd-to-even ratio
         float oddToEvenRatio = Harmonic.OddToEvenRatio(spectrum, peaks);
         Console.WriteLine($"Odd to Even Ratio: {oddToEvenRatio}");
 
-        // 计算三刺激分量
+        // Compute tristimulus components
         float tristimulus1 = Harmonic.Tristimulus(spectrum, peaks, 1);
         float tristimulus2 = Harmonic.Tristimulus(spectrum, peaks, 2);
         float tristimulus3 = Harmonic.Tristimulus(spectrum, peaks, 3);
@@ -123,28 +123,28 @@ public class HarmonicExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Features.Perceptual 类
+## Vorcyc.Mathematics.SignalProcessing.Features.Perceptual class
 
-Vorcyc.Mathematics.SignalProcessing.Features.Perceptual 是一个静态类，提供计算感知音频特征的方法。
+Vorcyc.Mathematics.SignalProcessing.Features.Perceptual is a static class providing perceptual audio feature computation.
 
-### 方法
+### Methods
 
 #### 1. Loudness
 - `public static float Loudness(float[] spectralBands)`
-  - 计算感知响度（特定响度的总和：N'(z) = E(z)^0.23）。
-  - 参数:
-    - `spectralBands`: 给定频带中的能量数组。
-  - 返回值: 感知响度。
+  - Computes perceptual loudness (sum of specific loudness: N'(z) = E(z)^0.23).
+  - Parameters:
+    - `spectralBands`: Energy array in the given bands.
+  - Returns: Perceptual loudness.
 
 #### 2. Sharpness
 - `public static float Sharpness(float[] spectralBands)`
-  - 计算感知锐度（本质上是频谱质心的等效物）。
-  - 参数:
-    - `spectralBands`: 给定频带中的能量数组。
-  - 返回值: 感知锐度。
+  - Computes perceptual sharpness (spectral centroid equivalent).
+  - Parameters:
+    - `spectralBands`: Energy array in the given bands.
+  - Returns: Perceptual sharpness.
 
-### 代码示例
-以下是一个使用 Perceptual 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Perceptual with comments:
 
 ```csharp
 using System;
@@ -154,13 +154,13 @@ public class PerceptualExample
 {
     public static void Main()
     {
-        // 定义频带能量
+        // Define band energies
         float[] spectralBands = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
-        // 计算感知响度
+        // Compute perceptual loudness
         float loudness = Perceptual.Loudness(spectralBands);
         Console.WriteLine($"Loudness: {loudness}");
 
-        // 计算感知锐度
+        // Compute perceptual sharpness
         float sharpness = Perceptual.Sharpness(spectralBands);
         Console.WriteLine($"Sharpness: {sharpness}");
     }
@@ -168,164 +168,164 @@ public class PerceptualExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Features.Pitch 类
+## Vorcyc.Mathematics.SignalProcessing.Features.Pitch class
 
-Vorcyc.Mathematics.SignalProcessing.Features.Pitch 是一个静态类，提供音高估计和跟踪的方法。
+Vorcyc.Mathematics.SignalProcessing.Features.Pitch is a static class providing pitch estimation and tracking.
 
-### 方法
+### Methods
 
 #### 1. FromAutoCorrelation
 - `public static float FromAutoCorrelation(float[] samples, int samplingRate, int startPos = 0, int endPos = -1, float low = 80, float high = 400)`
-  - 使用自相关方法从样本中估计音高。
-  - 参数:
-    - `samples`: 样本数组。
-    - `samplingRate`: 采样率。
-    - `startPos`: 要处理的数组中的第一个样本的索引。
-    - `endPos`: 要处理的数组中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-  - 返回值: 估计的音高。
+  - Estimates pitch from samples using autocorrelation.
+  - Parameters:
+    - `samples`: Sample array.
+    - `samplingRate`: Sampling rate.
+    - `startPos`: Index of first sample to process in the array.
+    - `endPos`: Index of last sample to process in the array (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+  - Returns: Estimated pitch.
 
 #### 2. FromAutoCorrelation
 - `public static float FromAutoCorrelation(DiscreteSignal signal, int startPos = 0, int endPos = -1, float low = 80, float high = 400)`
-  - 使用自相关方法从信号中估计音高。
-  - 参数:
-    - `signal`: 信号。
-    - `startPos`: 要处理的信号中的第一个样本的索引。
-    - `endPos`: 要处理的信号中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-  - 返回值: 估计的音高。
+  - Estimates pitch from signal using autocorrelation.
+  - Parameters:
+    - `signal`: Signal.
+    - `startPos`: Index of first sample to process in the signal.
+    - `endPos`: Index of last sample to process in the signal (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+  - Returns: Estimated pitch.
 
 #### 3. FromZeroCrossingsSchmitt
 - `public static float FromZeroCrossingsSchmitt(float[] samples, int samplingRate, int startPos = 0, int endPos = -1, float lowSchmittThreshold = -1e10f, float highSchmittThreshold = 1e10f)`
-  - 基于零交叉率和施密特触发器从样本中估计音高。
-  - 参数:
-    - `samples`: 样本数组。
-    - `samplingRate`: 采样率。
-    - `startPos`: 要处理的数组中的第一个样本的索引。
-    - `endPos`: 要处理的数组中的最后一个样本的索引（不包括）。
-    - `lowSchmittThreshold`: 施密特触发器的下限阈值。
-    - `highSchmittThreshold`: 施密特触发器的上限阈值。
-  - 返回值: 估计的音高。
+  - Estimates pitch from samples using zero-crossings and Schmitt trigger.
+  - Parameters:
+    - `samples`: Sample array.
+    - `samplingRate`: Sampling rate.
+    - `startPos`: Index of first sample to process in the array.
+    - `endPos`: Index of last sample to process in the array (exclusive).
+    - `lowSchmittThreshold`: Schmitt trigger lower threshold.
+    - `highSchmittThreshold`: Schmitt trigger upper threshold.
+  - Returns: Estimated pitch.
 
 #### 4. FromZeroCrossingsSchmitt
 - `public static float FromZeroCrossingsSchmitt(DiscreteSignal signal, int startPos = 0, int endPos = -1, float lowSchmittThreshold = -1e10f, float highSchmittThreshold = 1e10f)`
-  - 基于零交叉率和施密特触发器从信号中估计音高。
-  - 参数:
-    - `signal`: 信号。
-    - `startPos`: 要处理的信号中的第一个样本的索引。
-    - `endPos`: 要处理的信号中的最后一个样本的索引（不包括）。
-    - `lowSchmittThreshold`: 施密特触发器的下限阈值。
-    - `highSchmittThreshold`: 施密特触发器的上限阈值。
-  - 返回值: 估计的音高。
+  - Estimates pitch from signal using zero-crossings and Schmitt trigger.
+  - Parameters:
+    - `signal`: Signal.
+    - `startPos`: Index of first sample to process in the signal.
+    - `endPos`: Index of last sample to process in the signal (exclusive).
+    - `lowSchmittThreshold`: Schmitt trigger lower threshold.
+    - `highSchmittThreshold`: Schmitt trigger upper threshold.
+  - Returns: Estimated pitch.
 
 #### 5. FromYin
 - `public static float FromYin(float[] samples, int samplingRate, int startPos = 0, int endPos = -1, float low = 80, float high = 400, float cmdfThreshold = 0.2f)`
-  - 使用 YIN 算法从样本中估计音高。
-  - 参数:
-    - `samples`: 样本数组。
-    - `samplingRate`: 采样率。
-    - `startPos`: 要处理的数组中的第一个样本的索引。
-    - `endPos`: 要处理的数组中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-    - `cmdfThreshold`: CMDF 阈值。
-  - 返回值: 估计的音高。
+  - Estimates pitch from samples using YIN.
+  - Parameters:
+    - `samples`: Sample array.
+    - `samplingRate`: Sampling rate.
+    - `startPos`: Index of first sample to process in the array.
+    - `endPos`: Index of last sample to process in the array (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+    - `cmdfThreshold`: CMDF threshold.
+  - Returns: Estimated pitch.
 
 #### 6. FromYin
 - `public static float FromYin(DiscreteSignal signal, int startPos = 0, int endPos = -1, float low = 80, float high = 400, float cmdfThreshold = 0.2f)`
-  - 使用 YIN 算法从信号中估计音高。
-  - 参数:
-    - `signal`: 信号。
-    - `startPos`: 要处理的信号中的第一个样本的索引。
-    - `endPos`: 要处理的信号中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-    - `cmdfThreshold`: CMDF 阈值。
-  - 返回值: 估计的音高。
+  - Estimates pitch from signal using YIN.
+  - Parameters:
+    - `signal`: Signal.
+    - `startPos`: Index of first sample to process in the signal.
+    - `endPos`: Index of last sample to process in the signal (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+    - `cmdfThreshold`: CMDF threshold.
+  - Returns: Estimated pitch.
 
 #### 7. FromHss
 - `public static float FromHss(DiscreteSignal signal, int startPos = 0, int endPos = -1, float low = 80, float high = 400, int fftSize = 0)`
-  - 使用谐波和频谱（HSS）方法从信号中估计音高。
-  - 参数:
-    - `signal`: 信号。
-    - `startPos`: 要处理的信号中的第一个样本的索引。
-    - `endPos`: 要处理的信号中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-    - `fftSize`: FFT 大小。
-  - 返回值: 估计的音高。
+  - Estimates pitch from signal using HSS.
+  - Parameters:
+    - `signal`: Signal.
+    - `startPos`: Index of first sample to process in the signal.
+    - `endPos`: Index of last sample to process in the signal (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+    - `fftSize`: FFT size.
+  - Returns: Estimated pitch.
 
 #### 8. FromHss
 - `public static float FromHss(float[] spectrum, int samplingRate, float low = 80, float high = 400)`
-  - 使用谐波和频谱（HSS）方法从频谱中估计音高。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `samplingRate`: 采样率。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-  - 返回值: 估计的音高。
+  - Estimates pitch from spectrum using HSS.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `samplingRate`: Sampling rate.
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+  - Returns: Estimated pitch.
 
 #### 9. FromHps
 - `public static float FromHps(DiscreteSignal signal, int startPos = 0, int endPos = -1, float low = 80, float high = 400, int fftSize = 0)`
-  - 使用谐波积和频谱（HPS）方法从信号中估计音高。
-  - 参数:
-    - `signal`: 信号。
-    - `startPos`: 要处理的信号中的第一个样本的索引。
-    - `endPos`: 要处理的信号中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-    - `fftSize`: FFT 大小。
-  - 返回值: 估计的音高。
+  - Estimates pitch from signal using HPS.
+  - Parameters:
+    - `signal`: Signal.
+    - `startPos`: Index of first sample to process in the signal.
+    - `endPos`: Index of last sample to process in the signal (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+    - `fftSize`: FFT size.
+  - Returns: Estimated pitch.
 
 #### 10. FromHps
 - `public static float FromHps(float[] spectrum, int samplingRate, float low = 80, float high = 400)`
-  - 使用谐波积和频谱（HPS）方法从频谱中估计音高。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `samplingRate`: 采样率。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-  - 返回值: 估计的音高。
+  - Estimates pitch from spectrum using HPS.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `samplingRate`: Sampling rate.
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+  - Returns: Estimated pitch.
 
 #### 11. FromSpectralPeaks
 - `public static float FromSpectralPeaks(DiscreteSignal signal, int startPos = 0, int endPos = -1, float low = 80, float high = 400, int fftSize = 0)`
-  - 基于频谱峰值从信号中估计音高。
-  - 参数:
-    - `signal`: 信号。
-    - `startPos`: 要处理的信号中的第一个样本的索引。
-    - `endPos`: 要处理的信号中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-    - `fftSize`: FFT 大小。
-  - 返回值: 估计的音高。
+  - Estimates pitch from signal using spectral peaks.
+  - Parameters:
+    - `signal`: Signal.
+    - `startPos`: Index of first sample to process in the signal.
+    - `endPos`: Index of last sample to process in the signal (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+    - `fftSize`: FFT size.
+  - Returns: Estimated pitch.
 
 #### 12. FromSpectralPeaks
 - `public static float FromSpectralPeaks(float[] spectrum, int samplingRate, float low = 80, float high = 400)`
-  - 基于频谱峰值从频谱中估计音高。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `samplingRate`: 采样率。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-  - 返回值: 估计的音高。
+  - Estimates pitch from spectrum using spectral peaks.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `samplingRate`: Sampling rate.
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+  - Returns: Estimated pitch.
 
 #### 13. FromCepstrum
 - `public static float FromCepstrum(DiscreteSignal signal, int startPos = 0, int endPos = -1, float low = 80, float high = 400, int cepstrumSize = 256, int fftSize = 1024)`
-  - 基于倒谱从信号中估计音高。
-  - 参数:
-    - `signal`: 信号。
-    - `startPos`: 要处理的信号中的第一个样本的索引。
-    - `endPos`: 要处理的信号中的最后一个样本的索引（不包括）。
-    - `low`: 预期音高范围的下限频率。
-    - `high`: 预期音高范围的上限频率。
-    - `cepstrumSize`: 倒谱大小。
-    - `fftSize`: FFT 大小。
-  - 返回值: 估计的音高。
+  - Estimates pitch from signal using cepstrum.
+  - Parameters:
+    - `signal`: Signal.
+    - `startPos`: Index of first sample to process in the signal.
+    - `endPos`: Index of last sample to process in the signal (exclusive).
+    - `low`: Lower bound of expected pitch range.
+    - `high`: Upper bound of expected pitch range.
+    - `cepstrumSize`: Cepstrum size.
+    - `fftSize`: FFT size.
+  - Returns: Estimated pitch.
 
-### 代码示例
-以下是一个使用 Pitch 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Pitch with comments:
 
 
 ```csharp
@@ -337,33 +337,33 @@ public class PitchExample
 {
     public static void Main()
     {
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f }; var signal = new DiscreteSignal(44100, samples);
-        // 使用自相关方法估计音高
+        // Estimate pitch using autocorrelation
         float pitchAutoCorrelation = Pitch.FromAutoCorrelation(signal);
         Console.WriteLine($"Pitch (AutoCorrelation): {pitchAutoCorrelation} Hz");
 
-        // 使用零交叉率和施密特触发器估计音高
+        // Estimate pitch using zero-crossings and Schmitt trigger
         float pitchZeroCrossingsSchmitt = Pitch.FromZeroCrossingsSchmitt(signal);
         Console.WriteLine($"Pitch (ZeroCrossingsSchmitt): {pitchZeroCrossingsSchmitt} Hz");
 
-        // 使用 YIN 算法估计音高
+        // Estimate pitch using YIN
         float pitchYin = Pitch.FromYin(signal);
         Console.WriteLine($"Pitch (Yin): {pitchYin} Hz");
 
-        // 使用谐波和频谱（HSS）方法估计音高
+        // Estimate pitch using HSS
         float pitchHss = Pitch.FromHss(signal);
         Console.WriteLine($"Pitch (Hss): {pitchHss} Hz");
 
-        // 使用谐波积和频谱（HPS）方法估计音高
+        // Estimate pitch using HPS
         float pitchHps = Pitch.FromHps(signal);
         Console.WriteLine($"Pitch (Hps): {pitchHps} Hz");
 
-        // 基于频谱峰值估计音高
+        // Estimate pitch from spectral peaks
         float pitchSpectralPeaks = Pitch.FromSpectralPeaks(signal);
         Console.WriteLine($"Pitch (SpectralPeaks): {pitchSpectralPeaks} Hz");
 
-        // 基于倒谱估计音高
+        // Estimate pitch from cepstrum
         float pitchCepstrum = Pitch.FromCepstrum(signal);
         Console.WriteLine($"Pitch (Cepstrum): {pitchCepstrum} Hz");
     }
@@ -371,97 +371,97 @@ public class PitchExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Features.Spectral 类
+## Vorcyc.Mathematics.SignalProcessing.Features.Spectral class
 
-Vorcyc.Mathematics.SignalProcessing.Features.Spectral 是一个静态类，提供计算谱特征的方法。
+Vorcyc.Mathematics.SignalProcessing.Features.Spectral is a static class providing spectral feature computation.
 
-### 方法
+### Methods
 
 #### 1. Centroid
 - `public static float Centroid(float[] spectrum, float[] frequencies)`
-  - 计算谱质心。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `frequencies`: 中心频率。
-  - 返回值: 谱质心。
+  - Computes spectral centroid.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `frequencies`: Center frequencies.
+  - Returns: Spectral centroid.
 
 #### 2. Spread
 - `public static float Spread(float[] spectrum, float[] frequencies)`
-  - 计算谱扩展。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `frequencies`: 中心频率。
-  - 返回值: 谱扩展。
+  - Computes spectral spread.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `frequencies`: Center frequencies.
+  - Returns: Spectral spread.
 
 #### 3. Decrease
 - `public static float Decrease(float[] spectrum)`
-  - 计算谱衰减。
-  - 参数:
-    - `spectrum`: 频谱。
-  - 返回值: 谱衰减。
+  - Computes spectral decrease.
+  - Parameters:
+    - `spectrum`: Spectrum.
+  - Returns: Spectral decrease.
 
 #### 4. Flatness
 - `public static float Flatness(float[] spectrum, float minLevel = 1e-10f)`
-  - 计算谱平坦度。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `minLevel`: 振幅阈值。
-  - 返回值: 谱平坦度。
+  - Computes spectral flatness.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `minLevel`: Amplitude threshold.
+  - Returns: Spectral flatness.
 
 #### 5. Noiseness
 - `public static float Noiseness(float[] spectrum, float[] frequencies, float noiseFrequency = 3000)`
-  - 计算谱噪声度。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `frequencies`: 中心频率。
-    - `noiseFrequency`: 噪声的下限频率。
-  - 返回值: 谱噪声度。
+  - Computes spectral noisiness.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `frequencies`: Center frequencies.
+    - `noiseFrequency`: Lower frequency bound for noise.
+  - Returns: Spectral noisiness.
 
 #### 6. Rolloff
 - `public static float Rolloff(float[] spectrum, float[] frequencies, float rolloffPercent = 0.85f)`
-  - 计算谱滚降频率。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `frequencies`: 中心频率。
-    - `rolloffPercent`: 滚降百分比。
-  - 返回值: 谱滚降频率。
+  - Computes spectral rolloff frequency.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `frequencies`: Center frequencies.
+    - `rolloffPercent`: Rolloff percentage.
+  - Returns: Spectral rolloff frequency.
 
 #### 7. Crest
 - `public static float Crest(float[] spectrum)`
-  - 计算谱峰度。
-  - 参数:
-    - `spectrum`: 频谱。
-  - 返回值: 谱峰度。
+  - Computes spectral crest.
+  - Parameters:
+    - `spectrum`: Spectrum.
+  - Returns: Spectral crest.
 
 #### 8. Contrast
 - `public static float[] Contrast(float[] spectrum, float[] frequencies, float minFrequency = 200, int bandCount = 6)`
-  - 计算谱带中的谱对比度数组。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `frequencies`: 中心频率。
-    - `minFrequency`: 起始频率。
-    - `bandCount`: 谱带数量。
-  - 返回值: 谱对比度数组。
+  - Computes spectral contrast array across bands.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `frequencies`: Center frequencies.
+    - `minFrequency`: Start frequency.
+    - `bandCount`: Number of spectral bands.
+  - Returns: Spectral contrast array.
 
 #### 9. Contrast
 - `public static float Contrast(float[] spectrum, float[] frequencies, int bandNo, float minFrequency = 200)`
-  - 计算谱带索引为 `bandNo` 的谱对比度。
-  - 参数:
-    - `spectrum`: 频谱。
-    - `frequencies`: 中心频率。
-    - `bandNo`: 谱带索引。
-    - `minFrequency`: 起始频率。
-  - 返回值: 谱对比度。
+  - Computes spectral contrast for band index `bandNo`.
+  - Parameters:
+    - `spectrum`: Spectrum.
+    - `frequencies`: Center frequencies.
+    - `bandNo`: Spectral band index.
+    - `minFrequency`: Start frequency.
+  - Returns: Spectral contrast.
 
 #### 10. Entropy
 - `public static float Entropy(float[] spectrum)`
-  - 计算频谱的香农熵（频谱被视为概率密度函数）。
-  - 参数:
-    - `spectrum`: 频谱。
-  - 返回值: 频谱的香农熵。
+  - Computes Shannon entropy of spectrum (treated as PDF).
+  - Parameters:
+    - `spectrum`: Spectrum.
+  - Returns: Shannon entropy of spectrum.
 
-### 代码示例
-以下是一个使用 Spectral 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Spectral with comments:
 
 ```csharp
 using System;
@@ -471,39 +471,39 @@ public class SpectralExample
 {
     public static void Main()
     {
-        // 定义频谱和中心频率
+        // Define spectrum and center frequencies
         float[] spectrum = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f, 0.85f, 1.0f };
         float[] frequencies = { 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000 };
 
-        // 计算谱质心
+        // Compute spectral centroid
         float centroid = Spectral.Centroid(spectrum, frequencies);
         Console.WriteLine($"Spectral Centroid: {centroid}");
 
-        // 计算谱扩展
+        // Compute spectral spread
         float spread = Spectral.Spread(spectrum, frequencies);
         Console.WriteLine($"Spectral Spread: {spread}");
 
-        // 计算谱衰减
+        // Compute spectral decrease
         float decrease = Spectral.Decrease(spectrum);
         Console.WriteLine($"Spectral Decrease: {decrease}");
 
-        // 计算谱平坦度
+        // Compute spectral flatness
         float flatness = Spectral.Flatness(spectrum);
         Console.WriteLine($"Spectral Flatness: {flatness}");
 
-        // 计算谱噪声度
+        // Compute spectral noisiness
         float noiseness = Spectral.Noiseness(spectrum, frequencies);
         Console.WriteLine($"Spectral Noiseness: {noiseness}");
 
-        // 计算谱滚降频率
+        // Compute spectral rolloff
         float rolloff = Spectral.Rolloff(spectrum, frequencies);
         Console.WriteLine($"Spectral Rolloff: {rolloff}");
 
-        // 计算谱峰度
+        // Compute spectral crest
         float crest = Spectral.Crest(spectrum);
         Console.WriteLine($"Spectral Crest: {crest}");
 
-        // 计算谱对比度数组
+        // Compute spectral contrast array
         float[] contrast = Spectral.Contrast(spectrum, frequencies);
         Console.WriteLine("Spectral Contrast:");
         foreach (var value in contrast)
@@ -511,7 +511,7 @@ public class SpectralExample
             Console.WriteLine(value);
         }
 
-        // 计算频谱的香农熵
+        // Compute spectral entropy
         float entropy = Spectral.Entropy(spectrum);
         Console.WriteLine($"Spectral Entropy: {entropy}");
     }

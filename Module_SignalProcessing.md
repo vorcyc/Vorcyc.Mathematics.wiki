@@ -1,11 +1,27 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md)
 
-# Signal processing module
+Location: [Home](HOME.md) / [Signal processing module](Module_SignalProcessing.md)
 
-Audio effects, feature extractors (MFCC, mel, time-domain), filters, **Fourier** (`FastFourierTransform` + `ComputingContext`), operations, transforms, and windowing.
+# Signal processing module — Signal Processing Module
 
-**0.9 primary APIs:** [`Signal` / `SignalSegment`](Module_SignalProcessing_Signals.md) with `float` sample rate and `ReadOnlySpan` hot paths. `DiscreteSignal` is obsolete.
+This module provides rich signal processing across audio effects, feature extraction, filtering, Fourier transforms, common operations, signal definition and manipulation, transforms, and window functions for a wide range of signal processing tasks.
 
-## API reference
+> **0.9 migration note:** Prefer `Signal` (`Vorcyc.Mathematics.SignalProcessing.Signals`) for time-domain real signals. Filtering, transforms, modulation, feature extraction, effects, and other submodules provide `Signal` overloads; legacy `DiscreteSignal` APIs remain but are `[Obsolete]`. See [Signals](Module_SignalProcessing_Signals.md) and [Operations](Module_SignalProcessing_Operations.md) for operations and extension methods.
 
-See NuGet XML documentation and source under `shared projects/SignalProcessing/`.
+
+> Root namespace for all types in this module: `Vorcyc.Mathematics.SignalProcessing`
+
+---
+
+:ledger: Organized into the following categories:
+- :bookmark: [Audio effects](Module_SignalProcessing_Effects.md)
+- :bookmark: [Feature extractors](Module_SignalProcessing_FeatureExtractors.md)
+- :bookmark: [Other audio feature computation](Module_SignalProcessing_Features.md)
+- :bookmark: [Filters](Module_SignalProcessing_Filters.md)
+- :bookmark: [Fourier transforms](Module_SignalProcessing_Fourier.md)
+- :bookmark: [Common operations](Module_SignalProcessing_Operations.md)
+- :bookmark: [Signal definition and related operations](Module_SignalProcessing_Signals.md)
+- :bookmark: [Transform operations](Module_SignalProcessing_Transforms.md)
+- :bookmark: [Window functions](Module_SignalProcessing_Windowing.md)
+- :bookmark: [Other](Module_SignalProcessing_Others.md)
+
+---

@@ -49,8 +49,14 @@
 - :bookmark: [CurveFitter&lt;T> 类](#curvefittert-类)
 - :bookmark: [CurveFittingMethod 枚举](#curvefittingmethod-枚举)
 - :bookmark: [FitResult&lt;T> 类](#fitresultt-类)
+- :bookmark: [SignalFitResult&lt;T> 类](#signalfitresultt-类)
+- :bookmark: [BayesianFitResult&lt;T> 类](#bayesianfitresultt-类)
+- :bookmark: [SignalNeuralNetworkOptions 类](#signalneuralnetworkoptions-类)
+- :bookmark: [SignalNeuralNetworkFeatureMode 枚举](#signalneuralnetworkfeaturemode-枚举)
 - :bookmark: [DataRow&lt;T> 结构体](#datarowt-结构体)
 - :bookmark: [OptimizationMode 枚举](#optimizationmode-枚举)
+
+> **命名空间说明：** 信号类型（`Signal`、`SignalSegment`、`ModifiableTimeDomainSignal` 等）已迁至 `Vorcyc.Mathematics.SignalProcessing.Signals` — 见 [信号处理 — Signals](Module_SignalProcessing_Signals_zh.md)。下文 `Experimental.Signals` 章节为**遗留文档**，新代码请使用 SignalProcessing 模块。
 
 ---
 
@@ -1463,6 +1469,54 @@ public class CurveFitterExample
 | `MeanSquaredError` | `T` | 均方误差 (MSE) |
 
 > `MultiColumnFitResult<T>` 用于多变量输入场景，其 `MultiPredict` 属性类型为 `Func<DataRow<T>, T>`。
+
+---
+
+## SignalFitResult&lt;T> 类
+
+`CurveFitter<T>.NeuralNetwork(...)` 在输入为 `Signal` 时的回归结果（DSP 感知 MLP）。
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `Predict` | `Func<Signal, T>` | 由信号预测标量目标 |
+| `Parameters` | `T[]` | 展平的 MLP 权重 |
+| `MeanSquaredError` | `T` | 训练 MSE |
+
+---
+
+## BayesianFitResult&lt;T> 类
+
+`CurveFitter<T>.BayesianLinear(...)` 的返回值。
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `PredictMean` | `Func<T[], T>` | 后验均值预测 |
+| `PredictVariance` | `Func<T[], T>` | 预测方差 |
+| `MeanParameters` | `T[]` | 后验均值权重 |
+| `CovarianceMatrix` | `T[][]` | 后验协方差矩阵 |
+| `MeanSquaredError` | `T` | 训练 MSE |
+
+---
+
+## SignalNeuralNetworkOptions 类
+
+`CurveFitter<T>.NeuralNetwork(Signal, ...)` 的选项。
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `FeatureMode` | `SignalNeuralNetworkFeatureMode` | 信号编码方式（默认 `Periodogram`） |
+| `Stft` | `Stft?` | `FeatureMode` 为 `Periodogram` 时使用的 STFT |
+| `FeatureExtractor` | `FeatureExtractor?` | `FeatureMode` 为 `FeatureMean` 时的特征提取器 |
+
+---
+
+## SignalNeuralNetworkFeatureMode 枚举
+
+| 值 | 说明 |
+|----|------|
+| `Waveform` | 原始采样 N×1×1×L |
+| `Periodogram` | Welch 风格平均周期图 N×1×1×F |
+| `FeatureMean` | `FeatureExtractor` 帧特征的时间平均 |
 
 ---
 

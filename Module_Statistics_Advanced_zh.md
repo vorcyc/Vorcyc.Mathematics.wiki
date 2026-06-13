@@ -162,4 +162,28 @@ public class AdvancedStatisticsExample
 }
 ```
 
+---
 
+## 稳健统计（`Robust` 静态类）
+
+`Span<T>` 上的抗离群描述统计：
+
+| 方法 | 说明 |
+|------|------|
+| `InterquartileRange` | 四分位距 Q3 − Q1 |
+| `MedianAbsoluteDeviation` | 相对中位数的 MAD |
+| `Winsorize` | 按百分位截断 |
+| `HuberMean` | 迭代重加权稳健均值 |
+
+---
+
+## 在线矩（`RunningMoments<T>` 结构体）
+
+Welford 单遍均值/方差累加器：
+
+| 成员 | 说明 |
+|------|------|
+| `Push(T)` | 纳入一个样本 |
+| `Mean` / `Variance` / `PopulationVariance` / `StandardDeviation` | 当前统计量 |
+| `Count` | 已纳入样本数 |
+| `Reset()` | 清零 |

@@ -1,228 +1,160 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[傅立叶变换](Module_SignalProcessing_Fourier)
+Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Fourier transform](Module_SignalProcessing_Fourier.md)
 
-# 信号处理模块 - Signal Processing Module
-## 傅立叶变换 - Fourier Transform
+# Signal Processing Module
+## Fourier Transform
 
-`Vorcyc.Mathematics.SignalProcessing.Fourier` 命名空间包含多种傅立叶变换类，包括 `CudaFFT`、`FastFourierTransform` 和 `RealOnlyFFT_Fp32`。`CudaFFT` 类用于实现基于 CUDA 的 FFT 操作，提供前向和逆向 FFT 变换方法。`FastFourierTransform` 类是一个静态类，提供多种前向和逆向 FFT 变换方法，支持实数和复数输入输出。`RealOnlyFFT_Fp32` 类用于实现仅实数输入和输出的 FFT 变换，提供前向和逆向 FFT 变换、幅度谱和功率谱计算方法。这些类提供了丰富的傅立叶变换功能，适用于各种信号处理需求。
+The `Vorcyc.Mathematics.SignalProcessing.Fourier` namespace provides CPU-side Fourier transforms: `FastFourierTransform` (primary path) and `RealOnlyFFT_Fp32` (real-only I/O). `FastFourierTransform` is a static class supporting multiple forward and inverse transforms for real and complex data; `RealOnlyFFT_Fp32` provides magnitude spectrum, power spectrum, and related utilities.
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Fourier
+> **0.9+**: Use [`ComputingContext`](Module_ComputingContext.md) to specify FFT execution strategy (`Forward(..., context)` or `ComputingScope`). The `FftVersion` enum and `FastFourierTransform.Version` global property are obsolete.
 
----
+> **GPU / CUDA**: The main package does not include CUDA FFT (`CudaFFT` / ILGPU removed). See [GPU policy](Module_GPU_Policy.md). For native CPU FFT, see optional [`Extensions.FFTW`](Module_Extensions_FFTW.md).
 
-:ledger:目录  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.CudaFFT 类](#vorcycmathematicssignalprocessingfouriercudafft-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 类](#vorcycmathematicssignalprocessingfourierfastfouriertransform-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealOnlyFFT_Fp32 类](#vorcycmathematicssignalprocessingfourierrealonlyfft_fp32-类)  
+> All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Fourier
 
 ---
 
+:ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform class](#vorcycmathematicssignalprocessingfourierfastfouriertransform-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealOnlyFFT_Fp32 class](#vorcycmathematicssignalprocessingfourierrealonlyfft_fp32-class)  
 
-## Vorcyc.Mathematics.SignalProcessing.Fourier.CudaFFT 类
-
-Vorcyc.Mathematics.SignalProcessing.Fourier.CudaFFT 是一个用于实现基于 CUDA 的 FFT 操作的类。
-
-### 属性
-
-无公开属性。
-
-### 方法
-
-#### 1. CudaFFT 构造函数
-- `public CudaFFT()`
-  - 构造 CudaFFT 实例，使用默认的 CUDA 设备。
-  - 异常:
-    - `PlatformNotSupportedException`: 如果未检测到 CUDA 设备。
-
-#### 2. Forward
-- `public void Forward(float[] input, out Span<ComplexFp32> output)`
-  - 执行前向 FFT 变换。
-  - 参数:
-    - `input`: 输入信号数组。
-    - `output`: 输出复数信号的 Span。
-
-#### 3. Inverse
-- `public void Inverse(Span<ComplexFp32> input, out Span<ComplexFp32> output)`
-  - 执行逆向 FFT 变换。
-  - 参数:
-    - `input`: 输入复数信号的 Span。
-    - `output`: 输出复数信号的 Span。
-
-#### 4. Dispose
-- `public void Dispose()`
-  - 释放 CudaFFT 实例的资源。
-
-### 代码示例
-以下是一个使用 CudaFFT 类中多个方法的示例，并在示例中加入了注释：
-
-```csharp
-using System;
-using Vorcyc.Mathematics.SignalProcessing.Fourier;
-
-public class CudaFFTExample
-{
-    public static void Main()
-    {
-        // 创建 CudaFFT 实例
-        using var cudaFFT = new CudaFFT();
-
-        // 定义输入信号
-        float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
-
-        // 执行前向 FFT 变换
-        cudaFFT.Forward(inputSignal, out var forwardOutput);
-        Console.WriteLine("Forward FFT Output:");
-        foreach (var sample in forwardOutput)
-        {
-            Console.WriteLine($"Real: {sample.Real}, Imaginary: {sample.Imaginary}");
-        }
-
-        // 执行逆向 FFT 变换
-        cudaFFT.Inverse(forwardOutput, out var inverseOutput);
-        Console.WriteLine("Inverse FFT Output:");
-        foreach (var sample in inverseOutput)
-        {
-            Console.WriteLine($"Real: {sample.Real}, Imaginary: {sample.Imaginary}");
-        }
-    }
-}
-```
+---
 
 
-## Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 类
+## Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform class
 
-Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 是一个用于实现快速傅里叶变换（FFT）的静态类。
+`Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform` is a static class for fast Fourier transform (FFT).
 
-### 属性
+### Properties
 
-无公开属性。
+No public properties.
 
-### 方法
+### Methods
 
 #### 1. Forward
 - `public static bool Forward(float* input, ComplexFp32* output, int N)`
-  - 执行前向 FFT 变换，将实数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，实数序列（时域）。
-    - `output`: 变换结果，复数序列。
-    - `N`: FFT 长度。
-  - 返回值: 是否成功。
+  - Performs forward FFT, converting real input to complex output.
+  - Parameters:
+    - `input`: Input data, real sequence (time domain).
+    - `output`: Transform result, complex sequence.
+    - `N`: FFT length.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(float[] input, int offset, out ComplexFp32[] output, int N)`
-  - 执行前向 FFT 变换，将实数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，实数序列（时域）。
-    - `offset`: 输入数据的偏移量。
-    - `output`: 变换结果，复数序列。
-    - `N`: FFT 长度。
-  - 返回值: 是否成功。
+  - Performs forward FFT, converting real input to complex output.
+  - Parameters:
+    - `input`: Input data, real sequence (time domain).
+    - `offset`: Offset into the input data.
+    - `output`: Transform result, complex sequence.
+    - `N`: FFT length.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(ReadOnlySpan<float> input, Span<ComplexFp32> output)`
-  - 执行前向 FFT 变换，将实数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，实数序列（时域）。
-    - `output`: 变换结果，复数序列。
-  - 返回值: 是否成功。
+  - Performs forward FFT, converting real input to complex output.
+  - Parameters:
+    - `input`: Input data, real sequence (time domain).
+    - `output`: Transform result, complex sequence.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(ComplexFp32* input, ComplexFp32* output, int N)`
-  - 执行前向 FFT 变换，将复数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，复数序列（时域）。
-    - `output`: 变换结果，复数序列。
-    - `N`: FFT 长度。
-  - 返回值: 是否成功。
+  - Performs forward FFT, converting complex input to complex output.
+  - Parameters:
+    - `input`: Input data, complex sequence (time domain).
+    - `output`: Transform result, complex sequence.
+    - `N`: FFT length.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(ReadOnlySpan<ComplexFp32> input, Span<ComplexFp32> output)`
-  - 执行前向 FFT 变换，将复数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，复数序列（时域）。
-    - `output`: 变换结果，复数序列。
-  - 返回值: 是否成功。
+  - Performs forward FFT, converting complex input to complex output.
+  - Parameters:
+    - `input`: Input data, complex sequence (time domain).
+    - `output`: Transform result, complex sequence.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(ComplexFp32[] input, int offset, ComplexFp32[] output, int N)`
-  - 执行前向 FFT 变换，将复数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，复数序列（时域）。
-    - `offset`: 输入数据的偏移量。
-    - `output`: 变换结果，复数序列。
-    - `N`: FFT 长度。
-  - 返回值: 是否成功。
+  - Performs forward FFT, converting complex input to complex output.
+  - Parameters:
+    - `input`: Input data, complex sequence (time domain).
+    - `offset`: Offset into the input data.
+    - `output`: Transform result, complex sequence.
+    - `N`: FFT length.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(ComplexFp32* data, int N)`
-  - 执行前向 FFT 变换，原地版本。
-  - 参数:
-    - `data`: 输入和输出数据，复数序列。
-    - `N`: FFT 长度。
-  - 返回值: 是否成功。
+  - Performs forward FFT, in-place version.
+  - Parameters:
+    - `data`: Input and output data, complex sequence.
+    - `N`: FFT length.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(ComplexFp32[] data, int offset, int N)`
-  - 执行前向 FFT 变换，原地版本。
-  - 参数:
-    - `data`: 输入和输出数据，复数序列。
-    - `offset`: 数据的偏移量。
-    - `N`: FFT 长度。
-  - 返回值: 是否成功。
+  - Performs forward FFT, in-place version.
+  - Parameters:
+    - `data`: Input and output data, complex sequence.
+    - `offset`: Offset into the data.
+    - `N`: FFT length.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(Span<ComplexFp32> data)`
-  - 执行前向 FFT 变换，原地版本。
-  - 参数:
-    - `data`: 输入和输出数据，复数序列。
-  - 返回值: 是否成功。
+  - Performs forward FFT, in-place version.
+  - Parameters:
+    - `data`: Input and output data, complex sequence.
+  - Returns: Whether the operation succeeded.
 
 #### 2. Inverse
 - `public static bool Inverse(ComplexFp32* input, ComplexFp32* output, int N, bool scale = true)`
-  - 执行逆向 FFT 变换，将复数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，复数序列（频域）。
-    - `output`: 变换结果，复数序列（时域）。
-    - `N`: 输入长度。
-    - `scale`: 是否缩放，默认为 true。
-  - 返回值: 是否成功。
+  - Performs inverse FFT, converting complex input to complex output.
+  - Parameters:
+    - `input`: Input data, complex sequence (frequency domain).
+    - `output`: Transform result, complex sequence (time domain).
+    - `N`: Input length.
+    - `scale`: Whether to scale; default is true.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Inverse(ComplexFp32[] input, int inOffset, out ComplexFp32[] output, int outOffset, int N, bool scale = true)`
-  - 执行逆向 FFT 变换，将复数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，复数序列（频域）。
-    - `inOffset`: 输入数据的偏移量。
-    - `output`: 变换结果，复数序列（时域）。
-    - `outOffset`: 输出数据的偏移量。
-    - `N`: 输入长度。
-    - `scale`: 是否缩放，默认为 true。
-  - 返回值: 是否成功。
+  - Performs inverse FFT, converting complex input to complex output.
+  - Parameters:
+    - `input`: Input data, complex sequence (frequency domain).
+    - `inOffset`: Offset into the input data.
+    - `output`: Transform result, complex sequence (time domain).
+    - `outOffset`: Offset into the output data.
+    - `N`: Input length.
+    - `scale`: Whether to scale; default is true.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Inverse(ReadOnlySpan<ComplexFp32> input, Span<ComplexFp32> output, bool scale = true)`
-  - 执行逆向 FFT 变换，将复数输入转换为复数输出。
-  - 参数:
-    - `input`: 输入数据，复数序列（频域）。
-    - `output`: 变换结果，复数序列（时域）。
-    - `scale`: 是否缩放，默认为 true。
-  - 返回值: 是否成功。
+  - Performs inverse FFT, converting complex input to complex output.
+  - Parameters:
+    - `input`: Input data, complex sequence (frequency domain).
+    - `output`: Transform result, complex sequence (time domain).
+    - `scale`: Whether to scale; default is true.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Inverse(ComplexFp32* data, int N, bool scale = true)`
-  - 执行逆向 FFT 变换，原地版本。
-  - 参数:
-    - `data`: 输入和输出数据，复数序列（频域）。
-    - `N`: 输入长度。
-    - `scale`: 是否缩放，默认为 true。
-  - 返回值: 是否成功。
+  - Performs inverse FFT, in-place version.
+  - Parameters:
+    - `data`: Input and output data, complex sequence (frequency domain).
+    - `N`: Input length.
+    - `scale`: Whether to scale; default is true.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Inverse(ComplexFp32[] data, int offset, int N, bool scale = true)`
-  - 执行逆向 FFT 变换，原地版本。
-  - 参数:
-    - `data`: 输入和输出数据，复数序列（频域）。
-    - `offset`: 数据的偏移量。
-    - `N`: 输入长度。
-    - `scale`: 是否缩放，默认为 true。
-  - 返回值: 是否成功。
+  - Performs inverse FFT, in-place version.
+  - Parameters:
+    - `data`: Input and output data, complex sequence (frequency domain).
+    - `offset`: Offset into the data.
+    - `N`: Input length.
+    - `scale`: Whether to scale; default is true.
+  - Returns: Whether the operation succeeded.
 
 - `public static bool Inverse(Span<ComplexFp32> data, bool scale = true)`
-  - 执行逆向 FFT 变换，原地版本。
-  - 参数:
-    - `data`: 输入和输出数据，复数序列（频域）。
-    - `scale`: 是否缩放，默认为 true。
-  - 返回值: 是否成功。
+  - Performs inverse FFT, in-place version.
+  - Parameters:
+    - `data`: Input and output data, complex sequence (frequency domain).
+    - `scale`: Whether to scale; default is true.
+  - Returns: Whether the operation succeeded.
 
-### 代码示例
-以下是一个使用 FastFourierTransform 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses several methods of `FastFourierTransform`, with comments:
 
 
 ```csharp
@@ -233,10 +165,10 @@ public class FastFourierTransformExample
 {
     public static void Main()
     {
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
 
-        // 执行前向 FFT 变换
+        // Perform forward FFT
         FastFourierTransform.Forward(inputSignal, 0, out var forwardOutput, inputSignal.Length);
         Console.WriteLine("Forward FFT Output:");
         foreach (var sample in forwardOutput)
@@ -244,7 +176,7 @@ public class FastFourierTransformExample
             Console.WriteLine($"Real: {sample.Real}, Imaginary: {sample.Imaginary}");
         }
 
-        // 执行逆向 FFT 变换
+        // Perform inverse FFT
         FastFourierTransform.Inverse(forwardOutput, 0, out var inverseOutput, 0, forwardOutput.Length);
         Console.WriteLine("Inverse FFT Output:");
         foreach (var sample in inverseOutput)
@@ -257,103 +189,103 @@ public class FastFourierTransformExample
 
 
 
-## Vorcyc.Mathematics.SignalProcessing.Fourier.RealOnlyFFT_Fp32 类
+## Vorcyc.Mathematics.SignalProcessing.Fourier.RealOnlyFFT_Fp32 class
 
-Vorcyc.Mathematics.SignalProcessing.Fourier.RealOnlyFFT_Fp32 是一个用于实现仅实数输入和输出的快速傅里叶变换（FFT）的类。
+`Vorcyc.Mathematics.SignalProcessing.Fourier.RealOnlyFFT_Fp32` implements fast Fourier transform (FFT) with real-only input and output.
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 FFT 大小。
+  - Gets the FFT size.
 
-### 方法
+### Methods
 
-#### 1. RealOnlyFFT_Fp32 构造函数
+#### 1. RealOnlyFFT_Fp32 constructor
 - `public RealOnlyFFT_Fp32(int size)`
-  - 构造 RealOnlyFFT_Fp32 实例，指定 FFT 大小。
-  - 参数:
-    - `size`: FFT 大小，必须是 2 的幂。
+  - Constructs a `RealOnlyFFT_Fp32` instance with the specified FFT size.
+  - Parameters:
+    - `size`: FFT size; must be a power of 2.
 
 #### 2. Forward
 - `public void Forward(ReadOnlySpan<float> input, Span<ComplexFp32> output)`
-  - 执行前向 FFT 变换，将实数输入转换为复数输出。
-  - 参数:
-    - `input`: 实数输入数据。
-    - `output`: 复数输出数据。
+  - Performs forward FFT, converting real input to complex output.
+  - Parameters:
+    - `input`: Real input data.
+    - `output`: Complex output data.
 
 - `public ComplexFp32[] Forward(ReadOnlySpan<float> input)`
-  - 执行前向 FFT 变换，将实数输入转换为复数输出。
-  - 参数:
-    - `input`: 实数输入数据。
-  - 返回值: 复数输出数据的数组。
+  - Performs forward FFT, converting real input to complex output.
+  - Parameters:
+    - `input`: Real input data.
+  - Returns: Array of complex output data.
 
 #### 3. Inverse
 - `public void Inverse(ReadOnlySpan<ComplexFp32> input, Span<float> output)`
-  - 执行逆向 FFT 变换，将复数输入转换为实数输出。
-  - 参数:
-    - `input`: 复数输入数据。
-    - `output`: 实数输出数据。
+  - Performs inverse FFT, converting complex input to real output.
+  - Parameters:
+    - `input`: Complex input data.
+    - `output`: Real output data.
 
 - `public float[] Inverse(ReadOnlySpan<ComplexFp32> input)`
-  - 执行逆向 FFT 变换，将复数输入转换为实数输出。
-  - 参数:
-    - `input`: 复数输入数据。
-  - 返回值: 实数输出数据的数组。
+  - Performs inverse FFT, converting complex input to real output.
+  - Parameters:
+    - `input`: Complex input data.
+  - Returns: Array of real output data.
 
 #### 4. InverseNorm
 - `public void InverseNorm(ReadOnlySpan<ComplexFp32> input, Span<float> output)`
-  - 执行归一化的逆向 FFT 变换，将复数输入转换为实数输出。
-  - 参数:
-    - `input`: 复数输入数据。
-    - `output`: 实数输出数据。
+  - Performs normalized inverse FFT, converting complex input to real output.
+  - Parameters:
+    - `input`: Complex input data.
+    - `output`: Real output data.
 
 - `public float[] InverseNorm(ReadOnlySpan<ComplexFp32> input)`
-  - 执行归一化的逆向 FFT 变换，将复数输入转换为实数输出。
-  - 参数:
-    - `input`: 复数输入数据。
-  - 返回值: 实数输出数据的数组。
+  - Performs normalized inverse FFT, converting complex input to real output.
+  - Parameters:
+    - `input`: Complex input data.
+  - Returns: Array of real output data.
 
 #### 5. MagnitudeSpectrum
 - `public void MagnitudeSpectrum(ReadOnlySpan<float> samples, Span<float> spectrum, bool normalize = false)`
-  - 计算幅度谱。
-  - 参数:
-    - `samples`: 输入样本数组。
-    - `spectrum`: 幅度谱数组。
-    - `normalize`: 是否归一化，默认为 false。
+  - Computes the magnitude spectrum.
+  - Parameters:
+    - `samples`: Input sample array.
+    - `spectrum`: Magnitude spectrum array.
+    - `normalize`: Whether to normalize; default is false.
 
 - `public float[] MagnitudeSpectrum(ReadOnlySpan<float> samples, bool normalize = false)`
-  - 计算幅度谱。
-  - 参数:
-    - `samples`: 输入样本数组。
-    - `normalize`: 是否归一化，默认为 false。
-  - 返回值: 幅度谱数组。
+  - Computes the magnitude spectrum.
+  - Parameters:
+    - `samples`: Input sample array.
+    - `normalize`: Whether to normalize; default is false.
+  - Returns: Magnitude spectrum array.
 
 #### 6. PowerSpectrum
 - `public void PowerSpectrum(ReadOnlySpan<float> samples, Span<float> spectrum, bool normalize = true)`
-  - 计算功率谱。
-  - 参数:
-    - `samples`: 输入样本数组。
-    - `spectrum`: 功率谱数组。
-    - `normalize`: 是否归一化，默认为 true。
+  - Computes the power spectrum.
+  - Parameters:
+    - `samples`: Input sample array.
+    - `spectrum`: Power spectrum array.
+    - `normalize`: Whether to normalize; default is true.
 
 - `public float[] PowerSpectrum(ReadOnlySpan<float> samples, bool normalize = true)`
-  - 计算功率谱。
-  - 参数:
-    - `samples`: 输入样本数组。
-    - `normalize`: 是否归一化，默认为 true。
-  - 返回值: 功率谱数组。
+  - Computes the power spectrum.
+  - Parameters:
+    - `samples`: Input sample array.
+    - `normalize`: Whether to normalize; default is true.
+  - Returns: Power spectrum array.
 
 #### 7. Shift
 - `public static void Shift(float[] samples)`
-  - 对 FFT 结果进行移位操作。
-  - 参数:
-    - `samples`: 输入样本数组。
-  - 异常:
-    - `ArgumentException`: 如果数组长度为奇数。
+  - Shifts the FFT result.
+  - Parameters:
+    - `samples`: Input sample array.
+  - Exceptions:
+    - `ArgumentException`: If the array length is odd.
 
-### 代码示例
-以下是一个使用 RealOnlyFFT_Fp32 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses several methods of `RealOnlyFFT_Fp32`, with comments:
 
 
 ```csharp
@@ -364,16 +296,16 @@ public class RealOnlyFFT_Fp32Example
 {
     public static void Main()
     {
-        // 定义 FFT 大小
+        // Define FFT size
         int fftSize = 8;
 
-        // 创建 RealOnlyFFT_Fp32 实例
+        // Create RealOnlyFFT_Fp32 instance
         var fft = new RealOnlyFFT_Fp32(fftSize);
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
 
-        // 执行前向 FFT 变换
+        // Perform forward FFT
         var forwardOutput = fft.Forward(inputSignal);
         Console.WriteLine("Forward FFT Output:");
         foreach (var sample in forwardOutput)
@@ -381,7 +313,7 @@ public class RealOnlyFFT_Fp32Example
             Console.WriteLine($"Real: {sample.Real}, Imaginary: {sample.Imaginary}");
         }
 
-        // 执行逆向 FFT 变换
+        // Perform inverse FFT
         var inverseOutput = fft.Inverse(forwardOutput);
         Console.WriteLine("Inverse FFT Output:");
         foreach (var sample in inverseOutput)
@@ -389,7 +321,7 @@ public class RealOnlyFFT_Fp32Example
             Console.WriteLine($"Value: {sample}");
         }
 
-        // 计算幅度谱
+        // Compute magnitude spectrum
         var magnitudeSpectrum = fft.MagnitudeSpectrum(inputSignal);
         Console.WriteLine("Magnitude Spectrum:");
         foreach (var value in magnitudeSpectrum)
@@ -397,7 +329,7 @@ public class RealOnlyFFT_Fp32Example
             Console.WriteLine($"Value: {value}");
         }
 
-        // 计算功率谱
+        // Compute power spectrum
         var powerSpectrum = fft.PowerSpectrum(inputSignal);
         Console.WriteLine("Power Spectrum:");
         foreach (var value in powerSpectrum)

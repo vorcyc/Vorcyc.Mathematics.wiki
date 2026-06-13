@@ -1,71 +1,72 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[常用操作](Module_SignalProcessing_Operations)
+Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Operations](Module_SignalProcessing_Operations.md)
 
-# 信号处理模块 - Signal Processing Module
-## 常用操作 - Operations
+# Signal Processing Module
+## Operations
 
-`Vorcyc.Mathematics.SignalProcessing.Operations` 命名空间包含多种常用的信号处理操作类，包括卷积操作类（如 `ComplexConvolver`、`Convolver`、`OlaBlockConvolver`、`OlsBlockConvolver`）、动态处理类（如 `DynamicsProcessor`）、包络跟随器类（如 `EnvelopeFollower`）、信号重建类（如 `GriffinLimReconstructor`）、谐波/打击乐分离器类（如 `HarmonicPercussiveSeparator`）、调制类（如 `Modulator`）、通用操作类（如 `Operation`）、重采样类（如 `Resampler`）、谱减法滤波类（如 `SpectralSubtractor`）和波形整形类（如 `WaveShaper`）。这些类提供了丰富的信号处理功能，适用于各种音频和信号处理需求。
+The `Vorcyc.Mathematics.SignalProcessing.Operations` namespace includes common signal-processing operations: convolution (`ComplexConvolver`, `Convolver`, `OlaBlockConvolver`, `OlsBlockConvolver`), dynamics (`DynamicsProcessor`), envelope following (`EnvelopeFollower`), reconstruction (`GriffinLimReconstructor`), harmonic/percussive separation (`HarmonicPercussiveSeparator`), modulation (`Modulator`), general utilities (`Operation`), resampling (`Resampler`), spectral subtraction (`SpectralSubtractor`), and waveshaping (`WaveShaper`). These types support a wide range of audio and signal-processing tasks.
 
+> **0.9 API note**: Preferred overloads for the types below **accept `Signal`** (return `Signal` or write to `Signal.Samples`). `Operation.Convolve`, `CrossCorrelate`, `BlockConvolve`, `Resample`, `TimeStretch`, `Envelope`, `FullRectify`, `HalfRectify`, `SpectralSubtract`, and others have `Signal` versions; `Convolver` / `Modulator` / `SpectralSubtractor` use zero-copy `ReadOnlySpan<float>` internally. Remaining `DiscreteSignal` signatures are legacy; migrate to `Signal` (sample rate as `float`).
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Operations
-
----
-
-:ledger:目录  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver 类](#vorcycmathematicssignalprocessingoperationsconvolutioncomplexconvolver-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver 类](#vorcycmathematicssignalprocessingoperationsconvolutionconvolver-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver 类](#vorcycmathematicssignalprocessingoperationsconvolutionolablockconvolver-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver 类](#vorcycmathematicssignalprocessingoperationsconvolutionolsblockconvolver-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode 枚举](#vorcycmathematicssignalprocessingoperationsdynamicsmode-枚举)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsProcessor 类](#vorcycmathematicssignalprocessingoperationsdynamicsprocessor-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.EnvelopeFollower 类](#vorcycmathematicssignalprocessingoperationsenvelopefollower-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.GriffinLimReconstructor 类](#vorcycmathematicssignalprocessingoperationsgriffinlimreconstructor-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.HarmonicPercussiveSeparator 类](#vorcycmathematicssignalprocessingoperationsharmonicpercussiveseparator-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Modulator 类](#vorcycmathematicssignalprocessingoperationsmodulator-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Operation 类](#vorcycmathematicssignalprocessingoperationsoperation-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Resampler 类](#vorcycmathematicssignalprocessingoperationsresampler-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.SpectralSubtractor 类](#vorcycmathematicssignalprocessingoperationsspectralsubtractor-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.WaveShaper 类](#vorcycmathematicssignalprocessingoperationswaveshaper-类)
+> All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Operations
 
 ---
 
+:ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver class](#vorcycmathematicssignalprocessingoperationsconvolutioncomplexconvolver-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver class](#vorcycmathematicssignalprocessingoperationsconvolutionconvolver-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver class](#vorcycmathematicssignalprocessingoperationsconvolutionolablockconvolver-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver class](#vorcycmathematicssignalprocessingoperationsconvolutionolsblockconvolver-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode enum](#vorcycmathematicssignalprocessingoperationsdynamicsmode-enum)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsProcessor class](#vorcycmathematicssignalprocessingoperationsdynamicsprocessor-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.EnvelopeFollower class](#vorcycmathematicssignalprocessingoperationsenvelopefollower-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.GriffinLimReconstructor class](#vorcycmathematicssignalprocessingoperationsgriffinlimreconstructor-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.HarmonicPercussiveSeparator class](#vorcycmathematicssignalprocessingoperationsharmonicpercussiveseparator-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Modulator class](#vorcycmathematicssignalprocessingoperationsmodulator-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Operation class](#vorcycmathematicssignalprocessingoperationsoperation-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Resampler class](#vorcycmathematicssignalprocessingoperationsresampler-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.SpectralSubtractor class](#vorcycmathematicssignalprocessingoperationsspectralsubtractor-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.WaveShaper class](#vorcycmathematicssignalprocessingoperationswaveshaper-class)
 
-> 以下类型均位于 Vorcyc.Mathematics.SignalProcessing.Operations.Convolution 命名空间。
+---
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver 类
 
-Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver 是一个用于实现复数值输入/输出的快速卷积（FFT）的类。
+> All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Operations.Convolution
 
-### 方法
+## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver class
+
+Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver performs fast convolution (FFT) with complex-valued input/output.
+
+### Methods
 
 #### 1. Convolve
 - `public ComplexDiscreteSignal Convolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
-  - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小，默认为 0。
-  - 返回值: 卷积结果的 `ComplexDiscreteSignal`。
+  - Uses FFT for fast convolution of `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+    - `fftSize`: FFT size; default 0.
+  - Returns: `ComplexDiscreteSignal` convolution result.
 
 #### 2. CrossCorrelate
 - `public ComplexDiscreteSignal CrossCorrelate(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
-  - 使用 FFT 对 `signal` 和 `kernel` 进行快速互相关。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小，默认为 0。
-  - 返回值: 互相关结果的 `ComplexDiscreteSignal`。
+  - Uses FFT for fast cross-correlation of `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+    - `fftSize`: FFT size; default 0.
+  - Returns: `ComplexDiscreteSignal` cross-correlation result.
 
 #### 3. Deconvolve
 - `public ComplexDiscreteSignal Deconvolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
-  - 使用多项式除法和 FFT 对 `signal` 和 `kernel` 进行快速反卷积。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小，默认为 0。
-  - 返回值: 反卷积结果的 `ComplexDiscreteSignal`。
+  - Uses polynomial division and FFT for fast deconvolution of `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+    - `fftSize`: FFT size; default 0.
+  - Returns: `ComplexDiscreteSignal` deconvolution result.
 
-### 代码示例
-以下是一个使用 ComplexConvolver 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `ComplexConvolver` with comments:
 
 
 ```csharp
@@ -76,14 +77,14 @@ public class ComplexConvolverExample
 {
     public static void Main()
     {
-        // 创建 ComplexConvolver 实例
+        // Create ComplexConvolver instance
         var convolver = new ComplexConvolver();
 
-        // 定义输入信号和卷积核
+        // Define input signal and kernel
         var signal = new ComplexDiscreteSignal(44100, new float[] { 0.5f, 0.6f, 0.55f }, new float[] { 0.1f, 0.2f, 0.15f });
         var kernel = new ComplexDiscreteSignal(44100, new float[] { 0.3f, 0.4f }, new float[] { 0.05f, 0.1f });
 
-        // 执行卷积
+        // Run convolution
         var convolvedSignal = convolver.Convolve(signal, kernel);
         Console.WriteLine("Convolved Signal:");
         for (int i = 0; i < convolvedSignal.Length; i++)
@@ -91,7 +92,7 @@ public class ComplexConvolverExample
             Console.WriteLine($"Real: {convolvedSignal.Real[i]}, Imaginary: {convolvedSignal.Imag[i]}");
         }
 
-        // 执行互相关
+        // Run cross-correlation
         var crossCorrelatedSignal = convolver.CrossCorrelate(signal, kernel);
         Console.WriteLine("Cross-Correlated Signal:");
         for (int i = 0; i < crossCorrelatedSignal.Length; i++)
@@ -99,7 +100,7 @@ public class ComplexConvolverExample
             Console.WriteLine($"Real: {crossCorrelatedSignal.Real[i]}, Imaginary: {crossCorrelatedSignal.Imag[i]}");
         }
 
-        // 执行反卷积
+        // Run deconvolution
         var deconvolvedSignal = convolver.Deconvolve(signal, kernel);
         Console.WriteLine("Deconvolved Signal:");
         for (int i = 0; i < deconvolvedSignal.Length; i++)
@@ -111,44 +112,44 @@ public class ComplexConvolverExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver 是一个用于实现快速卷积（FFT）的类。
+Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver performs fast convolution (FFT).
 
-### 方法
+### Methods
 
 #### 1. Convolve
 - `public DiscreteSignal Convolve(DiscreteSignal signal, DiscreteSignal kernel)`
-  - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-  - 返回值: 卷积结果的 `DiscreteSignal`。
+  - Uses FFT for fast convolution of `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+  - Returns: convolution result  `DiscreteSignal`.
 
 - `public void Convolve(float[] input, float[] kernel, float[] output)`
-  - 使用 FFT 对 `input` 和 `kernel` 进行快速卷积，并将结果存储在 `output` 数组中。
-  - 参数:
-    - `input`: 输入信号数组。
-    - `kernel`: 卷积核数组。
-    - `output`: 输出结果数组。
+  - Uses FFT for fast convolution of `input` and `kernel`; stores result in `output` array.
+  - Parameters:
+    - `input`: input signal array..
+    - `kernel`: kernel array..
+    - `output`: output result array..
 
 #### 2. CrossCorrelate
 - `public DiscreteSignal CrossCorrelate(DiscreteSignal signal1, DiscreteSignal signal2)`
-  - 使用 FFT 对 `signal1` 和 `signal2` 进行快速互相关。
-  - 参数:
-    - `signal1`: 输入信号1。
-    - `signal2`: 输入信号2。
-  - 返回值: 互相关结果的 `DiscreteSignal`。
+  - Uses FFT for fast cross-correlation of `signal1` and `signal2`.
+  - Parameters:
+    - `signal1`: input signal1.
+    - `signal2`: input signal2.
+  - Returns: cross-correlation result  `DiscreteSignal`.
 
 - `public void CrossCorrelate(float[] input1, float[] input2, float[] output)`
-  - 使用 FFT 对 `input1` 和 `input2` 进行快速互相关，并将结果存储在 `output` 数组中。
-  - 参数:
-    - `input1`: 输入信号数组1。
-    - `input2`: 输入信号数组2。
-    - `output`: 输出结果数组。
+  - Uses FFT for fast cross-correlation of `input1` and `input2`; stores result in `output` array.
+  - Parameters:
+    - `input1`: input signal array 1..
+    - `input2`: input signal array 2..
+    - `output`: output result array..
 
-### 代码示例
-以下是一个使用 Convolver 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `Convolver` with comments:
 
 ```csharp
 using System;
@@ -158,14 +159,14 @@ public class ConvolverExample
 {
     public static void Main()
     {
-        // 创建 Convolver 实例
+        // Create Convolver instance
         var convolver = new Convolver();
 
-        // 定义输入信号和卷积核
+        // Define input signal and kernel
         var signal = new DiscreteSignal(44100, new float[] { 0.5f, 0.6f, 0.55f });
         var kernel = new DiscreteSignal(44100, new float[] { 0.3f, 0.4f });
 
-        // 执行卷积
+        // Run convolution
         var convolvedSignal = convolver.Convolve(signal, kernel);
         Console.WriteLine("Convolved Signal:");
         for (int i = 0; i < convolvedSignal.Length; i++)
@@ -173,7 +174,7 @@ public class ConvolverExample
             Console.WriteLine($"Sample: {convolvedSignal[i]}");
         }
 
-        // 执行互相关
+        // Run cross-correlation
         var crossCorrelatedSignal = convolver.CrossCorrelate(signal, kernel);
         Console.WriteLine("Cross-Correlated Signal:");
         for (int i = 0; i < crossCorrelatedSignal.Length; i++)
@@ -185,65 +186,65 @@ public class ConvolverExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver 是一个用于实现基于重叠-相加算法的块卷积的信号处理器类。
+Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver is a block convolver using the overlap-add algorithm.
 
-### 属性
+### Properties
 
 #### 1. HopSize
 - `public int HopSize { get; }`
-  - 获取跳跃长度：FFT 大小 - 核大小 + 1。
+  - Gets hop length: FFT size - kernel size + 1.
 
-### 方法
+### Methods
 
-#### 1. OlaBlockConvolver 构造函数
+#### 1. OlaBlockConvolver constructor
 - `public OlaBlockConvolver(IEnumerable<float> kernel, int fftSize)`
-  - 构造 OlaBlockConvolver 实例，指定卷积核和 FFT 大小。
-  - 参数:
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小。
+  - Constructs `OlaBlockConvolver` with kernel and FFT size.
+  - Parameters:
+    - `kernel`: kernel.
+    - `fftSize`: FFT size.
 
 - `public OlaBlockConvolver(IEnumerable<double> kernel, int fftSize)`
-  - 构造 OlaBlockConvolver 实例，指定卷积核和 FFT 大小。
-  - 参数:
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小。
+  - Constructs `OlaBlockConvolver` with kernel and FFT size.
+  - Parameters:
+    - `kernel`: kernel.
+    - `fftSize`: FFT size.
 
 - `public static OlaBlockConvolver FromFilter(FirFilter filter, int fftSize)`
-  - 使用 FIR 滤波器核和 FFT 大小构造 OlaBlockConvolver 实例。
-  - 参数:
-    - `filter`: FIR 滤波器。
-    - `fftSize`: FFT 大小。
-  - 返回值: OlaBlockConvolver 实例。
+  - Constructs `OlaBlockConvolver` from FIR kernel and FFT size.
+  - Parameters:
+    - `filter`: FIR filter.
+    - `fftSize`: FFT size.
+  - Returns: OlaBlockConvolver instance.
 
 #### 2. ChangeKernel
 - `public void ChangeKernel(float[] kernel)`
-  - 在线更改卷积核系数。
-  - 参数:
-    - `kernel`: 新的卷积核。
+  - Changes kernel coefficients online.
+  - Parameters:
+    - `kernel`: new kernel..
 
 #### 3. Process
 - `public float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: input sample.
+  - Returns: processed sample.
 
 #### 4. ApplyTo
 - `public DiscreteSignal ApplyTo(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 处理整个信号并返回新的滤波信号。
-  - 参数:
-    - `signal`: 输入信号。
-    - `method`: 滤波方法，默认为 `FilteringMethod.Auto`。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Processes entire signal and returns new filtered signal.
+  - Parameters:
+    - `signal`: input signal.
+    - `method`: filtering method, default `FilteringMethod.Auto`..
+  - Returns: processed `DiscreteSignal`.
 
 #### 5. Reset
 - `public void Reset()`
-  - 重置重叠-相加卷积器。
+  - Resets overlap-add convolver.
 
-### 代码示例
-以下是一个使用 OlaBlockConvolver 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `OlaBlockConvolver` with comments:
 
 ```csharp
 using System;
@@ -253,16 +254,16 @@ public class OlaBlockConvolverExample
 {
     public static void Main()
     {
-        // 定义卷积核和 FFT 大小
+        // Define kernel and FFT size
         float[] kernel = { 0.3f, 0.4f, 0.5f }; int fftSize = 8;
 
-        // 创建 OlaBlockConvolver 实例
+        // Create OlaBlockConvolver instance
         var convolver = new OlaBlockConvolver(kernel, fftSize);
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
 
-        // 处理整个信号
+        // Process entire signal
         var outputSignal = convolver.ApplyTo(new DiscreteSignal(44100, inputSignal));
         Console.WriteLine("Filtered Signal:");
         foreach (var sample in outputSignal.Samples)
@@ -270,80 +271,80 @@ public class OlaBlockConvolverExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 在线更改卷积核
+        // Change kernel online
         float[] newKernel = { 0.2f, 0.3f, 0.4f };
         convolver.ChangeKernel(newKernel);
 
-        // 处理单个样本
+        // Process single sample
         float processedSample = convolver.Process(0.85f);
         Console.WriteLine($"Processed Sample: {processedSample}");
 
-        // 重置卷积器
+        // Reset convolver
         convolver.Reset();
     }
 }
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver 是一个用于实现基于重叠-保存算法的块卷积的信号处理器类。
+Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver is a block convolver using the overlap-save algorithm.
 
-### 属性
+### Properties
 
 #### 1. HopSize
 - `public int HopSize { get; }`
-  - 获取跳跃长度：FFT 大小 - 核大小 + 1。
+  - Gets hop length: FFT size - kernel size + 1.
 
-### 方法
+### Methods
 
-#### 1. OlsBlockConvolver 构造函数
+#### 1. OlsBlockConvolver constructor
 - `public OlsBlockConvolver(IEnumerable<float> kernel, int fftSize)`
-  - 构造 OlsBlockConvolver 实例，指定卷积核和 FFT 大小。
-  - 参数:
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小。
+  - Constructs `OlsBlockConvolver` with kernel and FFT size.
+  - Parameters:
+    - `kernel`: kernel.
+    - `fftSize`: FFT size.
 
 - `public OlsBlockConvolver(IEnumerable<double> kernel, int fftSize)`
-  - 构造 OlsBlockConvolver 实例，指定卷积核和 FFT 大小。
-  - 参数:
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小。
+  - Constructs `OlsBlockConvolver` with kernel and FFT size.
+  - Parameters:
+    - `kernel`: kernel.
+    - `fftSize`: FFT size.
 
 - `public static OlsBlockConvolver FromFilter(FirFilter filter, int fftSize)`
-  - 使用 FIR 滤波器核和 FFT 大小构造 OlsBlockConvolver 实例。
-  - 参数:
-    - `filter`: FIR 滤波器。
-    - `fftSize`: FFT 大小。
-  - 返回值: OlsBlockConvolver 实例。
+  - Constructs `OlsBlockConvolver` from FIR kernel and FFT size.
+  - Parameters:
+    - `filter`: FIR filter.
+    - `fftSize`: FFT size.
+  - Returns: OlsBlockConvolver instance.
 
 #### 2. ChangeKernel
 - `public void ChangeKernel(float[] kernel)`
-  - 在线更改卷积核系数。
-  - 参数:
-    - `kernel`: 新的卷积核。
+  - Changes kernel coefficients online.
+  - Parameters:
+    - `kernel`: new kernel..
 
 #### 3. Process
 - `public float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: input sample.
+  - Returns: processed sample.
 
 #### 4. ApplyTo
 - `public DiscreteSignal ApplyTo(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 处理整个信号并返回新的滤波信号。
-  - 参数:
-    - `signal`: 输入信号。
-    - `method`: 滤波方法，默认为 `FilteringMethod.Auto`。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Processes entire signal and returns new filtered signal.
+  - Parameters:
+    - `signal`: input signal.
+    - `method`: filtering method, default `FilteringMethod.Auto`..
+  - Returns: processed `DiscreteSignal`.
 
 #### 5. Reset
 - `public void Reset()`
-  - 重置重叠-保存卷积器。
+  - Resets overlap-save convolver.
 
-### 代码示例
-以下是一个使用 OlsBlockConvolver 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `OlsBlockConvolver` with comments:
 
 ```csharp
 using System;
@@ -353,16 +354,16 @@ public class OlsBlockConvolverExample
 {
     public static void Main()
     {
-        // 定义卷积核和 FFT 大小
+        // Define kernel and FFT size
         float[] kernel = { 0.3f, 0.4f, 0.5f }; int fftSize = 8;
 
-        // 创建 OlsBlockConvolver 实例
+        // Create OlsBlockConvolver instance
         var convolver = new OlsBlockConvolver(kernel, fftSize);
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
 
-        // 处理整个信号
+        // Process entire signal
         var outputSignal = convolver.ApplyTo(new DiscreteSignal(44100, inputSignal));
         Console.WriteLine("Filtered Signal:");
         foreach (var sample in outputSignal.Samples)
@@ -370,15 +371,15 @@ public class OlsBlockConvolverExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 在线更改卷积核
+        // Change kernel online
         float[] newKernel = { 0.2f, 0.3f, 0.4f };
         convolver.ChangeKernel(newKernel);
 
-        // 处理单个样本
+        // Process single sample
         float processedSample = convolver.Process(0.85f);
         Console.WriteLine($"Processed Sample: {processedSample}");
 
-        // 重置卷积器
+        // Reset convolver
         convolver.Reset();
     }
 }
@@ -386,96 +387,96 @@ public class OlsBlockConvolverExample
 
 ---
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Operations
+> All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Operations
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode 枚举
+## Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode enum
 
-Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode 枚举定义了动态处理器的类型（模式）。
+Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode enum defines dynamics processor types (modes).
 
-### 枚举成员
+### Enum members
 
 #### 1. Compressor
 - `Compressor`
-  - 较小的压缩比，例如 1:1, 2:1。
+  - Lower compression ratio, e.g. 1:1, 2:1.
 
 #### 2. Limiter
 - `Limiter`
-  - 较大的压缩比，例如 5:1, 10:1。
+  - Higher compression ratio, e.g. 5:1, 10:1.
 
 #### 3. Expander
 - `Expander`
-  - 较小的扩展比，例如 1:1, 2:1。
+  - Lower expansion ratio, e.g. 1:1, 2:1.
 
 #### 4. NoiseGate
 - `NoiseGate`
-  - 非常高的压缩比，例如 5:1。
+  - Very high compression ratio, e.g. 5:1.
 
 
 
 
-  ## Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsProcessor 类
+  ## Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsProcessor class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsProcessor 是一个用于实现动态处理（如限制器、压缩器、扩展器或噪声门）的类。
+Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsProcessor implements dynamics processing (limiter, compressor, expander, or noise gate).
 
-### 属性
+### Properties
 
 #### 1. Threshold
 - `public float Threshold { get; set; }`
-  - 获取或设置压缩/扩展阈值。
+  - Gets or sets compression/expansion threshold.
 
 #### 2. Ratio
 - `public float Ratio { get; set; }`
-  - 获取或设置压缩/扩展比率。
+  - Gets or sets compression/expansion ratio.
 
 #### 3. MakeupGain
 - `public float MakeupGain { get; set; }`
-  - 获取或设置补偿增益。
+  - Gets or setsmakeup gain.
 
 #### 4. Attack
 - `public float Attack { get; set; }`
-  - 获取或设置攻击时间。
+  - Gets or setsattack time.
 
 #### 5. Release
 - `public float Release { get; set; }`
-  - 获取或设置释放时间。
+  - Gets or setsrelease time.
 
-### 方法
+### Methods
 
-#### 1. DynamicsProcessor 构造函数
+#### 1. DynamicsProcessor constructor
 - `public DynamicsProcessor(DynamicsMode mode, int samplingRate, float threshold, float ratio, float makeupGain = 0, float attack = 0.01f, float release = 0.1f, float minAmplitudeDb = -120)`
-  - 构造 DynamicsProcessor 实例，指定动态处理器模式、采样率、阈值、比率、补偿增益、攻击时间、释放时间和最小振幅阈值。
-  - 参数:
-    - `mode`: 动态处理器模式。
-    - `samplingRate`: 采样率。
-    - `threshold`: 压缩/扩展阈值。
-    - `ratio`: 压缩/扩展比率。
-    - `makeupGain`: 补偿增益，默认为 0。
-    - `attack`: 攻击时间，默认为 0.01 秒。
-    - `release`: 释放时间，默认为 0.1 秒。
-    - `minAmplitudeDb`: 最小振幅阈值，默认为 -120 dB。
+  - Constructs `DynamicsProcessor` with mode, sample rate, threshold, ratio, makeup gain, attack, release, and minimum amplitude threshold.
+  - Parameters:
+    - `mode`: dynamics processor mode..
+    - `samplingRate`: sample rate.
+    - `threshold`: compression/expansion threshold..
+    - `ratio`: compression/expansion ratio..
+    - `makeupGain`: makeup gain, default 0..
+    - `attack`: attack time, default 0.01 seconds..
+    - `release`: release time, default 0.1 seconds..
+    - `minAmplitudeDb`: minimum amplitude threshold, default -120 dB..
 
 #### 2. Process
 - `public float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public void Reset()`
-  - 重置动态处理器。
+  - Resets dynamics processor.
 
 #### 4. ApplyTo
 - `public DiscreteSignal ApplyTo(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 处理整个信号并返回新的信号（动态处理）。
-  - 参数:
-    - `signal`: 输入信号。
-    - `method`: 滤波方法，默认为 `FilteringMethod.Auto`。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Processes entire signal and returns dynamics-processed signal.
+  - Parameters:
+    - `signal`: input signal.
+    - `method`: filtering method, default `FilteringMethod.Auto`..
+  - Returns: processed `DiscreteSignal`.
 
-### 代码示例
-以下是一个使用 DynamicsProcessor 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `DynamicsProcessor` with comments:
 
 ```csharp
 using System;
@@ -485,16 +486,16 @@ public class DynamicsProcessorExample
 {
     public static void Main()
     {
-        // 定义动态处理器模式
+        // Define dynamics processor mode
         DynamicsMode mode = DynamicsMode.Compressor;
 
-        // 创建 DynamicsProcessor 实例
+        // Create DynamicsProcessor instance
         var processor = new DynamicsProcessor(mode, 44100, -20, 2, 0, 0.01f, 0.1f);
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
 
-        // 处理整个信号
+        // Process entire signal
         var outputSignal = processor.ApplyTo(new DiscreteSignal(44100, inputSignal));
         Console.WriteLine("Processed Signal:");
         foreach (var sample in outputSignal.Samples)
@@ -502,11 +503,11 @@ public class DynamicsProcessorExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 处理单个样本
+        // Process single sample
         float processedSample = processor.Process(0.85f);
         Console.WriteLine($"Processed Sample: {processedSample}");
 
-        // 重置动态处理器
+        // Reset dynamics processor
         processor.Reset();
     }
 }
@@ -514,51 +515,51 @@ public class DynamicsProcessorExample
 
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.EnvelopeFollower 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.EnvelopeFollower class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.EnvelopeFollower 是一个用于实现包络跟随（包络检测）的类。
+Vorcyc.Mathematics.SignalProcessing.Operations.EnvelopeFollower implements envelope following (envelope detection).
 
-### 属性
+### Properties
 
 #### 1. AttackTime
 - `public float AttackTime { get; set; }`
-  - 获取或设置攻击时间（以秒为单位）。
+  - Gets or sets attack time (seconds).
 
 #### 2. ReleaseTime
 - `public float ReleaseTime { get; set; }`
-  - 获取或设置释放时间（以秒为单位）。
+  - Gets or sets release time (seconds).
 
-### 方法
+### Methods
 
-#### 1. EnvelopeFollower 构造函数
+#### 1. EnvelopeFollower constructor
 - `public EnvelopeFollower(int samplingRate, float attackTime = 0.01f, float releaseTime = 0.05f)`
-  - 构造 EnvelopeFollower 实例，指定采样率、攻击时间和释放时间。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `attackTime`: 攻击时间，默认为 0.01 秒。
-    - `releaseTime`: 释放时间，默认为 0.05 秒。
+  - Constructs `EnvelopeFollower` with sample rate, attack time, and release time.
+  - Parameters:
+    - `samplingRate`: sample rate.
+    - `attackTime`: attack time, default 0.01 seconds..
+    - `releaseTime`: release time, default 0.05 seconds..
 
 #### 2. Process
 - `public float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public void Reset()`
-  - 重置包络跟随器。
+  - Resets envelope follower.
 
 #### 4. ApplyTo
 - `public DiscreteSignal ApplyTo(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 处理整个信号并返回新的信号（包络）。
-  - 参数:
-    - `signal`: 输入信号。
-    - `method`: 滤波方法，默认为 `FilteringMethod.Auto`。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Processes entire signal and returns envelope signal.
+  - Parameters:
+    - `signal`: input signal.
+    - `method`: filtering method, default `FilteringMethod.Auto`..
+  - Returns: processed `DiscreteSignal`.
 
-### 代码示例
-以下是一个使用 EnvelopeFollower 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `EnvelopeFollower` with comments:
 
 ```csharp
 using System;
@@ -568,13 +569,13 @@ public class EnvelopeFollowerExample
 {
     public static void Main()
     {
-        // 创建 EnvelopeFollower 实例
+        // Create EnvelopeFollower instance
         var envelopeFollower = new EnvelopeFollower(44100, 0.01f, 0.05f);
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
 
-        // 处理整个信号
+        // Process entire signal
         var outputSignal = envelopeFollower.ApplyTo(new DiscreteSignal(44100, inputSignal));
         Console.WriteLine("Envelope Signal:");
         foreach (var sample in outputSignal.Samples)
@@ -582,62 +583,62 @@ public class EnvelopeFollowerExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 处理单个样本
+        // Process single sample
         float processedSample = envelopeFollower.Process(0.85f);
         Console.WriteLine($"Processed Sample: {processedSample}");
 
-        // 重置包络跟随器
+        // Reset envelope follower
         envelopeFollower.Reset();
     }
 }
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.GriffinLimReconstructor 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.GriffinLimReconstructor class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.GriffinLimReconstructor 是一个用于从功率（或幅度）谱图中使用 Griffin-Lim 迭代算法重建信号的类。
+Vorcyc.Mathematics.SignalProcessing.Operations.GriffinLimReconstructor reconstructs signals from power (or magnitude) spectrograms using the Griffin–Lim algorithm.
 
-### 属性
+### Properties
 
 #### 1. Gain
 - `public float Gain { get; set; }`
-  - 获取或设置幅度增益因子。
+  - Gets or sets magnitude gain factor.
 
-### 方法
+### Methods
 
-#### 1. GriffinLimReconstructor 构造函数
+#### 1. GriffinLimReconstructor constructor
 - `public GriffinLimReconstructor(List<float[]> spectrogram, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int power = 2)`
-  - 构造 GriffinLimReconstructor 实例，指定谱图、窗口大小、跳跃大小、窗口类型和功率。
-  - 参数:
-    - `spectrogram`: 谱图（谱列表）。
-    - `windowSize`: 窗口大小，默认为 1024。
-    - `hopSize`: 跳跃大小，默认为 256。
-    - `window`: 窗口类型，默认为 `WindowType.Hann`。
-    - `power`: 功率（2 - 功率谱，否则 - 幅度谱），默认为 2。
+  - Constructs `GriffinLimReconstructor` with spectrogram, window size, hop size, window type, and power.
+  - Parameters:
+    - `spectrogram`: spectrogram (list of spectra)..
+    - `windowSize`: window size; default 1024..
+    - `hopSize`: hop size; default 256..
+    - `window`: window type; default `WindowType.Hann`..
+    - `power`: power (2 = power spectrum, else magnitude spectrum); default 2..
 
 - `public GriffinLimReconstructor(List<float[]> spectrogram, Stft stft, int power = 2)`
-  - 构造 GriffinLimReconstructor 实例，指定谱图、STFT 变换器和功率。
-  - 参数:
-    - `spectrogram`: 谱图（谱列表）。
-    - `stft`: STFT 变换器。
-    - `power`: 功率（2 - 功率谱，否则 - 幅度谱），默认为 2。
+  - Constructs `GriffinLimReconstructor` with spectrogram, STFT transformer, and power.
+  - Parameters:
+    - `spectrogram`: spectrogram (list of spectra)..
+    - `stft`: STFT transformer..
+    - `power`: power (2 = power spectrum, else magnitude spectrum); default 2..
 
 #### 2. Iterate
 - `public float[] Iterate(float[] signal = null)`
-  - 执行一次重建迭代并返回当前步骤的重建信号。
-  - 参数:
-    - `signal`: 上一次迭代重建的信号，默认为 null。
-  - 返回值: 当前步骤的重建信号。
+  - Performs one reconstruction iteration and returns signal for current step.
+  - Parameters:
+    - `signal`: signal from previous iteration; default null..
+  - Returns: reconstructed signal for current step.
 
 #### 3. Reconstruct
 - `public float[] Reconstruct(int iterations = 20)`
-  - 迭代地从谱图中重建信号。
-  - 参数:
-    - `iterations`: Griffin-Lim 算法的迭代次数，默认为 20。
-  - 返回值: 重建的信号。
+  - Iteratively reconstructs signal from spectrogram.
+  - Parameters:
+    - `iterations`: Griffin–Lim iteration count; default 20..
+  - Returns: reconstructed signal.
 
-### 代码示例
-以下是一个使用 GriffinLimReconstructor 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `GriffinLimReconstructor` with comments:
 
 ```csharp
 using System;
@@ -648,13 +649,13 @@ public class GriffinLimReconstructorExample
 {
     public static void Main()
     {
-        // 定义谱图
+        // Define spectrogram
         var spectrogram = new List<float[]> { new float[] { 0.5f, 0.6f, 0.55f }, new float[] { 0.7f, 0.65f, 0.8f }, new float[] { 0.75f, 0.9f, 0.85f } };
 
-        // 创建 GriffinLimReconstructor 实例
+        // Create GriffinLimReconstructor instance
         var reconstructor = new GriffinLimReconstructor(spectrogram);
 
-        // 执行重建
+        // Run reconstruction
         var reconstructedSignal = reconstructor.Reconstruct();
         Console.WriteLine("Reconstructed Signal:");
         foreach (var sample in reconstructedSignal)
@@ -662,7 +663,7 @@ public class GriffinLimReconstructorExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行一次迭代
+        // Run one iteration
         var iteratedSignal = reconstructor.Iterate(reconstructedSignal);
         Console.WriteLine("Iterated Signal:");
         foreach (var sample in iteratedSignal)
@@ -674,38 +675,38 @@ public class GriffinLimReconstructorExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.HarmonicPercussiveSeparator 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.HarmonicPercussiveSeparator class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.HarmonicPercussiveSeparator 是一个基于中值滤波的谐波/打击乐分离器类。
+Vorcyc.Mathematics.SignalProcessing.Operations.HarmonicPercussiveSeparator is a median-filtering-based harmonic/percussive separator.
 
-### 方法
+### Methods
 
-#### 1. HarmonicPercussiveSeparator 构造函数
+#### 1. HarmonicPercussiveSeparator constructor
 - `public HarmonicPercussiveSeparator(int fftSize = 2048, int hopSize = 512, int harmonicWinSize = 17, int percussiveWinSize = 17, HpsMasking masking = HpsMasking.WienerOrder2)`
-  - 构造 HarmonicPercussiveSeparator 实例，指定 FFT 大小、跳跃长度、谐波中值滤波器大小、打击乐中值滤波器大小和掩蔽模式。
-  - 参数:
-    - `fftSize`: FFT 大小，默认为 2048。
-    - `hopSize`: 跳跃长度（样本数），默认为 512。
-    - `harmonicWinSize`: 沿时间轴的中值滤波器大小，默认为 17。
-    - `percussiveWinSize`: 沿频率轴的中值滤波器大小，默认为 17。
-    - `masking`: 掩蔽模式，默认为 `HpsMasking.WienerOrder2`。
+  - Constructs `HarmonicPercussiveSeparator` with FFT size, hop length, harmonic/percussive median filter sizes, and masking mode.
+  - Parameters:
+    - `fftSize`: FFT size; default 2048.
+    - `hopSize`: hop length (samples); default 512..
+    - `harmonicWinSize`: median filter size along time axis; default 17..
+    - `percussiveWinSize`: median filter size along frequency axis; default 17..
+    - `masking`: masking mode; default `HpsMasking.WienerOrder2`..
 
 #### 2. EvaluateSpectrograms
 - `public (MagnitudePhaseList, MagnitudePhaseList) EvaluateSpectrograms(DiscreteSignal signal)`
-  - 从给定的信号中评估谐波和打击乐的幅度-相位谱图。两个谱图对象共享相同的相位数组。
-  - 参数:
-    - `signal`: 输入信号。
-  - 返回值: 包含谐波和打击乐谱图的元组。
+  - Evaluates harmonic and percussive magnitude-phase spectrograms from signal; both share the same phase array.
+  - Parameters:
+    - `signal`: input signal.
+  - Returns: tuple of harmonic and percussive spectrograms.
 
 #### 3. EvaluateSignals
 - `public (DiscreteSignal, DiscreteSignal) EvaluateSignals(DiscreteSignal signal)`
-  - 从给定的信号中提取谐波和打击乐信号。
-  - 参数:
-    - `signal`: 输入信号。
-  - 返回值: 包含谐波和打击乐信号的元组。
+  - Extracts harmonic and percussive signals from given signal.
+  - Parameters:
+    - `signal`: input signal.
+  - Returns: tuple of harmonic and percussive signals.
 
-### 代码示例
-以下是一个使用 HarmonicPercussiveSeparator 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `HarmonicPercussiveSeparator` with comments:
 
 ```csharp
 using System;
@@ -715,29 +716,29 @@ public class HarmonicPercussiveSeparatorExample
 {
     public static void Main()
     {
-        // 创建 HarmonicPercussiveSeparator 实例
+        // Create HarmonicPercussiveSeparator instance
         var separator = new HarmonicPercussiveSeparator();
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
         var signal = new DiscreteSignal(44100, inputSignal);
 
-        // 评估谱图
+        // Evaluate spectrograms
         var (harmonicSpectrogram, percussiveSpectrogram) = separator.EvaluateSpectrograms(signal);
         Console.WriteLine("Harmonic and Percussive Spectrograms evaluated.");
 
-        // 提取谐波和打击乐信号
+        // Extract harmonic and percussive signals
         var (harmonicSignal, percussiveSignal) = separator.EvaluateSignals(signal);
         Console.WriteLine("Harmonic and Percussive Signals extracted.");
 
-        // 输出谐波信号
+        // Print harmonicsignal
         Console.WriteLine("Harmonic Signal:");
         foreach (var sample in harmonicSignal.Samples)
         {
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 输出打击乐信号
+        // Print percussivesignal
         Console.WriteLine("Percussive Signal:");
         foreach (var sample in percussiveSignal.Samples)
         {
@@ -748,88 +749,88 @@ public class HarmonicPercussiveSeparatorExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.Modulator 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.Modulator class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.Modulator 提供了多种调制方法：
+Vorcyc.Mathematics.SignalProcessing.Operations.Modulator provides several modulation methods:
 
-### 方法
+### Methods
 
 #### 1. Ring
 - `public static DiscreteSignal Ring(DiscreteSignal carrier, DiscreteSignal modulator)`
-  - 执行环形调制（RM）并返回 RM 信号。
-  - 参数:
-    - `carrier`: 载波信号。
-    - `modulator`: 调制信号。
-  - 返回值: 调制后的 `DiscreteSignal`。
+  - Performs ring modulation (RM) and returns RM signal.
+  - Parameters:
+    - `carrier`: carrier signal.
+    - `modulator`: modulator signal.
+  - Returns: modulated  `DiscreteSignal`.
 
 #### 2. Amplitude
 - `public static DiscreteSignal Amplitude(DiscreteSignal carrier, float modulatorFrequency = 20, float modulationIndex = 0.5f)`
-  - 执行幅度调制（AM）并返回 AM 信号。
-  - 参数:
-    - `carrier`: 载波信号。
-    - `modulatorFrequency`: 调制频率，默认为 20 Hz。
-    - `modulationIndex`: 调制指数（深度），默认为 0.5。
-  - 返回值: 调制后的 `DiscreteSignal`。
+  - Performs amplitude modulation (AM) and returns AM signal.
+  - Parameters:
+    - `carrier`: carrier signal.
+    - `modulatorFrequency`: modulationfrequency, default 20 Hz.
+    - `modulationIndex`: modulation index (depth); default 0.5..
+  - Returns: modulated  `DiscreteSignal`.
 
 #### 3. Frequency
 - `public static DiscreteSignal Frequency(DiscreteSignal baseband, float carrierAmplitude, float carrierFrequency, float deviation = 0.1f)`
-  - 执行频率调制（FM）并返回 FM 信号。
-  - 参数:
-    - `baseband`: 基带信号。
-    - `carrierAmplitude`: 载波幅度。
-    - `carrierFrequency`: 载波频率。
-    - `deviation`: 频率偏移，默认为 0.1 Hz。
-  - 返回值: 调制后的 `DiscreteSignal`。
+  - Performs frequency modulation (FM) and returns FM signal.
+  - Parameters:
+    - `baseband`: baseband signal..
+    - `carrierAmplitude`: carrier amplitude..
+    - `carrierFrequency`: carrier frequency..
+    - `deviation`: frequency deviation; default 0.1 Hz..
+  - Returns: modulated  `DiscreteSignal`.
 
 #### 4. FrequencySinusoidal
 - `public static DiscreteSignal FrequencySinusoidal(float carrierFrequency, float carrierAmplitude, float modulatorFrequency, float modulationIndex, int length, int samplingRate = 1)`
-  - 执行正弦频率调制（FM）并返回正弦 FM 信号。
-  - 参数:
-    - `carrierFrequency`: 载波频率。
-    - `carrierAmplitude`: 载波幅度。
-    - `modulatorFrequency`: 调制频率。
-    - `modulationIndex`: 调制指数（深度）。
-    - `length`: FM 信号长度。
-    - `samplingRate`: 采样率，默认为 1。
-  - 返回值: 调制后的 `DiscreteSignal`。
+  - Performs sinusoidal FM and returns FM signal.
+  - Parameters:
+    - `carrierFrequency`: carrier frequency..
+    - `carrierAmplitude`: carrier amplitude..
+    - `modulatorFrequency`: modulationfrequency.
+    - `modulationIndex`: Modulation index (depth).
+    - `length`: FM signal length..
+    - `samplingRate`: sample rate, default 1.
+  - Returns: modulated  `DiscreteSignal`.
 
 #### 5. FrequencyLinear
 - `public static DiscreteSignal FrequencyLinear(float carrierFrequency, float carrierAmplitude, float modulationIndex, int length, int samplingRate = 1)`
-  - 执行线性频率调制（FM）并返回 FM 信号。
-  - 参数:
-    - `carrierFrequency`: 载波频率。
-    - `carrierAmplitude`: 载波幅度。
-    - `modulationIndex`: 调制指数（深度）。
-    - `length`: FM 信号长度。
-    - `samplingRate`: 采样率，默认为 1。
-  - 返回值: 调制后的 `DiscreteSignal`。
+  - Performs linear FM and returns FM signal.
+  - Parameters:
+    - `carrierFrequency`: carrier frequency..
+    - `carrierAmplitude`: carrier amplitude..
+    - `modulationIndex`: Modulation index (depth).
+    - `length`: FM signal length..
+    - `samplingRate`: sample rate, default 1.
+  - Returns: modulated  `DiscreteSignal`.
 
 #### 6. Phase
 - `public static DiscreteSignal Phase(DiscreteSignal baseband, float carrierAmplitude, float carrierFrequency, float deviation = 0.8f)`
-  - 执行相位调制（PM）并返回 PM 信号。
-  - 参数:
-    - `baseband`: 基带信号。
-    - `carrierAmplitude`: 载波幅度。
-    - `carrierFrequency`: 载波频率。
-    - `deviation`: 频率偏移，默认为 0.8。
-  - 返回值: 调制后的 `DiscreteSignal`。
+  - Performs phase modulation (PM) and returns PM signal.
+  - Parameters:
+    - `baseband`: baseband signal..
+    - `carrierAmplitude`: carrier amplitude..
+    - `carrierFrequency`: carrier frequency..
+    - `deviation`: frequency deviation; default 0.8..
+  - Returns: modulated  `DiscreteSignal`.
 
 #### 7. DemodulateAmplitude
 - `public static DiscreteSignal DemodulateAmplitude(DiscreteSignal signal)`
-  - 基于 Hilbert 变换对信号进行简单的幅度解调。
-  - 参数:
-    - `signal`: 输入信号。
-  - 返回值: 解调后的 `DiscreteSignal`。
+  - Simple amplitude demodulation via Hilbert transform.
+  - Parameters:
+    - `signal`: input signal.
+  - Returns: demodulated  `DiscreteSignal`.
 
 #### 8. DemodulateFrequency
 - `public static DiscreteSignal DemodulateFrequency(DiscreteSignal signal)`
-  - 基于 Hilbert 变换对信号进行简单的频率解调。
-  - 参数:
-    - `signal`: 输入信号。
-  - 返回值: 解调后的 `DiscreteSignal`。
+  - Simple frequency demodulation via Hilbert transform.
+  - Parameters:
+    - `signal`: input signal.
+  - Returns: demodulated  `DiscreteSignal`.
 
-### 代码示例
-以下是一个使用 Modulator 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `Modulator` with comments:
 
 
 ```csharp
@@ -841,11 +842,11 @@ public class ModulatorExample
 {
     public static void Main()
     {
-        // 定义载波信号和调制信号
+        // Define carrier and modulator signals
         var carrier = new DiscreteSignal(44100, new float[] { 0.5f, 0.6f, 0.55f });
         var modulator = new DiscreteSignal(44100, new float[] { 0.3f, 0.4f, 0.35f });
 
-        // 执行环形调制
+        // Perform ring modulation
         var ringModulatedSignal = Modulator.Ring(carrier, modulator);
         Console.WriteLine("Ring Modulated Signal:");
         foreach (var sample in ringModulatedSignal.Samples)
@@ -853,7 +854,7 @@ public class ModulatorExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行幅度调制
+        // Run amplitudemodulation
         var amplitudeModulatedSignal = Modulator.Amplitude(carrier);
         Console.WriteLine("Amplitude Modulated Signal:");
         foreach (var sample in amplitudeModulatedSignal.Samples)
@@ -861,7 +862,7 @@ public class ModulatorExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行频率调制
+        // Run frequencymodulation
         var frequencyModulatedSignal = Modulator.Frequency(carrier, 1.0f, 1000.0f);
         Console.WriteLine("Frequency Modulated Signal:");
         foreach (var sample in frequencyModulatedSignal.Samples)
@@ -869,7 +870,7 @@ public class ModulatorExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行相位调制
+        // Run phasemodulation
         var phaseModulatedSignal = Modulator.Phase(carrier, 1.0f, 1000.0f);
         Console.WriteLine("Phase Modulated Signal:");
         foreach (var sample in phaseModulatedSignal.Samples)
@@ -877,7 +878,7 @@ public class ModulatorExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行幅度解调
+        // Performsamplitudedemodulation
         var demodulatedAmplitudeSignal = Modulator.DemodulateAmplitude(amplitudeModulatedSignal);
         Console.WriteLine("Demodulated Amplitude Signal:");
         foreach (var sample in demodulatedAmplitudeSignal.Samples)
@@ -885,7 +886,7 @@ public class ModulatorExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行频率解调
+        // Performsfrequencydemodulation
         var demodulatedFrequencySignal = Modulator.DemodulateFrequency(frequencyModulatedSignal);
         Console.WriteLine("Demodulated Frequency Signal:");
         foreach (var sample in demodulatedFrequencySignal.Samples)
@@ -897,237 +898,237 @@ public class ModulatorExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.Operation 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.Operation class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音频操作方法：
+Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio operation methods:
 
-### 方法
+### Methods
 
 #### 1. Convolve
 - `public static DiscreteSignal Convolve(DiscreteSignal signal, DiscreteSignal kernel)`
-  - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-  - 返回值: 卷积结果的 `DiscreteSignal`。
+  - Uses FFT for fast convolution of `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+  - Returns: convolution result  `DiscreteSignal`.
 
 - `public static ComplexDiscreteSignal Convolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel)`
-  - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-  - 返回值: 卷积结果的 `ComplexDiscreteSignal`。
+  - Uses FFT for fast convolution of `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+  - Returns: `ComplexDiscreteSignal` convolution result.
 
 - `public static float[] Convolve(float[] signal, float[] kernel)`
-  - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
-  - 参数:
-    - `signal`: 输入信号数组。
-    - `kernel`: 卷积核数组。
-  - 返回值: 卷积结果的数组。
+  - Uses FFT for fast convolution of `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal array..
+    - `kernel`: kernel array..
+  - Returns: convolution result array.
 
 #### 2. CrossCorrelate
 - `public static DiscreteSignal CrossCorrelate(DiscreteSignal signal1, DiscreteSignal signal2)`
-  - 使用 FFT 对 `signal1` 和 `signal2` 进行快速互相关。
-  - 参数:
-    - `signal1`: 输入信号1。
-    - `signal2`: 输入信号2。
-  - 返回值: 互相关结果的 `DiscreteSignal`。
+  - Uses FFT for fast cross-correlation of `signal1` and `signal2`.
+  - Parameters:
+    - `signal1`: input signal1.
+    - `signal2`: input signal2.
+  - Returns: cross-correlation result  `DiscreteSignal`.
 
 - `public static ComplexDiscreteSignal CrossCorrelate(ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
-  - 使用 FFT 对 `signal1` 和 `signal2` 进行快速互相关。
-  - 参数:
-    - `signal1`: 输入信号1。
-    - `signal2`: 输入信号2。
-  - 返回值: 互相关结果的 `ComplexDiscreteSignal`。
+  - Uses FFT for fast cross-correlation of `signal1` and `signal2`.
+  - Parameters:
+    - `signal1`: input signal1.
+    - `signal2`: input signal2.
+  - Returns: `ComplexDiscreteSignal` cross-correlation result.
 
 #### 3. BlockConvolve
 - `public static DiscreteSignal BlockConvolve(DiscreteSignal signal, DiscreteSignal kernel, int fftSize, FilteringMethod method = FilteringMethod.OverlapSave)`
-  - 对 `signal` 和 `kernel` 进行块卷积（使用重叠-相加或重叠-保存算法）。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-    - `fftSize`: FFT 大小。
-    - `method`: 块卷积方法（OverlapAdd / OverlapSave），默认为 `FilteringMethod.OverlapSave`。
-  - 返回值: 块卷积结果的 `DiscreteSignal`。
+  - Block-convolves `signal` and `kernel` (overlap-add or overlap-save).
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+    - `fftSize`: FFT size.
+    - `method`: block convolution method (OverlapAdd / OverlapSave); default `FilteringMethod.OverlapSave`..
+  - Returns: block convolution result  `DiscreteSignal`.
 
 #### 4. Deconvolve
 - `public static ComplexDiscreteSignal Deconvolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel)`
-  - 对 `signal` 和 `kernel` 进行反卷积。
-  - 参数:
-    - `signal`: 输入信号。
-    - `kernel`: 卷积核。
-  - 返回值: 反卷积结果的 `ComplexDiscreteSignal`。
+  - Deconvolves `signal` and `kernel`.
+  - Parameters:
+    - `signal`: input signal.
+    - `kernel`: kernel.
+  - Returns: `ComplexDiscreteSignal` deconvolution result.
 
 #### 5. Interpolate
 - `public static DiscreteSignal Interpolate(DiscreteSignal signal, int factor, FirFilter? filter = null)`
-  - 对 `signal` 进行插值并进行低通滤波。
-  - 参数:
-    - `signal`: 输入信号。
-    - `factor`: 插值因子（例如 factor=2 表示从 8000 Hz -> 16000 Hz）。
-    - `filter`: 低通抗混叠滤波器。
-  - 返回值: 插值结果的 `DiscreteSignal`。
+  - Interpolates `signal` with low-pass filtering.
+  - Parameters:
+    - `signal`: input signal.
+    - `factor`: interpolation factor (e.g. factor=2: 8000 Hz -> 16000 Hz)..
+    - `filter`: low-pass anti-aliasing filter..
+  - Returns: interpolation result  `DiscreteSignal`.
 
 #### 6. Decimate
 - `public static DiscreteSignal Decimate(DiscreteSignal signal, int factor, FirFilter? filter = null)`
-  - 对 `signal` 进行抽取并进行低通滤波。
-  - 参数:
-    - `signal`: 输入信号。
-    - `factor`: 抽取因子（例如 factor=2 表示从 16000 Hz -> 8000 Hz）。
-    - `filter`: 低通抗混叠滤波器。
-  - 返回值: 抽取结果的 `DiscreteSignal`。
+  - Decimates `signal` with low-pass filtering.
+  - Parameters:
+    - `signal`: input signal.
+    - `factor`: decimation factor (e.g. factor=2: 16000 Hz -> 8000 Hz)..
+    - `filter`: low-pass anti-aliasing filter..
+  - Returns: decimation result  `DiscreteSignal`.
 
 #### 7. Resample
 - `public static DiscreteSignal Resample(DiscreteSignal signal, int newSamplingRate, FirFilter? filter = null, int order = 15)`
-  - 对 `signal` 进行带限重采样。
-  - 参数:
-    - `signal`: 输入信号。
-    - `newSamplingRate`: 目标采样率。
-    - `filter`: 低通抗混叠滤波器。
-    - `order`: 滤波器阶数，默认为 15。
-  - 返回值: 重采样结果的 `DiscreteSignal`。
+  - Band-limited resampling of `signal`.
+  - Parameters:
+    - `signal`: input signal.
+    - `newSamplingRate`: target sample rate..
+    - `filter`: low-pass anti-aliasing filter..
+    - `order`: filterorder, default 15.
+  - Returns: resampling result  `DiscreteSignal`.
 
 - `public static DiscreteSignal ResampleUpDown(DiscreteSignal signal, int up, int down, FirFilter? filter = null)`
-  - 对 `signal` 进行简单重采样（插值和抽取的组合）。
-  - 参数:
-    - `signal`: 输入信号。
-    - `up`: 插值因子。
-    - `down`: 抽取因子。
-    - `filter`: 低通抗混叠滤波器。
-  - 返回值: 重采样结果的 `DiscreteSignal`。
+  - Simple resampling of `signal` (interpolation + decimation).
+  - Parameters:
+    - `signal`: input signal.
+    - `up`: interpolation factor..
+    - `down`: decimation factor..
+    - `filter`: low-pass anti-aliasing filter..
+  - Returns: resampling result  `DiscreteSignal`.
 
 #### 8. TimeStretch
 - `public static DiscreteSignal TimeStretch(DiscreteSignal signal, float stretch, int windowSize, int hopSize, TsmAlgorithm algorithm = TsmAlgorithm.PhaseVocoderPhaseLocking)`
-  - 对 `signal` 进行时间拉伸，参数由用户设置。
-  - 参数:
-    - `signal`: 输入信号。
-    - `stretch`: 拉伸因子（比率）。
-    - `windowSize`: 窗口大小（对于声码器 - FFT 大小）。
-    - `hopSize`: 跳跃长度。
-    - `algorithm`: 时间拉伸算法，默认为 `TsmAlgorithm.PhaseVocoderPhaseLocking`。
-  - 返回值: 时间拉伸结果的 `DiscreteSignal`。
+  - Time-stretches `signal` with user-specified parameters.
+  - Parameters:
+    - `signal`: input signal.
+    - `stretch`: stretch factor (ratio)..
+    - `windowSize`: window size (vocoder FFT size)..
+    - `hopSize`: hop length..
+    - `algorithm`: time-stretch algorithm; default `TsmAlgorithm.PhaseVocoderPhaseLocking`..
+  - Returns: time-stretch result  `DiscreteSignal`.
 
 - `public static DiscreteSignal TimeStretch(DiscreteSignal signal, double stretch, TsmAlgorithm algorithm = TsmAlgorithm.PhaseVocoderPhaseLocking)`
-  - 对 `signal` 进行时间拉伸，参数自动推导。
-  - 参数:
-    - `signal`: 输入信号。
-    - `stretch`: 拉伸因子（比率）。
-    - `algorithm`: 时间拉伸算法，默认为 `TsmAlgorithm.PhaseVocoderPhaseLocking`。
-  - 返回值: 时间拉伸结果的 `DiscreteSignal`。
+  - Time-stretches `signal` with auto-derived parameters.
+  - Parameters:
+    - `signal`: input signal.
+    - `stretch`: stretch factor (ratio)..
+    - `algorithm`: time-stretch algorithm; default `TsmAlgorithm.PhaseVocoderPhaseLocking`..
+  - Returns: time-stretch result  `DiscreteSignal`.
 
 #### 9. Envelope
 - `public static DiscreteSignal Envelope(DiscreteSignal signal, float attackTime = 0.01f, float releaseTime = 0.05f)`
-  - 提取 `signal` 的包络。
-  - 参数:
-    - `signal`: 输入信号。
-    - `attackTime`: 攻击时间（以秒为单位），默认为 0.01 秒。
-    - `releaseTime`: 释放时间（以秒为单位），默认为 0.05 秒。
-  - 返回值: 包络结果的 `DiscreteSignal`。
+  - Extracts envelope of `signal`.
+  - Parameters:
+    - `signal`: input signal.
+    - `attackTime`: attack time (seconds); default 0.01 s..
+    - `releaseTime`: release time (seconds); default 0.05 s..
+  - Returns: envelope result  `DiscreteSignal`.
 
 #### 10. FullRectify
 - `public static DiscreteSignal FullRectify(DiscreteSignal signal)`
-  - 对 `signal` 进行全波整流。
-  - 参数:
-    - `signal`: 输入信号。
-  - 返回值: 全波整流结果的 `DiscreteSignal`。
+  - Full-wave rectifies `signal`.
+  - Parameters:
+    - `signal`: input signal.
+  - Returns: full-wave rectification result  `DiscreteSignal`.
 
 #### 11. HalfRectify
 - `public static DiscreteSignal HalfRectify(DiscreteSignal signal)`
-  - 对 `signal` 进行半波整流。
-  - 参数:
-    - `signal`: 输入信号。
-  - 返回值: 半波整流结果的 `DiscreteSignal`。
+  - Half-wave rectifies `signal`.
+  - Parameters:
+    - `signal`: input signal.
+  - Returns: half-wave rectification result  `DiscreteSignal`.
 
 #### 12. SpectralSubtract
 - `public static DiscreteSignal SpectralSubtract(DiscreteSignal signal, DiscreteSignal noise, int fftSize = 1024, int hopSize = 256)`
-  - 使用谱减法对 `signal` 进行去噪。将 `noise` 从 `signal` 中减去。
-  - 参数:
-    - `signal`: 输入信号。
-    - `noise`: 噪声信号。
-    - `fftSize`: FFT 大小，默认为 1024。
-    - `hopSize`: 跳跃大小（样本数），默认为 256。
-  - 返回值: 去噪结果的 `DiscreteSignal`。
+  - Denoises `signal` via spectral subtraction; subtracts `noise` from `signal`.
+  - Parameters:
+    - `signal`: input signal.
+    - `noise`: noise signal..
+    - `fftSize`: FFT size; default 1024.
+    - `hopSize`: hop size (sample count), default 256..
+  - Returns: denoised result  `DiscreteSignal`.
 
 #### 13. NormalizePeak
 - `public static void NormalizePeak(float[] samples, float peakDb)`
-  - 归一化峰值电平。
-  - 参数:
-    - `samples`: 样本数组。
-    - `peakDb`: 峰值电平（以分贝为单位），例如 -1dB, -3dB 等。
+  - Normalizes peak level.
+  - Parameters:
+    - `samples`: sample array..
+    - `peakDb`: peak level (dB), e.g. -1 dB, -3 dB..
 
 - `public static DiscreteSignal NormalizePeak(DiscreteSignal signal, float peakDb)`
-  - 归一化峰值电平。
-  - 参数:
-    - `signal`: 输入信号。
-    - `peakDb`: 峰值电平（以分贝为单位），例如 -1dB, -3dB 等。
-  - 返回值: 归一化结果的 `DiscreteSignal`。
+  - Normalizes peak level.
+  - Parameters:
+    - `signal`: input signal.
+    - `peakDb`: peak level (dB), e.g. -1 dB, -3 dB..
+  - Returns: normalization result  `DiscreteSignal`.
 
 #### 14. ChangePeak
 - `public static void ChangePeak(float[] samples, float peakDb)`
-  - 相对于输入 `samples` 改变峰值电平（就地）。
-  - 参数:
-    - `samples`: 样本数组。
-    - `peakDb`: 峰值变化（以分贝为单位），例如 -6dB 表示峰值电平减半。
+  - Changes peak level relative to input `samples` (in-place).
+  - Parameters:
+    - `samples`: sample array..
+    - `peakDb`: peak change (dB), e.g. -6 dB halves peak level..
 
 - `public static DiscreteSignal ChangePeak(DiscreteSignal signal, float peakDb)`
-  - 相对于输入 `signal` 改变峰值电平。
-  - 参数:
-    - `signal`: 输入信号。
-    - `peakDb`: 峰值变化（以分贝为单位），例如 -6dB 表示峰值电平减半。
-  - 返回值: 改变峰值后的 `DiscreteSignal`。
+  - Changes peak level relative to input `signal`.
+  - Parameters:
+    - `signal`: input signal.
+    - `peakDb`: peak change (dB), e.g. -6 dB halves peak level..
+  - Returns: peak-adjusted  `DiscreteSignal`.
 
 #### 15. NormalizeRms
 - `public static void NormalizeRms(float[] samples, float rmsDb)`
-  - 归一化 RMS。
-  - 参数:
-    - `samples`: 样本数组。
-    - `rmsDb`: RMS 电平（以分贝为单位），例如 -6dB, -18dB, -26dB 等。
+  - Normalizes  RMS.
+  - Parameters:
+    - `samples`: sample array..
+    - `rmsDb`: RMS level (dB), e.g. -6 dB, -18 dB, -26 dB..
 
 - `public static DiscreteSignal NormalizeRms(DiscreteSignal signal, float rmsDb)`
-  - 归一化 RMS。
-  - 参数:
-    - `signal`: 输入信号。
-    - `rmsDb`: RMS 电平（以分贝为单位），例如 -6dB, -18dB, -26dB 等。
-  - 返回值: 归一化结果的 `DiscreteSignal`。
+  - Normalizes  RMS.
+  - Parameters:
+    - `signal`: input signal.
+    - `rmsDb`: RMS level (dB), e.g. -6 dB, -18 dB, -26 dB..
+  - Returns: normalization result  `DiscreteSignal`.
 
 #### 16. ChangeRms
 - `public static void ChangeRms(float[] samples, float rmsDb)`
-  - 相对于输入 `samples` 改变 RMS。
-  - 参数:
-    - `samples`: 样本数组。
-    - `rmsDb`: RMS 变化（以分贝为单位），例如 -6dB 表示 RMS 减半。
+  - Changes RMS relative to input `samples`.
+  - Parameters:
+    - `samples`: sample array..
+    - `rmsDb`: RMS change (dB), e.g. -6 dB halves RMS..
 
 - `public static DiscreteSignal ChangeRms(DiscreteSignal signal, float rmsDb)`
-  - 相对于输入 `signal` 改变 RMS。
-  - 参数:
-    - `signal`: 输入信号。
-    - `rmsDb`: RMS 变化（以分贝为单位），例如 -6dB 表示 RMS 减半。
-  - 返回值: 改变 RMS 后的 `DiscreteSignal`。
+  - Changes RMS relative to input `signal`.
+  - Parameters:
+    - `signal`: input signal.
+    - `rmsDb`: RMS change (dB), e.g. -6 dB halves RMS..
+  - Returns: RMS-adjusted  `DiscreteSignal`.
 
 #### 17. Welch
 - `public static float[] Welch(DiscreteSignal signal, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
-  - 使用 Welch 方法计算周期图。如果 `samplingRate`=0，则评估功率谱，否则评估功率谱密度。
-  - 参数:
-    - `signal`: 输入信号。
-    - `windowSize`: 窗口大小（样本数），默认为 1024。
-    - `hopSize`: 跳跃大小（样本数），默认为 256。
-    - `window`: 窗口函数，默认为 `WindowType.Hann`。
-    - `fftSize`: FFT 大小，默认为 0。
-    - `samplingRate`: 如果采样率=0，则评估功率谱，否则评估功率谱密度。
-  - 返回值: 周期图数组。
+  - Computes periodogram via Welch method; if `samplingRate`=0 evaluates power spectrum, else PSD.
+  - Parameters:
+    - `signal`: input signal.
+    - `windowSize`: window size (samples); default 1024..
+    - `hopSize`: hop size (sample count), default 256..
+    - `window`: window function; default `WindowType.Hann`..
+    - `fftSize`: FFT size; default 0.
+    - `samplingRate`: if sample rate=0 evaluates power spectrum, else power spectral density..
+  - Returns: periodogram array.
 
 #### 18. LombScargle
 - `public static float[] LombScargle(float[] x, float[] y, float[] freqs, bool subtractMean = false, bool normalize = false)`
-  - 计算 Lomb-Scargle 周期图。
-  - 参数:
-    - `x`: 样本时间。
-    - `y`: 样本时间对应的信号值。
-    - `freqs`: 输出周期图的角频率。
-    - `subtractMean`: 在评估周期图之前从值中减去均值。
-    - `normalize`: 通过数据围绕常数参考模型（零）的残差来归一化周期图。
-  - 返回值: 周期图数组。
+  - Computes Lomb–Scargle periodogram.
+  - Parameters:
+    - `x`: sample times..
+    - `y`: signal values at sample times..
+    - `freqs`: angular frequencies for output periodogram..
+    - `subtractMean`: subtract mean from values before evaluating periodogram..
+    - `normalize`: normalize periodogram by residuals around constant reference model (zero)..
+  - Returns: periodogram array.
 
-### 代码示例
-以下是一个使用 Operation 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `Operation` with comments:
 
 ```csharp
 using System;
@@ -1137,11 +1138,11 @@ public class OperationExample
 {
     public static void Main()
     {
-        // 定义输入信号和卷积核
+        // Define input signal and kernel
         var signal = new DiscreteSignal(44100, new float[] { 0.5f, 0.6f, 0.55f });
         var kernel = new DiscreteSignal(44100, new float[] { 0.3f, 0.4f });
 
-        // 执行卷积
+        // Run convolution
         var convolvedSignal = Operation.Convolve(signal, kernel);
         Console.WriteLine("Convolved Signal:");
         foreach (var sample in convolvedSignal.Samples)
@@ -1149,7 +1150,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行互相关
+        // Run cross-correlation
         var crossCorrelatedSignal = Operation.CrossCorrelate(signal, kernel);
         Console.WriteLine("Cross-Correlated Signal:");
         foreach (var sample in crossCorrelatedSignal.Samples)
@@ -1157,7 +1158,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行时间拉伸
+        // Performstime stretch
         var timeStretchedSignal = Operation.TimeStretch(signal, 1.5f, 1024, 256);
         Console.WriteLine("Time-Stretched Signal:");
         foreach (var sample in timeStretchedSignal.Samples)
@@ -1165,7 +1166,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 提取包络
+        // Extract envelope
         var envelopeSignal = Operation.Envelope(signal);
         Console.WriteLine("Envelope Signal:");
         foreach (var sample in envelopeSignal.Samples)
@@ -1173,7 +1174,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行全波整流
+        // Perform full-wave rectification
         var fullRectifiedSignal = Operation.FullRectify(signal);
         Console.WriteLine("Full-Rectified Signal:");
         foreach (var sample in fullRectifiedSignal.Samples)
@@ -1181,7 +1182,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行谱减法去噪
+        // Perform spectral subtraction denoising
         var noise = new DiscreteSignal(44100, new float[] { 0.1f, 0.1f, 0.1f });
         var denoisedSignal = Operation.SpectralSubtract(signal, noise);
         Console.WriteLine("Denoised Signal:");
@@ -1190,7 +1191,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 归一化峰值电平
+        // peak level normalization
         var normalizedPeakSignal = Operation.NormalizePeak(signal, -3);
         Console.WriteLine("Normalized Peak Signal:");
         foreach (var sample in normalizedPeakSignal.Samples)
@@ -1198,7 +1199,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 归一化 RMS
+        // normalized RMS
         var normalizedRmsSignal = Operation.NormalizeRms(signal, -18);
         Console.WriteLine("Normalized RMS Signal:");
         foreach (var sample in normalizedRmsSignal.Samples)
@@ -1206,7 +1207,7 @@ public class OperationExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 计算 Welch 周期图
+        // Compute Welch periodogram
         var welchPeriodogram = Operation.Welch(signal);
         Console.WriteLine("Welch Periodogram:");
         foreach (var value in welchPeriodogram)
@@ -1218,58 +1219,58 @@ public class OperationExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.Resampler 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.Resampler class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.Resampler 是一个用于信号重采样（采样率转换）的类。
+Vorcyc.Mathematics.SignalProcessing.Operations.Resampler is used for signal resampling (sample-rate conversion).
 
-### 属性
+### Properties
 
 #### 1. MinResamplingFilterOrder
 - `public int MinResamplingFilterOrder { get; set; }`
-  - 获取或设置低通抗混叠 FIR 滤波器的阶数，如果未显式指定滤波器，则会自动创建。默认值为 101。
+  - Gets or sets low-pass anti-aliasing FIR filter order; auto-created if not specified. Default 101.
 
-### 方法
+### Methods
 
 #### 1. Interpolate
 - `public DiscreteSignal Interpolate(DiscreteSignal signal, int factor, FirFilter? filter = null)`
-  - 对 `signal` 进行插值并进行低通滤波。
-  - 参数:
-    - `signal`: 输入信号。
-    - `factor`: 插值因子（例如 factor=2 表示从 8000 Hz -> 16000 Hz）。
-    - `filter`: 低通抗混叠滤波器。
-  - 返回值: 插值结果的 `DiscreteSignal`。
+  - Interpolates `signal` with low-pass filtering.
+  - Parameters:
+    - `signal`: input signal.
+    - `factor`: interpolation factor (e.g. factor=2: 8000 Hz -> 16000 Hz)..
+    - `filter`: low-pass anti-aliasing filter..
+  - Returns: interpolation result  `DiscreteSignal`.
 
 #### 2. Decimate
 - `public DiscreteSignal Decimate(DiscreteSignal signal, int factor, FirFilter? filter = null)`
-  - 对 `signal` 进行抽取并进行低通滤波。
-  - 参数:
-    - `signal`: 输入信号。
-    - `factor`: 抽取因子（例如 factor=2 表示从 16000 Hz -> 8000 Hz）。
-    - `filter`: 低通抗混叠滤波器。
-  - 返回值: 抽取结果的 `DiscreteSignal`。
+  - Decimates `signal` with low-pass filtering.
+  - Parameters:
+    - `signal`: input signal.
+    - `factor`: decimation factor (e.g. factor=2: 16000 Hz -> 8000 Hz)..
+    - `filter`: low-pass anti-aliasing filter..
+  - Returns: decimation result  `DiscreteSignal`.
 
 #### 3. Resample
 - `public DiscreteSignal Resample(DiscreteSignal signal, int newSamplingRate, FirFilter? filter = null, int order = 15)`
-  - 对 `signal` 进行带限重采样。
-  - 参数:
-    - `signal`: 输入信号。
-    - `newSamplingRate`: 目标采样率。
-    - `filter`: 低通抗混叠滤波器。
-    - `order`: 滤波器阶数，默认为 15。
-  - 返回值: 重采样结果的 `DiscreteSignal`。
+  - Band-limited resampling of `signal`.
+  - Parameters:
+    - `signal`: input signal.
+    - `newSamplingRate`: target sample rate..
+    - `filter`: low-pass anti-aliasing filter..
+    - `order`: filterorder, default 15.
+  - Returns: resampling result  `DiscreteSignal`.
 
 #### 4. ResampleUpDown
 - `public DiscreteSignal ResampleUpDown(DiscreteSignal signal, int up, int down, FirFilter? filter = null)`
-  - 对 `signal` 进行简单重采样（插值和抽取的组合）。
-  - 参数:
-    - `signal`: 输入信号。
-    - `up`: 插值因子。
-    - `down`: 抽取因子。
-    - `filter`: 低通抗混叠滤波器。
-  - 返回值: 重采样结果的 `DiscreteSignal`。
+  - Simple resampling of `signal` (interpolation + decimation).
+  - Parameters:
+    - `signal`: input signal.
+    - `up`: interpolation factor..
+    - `down`: decimation factor..
+    - `filter`: low-pass anti-aliasing filter..
+  - Returns: resampling result  `DiscreteSignal`.
 
-### 代码示例
-以下是一个使用 Resampler 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `Resampler` with comments:
 
 ```csharp
 using System;
@@ -1279,13 +1280,13 @@ public class ResamplerExample
 {
     public static void Main()
     {
-        // 定义输入信号
+        // Define input signal
         var signal = new DiscreteSignal(44100, new float[] { 0.5f, 0.6f, 0.55f });
 
-        // 创建 Resampler 实例
+        // Create Resampler instance
         var resampler = new Resampler();
 
-        // 执行插值
+        // Perform interpolation
         var interpolatedSignal = resampler.Interpolate(signal, 2);
         Console.WriteLine("Interpolated Signal:");
         foreach (var sample in interpolatedSignal.Samples)
@@ -1293,7 +1294,7 @@ public class ResamplerExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行抽取
+        // Perform decimation
         var decimatedSignal = resampler.Decimate(signal, 2);
         Console.WriteLine("Decimated Signal:");
         foreach (var sample in decimatedSignal.Samples)
@@ -1301,7 +1302,7 @@ public class ResamplerExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行带限重采样
+        // Perform band-limited resampling
         var resampledSignal = resampler.Resample(signal, 22050);
         Console.WriteLine("Resampled Signal:");
         foreach (var sample in resampledSignal.Samples)
@@ -1309,7 +1310,7 @@ public class ResamplerExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 执行简单重采样（插值和抽取的组合）
+        // Perform simple resampling (interpolation + decimation)
         var resampledUpDownSignal = resampler.ResampleUpDown(signal, 2, 3);
         Console.WriteLine("Resampled UpDown Signal:");
         foreach (var sample in resampledUpDownSignal.Samples)
@@ -1321,75 +1322,75 @@ public class ResamplerExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.SpectralSubtractor 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.SpectralSubtractor class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.SpectralSubtractor 是一个用于实现谱减法滤波的类。
+Vorcyc.Mathematics.SignalProcessing.Operations.SpectralSubtractor implements spectral subtraction filtering.
 
-### 属性
+### Properties
 
 #### 1. Beta
 - `public float Beta { get; set; }`
-  - 获取或设置谱底（beta 系数）。默认值为 0.009f。
+  - Gets or sets spectral floor (beta). Default 0.009f.
 
 #### 2. AlphaMin
 - `public float AlphaMin { get; set; }`
-  - 获取或设置减法因子的最小阈值（alpha）。默认值为 2f。
+  - Gets or sets minimum subtraction factor (alpha). Default 2f.
 
 #### 3. AlphaMax
 - `public float AlphaMax { get; set; }`
-  - 获取或设置减法因子的最大阈值（alpha）。默认值为 5f。
+  - Gets or sets maximum subtraction factor (alpha). Default 5f.
 
 #### 4. SnrMin
 - `public float SnrMin { get; set; }`
-  - 获取或设置最小信噪比（以 dB 为单位）。默认值为 -5f。
+  - Gets or sets minimum SNR (dB).default -5f.
 
 #### 5. SnrMax
 - `public float SnrMax { get; set; }`
-  - 获取或设置最大信噪比（以 dB 为单位）。默认值为 20f。
+  - Gets or sets maximum SNR (dB).default 20f.
 
-### 方法
+### Methods
 
-#### 1. SpectralSubtractor 构造函数
+#### 1. SpectralSubtractor constructor
 - `public SpectralSubtractor(float[] noise, int fftSize = 1024, int hopSize = 128)`
-  - 构造 SpectralSubtractor 实例，指定噪声样本数组、FFT 大小和跳跃长度。
-  - 参数:
-    - `noise`: 噪声样本数组。
-    - `fftSize`: FFT 大小，默认为 1024。
-    - `hopSize`: 跳跃长度（样本数），默认为 128。
+  - Constructs `SpectralSubtractor` with noise sample array, FFT size, and hop length.
+  - Parameters:
+    - `noise`: noise sample array..
+    - `fftSize`: FFT size; default 1024.
+    - `hopSize`: hop length (samples); default 128..
 
 - `public SpectralSubtractor(DiscreteSignal noise, int fftSize = 1024, int hopSize = 128)`
-  - 构造 SpectralSubtractor 实例，指定噪声信号、FFT 大小和跳跃长度。
-  - 参数:
-    - `noise`: 噪声信号。
-    - `fftSize`: FFT 大小，默认为 1024。
-    - `hopSize`: 跳跃长度（样本数），默认为 128。
+  - Constructs `SpectralSubtractor` with noise signal, FFT size, and hop length.
+  - Parameters:
+    - `noise`: noise signal..
+    - `fftSize`: FFT size; default 1024.
+    - `hopSize`: hop length (samples); default 128..
 
 #### 2. ProcessSpectrum
 - `protected override void ProcessSpectrum(float[] re, float[] im, float[] filteredRe, float[] filteredIm)`
-  - 在每个 STFT 步骤中处理一个谱。
-  - 参数:
-    - `re`: 输入谱的实部。
-    - `im`: 输入谱的虚部。
-    - `filteredRe`: 输出谱的实部。
-    - `filteredIm`: 输出谱的虚部。
+  - Processes one spectrum per STFT step.
+  - Parameters:
+    - `re`: real part of input spectrum..
+    - `im`: imaginary part of input spectrum..
+    - `filteredRe`: real part of output spectrum..
+    - `filteredIm`: imaginary part of output spectrum..
 
 #### 3. EstimateNoise
 - `public void EstimateNoise(float[] noise, int startPos = 0, int endPos = -1)`
-  - 估计噪声的功率谱。
-  - 参数:
-    - `noise`: 噪声样本数组。
-    - `startPos`: 数组中处理的第一个样本的索引。
-    - `endPos`: 数组中处理的最后一个样本的索引。
+  - Estimates noise power spectrum.
+  - Parameters:
+    - `noise`: noise sample array..
+    - `startPos`: index of first sample processed in array..
+    - `endPos`: index of last sample processed in array..
 
 - `public void EstimateNoise(DiscreteSignal noise, int startPos = 0, int endPos = -1)`
-  - 估计噪声信号的功率谱。
-  - 参数:
-    - `noise`: 噪声信号。
-    - `startPos`: 信号中处理的第一个样本的索引。
-    - `endPos`: 信号中处理的最后一个样本的索引。
+  - Estimates noise signal power spectrum.
+  - Parameters:
+    - `noise`: noise signal..
+    - `startPos`: index of first sample processed in signal..
+    - `endPos`: index of last sample processed in signal..
 
-### 代码示例
-以下是一个使用 SpectralSubtractor 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `SpectralSubtractor` with comments:
 
 
 ```csharp
@@ -1400,17 +1401,17 @@ public class SpectralSubtractorExample
 {
     public static void Main()
     {
-        // 定义噪声样本数组
+        // Define noise sample array
         float[] noiseSamples = { 0.1f, 0.1f, 0.1f, 0.1f, 0.1f };
 
-        // 创建 SpectralSubtractor 实例
+        // Create SpectralSubtractor instance
         var subtractor = new SpectralSubtractor(noiseSamples);
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
         var signal = new DiscreteSignal(44100, inputSignal);
 
-        // 执行谱减法去噪
+        // Perform spectral subtraction denoising
         var denoisedSignal = subtractor.ApplyTo(signal);
         Console.WriteLine("Denoised Signal:");
         foreach (var sample in denoisedSignal.Samples)
@@ -1422,43 +1423,43 @@ public class SpectralSubtractorExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Operations.WaveShaper 类
+## Vorcyc.Mathematics.SignalProcessing.Operations.WaveShaper class
 
-Vorcyc.Mathematics.SignalProcessing.Operations.WaveShaper 是一个用于波形整形的类。
+Vorcyc.Mathematics.SignalProcessing.Operations.WaveShaper is used for waveshaping.
 
-### 属性
+### Properties
 
-无
+None
 
-### 方法
+### Methods
 
-#### 1. WaveShaper 构造函数
+#### 1. WaveShaper constructor
 - `public WaveShaper(Func<float, float> waveShapingFunction)`
-  - 构造 WaveShaper 实例，指定波形整形函数。
-  - 参数:
-    - `waveShapingFunction`: 波形整形函数。
+  - Constructs `WaveShaper` with waveshaping function.
+  - Parameters:
+    - `waveShapingFunction`: waveshaping function..
 
 #### 2. Process
 - `public float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public void Reset()`
-  - 重置波形整形器。
+  - Resets waveshaper.
 
 #### 4. ApplyTo
 - `public DiscreteSignal ApplyTo(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 处理整个信号并返回新的波形整形信号。
-  - 参数:
-    - `signal`: 输入信号。
-    - `method`: 滤波方法，默认为 `FilteringMethod.Auto`。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Processes entire signal and returns waveshaped signal.
+  - Parameters:
+    - `signal`: input signal.
+    - `method`: filtering method, default `FilteringMethod.Auto`..
+  - Returns: processed `DiscreteSignal`.
 
-### 代码示例
-以下是一个使用 WaveShaper 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `WaveShaper` with comments:
 
 ```csharp
 using System;
@@ -1468,17 +1469,17 @@ public class WaveShaperExample
 {
     public static void Main()
     {
-        // 定义波形整形函数
+        // Define waveshaping function
         Func<float, float> waveShapingFunction = x => x * x;
 
-        // 创建 WaveShaper 实例
+        // Create WaveShaper instance
         var waveShaper = new WaveShaper(waveShapingFunction);
 
-        // 定义输入信号
+        // Define input signal
         float[] inputSignal = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f, 0.8f, 0.75f, 0.9f };
         var signal = new DiscreteSignal(44100, inputSignal);
 
-        // 处理整个信号
+        // Process entire signal
         var outputSignal = waveShaper.ApplyTo(signal);
         Console.WriteLine("Wave-Shaped Signal:");
         foreach (var sample in outputSignal.Samples)
@@ -1486,13 +1487,40 @@ public class WaveShaperExample
             Console.WriteLine($"Sample: {sample}");
         }
 
-        // 处理单个样本
+        // Process single sample
         float processedSample = waveShaper.Process(0.85f);
         Console.WriteLine($"Processed Sample: {processedSample}");
 
-        // 重置波形整形器
+        // Reset waveshaper
         waveShaper.Reset();
     }
 }
 ```
+
+---
+
+## Time-scale modification (`Operations.Tsm`)
+
+Namespace: `Vorcyc.Mathematics.SignalProcessing.Operations.Tsm`
+
+Used by `Operation.TimeStretch`, `PitchShiftEffect`, and related APIs.
+
+### `TsmAlgorithm` enum
+
+| Value | Algorithm |
+|-------|-----------|
+| `PhaseVocoder` | Classic phase vocoder |
+| `PhaseVocoderPhaseLocking` | Phase vocoder with phase locking (default) |
+| `Wsola` | Waveform similarity overlap-add |
+| `PaulStretch` | Paul stretch |
+
+### Filter implementations
+
+| Type | Description |
+|------|-------------|
+| `PhaseVocoder` | `IFilter` phase-vocoder TSM |
+| `PhaseLockingVocoder` | Phase-locked variant |
+| `Wsola` | WSOLA time-stretch filter |
+
+`Operation.TimeStretch(Signal, ...)` overloads accept `TsmAlgorithm` (prefer `Signal` over legacy `DiscreteSignal`).
 

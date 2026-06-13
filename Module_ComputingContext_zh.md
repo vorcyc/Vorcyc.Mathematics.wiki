@@ -186,6 +186,29 @@ trainer.FitCnnMlp(model, loss, opt, batches, epochs, computingContext: Computing
 
 ---
 
+## 未来硬件分类（预留）
+
+主包**当前仅在 CPU 上执行**。下列枚举描述未来扩展面，**尚未**接入 `ComputingContext`。
+
+### `ComputingBackend`
+
+| 值 | 含义 |
+|----|------|
+| `CPU` | 主机处理器（当前默认） |
+| `GPU` | 图形 / 计算 GPU |
+| `FPGA` | 现场可编程门阵列 |
+| `ASIC` | 专用集成电路 |
+| `TPU` | 张量处理单元 |
+| `NPU` | 神经网络处理单元 |
+
+### `ComputingMethodPriority`
+
+将后端选择与执行风格对应：`Sequential_Normal`、`Sequential_SIMD`、`Parallel`。
+
+详见 [GPU 策略说明](Module_GPU_Policy_zh.md)。
+
+---
+
 ## 验证与测试
 
 Normal / Parallel（及 SIMD）路径的**数值等价性**由测试保障：

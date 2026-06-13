@@ -1,129 +1,129 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[窗函数](Module_SignalProcessing_Windowing)
+Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Windowing](Module_SignalProcessing_Windowing.md)
 
-# 信号处理模块 - Signal Processing Module
-## 窗函数 - Windowing
+# Signal Processing Module
+## Windowing
 
-`Vorcyc.Mathematics.SignalProcessing.Windowing` 命名空间包含多种窗函数的计算和应用类，包括 `WindowApplier`、`WindowBuilder` 和 `WindowBuilderExtensions`。`WindowApplier` 类提供了多种窗函数的计算方法，如矩形窗、三角窗、汉明窗、布莱克曼窗、汉宁窗、高斯窗、凯撒窗、凯撒-贝塞尔派生窗、巴特利特-汉宁窗、兰索斯窗、幂正弦窗、平顶窗、升降窗和布莱克曼-哈里斯窗。`WindowBuilder` 类提供了生成各种类型窗函数系数的方法。`WindowBuilderExtensions` 类提供了应用窗函数到信号和样本数组的扩展方法。这些类和方法提供了丰富的窗函数计算和应用功能，适用于各种信号处理需求。
+The `Vorcyc.Mathematics.SignalProcessing.Windowing` namespace contains window computation and application classes: `WindowApplier`, `WindowBuilder`, and `WindowBuilderExtensions`. `WindowApplier` provides rectangular, triangular, Hamming, Blackman, Hann, Gaussian, Kaiser, KBD, Bartlett-Hann, Lanczos, power-of-sine, flat-top, liftering, and Blackman-Harris windows. `WindowBuilder` generates window coefficient arrays. `WindowBuilderExtensions` applies windows to signals and sample arrays.
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Windowing
-
----
-
-:ledger:目录  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Windowing.WindowApplier 类](#vorcycmathematicssignalprocessingwindowingwindowapplier-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilder 类](#vorcycmathematicssignalprocessingwindowingwindowbuilder-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilderExtensions 类](#vorcycmathematicssignalprocessingwindowingwindowbuilderextensions-类)  
+> All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Windowing
 
 ---
 
+:ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Windowing.WindowApplier class](#vorcycmathematicssignalprocessingwindowingwindowapplier-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilder class](#vorcycmathematicssignalprocessingwindowingwindowbuilder-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilderExtensions class](#vorcycmathematicssignalprocessingwindowingwindowbuilderextensions-class)  
 
-> 以下类型均位于 Vorcyc.Mathematics.SignalProcessing.Windowing 命名空间。
+---
+
+
+> All types below are in Vorcyc.Mathematics.SignalProcessing.Windowing namespace。
 
 
   
-  ## Vorcyc.Mathematics.SignalProcessing.Windowing.WindowApplier 类
+  ## Vorcyc.Mathematics.SignalProcessing.Windowing.WindowApplier class
 
-`Vorcyc.Mathematics.SignalProcessing.Windowing.WindowApplier` 提供了多种窗函数的计算方法。
+`Vorcyc.Mathematics.SignalProcessing.Windowing.WindowApplier` provides multiple window computation methods.
 
-### 方法
+### Methods
 
 #### 1. Rectangular
 - `public static void Rectangular(Span<ComplexFp32> values)`
-  - 计算矩形窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes rectangular window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 2. Triangular
 - `public static void Triangular(Span<ComplexFp32> values)`
-  - 计算三角窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes triangular window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 3. Hamming
 - `public static void Hamming(Span<ComplexFp32> values)`
-  - 计算汉明窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes Hamming window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 4. Blackman
 - `public static void Blackman(Span<ComplexFp32> values)`
-  - 计算布莱克曼窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes Blackman window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 5. Hann
 - `public static void Hann(Span<ComplexFp32> values)`
-  - 计算汉宁窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes Hann window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 6. Gaussian
 - `public static void Gaussian(Span<ComplexFp32> values)`
-  - 计算高斯窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes Gaussian window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 7. Kaiser
 - `public static void Kaiser(Span<ComplexFp32> values, float alpha = 12f)`
-  - 计算凯撒窗函数。
-  - 参数:
-    - `values`: 输入数据。
-    - `alpha`: Alpha 参数。
+  - Computes Kaiser window.
+  - Parameters:
+    - `values`: Input data.
+    - `alpha`: Alpha parameter.
 
 #### 8. Kbd
 - `public static void Kbd(Span<ComplexFp32> values, float alpha = 4f)`
-  - 计算凯撒-贝塞尔派生窗函数。
-  - 参数:
-    - `values`: 输入数据。
-    - `alpha`: Alpha 参数。
+  - Computes Kaiser-Bessel derived (KBD) window.
+  - Parameters:
+    - `values`: Input data.
+    - `alpha`: Alpha parameter.
 
 #### 9. Bartlett_Hann
 - `public static void Bartlett_Hann(Span<ComplexFp32> values)`
-  - 计算巴特利特-汉宁窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes Bartlett-Hann window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 10. Lanczos
 - `public static void Lanczos(Span<ComplexFp32> values)`
-  - 计算兰索斯窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes Lanczos window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 11. PowerOfSine
 - `public static void PowerOfSine(Span<ComplexFp32> values, float alpha = 1.5f)`
-  - 计算幂正弦窗函数。
-  - 参数:
-    - `values`: 输入数据。
-    - `alpha`: Alpha 参数。
+  - Computes power-of-sine window.
+  - Parameters:
+    - `values`: Input data.
+    - `alpha`: Alpha parameter.
 
 #### 12. Flattop
 - `public static void Flattop(Span<ComplexFp32> values)`
-  - 计算平顶窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes flat-top window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 13. Liftering
 - `public static void Liftering(Span<ComplexFp32> values, int l = 22)`
-  - 计算升降窗函数。
-  - 参数:
-    - `values`: 输入数据。
-    - `l`: L 参数。
+  - Computes liftering window.
+  - Parameters:
+    - `values`: Input data.
+    - `l`: L parameter.
 
 #### 14. Blackman_Harris
 - `public static void Blackman_Harris(Span<ComplexFp32> values)`
-  - 计算布莱克曼-哈里斯窗函数。
-  - 参数:
-    - `values`: 输入数据。
+  - Computes Blackman-Harris window.
+  - Parameters:
+    - `values`: Input data.
 
 #### 15. Apply
 - `public static void Apply(Span<ComplexFp32> values, WindowType windowType)`
-  - 应用指定的窗函数。
-  - 参数:
-    - `values`: 输入数据。
-    - `windowType`: 窗函数类型。
+  - Applies the specified window.
+  - Parameters:
+    - `values`: Input data.
+    - `windowType`: Window type。
 
-### 代码示例
-以下是一个使用 WindowApplier 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses WindowApplier with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Windowing;
@@ -132,10 +132,10 @@ public class WindowApplierExample
 {
     public static void Main()
     {
-        // 定义输入数据
+        // Define input data
         var values = new ComplexFp32[] { new ComplexFp32(1.0f, 0.0f), new ComplexFp32(2.0f, 0.0f), new ComplexFp32(3.0f, 0.0f), new ComplexFp32(4.0f, 0.0f), new ComplexFp32(5.0f, 0.0f), new ComplexFp32(6.0f, 0.0f), new ComplexFp32(7.0f, 0.0f), new ComplexFp32(8.0f, 0.0f) };
 
-        // 应用三角窗函数
+        // Apply triangular window
         WindowApplier.Triangular(values);
         Console.WriteLine("Triangular Window:");
 
@@ -144,7 +144,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用汉明窗函数
+        // Apply Hamming window
         WindowApplier.Hamming(values);
         Console.WriteLine("Hamming Window:");
 
@@ -153,7 +153,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用布莱克曼窗函数
+        // Apply Blackman window
         WindowApplier.Blackman(values);
         Console.WriteLine("Blackman Window:");
 
@@ -162,7 +162,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用汉宁窗函数
+        // Apply Hann window
         WindowApplier.Hann(values);
         Console.WriteLine("Hann Window:");
 
@@ -171,7 +171,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用高斯窗函数
+        // Apply Gaussian window
         WindowApplier.Gaussian(values);
         Console.WriteLine("Gaussian Window:");
 
@@ -180,7 +180,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用凯撒窗函数
+        // Apply Kaiser window
         WindowApplier.Kaiser(values);
         Console.WriteLine("Kaiser Window:");
 
@@ -189,7 +189,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用凯撒-贝塞尔派生窗函数
+        // Apply KBD window
         WindowApplier.Kbd(values);
         Console.WriteLine("Kbd Window:");
 
@@ -198,7 +198,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用巴特利特-汉宁窗函数
+        // Apply Bartlett-Hann window
         WindowApplier.Bartlett_Hann(values);
         Console.WriteLine("Bartlett-Hann Window:");
 
@@ -207,7 +207,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用兰索斯窗函数
+        // Apply Lanczos window
         WindowApplier.Lanczos(values);
         Console.WriteLine("Lanczos Window:");
 
@@ -216,7 +216,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用幂正弦窗函数
+        // Apply power-of-sine window
         WindowApplier.PowerOfSine(values);
         Console.WriteLine("PowerOfSine Window:");
 
@@ -225,7 +225,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用平顶窗函数
+        // Apply flat-top window
         WindowApplier.Flattop(values);
         Console.WriteLine("Flattop Window:");
 
@@ -234,7 +234,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用升降窗函数
+        // Apply liftering window
         WindowApplier.Liftering(values);
         Console.WriteLine("Liftering Window:");
 
@@ -243,7 +243,7 @@ public class WindowApplierExample
             Console.WriteLine(value);
         }
 
-        // 应用布莱克曼-哈里斯窗函数
+        // Apply Blackman-Harris window
         WindowApplier.Blackman_Harris(values);
         Console.WriteLine("Blackman-Harris Window:");
 
@@ -256,125 +256,125 @@ public class WindowApplierExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilder 类
+## Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilder class
 
-`Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilder` 提供了生成各种类型窗函数系数的方法。
+`Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilder` provides methods to generate window coefficients of various types.
 
-### 方法
+### Methods
 
 #### 1. OfType
 - `public static float[] OfType(WindowType type, int length, params object[] parameters)`
-  - 生成给定类型和长度的窗函数系数。
-  - 参数:
-    - `type`: 窗函数类型。
-    - `length`: 窗函数长度。
-    - `parameters`: 其他可选参数。
-  - 返回值: 窗函数系数数组。
+  - Generates window coefficients of the given type and length.
+  - Parameters:
+    - `type`: Window type。
+    - `length`: Window length。
+    - `parameters`: Additional optional parameters.
+  - Returns: Window coefficient array。
 
 #### 2. Rectangular
 - `public static float[] Rectangular(int length)`
-  - 生成给定长度的矩形窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates rectangular window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 3. Triangular
 - `public static float[] Triangular(int length)`
-  - 生成给定长度的三角窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates triangular window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 4. Hamming
 - `public static float[] Hamming(int length)`
-  - 生成给定长度的汉明窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates Hamming window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 5. Blackman
 - `public static float[] Blackman(int length)`
-  - 生成给定长度的布莱克曼窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates Blackman window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 6. Hann
 - `public static float[] Hann(int length)`
-  - 生成给定长度的汉宁窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates Hann window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 7. Gaussian
 - `public static float[] Gaussian(int length)`
-  - 生成给定长度的高斯窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates Gaussian window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 8. Kaiser
 - `public static float[] Kaiser(int length, double alpha = 12.0)`
-  - 生成给定长度和 alpha 参数的凯撒窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-    - `alpha`: Alpha 参数。
-  - 返回值: 窗函数系数数组。
+  - Generates Kaiser window of given length and alpha.
+  - Parameters:
+    - `length`: Window length。
+    - `alpha`: Alpha parameter.
+  - Returns: Window coefficient array。
 
 #### 9. Kbd
 - `public static float[] Kbd(int length, double alpha = 4.0)`
-  - 生成给定长度和 alpha 参数的凯撒-贝塞尔派生窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-    - `alpha`: Alpha 参数。
-  - 返回值: 窗函数系数数组。
+  - Generates KBD window of given length and alpha.
+  - Parameters:
+    - `length`: Window length。
+    - `alpha`: Alpha parameter.
+  - Returns: Window coefficient array。
 
 #### 10. BartlettHann
 - `public static float[] BartlettHann(int length)`
-  - 生成给定长度的巴特利特-汉宁窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates Bartlett-Hann window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 11. Lanczos
 - `public static float[] Lanczos(int length)`
-  - 生成给定长度的兰索斯窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates Lanczos window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 12. PowerOfSine
 - `public static float[] PowerOfSine(int length, double alpha = 1.5)`
-  - 生成给定长度和 alpha 参数的幂正弦窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-    - `alpha`: Alpha 参数。
-  - 返回值: 窗函数系数数组。
+  - Generates power-of-sine window of given length and alpha.
+  - Parameters:
+    - `length`: Window length。
+    - `alpha`: Alpha parameter.
+  - Returns: Window coefficient array。
 
 #### 13. Flattop
 - `public static float[] Flattop(int length)`
-  - 生成给定长度的平顶窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates flat-top window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
 #### 14. Liftering
 - `public static float[] Liftering(int length, int l = 22)`
-  - 生成给定长度和 l 参数的升降窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-    - `l`: L 参数。
-  - 返回值: 窗函数系数数组。
+  - Generates liftering window of given length and l parameter.
+  - Parameters:
+    - `length`: Window length。
+    - `l`: L parameter.
+  - Returns: Window coefficient array。
 
 #### 15. Blackman_Harris
 - `public static float[] Blackman_Harris(int length)`
-  - 生成给定长度的布莱克曼-哈里斯窗函数。
-  - 参数:
-    - `length`: 窗函数长度。
-  - 返回值: 窗函数系数数组。
+  - Generates Blackman-Harris window.
+  - Parameters:
+    - `length`: Window length。
+  - Returns: Window coefficient array。
 
-### 代码示例
-以下是一个使用 WindowBuilder 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses WindowBuilder with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Windowing;
@@ -383,10 +383,10 @@ public class WindowBuilderExample
 {
     public static void Main()
     {
-        // 定义窗函数长度
+        // Define window length
         int length = 8;
 
-        // 生成三角窗函数系数
+        // Generate triangular window coefficients
         var triangular = WindowBuilder.Triangular(length);
         Console.WriteLine("Triangular Window:");
 
@@ -395,7 +395,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成汉明窗函数系数
+        // Generate Hamming window coefficients
         var hamming = WindowBuilder.Hamming(length);
         Console.WriteLine("Hamming Window:");
 
@@ -404,7 +404,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成布莱克曼窗函数系数
+        // Generate Blackman window coefficients
         var blackman = WindowBuilder.Blackman(length);
         Console.WriteLine("Blackman Window:");
 
@@ -413,7 +413,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成汉宁窗函数系数
+        // Generate Hann window coefficients
         var hann = WindowBuilder.Hann(length);
         Console.WriteLine("Hann Window:");
 
@@ -422,7 +422,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成高斯窗函数系数
+        // Generate Gaussian window coefficients
         var gaussian = WindowBuilder.Gaussian(length);
         Console.WriteLine("Gaussian Window:");
 
@@ -431,7 +431,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成凯撒窗函数系数
+        // Generate Kaiser window coefficients
         var kaiser = WindowBuilder.Kaiser(length);
         Console.WriteLine("Kaiser Window:");
 
@@ -440,7 +440,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成凯撒-贝塞尔派生窗函数系数
+        // Generate KBD window coefficients
         var kbd = WindowBuilder.Kbd(length);
         Console.WriteLine("Kbd Window:");
 
@@ -449,7 +449,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成巴特利特-汉宁窗函数系数
+        // Generate Bartlett-Hann window coefficients
         var bartlettHann = WindowBuilder.BartlettHann(length);
         Console.WriteLine("Bartlett-Hann Window:");
 
@@ -458,7 +458,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成兰索斯窗函数系数
+        // Generate Lanczos window coefficients
         var lanczos = WindowBuilder.Lanczos(length);
         Console.WriteLine("Lanczos Window:");
 
@@ -467,7 +467,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成幂正弦窗函数系数
+        // Generate power-of-sine window coefficients
         var powerOfSine = WindowBuilder.PowerOfSine(length);
         Console.WriteLine("PowerOfSine Window:");
 
@@ -476,7 +476,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成平顶窗函数系数
+        // Generate flat-top window coefficients
         var flattop = WindowBuilder.Flattop(length);
         Console.WriteLine("Flattop Window:");
 
@@ -485,7 +485,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成升降窗函数系数
+        // Generate liftering window coefficients
         var liftering = WindowBuilder.Liftering(length);
         Console.WriteLine("Liftering Window:");
 
@@ -494,7 +494,7 @@ public class WindowBuilderExample
             Console.WriteLine(value);
         }
 
-        // 生成布莱克曼-哈里斯窗函数系数
+        // Generate Blackman-Harris window coefficients
         var blackmanHarris = WindowBuilder.Blackman_Harris(length);
         Console.WriteLine("Blackman-Harris Window:");
 
@@ -506,59 +506,59 @@ public class WindowBuilderExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilderExtensions 类
+## Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilderExtensions class
 
-`Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilderExtensions` 提供了应用窗函数到信号和样本数组的扩展方法。
+`Vorcyc.Mathematics.SignalProcessing.Windowing.WindowBuilderExtensions` provides extension methods to apply windows to signals and sample arrays.
 
-### 方法
+### Methods
 
 #### 1. ApplyWindow (float[])
 - `public static void ApplyWindow(this float[] samples, float[] windowSamples)`
-  - 将窗函数应用到样本数组。
-  - 参数:
-    - `samples`: 样本数组。
-    - `windowSamples`: 窗函数系数。
+  - Applies window to sample array.
+  - Parameters:
+    - `samples`: Sample array.
+    - `windowSamples`: Window coefficients.
 
 #### 2. ApplyWindow (double[])
 - `public static void ApplyWindow(this double[] samples, double[] windowSamples)`
-  - 将窗函数应用到样本数组。
-  - 参数:
-    - `samples`: 样本数组。
-    - `windowSamples`: 窗函数系数。
+  - Applies window to sample array.
+  - Parameters:
+    - `samples`: Sample array.
+    - `windowSamples`: Window coefficients.
 
 #### 3. ApplyWindow (DiscreteSignal)
 - `public static void ApplyWindow(this DiscreteSignal signal, float[] windowSamples)`
-  - 将窗函数应用到信号。
-  - 参数:
-    - `signal`: 信号。
-    - `windowSamples`: 窗函数系数。
+  - Applies window to signal.
+  - Parameters:
+    - `signal`: Signal.
+    - `windowSamples`: Window coefficients.
 
 #### 4. ApplyWindow (float[], WindowType)
 - `public static void ApplyWindow(this float[] samples, WindowType window, params object[] parameters)`
-  - 将指定类型的窗函数应用到样本数组。
-  - 参数:
-    - `samples`: 样本数组。
-    - `window`: 窗函数类型。
-    - `parameters`: 窗函数参数。
+  - Applies window of specified type to sample array.
+  - Parameters:
+    - `samples`: Sample array.
+    - `window`: Window type。
+    - `parameters`: Window parameters.
 
 #### 5. ApplyWindow (double[], WindowType)
 - `public static void ApplyWindow(this double[] samples, WindowType window, params object[] parameters)`
-  - 将指定类型的窗函数应用到样本数组。
-  - 参数:
-    - `samples`: 样本数组。
-    - `window`: 窗函数类型。
-    - `parameters`: 窗函数参数。
+  - Applies window of specified type to sample array.
+  - Parameters:
+    - `samples`: Sample array.
+    - `window`: Window type。
+    - `parameters`: Window parameters.
 
 #### 6. ApplyWindow (DiscreteSignal, WindowType)
 - `public static void ApplyWindow(this DiscreteSignal signal, WindowType window, params object[] parameters)`
-  - 将指定类型的窗函数应用到信号。
-  - 参数:
-    - `signal`: 信号。
-    - `window`: 窗函数类型。
-    - `parameters`: 窗函数参数。
+  - Applies window of specified type to signal.
+  - Parameters:
+    - `signal`: Signal.
+    - `window`: Window type。
+    - `parameters`: Window parameters.
 
-### 代码示例
-以下是一个使用 WindowBuilderExtensions 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses WindowBuilderExtensions with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Windowing;
@@ -566,13 +566,13 @@ public class WindowBuilderExtensionsExample
 {
     public static void Main()
     {
-        // 定义样本数组
+        // Define sample array
         var samples = new float[] { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
 
-        // 定义窗函数系数
+        // Define window coefficients
         var windowSamples = WindowBuilder.Hamming(samples.Length);
 
-        // 将窗函数应用到样本数组
+        // Apply window to sample array
         samples.ApplyWindow(windowSamples);
         Console.WriteLine("Samples after applying Hamming window:");
 
@@ -581,7 +581,7 @@ public class WindowBuilderExtensionsExample
             Console.WriteLine(sample);
         }
 
-        // 使用指定类型的窗函数应用到样本数组
+        // Apply window of specified type to sample array
         samples.ApplyWindow(WindowType.Blackman);
         Console.WriteLine("Samples after applying Blackman window:");
 
@@ -590,10 +590,10 @@ public class WindowBuilderExtensionsExample
             Console.WriteLine(sample);
         }
 
-        // 定义信号
+        // Define signal
         var signal = new DiscreteSignal(samples.Length, samples);
 
-        // 将窗函数应用到信号
+        // Apply window to signal
         signal.ApplyWindow(windowSamples);
         Console.WriteLine("Signal after applying Hamming window:");
 
@@ -602,7 +602,7 @@ public class WindowBuilderExtensionsExample
             Console.WriteLine(sample);
         }
 
-        // 使用指定类型的窗函数应用到信号
+        // Apply window of specified type to signal
         signal.ApplyWindow(WindowType.Blackman);
         Console.WriteLine("Signal after applying Blackman window:");
 

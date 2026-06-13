@@ -1,76 +1,77 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[极值查找器](Module_Statistics_ExtremeValueFinder)
+Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Extreme value finder](Module_Statistics_ExtremeValueFinder.md)
 
-# 统计模块 - Statistics Module
-## 极值查找器 - ExtremeValueFinder
+# Statistics module
+## Extreme value finder
 
-`Vorcyc.Mathematics.Statistics.ExtremeValueFinder` 是一个提供查找序列中最大值和最小值的方法的类。该类提供了优化的算法以同时获得序列中的最大值和最小值。
+`Vorcyc.Mathematics.Statistics.ExtremeValueFinder` is a class that provides methods for finding the maximum and minimum values in a sequence. The class uses optimized algorithms to obtain both the maximum and minimum in a single pass.
 
-> 以下方法均位于类 ：Vorcyc.Mathematics.Statistics.ExtremeValueFinder
-
----
-
-:ledger:目录  
-- :bookmark: [FindExtremeValue 方法](#1-findextremevalue-方法)  
+> All methods below are located in class: Vorcyc.Mathematics.Statistics.ExtremeValueFinder
 
 ---
 
-## Vorcyc.Mathematics.Statistics.ExtremeValueFinder 类
+:ledger:Contents  
+- :bookmark: [FindExtremeValue method](#1-findextremevalue-method)  
 
-Vorcyc.Mathematics.Statistics.ExtremeValueFinder 是一个提供查找序列中最大值和最小值的方法的类。
+---
 
-### 方法
+## Vorcyc.Mathematics.Statistics.ExtremeValueFinder class
 
-#### 1. FindExtremeValue 方法
-查找序列中的最大值和最小值。
+`Vorcyc.Mathematics.Statistics.ExtremeValueFinder` is a class that provides methods for finding the maximum and minimum values in a sequence.
+
+### Methods
+
+#### 1. FindExtremeValue method
+Finds the maximum and minimum values in a sequence.
 
 - `public static (float max, float min) FindExtremeValue(this float[] array, int start, int length)`
-  - 查找浮点数组指定范围内的最大值和最小值。
-  - 参数:
-    - `array`: 浮点数组。
-    - `start`: 范围的起始索引。
-    - `length`: 范围的长度。
-  - 返回值: 包含指定范围内最大值和最小值的元组。
+  - Finds the maximum and minimum values in the specified range of a float array.
+  - Parameters:
+    - `array`: The float array.
+    - `start`: The starting index of the range.
+    - `length`: The length of the range.
+  - Returns: A tuple containing the maximum and minimum values in the specified range.
 
 - `public static (T max, T min) FindExtremeValue<T>(this T[] array, int start, int length) where T : INumber<T>`
-  - 查找数组指定范围内的最大值和最小值。
-  - 参数:
-    - `array`: 数组。
-    - `start`: 范围的起始索引。
-    - `length`: 范围的长度。
-  - 返回值: 包含指定范围内最大值和最小值的元组。
+  - Finds the maximum and minimum values in the specified range of an array.
+  - Parameters:
+    - `array`: The array.
+    - `start`: The starting index of the range.
+    - `length`: The length of the range.
+  - Returns: A tuple containing the maximum and minimum values in the specified range.
 
 - `public static (float max, float min) FindExtremeValue(this float[] array)`
-  - 查找浮点数组中的最大值和最小值。
-  - 参数:
-    - `array`: 浮点数组。
-  - 返回值: 包含数组中最大值和最小值的元组。
+  - Finds the maximum and minimum values in a float array.
+  - Parameters:
+    - `array`: The float array.
+  - Returns: A tuple containing the maximum and minimum values in the array.
 
 - `public static (T max, T min) FindExtremeValue<T>(this T[] array) where T : INumber<T>`
-  - 查找数组中的最大值和最小值。
-  - 参数:
-    - `array`: 数组。
-  - 返回值: 包含数组中最大值和最小值的元组。
+  - Finds the maximum and minimum values in an array.
+  - Parameters:
+    - `array`: The array.
+  - Returns: A tuple containing the maximum and minimum values in the array.
 
 - `public static (float max, float min) FindExtremeValue(this ArraySegment<float> arraySegment)`
-  - 查找浮点数组段中的最大值和最小值。
-  - 参数:
-    - `arraySegment`: 浮点数组段。
-  - 返回值: 包含数组段中最大值和最小值的元组。
+  - Finds the maximum and minimum values in a float array segment.
+  - Parameters:
+    - `arraySegment`: The float array segment.
+  - Returns: A tuple containing the maximum and minimum values in the array segment.
 
 - `public static (T max, T min) FindExtremeValue<T>(this ArraySegment<T> arraySegment) where T : INumber<T>`
-  - 查找数组段中的最大值和最小值。
-  - 参数:
-    - `arraySegment`: 数组段。
-  - 返回值: 包含数组段中最大值和最小值的元组。
+  - Finds the maximum and minimum values in an array segment.
+  - Parameters:
+    - `arraySegment`: The array segment.
+  - Returns: A tuple containing the maximum and minimum values in the array segment.
 
 - `public static (float max, float min) FindExtremeValue(this Span<float> span)`
-  - 查找浮点 Span 中的最大值和最小值。
-  - 参数:
-    - `span`: 浮点 Span。
-  - 返回值: 包含 Span 中最大值和最小值的元组。
+  - Finds the maximum and minimum values in a float `Span`.
+  - Parameters:
+    - `span`: The float `Span`.
+  - Returns: A tuple containing the maximum and minimum values in the `Span`.
 
-### 代码示例
-以下是一个使用 ExtremeValueFinder 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses several methods from the `ExtremeValueFinder` class, with comments in the sample:
+
 ```csharp
 using System;
 using Vorcyc.Mathematics.Statistics;
@@ -79,52 +80,48 @@ public class ExtremeValueFinderExample
 {
     public static void Main()
     {
-        // 定义一个浮点数组
+        // Define a float array
         float[] floatArray = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f };
 
-        // 查找数组中的最大值和最小值
+        // Find maximum and minimum in the array
         var (maxFloat, minFloat) = floatArray.FindExtremeValue();
         Console.WriteLine($"Max value in float array: {maxFloat}, Min value in float array: {minFloat}");
 
-        // 查找数组指定范围内的最大值和最小值
+        // Find maximum and minimum in a specified range of the array
         var (maxFloatRange, minFloatRange) = floatArray.FindExtremeValue(1, 3);
         Console.WriteLine($"Max value in float array range: {maxFloatRange}, Min value in float array range: {minFloatRange}");
 
-        // 定义一个整数数组
+        // Define an integer array
         int[] intArray = { 1, 2, 3, 4, 5 };
 
-        // 查找数组中的最大值和最小值
+        // Find maximum and minimum in the array
         var (maxInt, minInt) = intArray.FindExtremeValue();
         Console.WriteLine($"Max value in int array: {maxInt}, Min value in int array: {minInt}");
 
-        // 查找数组指定范围内的最大值和最小值
+        // Find maximum and minimum in a specified range of the array
         var (maxIntRange, minIntRange) = intArray.FindExtremeValue(1, 3);
         Console.WriteLine($"Max value in int array range: {maxIntRange}, Min value in int array range: {minIntRange}");
 
-        // 定义一个浮点数组段
+        // Define a float array segment
         ArraySegment<float> floatSegment = new ArraySegment<float>(floatArray, 1, 3);
 
-        // 查找数组段中的最大值和最小值
+        // Find maximum and minimum in the array segment
         var (maxFloatSegment, minFloatSegment) = floatSegment.FindExtremeValue();
         Console.WriteLine($"Max value in float array segment: {maxFloatSegment}, Min value in float array segment: {minFloatSegment}");
 
-        // 定义一个整数数组段
+        // Define an integer array segment
         ArraySegment<int> intSegment = new ArraySegment<int>(intArray, 1, 3);
 
-        // 查找数组段中的最大值和最小值
+        // Find maximum and minimum in the array segment
         var (maxIntSegment, minIntSegment) = intSegment.FindExtremeValue();
         Console.WriteLine($"Max value in int array segment: {maxIntSegment}, Min value in int array segment: {minIntSegment}");
 
-        // 定义一个浮点 Span
+        // Define a float Span
         Span<float> floatSpan = new Span<float>(floatArray);
 
-        // 查找 Span 中的最大值和最小值
+        // Find maximum and minimum in the Span
         var (maxFloatSpan, minFloatSpan) = floatSpan.FindExtremeValue();
         Console.WriteLine($"Max value in float span: {maxFloatSpan}, Min value in float span: {minFloatSpan}");
     }
 }
 ```
-
-
-
-

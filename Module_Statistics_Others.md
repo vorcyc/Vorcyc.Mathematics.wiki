@@ -1,53 +1,54 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[其他统计函数](Module_Statistics_Others)
+Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Other statistics functions](Module_Statistics_Others.md)
 
-# 统计模块 - Statistics Module
-## 其他统计函数 - Others Statistics Functions
+# Statistics module — Statistics Module
+## Other statistics functions — Others Statistics Functions
 
-`Vorcyc.Mathematics.Statistics.Others` 是一个提供其他统计函数的类，包括协方差、相关系数和线性回归分析。
+`Vorcyc.Mathematics.Statistics.Others` provides additional statistical functions including covariance, correlation coefficient, and linear regression analysis.
 
-> 以下方法均位于类 ：Vorcyc.Mathematics.Statistics.Others
-
----
-
-:ledger:目录  
-- :bookmark: [Covariance 方法](#1-covariance-方法)  
-- :bookmark: [CorrelationCoefficient 方法](#2-correlationcoefficient-方法)  
-- :bookmark: [LinearRegression 方法](#3-linearregression-方法)  
+> All methods below are on class: `Vorcyc.Mathematics.Statistics.Others`
 
 ---
 
-## Vorcyc.Mathematics.Statistics.Others 类
+:ledger:Contents  
+- :bookmark: [Covariance method](#1-covariance-method)  
+- :bookmark: [CorrelationCoefficient method](#2-correlationcoefficient-method)  
+- :bookmark: [LinearRegression method](#3-linearregression-method)  
 
-Vorcyc.Mathematics.Statistics.Others 是一个提供其他统计函数的类，包括协方差、相关系数和线性回归分析。
+---
 
-### 方法
+## Vorcyc.Mathematics.Statistics.Others class
 
-#### 1. Covariance 方法
+`Vorcyc.Mathematics.Statistics.Others` provides additional statistical functions including covariance, correlation coefficient, and linear regression analysis.
+
+### Methods
+
+#### 1. Covariance method
 - `public static T Covariance<T>(this Span<T> x, Span<T> y) where T : INumber<T>`
-  - 计算两组数据的协方差。
-  - 参数:
-    - `x`: 第一组数据。
-    - `y`: 第二组数据。
-  - 返回值: 两组数据的协方差。
+  - Computes the covariance of two data sets.
+  - Parameters:
+    - `x`: First data set.
+    - `y`: Second data set.
+  - Returns: Covariance of the two data sets.
 
-#### 2. CorrelationCoefficient 方法
+#### 2. CorrelationCoefficient method
 - `public static T CorrelationCoefficient<T>(this Span<T> x, Span<T> y) where T : IFloatingPointIeee754<T>`
-  - 计算两组数据的相关系数。
-  - 参数:
-    - `x`: 第一组数据。
-    - `y`: 第二组数据。
-  - 返回值: 两组数据的相关系数。
+  - Computes the correlation coefficient of two data sets.
+  - Parameters:
+    - `x`: First data set.
+    - `y`: Second data set.
+  - Returns: Correlation coefficient of the two data sets.
 
-#### 3. LinearRegression 方法
+#### 3. LinearRegression method
 - `public static (T Slope, T Intercept) LinearRegression<T>(this Span<T> x, Span<T> y) where T : IFloatingPointIeee754<T>`
-  - 实现简单的线性回归分析。
-  - 参数:
-    - `x`: 自变量数据。
-    - `y`: 因变量数据。
-  - 返回值: 包含回归系数和截距的元组。
+  - Performs simple linear regression analysis.
+  - Parameters:
+    - `x`: Independent variable data.
+    - `y`: Dependent variable data.
+  - Returns: Tuple of slope and intercept.
 
-### 代码示例
-以下是一个使用 Others 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+Example using multiple methods from the `Others` class, with comments:
+
 ```csharp
 using System;
 using Vorcyc.Mathematics.Statistics;
@@ -56,24 +57,23 @@ public class OthersExample
 {
     public static void Main()
     { 
-        // 定义两组数据
+        // Define two data sets
         Span<double> x = new double[] { 1.0, 2.0, 3.0, 4.0, 5.0 }; 
         Span<double> y = new double[] { 2.0, 4.0, 6.0, 8.0, 10.0 };
 
-      // 计算协方差
+      // Compute covariance
         double covariance = x.Covariance(y);
         Console.WriteLine("Covariance: " + covariance);
 
-        // 计算相关系数
+        // Compute correlation coefficient
         double correlationCoefficient = x.CorrelationCoefficient(y);
         Console.WriteLine("Correlation Coefficient: " + correlationCoefficient);
 
-        // 进行线性回归分析
+        // Linear regression
         var (slope, intercept) = x.LinearRegression(y);
         Console.WriteLine($"Linear Regression: Slope = {slope}, Intercept = {intercept}");
     }
 }
 ```
-
 
 

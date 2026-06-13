@@ -1,105 +1,106 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[高级统计函数](Module_Statistics_Advanced)
+Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Advanced statistics functions](Module_Statistics_Advanced.md)
 
-# 统计模块 - Statistics Module
-## 高级统计函数 - Advanced Statistics Functions
+# Statistics module
+## Advanced statistics functions
 
-`Vorcyc.Mathematics.Statistics.Advanced` 是一个提供高级统计函数的类，包括百分位数、四分位数、偏度、峰度、置信区间、假设检验、方差分析、卡方检验和非参数检验的计算方法。
+`Vorcyc.Mathematics.Statistics.Advanced` is a class that provides advanced statistical functions, including methods for percentiles, quartiles, skewness, kurtosis, confidence intervals, hypothesis tests, analysis of variance, chi-square tests, and nonparametric tests.
 
-> 以下方法均位于类 ：Vorcyc.Mathematics.Statistics.Advanced
-
-
----
-
-:ledger:目录  
-- :bookmark: [Percentile 方法](#1-percentile-方法)  
-- :bookmark: [Quartiles 方法](#2-quartiles-方法)  
-- :bookmark: [Skewness 方法](#3-skewness-方法)  
-- :bookmark: [Kurtosis 方法](#4-kurtosis-方法)  
-- :bookmark: [ConfidenceInterval 方法](#5-confidenceinterval-方法)  
-- :bookmark: [TTest 方法](#6-ttest-方法)  
-- :bookmark: [Anova 方法](#7-anova-方法)  
-- :bookmark: [ChiSquaredTest 方法](#8-chisquaredtest-方法)  
-- :bookmark: [MannWhitneyUTest 方法](#9-mannwhitneyutest-方法)  
+> All methods below are located in class: Vorcyc.Mathematics.Statistics.Advanced
 
 
 ---
 
-## Vorcyc.Mathematics.Statistics.Advanced 类
+:ledger:Contents  
+- :bookmark: [Percentile method](#1-percentile-method)  
+- :bookmark: [Quartiles method](#2-quartiles-method)  
+- :bookmark: [Skewness method](#3-skewness-method)  
+- :bookmark: [Kurtosis method](#4-kurtosis-method)  
+- :bookmark: [ConfidenceInterval method](#5-confidenceinterval-method)  
+- :bookmark: [TTest method](#6-ttest-method)  
+- :bookmark: [Anova method](#7-anova-method)  
+- :bookmark: [ChiSquaredTest method](#8-chisquaredtest-method)  
+- :bookmark: [MannWhitneyUTest method](#9-mannwhitneyutest-method)  
 
-Vorcyc.Mathematics.Statistics.Advanced 是一个提供高级统计函数的类，包括百分位数、四分位数、偏度、峰度、置信区间、假设检验、方差分析、卡方检验和非参数检验的计算方法。
 
-### 方法
+---
 
-#### 1. Percentile 方法
+## Vorcyc.Mathematics.Statistics.Advanced class
+
+`Vorcyc.Mathematics.Statistics.Advanced` is a class that provides advanced statistical functions, including methods for percentiles, quartiles, skewness, kurtosis, confidence intervals, hypothesis tests, analysis of variance, chi-square tests, and nonparametric tests.
+
+### Methods
+
+#### 1. Percentile method
 - `public static T Percentile<T>(this Span<T> sequence, double percentile) where T : IFloatingPointIeee754<T>`
-  - 计算数据集的指定百分位数。
-  - 参数:
-    - `sequence`: 数据集。
-    - `percentile`: 百分位数（0到1之间）。
-  - 返回值: 指定百分位数的值。
+  - Computes the specified percentile of a dataset.
+  - Parameters:
+    - `sequence`: The dataset.
+    - `percentile`: The percentile (between 0 and 1).
+  - Returns: The value at the specified percentile.
 
-#### 2. Quartiles 方法
+#### 2. Quartiles method
 - `public static (T Q1, T Q2, T Q3) Quartiles<T>(this Span<T> sequence) where T : IFloatingPointIeee754<T>`
-  - 计算数据集的四分位数。
-  - 参数:
-    - `sequence`: 数据集。
-  - 返回值: 包含第一、第二和第三四分位数的元组。
+  - Computes the quartiles of a dataset.
+  - Parameters:
+    - `sequence`: The dataset.
+  - Returns: A tuple containing the first, second, and third quartiles.
 
-#### 3. Skewness 方法
+#### 3. Skewness method
 - `public static T Skewness<T>(this Span<T> sequence) where T : IFloatingPointIeee754<T>`
-  - 计算数据集的偏度，衡量数据分布的对称性。
-  - 参数:
-    - `sequence`: 数据集。
-  - 返回值: 数据集的偏度值。
+  - Computes the skewness of a dataset, measuring the symmetry of the distribution.
+  - Parameters:
+    - `sequence`: The dataset.
+  - Returns: The skewness value of the dataset.
 
-#### 4. Kurtosis 方法
+#### 4. Kurtosis method
 - `public static T Kurtosis<T>(this Span<T> sequence) where T : IFloatingPointIeee754<T>`
-  - 计算数据集的峰度，衡量数据分布的尖锐程度。
-  - 参数:
-    - `sequence`: 数据集。
-  - 返回值: 数据集的峰度值。
+  - Computes the kurtosis of a dataset, measuring the peakedness of the distribution.
+  - Parameters:
+    - `sequence`: The dataset.
+  - Returns: The kurtosis value of the dataset.
 
-#### 5. ConfidenceInterval 方法
+#### 5. ConfidenceInterval method
 - `public static (T Lower, T Upper) ConfidenceInterval<T>(this Span<T> sequence, double confidenceLevel) where T : IFloatingPointIeee754<T>`
-  - 计算均值或比例的置信区间。
-  - 参数:
-    - `sequence`: 数据集。
-    - `confidenceLevel`: 置信水平（例如0.95表示95%的置信水平）。
-  - 返回值: 包含置信区间下限和上限的元组。
+  - Computes a confidence interval for the mean or proportion.
+  - Parameters:
+    - `sequence`: The dataset.
+    - `confidenceLevel`: The confidence level (for example, 0.95 for 95%).
+  - Returns: A tuple containing the lower and upper bounds of the confidence interval.
 
-#### 6. TTest 方法
+#### 6. TTest method
 - `public static T TTest<T>(this Span<T> sample, T populationMean) where T : IFloatingPointIeee754<T>`
-  - 实现各种假设检验，如z检验、t检验、卡方检验等。
-  - 参数:
-    - `sample`: 样本数据集。
-    - `populationMean`: 总体均值。
-  - 返回值: t检验的统计量。
+  - Implements hypothesis tests such as z-test, t-test, chi-square test, and others.
+  - Parameters:
+    - `sample`: The sample dataset.
+    - `populationMean`: The population mean.
+  - Returns: The t-test statistic.
 
-#### 7. Anova 方法
+#### 7. Anova method
 - `public static T Anova<T>(this IEnumerable<ArraySegment<T>> groups) where T : IFloatingPointIeee754<T>`
-  - 实现单因素和多因素方差分析。
-  - 参数:
-    - `groups`: 数据组的集合。
-  - 返回值: 方差分析的F值。
+  - Implements one-way and multi-way analysis of variance.
+  - Parameters:
+    - `groups`: A collection of data groups.
+  - Returns: The F-value from analysis of variance.
 
-#### 8. ChiSquaredTest 方法
+#### 8. ChiSquaredTest method
 - `public static T ChiSquaredTest<T>(this Span<T> observed, Span<T> expected) where T : IFloatingPointIeee754<T>`
-  - 实现卡方独立性检验和拟合优度检验。
-  - 参数:
-    - `observed`: 观察值数据集。
-    - `expected`: 期望值数据集。
-  - 返回值: 卡方检验的统计量。
+  - Implements chi-square tests of independence and goodness of fit.
+  - Parameters:
+    - `observed`: The observed data.
+    - `expected`: The expected data.
+  - Returns: The chi-square test statistic.
 
-#### 9. MannWhitneyUTest 方法
+#### 9. MannWhitneyUTest method
 - `public static T MannWhitneyUTest<T>(this Span<T> sample1, Span<T> sample2) where T : IFloatingPointIeee754<T>`
-  - 实现如曼-惠特尼U检验、克鲁斯卡尔-沃利斯检验等非参数检验。
-  - 参数:
-    - `sample1`: 样本1数据集。
-    - `sample2`: 样本2数据集。
-  - 返回值: 曼-惠特尼U检验的统计量。
+  - Implements nonparametric tests such as the Mann–Whitney U test and Kruskal–Wallis test.
+  - Parameters:
+    - `sample1`: The first sample dataset.
+    - `sample2`: The second sample dataset.
+  - Returns: The Mann–Whitney U test statistic.
 
-### 代码示例
-以下是一个使用 Advanced 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses several methods from the `Advanced` class, with comments in the sample:
+
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -110,34 +111,34 @@ public class AdvancedStatisticsExample
 {
     public static void Main()
     {
-        // 定义数据集
+        // Define dataset
         Span<double> data = new double[] { 1.0, 2.0, 3.0, 4.0, 5.0 };
 
-        // 计算百分位数
+        // Compute percentile
         double percentile = data.Percentile(0.9);
         Console.WriteLine("90th Percentile: " + percentile);
 
-        // 计算四分位数
+        // Compute quartiles
         var (Q1, Q2, Q3) = data.Quartiles();
         Console.WriteLine($"Q1: {Q1}, Q2: {Q2}, Q3: {Q3}");
 
-        // 计算偏度
+        // Compute skewness
         double skewness = data.Skewness();
         Console.WriteLine("Skewness: " + skewness);
 
-        // 计算峰度
+        // Compute kurtosis
         double kurtosis = data.Kurtosis();
         Console.WriteLine("Kurtosis: " + kurtosis);
 
-        // 计算置信区间
+        // Compute confidence interval
         var (lower, upper) = data.ConfidenceInterval(0.95);
         Console.WriteLine($"95% Confidence Interval: ({lower}, {upper})");
 
-        // 进行t检验
+        // Perform t-test
         double tTest = data.TTest(3.0);
         Console.WriteLine("T-Test: " + tTest);
 
-        // 进行方差分析
+        // Perform analysis of variance
         var groups = new List<ArraySegment<double>>
     {
         new ArraySegment<double>(new double[] { 1.0, 2.0, 3.0 }),
@@ -147,13 +148,13 @@ public class AdvancedStatisticsExample
         double anova = groups.Anova();
         Console.WriteLine("ANOVA: " + anova);
 
-        // 进行卡方检验
+        // Perform chi-square test
         Span<double> observed = new double[] { 10, 20, 30 };
         Span<double> expected = new double[] { 15, 25, 35 };
         double chiSquared = observed.ChiSquaredTest(expected);
         Console.WriteLine("Chi-Squared Test: " + chiSquared);
 
-        // 进行曼-惠特尼U检验
+        // Perform Mann–Whitney U test
         Span<double> sample1 = new double[] { 1.0, 2.0, 3.0 };
         Span<double> sample2 = new double[] { 4.0, 5.0, 6.0 };
         double mannWhitneyU = sample1.MannWhitneyUTest(sample2);
@@ -162,4 +163,28 @@ public class AdvancedStatisticsExample
 }
 ```
 
+---
 
+## Robust statistics (`Robust` static class)
+
+Outlier-resistant descriptive helpers on `Span<T>`:
+
+| Method | Description |
+|--------|-------------|
+| `InterquartileRange` | Q3 − Q1 |
+| `MedianAbsoluteDeviation` | MAD from median |
+| `Winsorize` | Clamp to percentile band |
+| `HuberMean` | Iteratively reweighted robust mean |
+
+---
+
+## Online moments (`RunningMoments<T>` struct)
+
+Welford single-pass mean/variance accumulator:
+
+| Member | Description |
+|--------|-------------|
+| `Push(T)` | Incorporate one sample |
+| `Mean` / `Variance` / `PopulationVariance` / `StandardDeviation` | Current statistics |
+| `Count` | Samples seen |
+| `Reset()` | Clear state |

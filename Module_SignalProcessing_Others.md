@@ -1,90 +1,90 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[其它](Module_SignalProcessing_Others)
+Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Others](Module_SignalProcessing_Others.md)
 
-# 信号处理模块 - Signal Processing Module
-## 其它 - Others
+# Signal Processing Module
+## Others
 
-`Vorcyc.Mathematics.SignalProcessing` 命名空间包含多种其它信号处理类，包括 `FractionalDelayLine`、`Lpc` 和 `Scale`。`FractionalDelayLine` 类用于实现信号处理中的分数延迟，提供写入、读取和重置延迟线的方法。`Lpc` 类提供了与线性预测编码 (LPC) 相关的函数，如计算 LPC 系数、LPC 倒谱和线谱频率 (LSF) 的转换。`Scale` 类提供了用于在不同尺度之间进行转换的方法，包括分贝、MIDI 音高、mel 频率、bark 频率和 ERB 频率等。这些类提供了丰富的信号处理功能，适用于各种音频和信号处理需求。
+The `Vorcyc.Mathematics.SignalProcessing` namespace includes `FractionalDelayLine`, `Lpc`, and `Scale`. `FractionalDelayLine` implements fractional delay with write, read, and reset. `Lpc` provides LPC coefficients, LPC cepstrum, and line spectral frequency (LSF) conversions. `Scale` converts between decibels, MIDI pitch, mel, bark, and ERB frequency scales.
 
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing
-
----
-
-:ledger:目录  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.FractionalDelayLine 类](#vorcycmathematicssignalprocessingfractionaldelayline-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Lpc 类](#vorcycmathematicssignalprocessinglpc-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Scale 类](#vorcycmathematicssignalprocessingscale-类)  
+> All types below are in namespace:Vorcyc.Mathematics.SignalProcessing
 
 ---
 
+:ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.FractionalDelayLine class](#vorcycmathematicssignalprocessingfractionaldelayline-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Lpc class](#vorcycmathematicssignalprocessinglpc-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Scale class](#vorcycmathematicssignalprocessingscale-class)  
 
-## Vorcyc.Mathematics.SignalProcessing.FractionalDelayLine 类
+---
 
-`Vorcyc.Mathematics.SignalProcessing.FractionalDelayLine` 表示分数延迟线，用于实现信号处理中的分数延迟。
 
-### 属性
+## Vorcyc.Mathematics.SignalProcessing.FractionalDelayLine class
+
+`Vorcyc.Mathematics.SignalProcessing.FractionalDelayLine` represents a fractional delay line for fractional delay in signal processing.
+
+### Properties
 
 #### 1. InterpolationMode
 - `public InterpolationMode InterpolationMode { get; set; }`
-  - 获取或设置插值模式。
+  - Gets or setsInterpolation mode.
 
 #### 2. Size
 - `public int Size { get; }`
-  - 获取延迟线的大小（样本数）。
+  - Gets Delay line size (number of samples).
 
-### 方法
+### Methods
 
-#### 1. FractionalDelayLine 构造函数
+#### 1. FractionalDelayLine constructor
 - `public FractionalDelayLine(int size, InterpolationMode interpolationMode = InterpolationMode.Linear)`
-  - 构造一个 `FractionalDelayLine` 实例，并为其样本保留给定的大小。
-  - 参数:
-    - `size`: 延迟线大小（样本数）。
-    - `interpolationMode`: 插值模式。
+  - Constructs a FractionalDelayLine instance reserving the given size for samples.
+  - Parameters:
+    - `size`: Delay line size (number of samples).
+    - `interpolationMode`: Interpolation mode.
 
 - `public FractionalDelayLine(int samplingRate, double maxDelay, InterpolationMode interpolationMode = InterpolationMode.Linear)`
-  - 构造一个 `FractionalDelayLine` 实例，并为其样本保留与给定最大延迟时间相对应的大小。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `maxDelay`: 最大延迟时间（秒）。
-    - `interpolationMode`: 插值模式。
+  - Constructs a FractionalDelayLine instance reserving size corresponding to the given maximum delay time.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `maxDelay`: Maximum delay time (seconds).
+    - `interpolationMode`: Interpolation mode.
 
 #### 2. Write
 - `public void Write(float sample)`
-  - 将样本写入延迟线。
-  - 参数:
-    - `sample`: 样本。
+  - Writes a sample to the delay line.
+  - Parameters:
+    - `sample`: Sample.
 
 #### 3. Read
 - `public float Read(double delay)`
-  - 从延迟线读取与给定延迟时间相对应的样本。
-  - 参数:
-    - `delay`: 延迟时间（秒）。
-  - 返回值: 样本值。
+  - Reads sample from delay line for given delay time.
+  - Parameters:
+    - `delay`: Delay time (seconds).
+  - Returns: Sample value.
 
 #### 4. Reset
 - `public void Reset()`
-  - 重置延迟线。
+  - Resets the delay line.
 
 #### 5. Ensure
 - `public void Ensure(int size)`
-  - 调整延迟线的大小以确保新的大小。如果新的大小不超过当前延迟线的大小，则不执行任何操作。
-  - 参数:
-    - `size`: 新的大小。
+  - Resizes the delay line to the new size. No operation if the new size does not exceed the current size.
+  - Parameters:
+    - `size`: New size.
 
 - `public void Ensure(int samplingRate, double maxDelay)`
-  - 调整延迟线的大小以确保与给定最大延迟时间相对应的新大小。如果新的大小不超过当前延迟线的大小，则不执行任何操作。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `maxDelay`: 最大延迟时间（秒）。
+  - Resizes the delay line to match the new size for the given maximum delay. No operation if the new size does not exceed the current size.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `maxDelay`: Maximum delay time (seconds).
 
 - `public void Ensure(int samplingRate, float maxDelay)`
-  - 调整延迟线的大小以确保与给定最大延迟时间相对应的新大小。如果新的大小不超过当前延迟线的大小，则不执行任何操作。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `maxDelay`: 最大延迟时间（秒）。
+  - Resizes the delay line to match the new size for the given maximum delay. No operation if the new size does not exceed the current size.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `maxDelay`: Maximum delay time (seconds).
 
-### 代码示例
-以下是一个使用 FractionalDelayLine 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses FractionalDelayLine with comments:
 ```csharp
 using System;
 using System.Drawing;
@@ -94,33 +94,33 @@ public class FractionalDelayLineExample
 {
     public static void Main()
     {
-        // 定义延迟线大小和插值模式
+        // Define delay line size and interpolation mode
         int size = 10;
         var interpolationMode = InterpolationMode.Linear;
 
-        // 创建 FractionalDelayLine 实例
+        // Create FractionalDelayLine instance
         var delayLine = new FractionalDelayLine(size, interpolationMode);
 
-        // 写入样本到延迟线
+        // Write samples to delay line
         for (int i = 0; i < size; i++)
         {
             delayLine.Write(i);
         }
 
-        // 读取样本从延迟线
+        // Read sample from delay line
         double delay = 2.5;
         var sample = delayLine.Read(delay);
         Console.WriteLine($"Sample at delay {delay}: {sample}");
 
-        // 重置延迟线
+        // Reset delay line
         delayLine.Reset();
 
-        // 确保延迟线的新大小
+        // Ensure new delay line size
         int newSize = 20;
         delayLine.Ensure(newSize);
         Console.WriteLine($"New size of delay line: {delayLine.Size}");
 
-        // 确保延迟线的新大小（基于采样率和最大延迟时间）
+        // Ensure new delay line size (based on sampling rate and max delay)
         int samplingRate = 44100;
         double maxDelay = 0.5;
         delayLine.Ensure(samplingRate, maxDelay);
@@ -129,61 +129,61 @@ public class FractionalDelayLineExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Lpc 类
+## Vorcyc.Mathematics.SignalProcessing.Lpc class
 
-`Vorcyc.Mathematics.SignalProcessing.Lpc` 提供了与线性预测编码 (LPC) 相关的函数。
+`Vorcyc.Mathematics.SignalProcessing.Lpc` provides functions related to linear predictive coding (LPC).
 
-### 方法
+### Methods
 
 #### 1. LevinsonDurbin
 - `public static float LevinsonDurbin(float[] input, float[] a, int order, int offset = 0)`
-  - 使用 Levinson-Durbin 算法评估 LP 系数并返回预测误差。
-  - 参数:
-    - `input`: 自相关向量。
-    - `a`: LP 系数。
-    - `order`: LPC 的阶数。
-    - `offset`: 自相关向量的可选偏移量。
-  - 返回值: 预测误差。
+  - Evaluates LP coefficients using the Levinson-Durbin algorithm and returns prediction error.
+  - Parameters:
+    - `input`: Autocorrelation vector.
+    - `a`: LP coefficients.
+    - `order`: LPC order.
+    - `offset`: Optional offset into the autocorrelation vector.
+  - Returns: Prediction error.
 
 #### 2. ToCepstrum
 - `public static void ToCepstrum(float[] lpc, float gain, float[] lpcc)`
-  - 将 LPC 系数转换为 LPC 倒谱 (LPCC)。
-  - 参数:
-    - `lpc`: LPC 向量。
-    - `gain`: 增益。
-    - `lpcc`: LPC 倒谱。
+  - Converts LPC coefficients to LPC cepstrum (LPCC).
+  - Parameters:
+    - `lpc`: LPC vector.
+    - `gain`: Gain.
+    - `lpcc`: LPC cepstrum.
 
 #### 3. FromCepstrum
 - `public static float FromCepstrum(float[] lpcc, float[] lpc)`
-  - 将 LPC 倒谱转换为 LPC 系数并返回增益。
-  - 参数:
-    - `lpcc`: LPC 倒谱。
-    - `lpc`: LPC 向量。
-  - 返回值: 增益。
+  - Converts LPC cepstrum to LPC coefficients and returns gain.
+  - Parameters:
+    - `lpcc`: LPC cepstrum.
+    - `lpc`: LPC vector.
+  - Returns: Gain.
 
 #### 4. EstimateOrder
 - `public static int EstimateOrder(int samplingRate)`
-  - 根据最佳实践估计给定采样率的 LPC 阶数。
-  - 参数:
-    - `samplingRate`: 采样率。
-  - 返回值: LPC 阶数。
+  - Estimates LPC order for given sampling rate per best practices.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+  - Returns: LPC order.
 
 #### 5. ToLsf
 - `public static void ToLsf(float[] lpc, float[] lsf)`
-  - 将 LPC 系数转换为线谱频率 (LSF)。`lsf` 的长度必须等于 `lpc` 的长度，最后一个元素将是 PI。
-  - 参数:
-    - `lpc`: LPC 向量。
-    - `lsf`: 线谱频率。
+  - Converts LPC coefficients to line spectral frequencies (LSF). `lsf` length must equal `lpc` length; last element will be PI.
+  - Parameters:
+    - `lpc`: LPC vector.
+    - `lsf`: Line spectral frequencies.
 
 #### 6. FromLsf
 - `public static void FromLsf(float[] lsf, float[] lpc)`
-  - 将线谱频率 (LSF) 转换为 LPC 系数。`lsf` 的长度必须等于 `lpc` 的长度，最后一个元素必须是 PI。
-  - 参数:
-    - `lsf`: 线谱频率。
-    - `lpc`: LPC 向量。
+  - Converts line spectral frequencies (LSF) to LPC coefficients. `lsf` length must equal `lpc` length; last element must be PI.
+  - Parameters:
+    - `lsf`: Line spectral frequencies.
+    - `lpc`: LPC vector.
 
-### 代码示例
-以下是一个使用 Lpc 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Lpc with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing;
@@ -192,10 +192,10 @@ public class LpcExample
 {
     public static void Main()
     {
-        // 定义自相关向量和 LPC 阶数
+        // Define autocorrelation vector and LPC order
         var input = new float[] { 1.0f, 0.9f, 0.7f, 0.5f, 0.3f }; var order = 4;
 
-        // 计算 LPC 系数
+        // Compute LPC coefficients
         var a = new float[order + 1];
         var error = Lpc.LevinsonDurbin(input, a, order);
         Console.WriteLine("LPC Coefficients:");
@@ -206,7 +206,7 @@ public class LpcExample
         }
         Console.WriteLine($"Prediction Error: {error}");
 
-        // 将 LPC 系数转换为 LPC 倒谱
+        // Convert LPC coefficients to LPC cepstrum
         var lpcc = new float[order + 1];
         var gain = 1.0f;
         Lpc.ToCepstrum(a, gain, lpcc);
@@ -217,7 +217,7 @@ public class LpcExample
             Console.WriteLine(coeff);
         }
 
-        // 将 LPC 倒谱转换回 LPC 系数
+        // Convert LPC cepstrum back to LPC coefficients
         var lpcFromCepstrum = new float[order + 1];
         var gainFromCepstrum = Lpc.FromCepstrum(lpcc, lpcFromCepstrum);
         Console.WriteLine("LPC Coefficients from Cepstrum:");
@@ -228,12 +228,12 @@ public class LpcExample
         }
         Console.WriteLine($"Gain from Cepstrum: {gainFromCepstrum}");
 
-        // 估计给定采样率的 LPC 阶数
+        // Estimate LPC order for sampling rate
         var samplingRate = 44100;
         var estimatedOrder = Lpc.EstimateOrder(samplingRate);
         Console.WriteLine($"Estimated LPC Order for sampling rate {samplingRate}: {estimatedOrder}");
 
-        // 将 LPC 系数转换为线谱频率 (LSF)
+        // Convert LPC coefficients to LSF
         var lsf = new float[order + 1];
         Lpc.ToLsf(a, lsf);
         Console.WriteLine("Line Spectral Frequencies (LSF):");
@@ -243,7 +243,7 @@ public class LpcExample
             Console.WriteLine(freq);
         }
 
-        // 将线谱频率 (LSF) 转换回 LPC 系数
+        // Convert LSF back to LPC coefficients
         var lpcFromLsf = new float[order + 1];
         Lpc.FromLsf(lsf, lpcFromLsf);
         Console.WriteLine("LPC Coefficients from LSF:");
@@ -256,275 +256,275 @@ public class LpcExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Scale 类
+## Vorcyc.Mathematics.SignalProcessing.Scale class
 
-Vorcyc.Mathematics.SignalProcessing.Scale 提供了用于在不同尺度之间进行转换的方法，包括分贝、MIDI音高、mel频率、bark频率和ERB频率等。
+Vorcyc.Mathematics.SignalProcessing.Scale provides conversions between scales including decibels, MIDI pitch, mel frequency, bark frequency, and ERB frequency.
 
-### 方法
+### Methods
 
 #### 1. ToDecibel
 - `public static double ToDecibel(double value, double valueReference)`
-  - 将幅度值转换为分贝级别。
-  - 参数:
-    - `value`: 幅度值。
-    - `valueReference`: 参考幅度值。
-  - 返回值: 分贝级别。
+  - Converts amplitude value to decibel level.
+  - Parameters:
+    - `value`: Amplitude value.
+    - `valueReference`: Reference amplitude value.
+  - Returns: Decibel level.
 
 - `public static double ToDecibel(double value)`
-  - 将幅度值转换为分贝级别（简化版本）。
-  - 参数:
-    - `value`: 幅度值。
-  - 返回值: 分贝级别。
+  - Converts amplitude value to decibel level (simplified).
+  - Parameters:
+    - `value`: Amplitude value.
+  - Returns: Decibel level.
 
 - `public static float ToDecibel(float value)`
-  - 将幅度值转换为分贝级别（简化版本）。
-  - 参数:
-    - `value`: 幅度值。
-  - 返回值: 分贝级别。
+  - Converts amplitude value to decibel level (simplified).
+  - Parameters:
+    - `value`: Amplitude value.
+  - Returns: Decibel level.
 
 #### 2. ToDecibelPower
 - `public static double ToDecibelPower(double value, double valueReference = 1.0)`
-  - 将功率值转换为分贝级别。
-  - 参数:
-    - `value`: 功率值。
-    - `valueReference`: 参考功率值。
-  - 返回值: 分贝级别。
+  - Converts power value to decibel level.
+  - Parameters:
+    - `value`: Power value.
+    - `valueReference`: Reference power value.
+  - Returns: Decibel level.
 
 - `public static float ToDecibelPower(float value, float valueReference = 1.0f)`
-  - 将功率值转换为分贝级别。
-  - 参数:
-    - `value`: 功率值。
-    - `valueReference`: 参考功率值。
-  - 返回值: 分贝级别。
+  - Converts power value to decibel level.
+  - Parameters:
+    - `value`: Power value.
+    - `valueReference`: Reference power value.
+  - Returns: Decibel level.
 
 #### 3. FromDecibel
 - `public static double FromDecibel(double level, double valueReference)`
-  - 将分贝级别转换为幅度值。
-  - 参数:
-    - `level`: 分贝级别。
-    - `valueReference`: 参考幅度值。
-  - 返回值: 幅度值。
+  - Converts decibel level to amplitude value.
+  - Parameters:
+    - `level`: Decibel level.
+    - `valueReference`: Reference amplitude value.
+  - Returns: Amplitude value.
 
 - `public static float FromDecibel(float level, float valueReference)`
-  - 将分贝级别转换为幅度值。
-  - 参数:
-    - `level`: 分贝级别。
-    - `valueReference`: 参考幅度值。
-  - 返回值: 幅度值。
+  - Converts decibel level to amplitude value.
+  - Parameters:
+    - `level`: Decibel level.
+    - `valueReference`: Reference amplitude value.
+  - Returns: Amplitude value.
 
 - `public static double FromDecibel(double level)`
-  - 将分贝级别转换为幅度值（简化版本）。
-  - 参数:
-    - `level`: 分贝级别。
-  - 返回值: 幅度值。
+  - Converts decibel level to amplitude value (simplified).
+  - Parameters:
+    - `level`: Decibel level.
+  - Returns: Amplitude value.
 
 - `public static float FromDecibel(float level)`
-  - 将分贝级别转换为幅度值（简化版本）。
-  - 参数:
-    - `level`: 分贝级别。
-  - 返回值: 幅度值。
+  - Converts decibel level to amplitude value (simplified).
+  - Parameters:
+    - `level`: Decibel level.
+  - Returns: Amplitude value.
 
 #### 4. FromDecibelPower
 - `public static double FromDecibelPower(double level, double valueReference = 1.0)`
-  - 将分贝级别转换为功率值。
-  - 参数:
-    - `level`: 分贝级别。
-    - `valueReference`: 参考功率值。
-  - 返回值: 功率值。
+  - Converts decibel level to power value.
+  - Parameters:
+    - `level`: Decibel level.
+    - `valueReference`: Reference power value.
+  - Returns: Power value.
 
 #### 5. PitchToFreq
 - `public static double PitchToFreq(int pitch)`
-  - 将MIDI音高转换为频率（以Hz为单位）。
-  - 参数:
-    - `pitch`: 音高。
-  - 返回值: 频率（Hz）。
+  - Converts MIDI pitch to frequency (Hz).
+  - Parameters:
+    - `pitch`: Pitch.
+  - Returns: Frequency (Hz).
 
 #### 6. FreqToPitch
 - `public static int FreqToPitch(double freq)`
-  - 将频率转换为MIDI音高。
-  - 参数:
-    - `freq`: 频率（Hz）。
-  - 返回值: 音高。
+  - Converts frequency to MIDI pitch.
+  - Parameters:
+    - `freq`: Frequency (Hz).
+  - Returns: Pitch.
 
 #### 7. NoteToFreq
 - `public static double NoteToFreq(string note, int octave)`
-  - 将音乐音符（如 "G", 3）转换为频率（Hz）。
-  - 参数:
-    - `note`: 音符（A-G#）。
-    - `octave`: 八度（0-8）。
-  - 返回值: 频率（Hz）。
+  - Converts musical note (e.g. "G", 3) to frequency (Hz).
+  - Parameters:
+    - `note`: Note (A–G#).
+    - `octave`: Octave (0–8).
+  - Returns: Frequency (Hz).
 
 #### 8. FreqToNote
 - `public static (string note, int octave) FreqToNote(double freq)`
-  - 将频率（Hz）转换为音符（如 "G", 3）。
-  - 参数:
-    - `freq`: 频率（Hz）。
-  - 返回值: 音符和八度。
+  - Converts frequency (Hz) to note (e.g. "G", 3).
+  - Parameters:
+    - `freq`: Frequency (Hz).
+  - Returns: Note and octave.
 
 #### 9. HerzToMel
 - `public static double HerzToMel(double herz)`
-  - 将赫兹频率转换为mel频率。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: mel频率。
+  - Converts Hz frequency to mel frequency.
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Mel frequency.
 
 - `public static float HerzToMel(float herz)`
-  - 将赫兹频率转换为mel频率。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: mel频率。
+  - Converts Hz frequency to mel frequency.
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Mel frequency.
 
 #### 10. MelToHerz
 - `public static double MelToHerz(double mel)`
-  - 将mel频率转换为赫兹频率。
-  - 参数:
-    - `mel`: mel频率。
-  - 返回值: 赫兹频率。
+  - Converts mel frequency to Hz frequency.
+  - Parameters:
+    - `mel`: Mel frequency.
+  - Returns: Hz frequency.
 
 - `public static float MelToHerz(float mel)`
-  - 将mel频率转换为赫兹频率。
-  - 参数:
-    - `mel`: mel频率。
-  - 返回值: 赫兹频率。
+  - Converts mel frequency to Hz frequency.
+  - Parameters:
+    - `mel`: Mel frequency.
+  - Returns: Hz frequency.
 
 #### 11. HerzToMelSlaney
 - `public static double HerzToMelSlaney(double herz)`
-  - 将赫兹频率转换为mel频率（M.Slaney建议）。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: mel频率。
+  - Converts Hz frequency to mel frequency (M. Slaney).
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Mel frequency.
 
 - `public static float HerzToMelSlaney(float herz)`
-  - 将赫兹频率转换为mel频率（M.Slaney建议）。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: mel频率。
+  - Converts Hz frequency to mel frequency (M. Slaney).
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Mel frequency.
 
 #### 12. MelToHerzSlaney
 - `public static double MelToHerzSlaney(double mel)`
-  - 将mel频率转换为赫兹频率（M.Slaney建议）。
-  - 参数:
-    - `mel`: mel频率。
-  - 返回值: 赫兹频率。
+  - Converts mel frequency to Hz frequency (M. Slaney).
+  - Parameters:
+    - `mel`: Mel frequency.
+  - Returns: Hz frequency.
 
 - `public static float MelToHerzSlaney(float mel)`
-  - 将mel频率转换为赫兹频率（M.Slaney建议）。
-  - 参数:
-    - `mel`: mel频率。
-  - 返回值: 赫兹频率。
+  - Converts mel frequency to Hz frequency (M. Slaney).
+  - Parameters:
+    - `mel`: Mel frequency.
+  - Returns: Hz frequency.
 
 #### 13. HerzToBark
 - `public static double HerzToBark(double herz)`
-  - 将赫兹频率转换为bark频率（根据Traunmüller (1990)）。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: bark频率。
+  - Converts Hz frequency to bark frequency (Traunmüller 1990).
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Bark frequency.
 
 - `public static float HerzToBark(float herz)`
-  - 将赫兹频率转换为bark频率（根据Traunmüller (1990)）。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: bark频率。
+  - Converts Hz frequency to bark frequency (Traunmüller 1990).
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Bark frequency.
 
 #### 14. BarkToHerz
 - `public static double BarkToHerz(double bark)`
-  - 将bark频率转换为赫兹频率（根据Traunmüller (1990)）。
-  - 参数:
-    - `bark`: bark频率。
-  - 返回值: 赫兹频率。
+  - Converts bark frequency to Hz frequency (Traunmüller 1990).
+  - Parameters:
+    - `bark`: Bark frequency.
+  - Returns: Hz frequency.
 
 - `public static float BarkToHerz(float bark)`
-  - 将bark频率转换为赫兹频率（根据Traunmüller (1990)）。
-  - 参数:
-    - `bark`: bark频率。
-  - 返回值: 赫兹频率。
+  - Converts bark frequency to Hz frequency (Traunmüller 1990).
+  - Parameters:
+    - `bark`: Bark frequency.
+  - Returns: Hz frequency.
 
 #### 15. HerzToBarkSlaney
 - `public static double HerzToBarkSlaney(double herz)`
-  - 将赫兹频率转换为bark频率（根据Wang (1992)）。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: bark频率。
+  - Converts Hz frequency to bark frequency (Wang 1992).
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Bark frequency.
 
 - `public static float HerzToBarkSlaney(float herz)`
-  - 将赫兹频率转换为bark频率（根据Wang (1992)）。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: bark频率。
+  - Converts Hz frequency to bark frequency (Wang 1992).
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: Bark frequency.
 
 #### 16. BarkToHerzSlaney
 - `public static double BarkToHerzSlaney(double bark)`
-  - 将bark频率转换为赫兹频率（根据Wang (1992)）。
-  - 参数:
-    - `bark`: bark频率。
-  - 返回值: 赫兹频率。
+  - Converts bark frequency to Hz frequency (Wang 1992).
+  - Parameters:
+    - `bark`: Bark frequency.
+  - Returns: Hz frequency.
 
 - `public static float BarkToHerzSlaney(float bark)`
-  - 将bark频率转换为赫兹频率（根据Wang (1992)）。
-  - 参数:
-    - `bark`: bark频率。
-  - 返回值: 赫兹频率。
+  - Converts bark frequency to Hz frequency (Wang 1992).
+  - Parameters:
+    - `bark`: Bark frequency.
+  - Returns: Hz frequency.
 
 #### 17. HerzToErb
 - `public static double HerzToErb(double herz)`
-  - 将赫兹频率转换为ERB频率。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: ERB频率。
+  - Converts Hz frequency to ERB frequency.
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: ERB frequency.
 
 - `public static float HerzToErb(float herz)`
-  - 将赫兹频率转换为ERB频率。
-  - 参数:
-    - `herz`: 赫兹频率。
-  - 返回值: ERB频率。
+  - Converts Hz frequency to ERB frequency.
+  - Parameters:
+    - `herz`: Hz frequency.
+  - Returns: ERB frequency.
 
 #### 18. ErbToHerz
 - `public static double ErbToHerz(double erb)`
-  - 将ERB频率转换为赫兹频率。
-  - 参数:
-    - `erb`: ERB频率。
-  - 返回值: 赫兹频率。
+  - Converts ERB frequency to Hz frequency.
+  - Parameters:
+    - `erb`: ERB frequency.
+  - Returns: Hz frequency.
 
 - `public static float ErbToHerz(float erb)`
-  - 将ERB频率转换为赫兹频率。
-  - 参数:
-    - `erb`: ERB频率。
-  - 返回值: 赫兹频率。
+  - Converts ERB frequency to Hz frequency.
+  - Parameters:
+    - `erb`: ERB frequency.
+  - Returns: Hz frequency.
 
 #### 19. HerzToOctave
 - `public static double HerzToOctave(double herz, double tuning = 0, int binsPerOctave = 12)`
-  - 将赫兹频率转换为八度（用于构建类似librosa的Chroma滤波器）。
-  - 参数:
-    - `herz`: 赫兹频率。
-    - `tuning`: 调音。
-    - `binsPerOctave`: 每八度的音阶数。
-  - 返回值: 八度。
+  - Converts Hz frequency to octave (for librosa-like Chroma filters).
+  - Parameters:
+    - `herz`: Hz frequency.
+    - `tuning`: Tuning.
+    - `binsPerOctave`: Bins per octave.
+  - Returns: Octave.
 
 - `public static float HerzToOctave(float herz, float tuning = 0, int binsPerOctave = 12)`
-  - 将赫兹频率转换为八度（用于构建类似librosa的Chroma滤波器）。
-  - 参数:
-    - `herz`: 赫兹频率。
-    - `tuning`: 调音。
-    - `binsPerOctave`: 每八度的音阶数。
-  - 返回值: 八度。
+  - Converts Hz frequency to octave (for librosa-like Chroma filters).
+  - Parameters:
+    - `herz`: Hz frequency.
+    - `tuning`: Tuning.
+    - `binsPerOctave`: Bins per octave.
+  - Returns: Octave.
 
 #### 20. LoudnessWeighting
 - `public static double LoudnessWeighting(double frequency, string weightingType = "A")`
-  - 返回感知响度权重（以分贝为单位）。
-  - 参数:
-    - `frequency`: 频率。
-    - `weightingType`: 权重类型（A, B, C）。
-  - 返回值: 响度权重（分贝）。
+  - Returns perceptual loudness weighting (in decibels).
+  - Parameters:
+    - `frequency`: Frequency.
+    - `weightingType`: Weighting type (A, B, C).
+  - Returns: Loudness weighting (decibels).
 
 - `public static float LoudnessWeighting(float frequency, string weightingType = "A")`
-  - 返回感知响度权重（以分贝为单位）。
-  - 参数:
-    - `frequency`: 频率。
-    - `weightingType`: 权重类型（A, B, C）。
-  - 返回值: 响度权重（分贝）。
+  - Returns perceptual loudness weighting (in decibels).
+  - Parameters:
+    - `frequency`: Frequency.
+    - `weightingType`: Weighting type (A, B, C).
+  - Returns: Loudness weighting (decibels).
 
-### 示例代码
-以下是一个使用 `Scale` 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses `Scale` with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing;
@@ -534,32 +534,32 @@ public class ScaleExample
 {
     public static void Main()
     {
-        // 将幅度值转换为分贝级别
+        // Convert amplitude to decibel level
         double magnitude = 0.5;
         double decibel = Scale.ToDecibel(magnitude);
         Console.WriteLine($"Magnitude {magnitude} to Decibel: {decibel}");
 
-        // 将分贝级别转换为幅度值
+        // Convert decibel level to amplitude
         double level = -6.0;
         double magnitudeFromDb = Scale.FromDecibel(level);
         Console.WriteLine($"Decibel {level} to Magnitude: {magnitudeFromDb}");
 
-        // 将MIDI音高转换为频率
+        // Convert MIDI pitch to frequency
         int pitch = 69;
         double frequency = Scale.PitchToFreq(pitch);
         Console.WriteLine($"Pitch {pitch} to Frequency: {frequency} Hz");
 
-        // 将频率转换为MIDI音高
+        // Convert frequency to MIDI pitch
         double freq = 440.0;
         int midiPitch = Scale.FreqToPitch(freq);
         Console.WriteLine($"Frequency {freq} Hz to Pitch: {midiPitch}");
 
-        // 将赫兹频率转换为mel频率
+        // Convert Hz to mel frequency
         double herz = 1000.0;
         double mel = Scale.HerzToMel(herz);
         Console.WriteLine($"Herz {herz} to Mel: {mel}");
 
-        // 将mel频率转换为赫兹频率
+        // Convert mel to Hz frequency
         double herzFromMel = Scale.MelToHerz(mel);
         Console.WriteLine($"Mel {mel} to Herz: {herzFromMel}");
     }

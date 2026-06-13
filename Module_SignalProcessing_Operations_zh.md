@@ -1497,3 +1497,30 @@ public class WaveShaperExample
 }
 ```
 
+---
+
+## 时标变换（`Operations.Tsm`）
+
+命名空间：`Vorcyc.Mathematics.SignalProcessing.Operations.Tsm`
+
+供 `Operation.TimeStretch`、`PitchShiftEffect` 等 API 使用。
+
+### `TsmAlgorithm` 枚举
+
+| 值 | 算法 |
+|----|------|
+| `PhaseVocoder` | 经典相位声码器 |
+| `PhaseVocoderPhaseLocking` | 相位锁定相位声码器（默认） |
+| `Wsola` | 波形相似叠加（WSOLA） |
+| `PaulStretch` | Paul stretch |
+
+### 滤波器实现
+
+| 类型 | 说明 |
+|------|------|
+| `PhaseVocoder` | 相位声码器 TSM（`IFilter`） |
+| `PhaseLockingVocoder` | 相位锁定变体 |
+| `Wsola` | WSOLA 时标拉伸 |
+
+`Operation.TimeStretch(Signal, ...)` 重载可指定 `TsmAlgorithm`（优先 `Signal`，`DiscreteSignal` 为遗留）。
+

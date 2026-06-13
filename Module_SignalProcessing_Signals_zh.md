@@ -13,17 +13,65 @@
 | `SignalSegment` | 对父 `Signal` 的零拷贝片段 `signal[start, length]`，用于帧级 SIMD 统计与特征 |
 | `SignalExtensions` | 信号编辑与帧统计扩展（替代已过时的 `DiscreteSignalExtensions`） |
 | `ComplexDiscreteSignal` | 复数离散信号（卷积、频域运算等） |
+| `Signals.Generators.*` | **0.9+** 逐样本生成器（`ISampleGenerator`）及 `ToSignal` / `Fill` 离线填充 |
 
 **兼容 / 过时**
 
 - `DiscreteSignal`、`DiscreteSignalExtensions`：仍可用，已 `[Obsolete]`；请改用 `Signal` / `SignalExtensions` 或 `DiscreteSignal.ToSignal()`。
-- 下文手册中保留 `DiscreteSignal` 章节供对照迁移；新代码请以 [Signal 类](#vorcycmathematicssignalprocessingsignalssignal-类) 为准。
+- 下文 **`Signals.Builders.*`** 章节已**过时**；请使用 [`Generators`（生成器）](#generators-09)（见迁移对照表）。
+- 下文保留 `DiscreteSignal` 章节供对照迁移；新代码请以 [Signal 类](#vorcycmathematicssignalprocessingsignalssignal-类) 为准。
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Signals
+---
+
+## Generators（生成器，0.9+）
+
+命名空间：`Vorcyc.Mathematics.SignalProcessing.Signals.Generators`
+
+流式 / 离线波形合成。`ISampleGenerator.NextSample()` 逐样本生成；`SampleGeneratorExtensions` 可填充 `Signal` 或通过 `ToSignal(length, samplingRate)` 创建信号。
+
+| 类型 | 说明 |
+|------|------|
+| `ISampleGenerator` | `NextSample()`、`Reset()` |
+| `IAmplitudeOscillator` | 带 `Frequency`、`Min`、`Max` 的振荡器（继承 `ISampleGenerator`） |
+| `SampleGeneratorExtensions` | `Fill`、`ToSignal`、`SetLfoFrequency`、`SetLfoRange` |
+| `SineOscillator` / `CosineOscillator` | 正弦 / 余弦 |
+| `SquareOscillator` / `SawtoothOscillator` / `TriangleOscillator` | 方波 / 锯齿 / 三角 |
+| `ChirpOscillator` | 啁啾（频率扫描） |
+| `SincGenerator` / `RampGenerator` | Sinc 脉冲、线性斜坡 |
+| `AwgnGenerator` / `WhiteNoiseGenerator` / `PinkNoiseGenerator` / `RedNoiseGenerator` / `PerlinNoiseGenerator` | 各类噪声 |
+| `PulseWaveGenerator` | 脉冲串 |
+| `FadeInOutGenerator` | 淡入淡出包装 |
+| `AdsrEnvelope` / `AdsrState` | ADSR 包络 |
+| `WaveTableGenerator` | 波表播放基类 |
+| `KarplusStrongGenerator` / `KarplusStrongDrumGenerator` | Karplus–Strong 弦 / 鼓 |
+| `PadSynthGenerator` | Pad 合成 |
+
+**Builders → Generators 迁移对照（近似）**
+
+| 旧 `Builders.*` | 改用 |
+|-----------------|------|
+| `SineBuilder` | `SineOscillator` + `ToSignal` |
+| `ChirpBuilder` | `ChirpOscillator` |
+| `AdsrBuilder` | `AdsrEnvelope` |
+| `WhiteNoiseBuilder` / `PinkNoiseBuilder` / … | 对应 `*NoiseGenerator` |
+| `KarplusStrongBuilder` | `KarplusStrongGenerator` |
+
+示例：
+
+```csharp
+using Vorcyc.Mathematics.SignalProcessing.Signals;
+using Vorcyc.Mathematics.SignalProcessing.Signals.Generators;
+
+var gen = new SineOscillator(frequency: 440f, samplingRate: 48_000f);
+Signal tone = gen.ToSignal(length: 48_000, samplingRate: 48_000f);
+```
+
+> 以下类型位于命名空间：`Vorcyc.Mathematics.SignalProcessing.Signals`
 
 ---
 
 :ledger:目录  
+- :bookmark: [Generators（生成器，0.9+）](#generators-09)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.Signal 类](#vorcycmathematicssignalprocessingsignalssignal-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.SignalSegment 结构](#vorcycmathematicssignalprocessingsignalssignalsegment-结构)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.SignalExtensions 类](#vorcycmathematicssignalprocessingsignalssignalextensions-类)

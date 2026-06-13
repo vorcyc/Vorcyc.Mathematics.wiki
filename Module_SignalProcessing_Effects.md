@@ -1,80 +1,80 @@
-﻿> 当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[音效处理](Module_SignalProcessing_Effects)
+Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Audio effects](Module_SignalProcessing_Effects.md)
 
-# 信号处理模块 - Signal Processing Module
-## 音效处理 - Audio Effect
+# Signal Processing Module
+## Audio Effects
 
-`Vorcyc.Mathematics.SignalProcessing.Effects` 命名空间包含多种音频效果类，包括基础类 `AudioEffect` 和 `WetDryMixer`，以及立体声效果类如 `BinauralPanEffect`、`ItdIldPanEffect` 和 `StereoDelayEffect`。其他效果类包括 `AutowahEffect`、`BitCrusherEffect`、`ChorusEffect`、`DelayEffect`、`DistortionEffect`、`EchoEffect`、`FlangerEffect`、`MorphEffect`、`PhaserEffect`、`PitchShiftEffect`、`PitchShiftVocoderEffect`、`RobotEffect`、`TremoloEffect`、`TubeDistortionEffect`、`VibratoEffect`、`WahwahEffect` 和 `WhisperEffect`。这些类提供了丰富的音频处理功能，从延迟、失真到合唱、移相和音高移位，适用于各种音频信号处理需求。
+The `Vorcyc.Mathematics.SignalProcessing.Effects` namespace includes base classes `AudioEffect` and `WetDryMixer`, stereo effects such as `BinauralPanEffect`, `ItdIldPanEffect`, and `StereoDelayEffect`, and effects including `AutowahEffect`, `BitCrusherEffect`, `ChorusEffect`, `DelayEffect`, `DistortionEffect`, `EchoEffect`, `FlangerEffect`, `MorphEffect`, `PhaserEffect`, `PitchShiftEffect`, `PitchShiftVocoderEffect`, `RobotEffect`, `TremoloEffect`, `TubeDistortionEffect`, `VibratoEffect`, `WahwahEffect`, and `WhisperEffect`.
 
 
-> 以下类型的根命名空间为 ：Vorcyc.Mathematics.SignalProcessing.Effects
-
----
-
-:ledger:目录  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Base.AudioEffect 类](#vorcycmathematicssignalprocessingeffectsbaseaudioeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Base.WetDryMixer 类](#vorcycmathematicssignalprocessingeffectsbasewetdrymixer-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.BinauralPanEffect 类](#vorcycmathematicssignalprocessingeffectsstereobinauralpaneffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.ItdIldPanEffect 类](#vorcycmathematicssignalprocessingeffectsstereoitdildpaneffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PanEffect 类](#vorcycmathematicssignalprocessingeffectsstereopaneffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PingPongDelayEffect 类](#vorcycmathematicssignalprocessingeffectsstereopingpongdelayeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoDelayEffect 类](#vorcycmathematicssignalprocessingeffectsstereostereodelayeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoEffect 类](#vorcycmathematicssignalprocessingeffectsstereostereoeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.AutowahEffect 类](#vorcycmathematicssignalprocessingeffectsautowaheffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.BitCrusherEffect 类](#vorcycmathematicssignalprocessingeffectsbitcrushereffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.ChorusEffect 类](#vorcycmathematicssignalprocessingeffectschoruseffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.DelayEffect 类](#vorcycmathematicssignalprocessingeffectsdelayeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.DistortionEffect 类](#vorcycmathematicssignalprocessingeffectsdistortioneffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.EchoEffect 类](#vorcycmathematicssignalprocessingeffectsechoeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.FlangerEffect 类](#vorcycmathematicssignalprocessingeffectsflangereffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.MorphEffect 类](#vorcycmathematicssignalprocessingeffectsmorpheffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.PhaserEffect 类](#vorcycmathematicssignalprocessingeffectsphasereffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftEffect 类](#vorcycmathematicssignalprocessingeffectspitchshifteffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftVocoderEffect 类](#vorcycmathematicssignalprocessingeffectspitchshiftvocodereffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.RobotEffect 类](#vorcycmathematicssignalprocessingeffectsroboteffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.TremoloEffect 类](#vorcycmathematicssignalprocessingeffectstremoloeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.TubeDistortionEffect 类](#vorcycmathematicssignalprocessingeffectstubedistortioneffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.VibratoEffect 类](#vorcycmathematicssignalprocessingeffectsvibratoeffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.WahwahEffect 类](#vorcycmathematicssignalprocessingeffectswahwaheffect-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.WhisperEffect 类](#vorcycmathematicssignalprocessingeffectswhispereffect-类)  
+> Root namespace for the types below:Vorcyc.Mathematics.SignalProcessing.Effects
 
 ---
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Effects
+:ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Base.AudioEffect class](#vorcycmathematicssignalprocessingeffectsbaseaudioeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Base.WetDryMixer class](#vorcycmathematicssignalprocessingeffectsbasewetdrymixer-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.BinauralPanEffect class](#vorcycmathematicssignalprocessingeffectsstereobinauralpaneffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.ItdIldPanEffect class](#vorcycmathematicssignalprocessingeffectsstereoitdildpaneffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PanEffect class](#vorcycmathematicssignalprocessingeffectsstereopaneffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PingPongDelayEffect class](#vorcycmathematicssignalprocessingeffectsstereopingpongdelayeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoDelayEffect class](#vorcycmathematicssignalprocessingeffectsstereostereodelayeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoEffect class](#vorcycmathematicssignalprocessingeffectsstereostereoeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.AutowahEffect class](#vorcycmathematicssignalprocessingeffectsautowaheffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.BitCrusherEffect class](#vorcycmathematicssignalprocessingeffectsbitcrushereffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.ChorusEffect class](#vorcycmathematicssignalprocessingeffectschoruseffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.DelayEffect class](#vorcycmathematicssignalprocessingeffectsdelayeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.DistortionEffect class](#vorcycmathematicssignalprocessingeffectsdistortioneffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.EchoEffect class](#vorcycmathematicssignalprocessingeffectsechoeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.FlangerEffect class](#vorcycmathematicssignalprocessingeffectsflangereffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.MorphEffect class](#vorcycmathematicssignalprocessingeffectsmorpheffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.PhaserEffect class](#vorcycmathematicssignalprocessingeffectsphasereffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftEffect class](#vorcycmathematicssignalprocessingeffectspitchshifteffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftVocoderEffect class](#vorcycmathematicssignalprocessingeffectspitchshiftvocodereffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.RobotEffect class](#vorcycmathematicssignalprocessingeffectsroboteffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.TremoloEffect class](#vorcycmathematicssignalprocessingeffectstremoloeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.TubeDistortionEffect class](#vorcycmathematicssignalprocessingeffectstubedistortioneffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.VibratoEffect class](#vorcycmathematicssignalprocessingeffectsvibratoeffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.WahwahEffect class](#vorcycmathematicssignalprocessingeffectswahwaheffect-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Effects.WhisperEffect class](#vorcycmathematicssignalprocessingeffectswhispereffect-class)  
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Base.AudioEffect 类
+---
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Base.AudioEffect 是一个用于音频效果的抽象类，继承了 WetDryMixer 类，并实现了 IFilter 和 IOnlineFilter 接口。
+> All types below are in namespace:Vorcyc.Mathematics.SignalProcessing.Effects
 
-### 方法
+## Vorcyc.Mathematics.SignalProcessing.Effects.Base.AudioEffect class
+
+Vorcyc.Mathematics.SignalProcessing.Effects.Base.AudioEffect is an abstract base class for audio effects, inheriting WetDryMixer and implementing IFilter and IOnlineFilter.
+
+### Methods
 
 #### 1. Process
 - `public abstract float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 2. Reset
 - `public abstract void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
 #### 3. ApplyTo
 - `public virtual DiscreteSignal ApplyTo(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 将效果应用于整个信号，并返回处理后的新信号。
-  - 参数:
-    - `signal`: 信号。
-    - `method`: 过滤方法，默认为 `FilteringMethod.Auto`。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Apply effect to entire signal，and returns a new processed signal.
+  - Parameters:
+    - `signal`: Signal.
+    - `method`: Filtering method; default `FilteringMethod.Auto`.
+  - Returns: Processed `DiscreteSignal`.
 
 #### 4. Apply
 - `public virtual void Apply(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 将效果应用于整个信号（就地处理）。
-  - 参数:
-    - `signal`: 信号。
-    - `method`: 过滤方法，默认为 `FilteringMethod.Auto`。
+  - Applies effect to entire signal (in-place).
+  - Parameters:
+    - `signal`: Signal.
+    - `method`: Filtering method; default `FilteringMethod.Auto`.
 
-### 代码示例
-以下是一个使用 AudioEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses AudioEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Base;
@@ -82,29 +82,29 @@ using Vorcyc.Mathematics.SignalProcessing.Effects.Base;
 public class CustomAudioEffect : AudioEffect
 {
     public override float Process(float sample)
-    { // 自定义处理逻辑
+    { // Custom processing logic
         return sample * 0.5f;
     }
     public override void Reset()
     {
-        // 自定义重置逻辑
+        // Custom reset logic
     }
 }
 public class AudioEffectExample
 {
     public static void Main()
     {
-        // 定义信号
+        // Define signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(1000, samples);
 
-        // 创建自定义音频效果实例
+        // Create custom audio effect instance
         var effect = new CustomAudioEffect();
 
-        // 将效果应用于整个信号
+        // Apply effect to entire signal
         var processedSignal = effect.ApplyTo(signal);
 
-        // 输出处理后的信号样本
+        // Output processed signal samples
         Console.WriteLine("Processed Signal:");
         foreach (var sample in processedSignal.Samples)
         {
@@ -114,38 +114,38 @@ public class AudioEffectExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Base.WetDryMixer 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.Base.WetDryMixer class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Base.WetDryMixer 是一个实现了湿/干混合逻辑的基类，实现了 IMixable 接口。
+Vorcyc.Mathematics.SignalProcessing.Effects.Base.WetDryMixer is a base class implementing wet/dry mixing logic and IMixable.
 
-### 属性
+### Properties
 
 #### 1. Wet
 - `public float Wet { get; set; } = 1f`
-  - 获取或设置湿增益（默认值为 1）。
+  - Gets or setsWet gain (default 1).
 
 #### 2. Dry
 - `public float Dry { get; set; } = 0f`
-  - 获取或设置干增益（默认值为 0）。
+  - Gets or setsDry gain (default 0).
 
-### 方法
+### Methods
 
 #### 1. WetDryMix
 - `public void WetDryMix(float mix, MixingRule mixingRule = MixingRule.Linear)`
-  - 设置湿/干混合（范围 [0..1]）。
-  - 参数:
-    - `mix`: 湿/干混合比例。
-    - `mixingRule`: 混合规则，默认为 `MixingRule.Linear`。
+  - Sets wet/dry mix (range [0..1]).
+  - Parameters:
+    - `mix`: Wet/dry mix ratio.
+    - `mixingRule`: Mixing rule; default `MixingRule.Linear`.
 
 #### 2. WetDryDb
 - `public void WetDryDb(float wetDb, float dryDb)`
-  - 设置湿/干增益（以分贝为单位）并应用线性混合规则。
-  - 参数:
-    - `wetDb`: 湿增益（以分贝为单位）。
-    - `dryDb`: 干增益（以分贝为单位）。
+  - Sets wet/dry gain (dB) and applies linear mixing rule.
+  - Parameters:
+    - `wetDb`: Wet gain (dB).
+    - `dryDb`: Dry gain (dB).
 
-### 代码示例
-以下是一个使用 WetDryMixer 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses WetDryMixer with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Base;
@@ -163,19 +163,19 @@ public class CustomWetDryMixer : WetDryMixer
 public class WetDryMixerExample
 {
     public static void Main()
-    { // 定义信号
+    { // Define signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
 
-        // 创建自定义湿/干混合器实例
+        // Create custom wet/dry mixer instance
         var mixer = new CustomWetDryMixer();
 
-        // 设置湿/干混合比例
+        // Set wet/dry mix ratio
         mixer.WetDryMix(0.7f, MixingRule.Sin3Db);
 
-        // 应用效果
+        // Apply effect
         mixer.ApplyEffect(samples);
 
-        // 输出处理后的信号样本
+        // Output processed signal samples
         Console.WriteLine("Processed Signal:");
         foreach (var sample in samples)
         {
@@ -185,73 +185,73 @@ public class WetDryMixerExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.BinauralPanEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.BinauralPanEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.BinauralPanEffect 是一个用于双耳声像处理的音频效果类，支持 HRIR/BRIR 插值和可选的分频滤波器。
+Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.BinauralPanEffect is a binaural panning effect with HRIR/BRIR interpolation and optional crossover filters.
 
-### 属性
+### Properties
 
 #### 1. Azimuth
 - `public float Azimuth { get; set; }`
-  - 获取或设置方位角（theta）。
+  - Gets or setsAzimuth (theta).
 
 #### 2. Elevation
 - `public float Elevation { get; set; }`
-  - 获取或设置仰角（phi）。
+  - Gets or setsElevation (phi).
 
-### 方法
+### Methods
 
-#### 1. BinauralPanEffect 构造函数
+#### 1. BinauralPanEffect constructor
 - `public BinauralPanEffect(float[] azimuths, float[] elevations, float[][][] leftHrirs, float[][][] rightHrirs)`
-  - 构造 BinauralPanEffect 实例。
-  - 参数:
-    - `azimuths`: 方位角数组（必须按升序排序）。
-    - `elevations`: 仰角数组（必须按升序排序）。
-    - `leftHrirs`: 左耳 HRIR 集合。
-    - `rightHrirs`: 右耳 HRIR 集合。
+  - Constructs BinauralPanEffect instance.
+  - Parameters:
+    - `azimuths`: Azimuth array (must be sorted ascending).
+    - `elevations`: Elevation array (must be sorted ascending).
+    - `leftHrirs`: Left-ear HRIR set.
+    - `rightHrirs`: Right-ear HRIR set.
 
 #### 2. UseCrossover
 - `public void UseCrossover(bool useCrossover)`
-  - 打开或关闭分频滤波。
-  - 参数:
-    - `useCrossover`: 是否使用分频滤波。
+  - Enables or disables crossover filtering.
+  - Parameters:
+    - `useCrossover`: Whether to use crossover filtering.
 
 #### 3. SetCrossoverParameters
 - `public void SetCrossoverParameters(float freq, int samplingRate)`
-  - 更新分频滤波器的频率（仅适用于 BiQuadFilters）。
-  - 参数:
-    - `freq`: 频率。
-    - `samplingRate`: 采样率。
+  - Updates crossover filter frequency (BiQuadFilters only).
+  - Parameters:
+    - `freq`: Frequency.
+    - `samplingRate`: Sampling rate.
 
 #### 4. SetCrossoverFilters
 - `public void SetCrossoverFilters(IOnlineFilter lowpassLeft, IOnlineFilter highpassLeft, IOnlineFilter lowpassRight, IOnlineFilter highpassRight)`
-  - 设置自定义分频滤波器。
-  - 参数:
-    - `lowpassLeft`: 左声道的低通滤波器。
-    - `highpassLeft`: 左声道的高通滤波器。
-    - `lowpassRight`: 右声道的低通滤波器。
-    - `highpassRight`: 右声道的高通滤波器。
+  - Sets custom crossover filters.
+  - Parameters:
+    - `lowpassLeft`: Left-channel lowpass filter.
+    - `highpassLeft`: Left-channel highpass filter.
+    - `lowpassRight`: Right-channel lowpass filter.
+    - `highpassRight`: Right-channel highpass filter.
 
 #### 5. UpdateHrir
 - `protected void UpdateHrir(float azimuth, float elevation)`
-  - 更新 HRIR（使用 HRIR 表进行插值）。
-  - 参数:
-    - `azimuth`: 方位角（theta）。
-    - `elevation`: 仰角（phi）。
+  - Updates HRIR (interpolated from HRIR table).
+  - Parameters:
+    - `azimuth`: Azimuth (theta).
+    - `elevation`: Elevation (phi).
 
 #### 6. Process
 - `public override void Process(ref float left, ref float right)`
-  - 处理每个声道的一个样本：[输入左声道，输入右声道] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `left`: 左声道输入样本。
-    - `right`: 右声道输入样本。
+  - Processes one sample per channel: [in L, in R] -> [out L, out R].
+  - Parameters:
+    - `left`: left-channel Input sample.
+    - `right`: right-channel Input sample.
 
 #### 7. Reset
 - `public override void Reset()`
-  - 重置双耳声像效果。
+  - Resets binaural pan effect.
 
-### 代码示例
-以下是一个使用 BinauralPanEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses BinauralPanEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Stereo;
@@ -260,85 +260,85 @@ public class BinauralPanEffectExample
 {
     public static void Main()
     {
-        // 定义 HRIR 数据
+        // Define HRIR data
         float[] azimuths = { -80, -65, -55, -45, -40, -35, -30, -25, -20, -15, -10, -5, 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 55, 65, 80 };
         float[] elevations = { -45, -39, -34, -28, -23, -17, -11, -6, 0, 6, 11, 17, 23, 28, 34, 39, 45, 51, 56, 62, 68, 73, 79, 84, 90, 96, 101, 107, 113, 118, 124, 129, 135, 141, 146, 152, 158, 163, 169, 174, 180, 186, 191, 197, 203, 208, 214, 219, 225, 231 };
         float[][][] leftHrirs = new float[azimuths.Length][][];
         float[][][] rightHrirs = new float[azimuths.Length][][];
 
-        // 初始化 HRIR 数据（示例数据）
+        // Initialize HRIR data (example)
         for (int i = 0; i < azimuths.Length; i++)
         {
             leftHrirs[i] = new float[elevations.Length][];
             rightHrirs[i] = new float[elevations.Length][];
             for (int j = 0; j < elevations.Length; j++)
             {
-                leftHrirs[i][j] = new float[128]; // 示例长度
-                rightHrirs[i][j] = new float[128]; // 示例长度
+                leftHrirs[i][j] = new float[128]; // example length
+                rightHrirs[i][j] = new float[128]; // example length
             }
         }
 
-        // 创建 BinauralPanEffect 实例
+        // Create BinauralPanEffect instance
         var binauralPanEffect = new BinauralPanEffect(azimuths, elevations, leftHrirs, rightHrirs);
 
-        // 设置方位角和仰角
+        // Set azimuth and elevation
         binauralPanEffect.Azimuth = 30;
         binauralPanEffect.Elevation = 45;
 
-        // 打开分频滤波
+        // Enable crossover filtering
         binauralPanEffect.UseCrossover(true);
 
-        // 处理样本
+        // Process sample
         float leftSample = 0.5f;
         float rightSample = 0.6f;
         binauralPanEffect.Process(ref leftSample, ref rightSample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Left Sample: {leftSample}");
         Console.WriteLine($"Processed Right Sample: {rightSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.ItdIldPanEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.ItdIldPanEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.ItdIldPanEffect 是一个基于 ITD-ILD（Interaural Time Difference - Interaural Level Difference）的立体声声像音频效果类。
+Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.ItdIldPanEffect is a stereo panning effect based on ITD-ILD (interaural time/level difference).
 
-### 属性
+### Properties
 
 #### 1. HeadRadius
 - `public float HeadRadius { get; }`
-  - 获取头部半径。
+  - Gets Head radius.
 
 #### 2. Pan
 - `public float Pan { get; set; }`
-  - 获取或设置声像。
+  - Gets or setsPan.
 
-### 方法
+### Methods
 
-#### 1. ItdIldPanEffect 构造函数
+#### 1. ItdIldPanEffect constructor
 - `public ItdIldPanEffect(int samplingRate, float pan, InterpolationMode interpolationMode = InterpolationMode.Linear, double reserveDelay = 0.005, float headRadius = 8.5e-2f)`
-  - 构造 ItdIldPanEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `pan`: 声像。
-    - `interpolationMode`: 分数延迟线的插值模式，默认为 `InterpolationMode.Linear`。
-    - `reserveDelay`: 保留延迟的最大时间（以秒为单位），默认为 0.005 秒。
-    - `headRadius`: 头部半径，默认为 8.5e-2f。
+  - Constructs ItdIldPanEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `pan`: Pan.
+    - `interpolationMode`: Fractional delay line interpolation; default `InterpolationMode.Linear`.
+    - `reserveDelay`: Maximum reserved delay time (seconds); default 0.005 s.
+    - `headRadius`: Head radius; default 8.5e-2f.
 
 #### 2. Process
 - `public override void Process(ref float left, ref float right)`
-  - 处理每个声道的一个样本：[输入左声道，输入右声道] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `left`: 左声道输入样本。
-    - `right`: 右声道输入样本。
+  - Processes one sample per channel: [in L, in R] -> [out L, out R].
+  - Parameters:
+    - `left`: left-channel Input sample.
+    - `right`: right-channel Input sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 ItdIldPanEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses ItdIldPanEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Stereo;
@@ -347,60 +347,60 @@ public class ItdIldPanEffectExample
 {
     public static void Main()
     {
-        // 创建 ItdIldPanEffect 实例
+        // Create ItdIldPanEffect instance
         var itdIldPanEffect = new ItdIldPanEffect(44100, 0.5f);
 
-        // 设置声像
+        // Set pan
         itdIldPanEffect.Pan = 0.8f;
 
-        // 处理样本
+        // Process sample
         float leftSample = 0.5f;
         float rightSample = 0.6f;
         itdIldPanEffect.Process(ref leftSample, ref rightSample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Left Sample: {leftSample}");
         Console.WriteLine($"Processed Right Sample: {rightSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PanEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PanEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PanEffect 是一个用于立体声声像处理的音频效果类。
+Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PanEffect is a stereo panning audio effect.
 
-### 属性
+### Properties
 
 #### 1. Pan
 - `public float Pan { get; set; }`
-  - 获取或设置声像（范围 [-1..1]）。
+  - Gets or setsPan (range [-1..1]).
 
 #### 2. PanRule
 - `public PanRule PanRule { get; set; }`
-  - 获取或设置声像规则（声像定律）。
+  - Gets or setsPan rule (pan law).
 
-### 方法
+### Methods
 
-#### 1. PanEffect 构造函数
+#### 1. PanEffect constructor
 - `public PanEffect(float pan, PanRule panRule)`
-  - 构造 PanEffect 实例。
-  - 参数:
-    - `pan`: 声像。
-    - `panRule`: 声像规则（声像定律）。
+  - Constructs PanEffect instance.
+  - Parameters:
+    - `pan`: Pan.
+    - `panRule`: Pan rule (pan law).
 
 #### 2. Process
 - `public override void Process(ref float left, ref float right)`
-  - 处理每个声道的一个样本：[输入左声道，输入右声道] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `left`: 左声道输入样本。
-    - `right`: 右声道输入样本。
+  - Processes one sample per channel: [in L, in R] -> [out L, out R].
+  - Parameters:
+    - `left`: left-channel Input sample.
+    - `right`: right-channel Input sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 PanEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses PanEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Stereo;
@@ -409,68 +409,68 @@ public class PanEffectExample
 {
     public static void Main()
     {
-        // 创建 PanEffect 实例
+        // Create PanEffect instance
         var panEffect = new PanEffect(0.5f, PanRule.ConstantPower);
 
-        // 设置声像
+        // Set pan
         panEffect.Pan = -0.3f;
 
-        // 处理样本
+        // Process sample
         float leftSample = 0.5f;
         float rightSample = 0.6f;
         panEffect.Process(ref leftSample, ref rightSample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Left Sample: {leftSample}");
         Console.WriteLine($"Processed Right Sample: {rightSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PingPongDelayEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PingPongDelayEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PingPongDelayEffect 是一个用于立体声乒乓延迟音频效果的类。
+Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.PingPongDelayEffect is a stereo ping-pong delay effect.
 
-### 属性
+### Properties
 
 #### 1. Pan
 - `public float Pan { get; set; }`
-  - 获取或设置声像。
+  - Gets or setsPan.
 
 #### 2. Delay
 - `public float Delay { get; set; }`
-  - 获取或设置延迟时间（以秒为单位）。
+  - Gets or setsDelay time (seconds).
 
 #### 3. Feedback
 - `public float Feedback { get; set; }`
-  - 获取或设置反馈系数。
+  - Gets or setsFeedback coefficient.
 
-### 方法
+### Methods
 
-#### 1. PingPongDelayEffect 构造函数
+#### 1. PingPongDelayEffect constructor
 - `public PingPongDelayEffect(int samplingRate, float pan, float delay, float feedback = 0.5f, InterpolationMode interpolationMode = InterpolationMode.Nearest, float reserveDelay = 0)`
-  - 构造 PingPongDelayEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `pan`: 声像。
-    - `delay`: 延迟时间（以秒为单位）。
-    - `feedback`: 反馈系数，默认为 0.5。
-    - `interpolationMode`: 分数延迟线的插值模式，默认为 `InterpolationMode.Nearest`。
-    - `reserveDelay`: 保留延迟的最大时间，默认为 0 秒。
+  - Constructs PingPongDelayEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `pan`: Pan.
+    - `delay`: Delay time (seconds).
+    - `feedback`: Feedback coefficient; default 0.5.
+    - `interpolationMode`: Fractional delay interpolation; default `InterpolationMode.Nearest`.
+    - `reserveDelay`: Maximum reserved delay; default 0 s.
 
 #### 2. Process
 - `public override void Process(ref float left, ref float right)`
-  - 处理每个声道的一个样本：[输入左声道，输入右声道] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `left`: 左声道输入样本。
-    - `right`: 右声道输入样本。
+  - Processes one sample per channel: [in L, in R] -> [out L, out R].
+  - Parameters:
+    - `left`: left-channel Input sample.
+    - `right`: right-channel Input sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 PingPongDelayEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses PingPongDelayEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Stereo;
@@ -479,80 +479,80 @@ public class PingPongDelayEffectExample
 {
     public static void Main()
     {
-        // 创建 PingPongDelayEffect 实例
+        // Create PingPongDelayEffect instance
         var pingPongDelayEffect = new PingPongDelayEffect(44100, 0.5f, 0.3f, 0.6f);
 
-        // 设置声像和延迟
+        // Set pan and delay
         pingPongDelayEffect.Pan = 0.8f;
         pingPongDelayEffect.Delay = 0.4f;
         pingPongDelayEffect.Feedback = 0.7f;
 
-        // 处理样本
+        // Process sample
         float leftSample = 0.5f;
         float rightSample = 0.6f;
         pingPongDelayEffect.Process(ref leftSample, ref rightSample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Left Sample: {leftSample}");
         Console.WriteLine($"Processed Right Sample: {rightSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoDelayEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoDelayEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoDelayEffect 是一个用于立体声延迟音频效果的类。
+Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoDelayEffect is a stereo delay effect.
 
-### 属性
+### Properties
 
 #### 1. DelayLeft
 - `public float DelayLeft { get; set; }`
-  - 获取或设置左声道延迟时间（以秒为单位）。
+  - Gets or setsleft-channel Delay time (seconds).
 
 #### 2. DelayRight
 - `public float DelayRight { get; set; }`
-  - 获取或设置右声道延迟时间（以秒为单位）。
+  - Gets or setsright-channel Delay time (seconds).
 
 #### 3. FeedbackLeft
 - `public float FeedbackLeft { get; set; }`
-  - 获取或设置左声道反馈系数。
+  - Gets or setsleft-channel Feedback coefficient.
 
 #### 4. FeedbackRight
 - `public float FeedbackRight { get; set; }`
-  - 获取或设置右声道反馈系数。
+  - Gets or setsright-channel Feedback coefficient.
 
 #### 5. Pan
 - `public float Pan { get; set; }`
-  - 获取或设置声像。
+  - Gets or setsPan.
 
-### 方法
+### Methods
 
-#### 1. StereoDelayEffect 构造函数
+#### 1. StereoDelayEffect constructor
 - `public StereoDelayEffect(int samplingRate, float pan, float delayLeft, float delayRight, float feedbackLeft = 0.5f, float feedbackRight = 0.5f, InterpolationMode interpolationMode = InterpolationMode.Nearest, float reserveDelay = 0)`
-  - 构造 StereoDelayEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `pan`: 声像。
-    - `delayLeft`: 左声道延迟时间（以秒为单位）。
-    - `delayRight`: 右声道延迟时间（以秒为单位）。
-    - `feedbackLeft`: 左声道反馈系数，默认为 0.5。
-    - `feedbackRight`: 右声道反馈系数，默认为 0.5。
-    - `interpolationMode`: 分数延迟线的插值模式，默认为 `InterpolationMode.Nearest`。
-    - `reserveDelay`: 保留延迟的最大时间，默认为 0 秒。
+  - Constructs StereoDelayEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `pan`: Pan.
+    - `delayLeft`: left-channel Delay time (seconds).
+    - `delayRight`: right-channel Delay time (seconds).
+    - `feedbackLeft`: left-channel Feedback coefficient; default 0.5.
+    - `feedbackRight`: right-channel Feedback coefficient; default 0.5.
+    - `interpolationMode`: Fractional delay interpolation; default `InterpolationMode.Nearest`.
+    - `reserveDelay`: Maximum reserved delay; default 0 s.
 
 #### 2. Process
 - `public override void Process(ref float left, ref float right)`
-  - 处理每个声道的一个样本：[输入左声道，输入右声道] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `left`: 左声道输入样本。
-    - `right`: 右声道输入样本。
+  - Processes one sample per channel: [in L, in R] -> [out L, out R].
+  - Parameters:
+    - `left`: left-channel Input sample.
+    - `right`: right-channel Input sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 StereoDelayEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses StereoDelayEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Stereo;
@@ -561,91 +561,91 @@ public class StereoDelayEffectExample
 {
     public static void Main()
     {
-        // 创建 StereoDelayEffect 实例
+        // Create StereoDelayEffect instance
         var stereoDelayEffect = new StereoDelayEffect(44100, 0.5f, 0.3f, 0.4f, 0.6f, 0.7f);
 
-      // 设置声像和延迟
+      // Set pan and delay
         stereoDelayEffect.Pan = 0.8f;
         stereoDelayEffect.DelayLeft = 0.4f;
         stereoDelayEffect.DelayRight = 0.5f;
         stereoDelayEffect.FeedbackLeft = 0.7f;
         stereoDelayEffect.FeedbackRight = 0.8f;
 
-        // 处理样本
+        // Process sample
         float leftSample = 0.5f;
         float rightSample = 0.6f;
         stereoDelayEffect.Process(ref leftSample, ref rightSample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Left Sample: {leftSample}");
         Console.WriteLine($"Processed Right Sample: {rightSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoEffect 是一个用于立体声音频效果的抽象类，继承了 WetDryMixer 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.Stereo.StereoEffect is an abstract base class for stereo audio effects, inheriting WetDryMixer.
 
-### 方法
+### Methods
 
 #### 1. Process
 - `public abstract void Process(ref float left, ref float right)`
-  - 处理每个声道的一个样本：[输入左声道，输入右声道] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `left`: 左声道输入样本。
-    - `right`: 右声道输入样本。
+  - Processes one sample per channel: [in L, in R] -> [out L, out R].
+  - Parameters:
+    - `left`: left-channel Input sample.
+    - `right`: right-channel Input sample.
 
 #### 2. Process
 - `public virtual void Process(float sample, out float left, out float right)`
-  - 处理单声道样本：输入样本 -> [输出左声道，输出右声道]。
-  - 参数:
-    - `sample`: 单声道输入样本。
-    - `left`: 左声道输出样本。
-    - `right`: 右声道输出样本。
+  - Processes mono sample: input -> [out L, out R].
+  - Parameters:
+    - `sample`: mono Input sample.
+    - `left`: left-channel output sample.
+    - `right`: right-channel output sample.
 
 #### 3. Process
 - `public virtual void Process(float[] inputLeft, float[] inputRight, float[] outputLeft, float[] outputRight, int count = 0, int inputPos = 0, int outputPos = 0)`
-  - 处理每个声道的样本块：[输入左声道，输入右声道] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `inputLeft`: 左声道输入样本块。
-    - `inputRight`: 右声道输入样本块。
-    - `outputLeft`: 左声道输出样本块。
-    - `outputRight`: 右声道输出样本块。
-    - `count`: 要处理的样本数量，默认为 0。
-    - `inputPos`: 输入起始索引，默认为 0。
-    - `outputPos`: 输出起始索引，默认为 0。
+  - Processes sample blocks per channel: [in L, in R] -> [out L, out R].
+  - Parameters:
+    - `inputLeft`: Left-channel input block.
+    - `inputRight`: Right-channel input block.
+    - `outputLeft`: Left-channel output block.
+    - `outputRight`: Right-channel output block.
+    - `count`: Number of samples to process; default 0.
+    - `inputPos`: Input start index; default 0.
+    - `outputPos`: Output start index; default 0.
 
 #### 4. Process
 - `public virtual void Process(float[] input, float[] outputLeft, float[] outputRight, int count = 0, int inputPos = 0, int outputPos = 0)`
-  - 处理单声道样本块：[输入] -> [输出左声道，输出右声道]。
-  - 参数:
-    - `input`: 单声道输入样本块。
-    - `outputLeft`: 左声道输出样本块。
-    - `outputRight`: 右声道输出样本块。
-    - `count`: 要处理的样本数量，默认为 0。
-    - `inputPos`: 输入起始索引，默认为 0。
-    - `outputPos`: 输出起始索引，默认为 0。
+  - Processes mono block: [input] -> [out L, out R].
+  - Parameters:
+    - `input`: Mono input block.
+    - `outputLeft`: Left-channel output block.
+    - `outputRight`: Right-channel output block.
+    - `count`: Number of samples to process; default 0.
+    - `inputPos`: Input start index; default 0.
+    - `outputPos`: Output start index; default 0.
 
 #### 5. ApplyTo
 - `public virtual (DiscreteSignal, DiscreteSignal) ApplyTo(DiscreteSignal signal)`
-  - 将效果应用于整个信号，并返回输出信号的元组 [左信号，右信号]。
-  - 参数:
-    - `signal`: 输入信号。
+  - Apply effect to entire signal，and returns output signal tuple [left signal，right signal]。
+  - Parameters:
+    - `signal`: input signal.
 
 #### 6. ApplyTo
 - `public virtual (DiscreteSignal, DiscreteSignal) ApplyTo(DiscreteSignal leftSignal, DiscreteSignal rightSignal)`
-  - 将效果应用于左、右声道的整个信号，并返回输出信号的元组 [左信号，右信号]。
-  - 参数:
-    - `leftSignal`: 左声道输入信号。
-    - `rightSignal`: 右声道输入信号。
+  - Applies effect to left/right signals; returns tuple [left, right] outputs.
+  - Parameters:
+    - `leftSignal`: left-channel input signal.
+    - `rightSignal`: right-channel input signal.
 
 #### 7. Reset
 - `public abstract void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 StereoEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses StereoEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects.Stereo;
@@ -654,26 +654,26 @@ public class CustomStereoEffect : StereoEffect
 {
     public override void Process(ref float left, ref float right)
     {
-        // 自定义处理逻辑
+        // Custom processing logic
         left *= 0.5f;
         right *= 0.5f;
     }
     public override void Reset()
     {
-        // 自定义重置逻辑
+        // Custom reset logic
     }
 }
 public class StereoEffectExample
 {
     public static void Main()
     {
-        // 创建 CustomStereoEffect 实例 var stereoEffect = new CustomStereoEffect();
-        // 处理样本
+        // Create CustomStereoEffect instance var stereoEffect = new CustomStereoEffect();
+        // Process sample
         float leftSample = 0.5f;
         float rightSample = 0.6f;
         stereoEffect.Process(ref leftSample, ref rightSample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Left Sample: {leftSample}");
         Console.WriteLine($"Processed Right Sample: {rightSample}");
     }
@@ -681,58 +681,58 @@ public class StereoEffectExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.AutowahEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.AutowahEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.AutowahEffect 是一个用于自动哇音效的音频效果类，结合了包络跟随器和哇音效果。
+Vorcyc.Mathematics.SignalProcessing.Effects.AutowahEffect is an autowah effect combining envelope follower and wah.
 
-### 属性
+### Properties
 
 #### 1. Q
 - `public float Q { get; set; }`
-  - 获取或设置 Q 因子（也称为质量因子，谐振）。
+  - Gets or sets Q factor (quality factor / resonance).
 
 #### 2. MinFrequency
 - `public float MinFrequency { get; set; }`
-  - 获取或设置最小 LFO 频率（以 Hz 为单位）。
+  - Gets or setsMinimum LFO frequency (Hz).
 
 #### 3. MaxFrequency
 - `public float MaxFrequency { get; set; }`
-  - 获取或设置最大 LFO 频率（以 Hz 为单位）。
+  - Gets or setsMaximum LFO frequency (Hz).
 
 #### 4. AttackTime
 - `public float AttackTime { get; set; }`
-  - 获取或设置攻击时间（以秒为单位）。
+  - Gets or setsAttack time (seconds).
 
 #### 5. ReleaseTime
 - `public float ReleaseTime { get; set; }`
-  - 获取或设置释放时间（以秒为单位）。
+  - Gets or setsRelease time (seconds).
 
-### 方法
+### Methods
 
-#### 1. AutowahEffect 构造函数
+#### 1. AutowahEffect constructor
 - `public AutowahEffect(int samplingRate, float minFrequency = 30, float maxFrequency = 2000, float q = 0.5f, float attackTime = 0.01f, float releaseTime = 0.05f)`
-  - 构造 AutowahEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `minFrequency`: 最小 LFO 频率（以 Hz 为单位），默认为 30 Hz。
-    - `maxFrequency`: 最大 LFO 频率（以 Hz 为单位），默认为 2000 Hz。
-    - `q`: Q 因子（也称为质量因子，谐振），默认为 0.5。
-    - `attackTime`: 攻击时间（以秒为单位），默认为 0.01 秒。
-    - `releaseTime`: 释放时间（以秒为单位），默认为 0.05 秒。
+  - Constructs AutowahEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `minFrequency`: Minimum LFO frequency (Hz); default 30 Hz.
+    - `maxFrequency`: Maximum LFO frequency (Hz); default 2000 Hz.
+    - `q`: Q factor; default 0.5.
+    - `attackTime`: Attack time (seconds); default 0.01 s.
+    - `releaseTime`: Release time (seconds); default 0.05 s.
 
 #### 2. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 AutowahEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses AutowahEffect with comments:
 
 ```csharp
 using System;
@@ -742,14 +742,14 @@ public class AutowahEffectExample
 {
     public static void Main()
     {
-        // 创建 AutowahEffect 实例
+        // Create AutowahEffect instance
         var autowahEffect = new AutowahEffect(44100, 30, 2000, 0.5f, 0.01f, 0.05f);
 
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 处理样本
+        // Process sample
         foreach (var sample in signal.Samples)
         {
             var processedSample = autowahEffect.Process(sample);
@@ -762,37 +762,37 @@ public class AutowahEffectExample
 
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.BitCrusherEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.BitCrusherEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.BitCrusherEffect 是一个用于比特压缩（失真）音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.BitCrusherEffect is a bit-crusher distortion effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. BitDepth
 - `public int BitDepth { get; set; }`
-  - 获取或设置比特深度（位数）。
+  - Gets or setsBit depth (bits).
 
-### 方法
+### Methods
 
-#### 1. BitCrusherEffect 构造函数
+#### 1. BitCrusherEffect constructor
 - `public BitCrusherEffect(int bitDepth)`
-  - 构造 BitCrusherEffect 实例。
-  - 参数:
-    - `bitDepth`: 比特深度（位数）。
+  - Constructs BitCrusherEffect instance.
+  - Parameters:
+    - `bitDepth`: Bit depth (bits).
 
 #### 2. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 BitCrusherEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses BitCrusherEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects;
@@ -800,67 +800,67 @@ public class BitCrusherEffectExample
 {
     public static void Main()
     {
-        // 创建 BitCrusherEffect 实例
+        // Create BitCrusherEffect instance
         var bitCrusherEffect = new BitCrusherEffect(8);
 
-        // 设置比特深度
+        // Set bit depth
         bitCrusherEffect.BitDepth = 6;
 
-        // 处理样本
+        // Process sample
         float sample = 0.5f;
         float processedSample = bitCrusherEffect.Process(sample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Sample: {processedSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.ChorusEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.ChorusEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.ChorusEffect 是一个用于合唱音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.ChorusEffect is a chorus effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Widths
 - `public float[] Widths { get; set; }`
-  - 获取或设置每个声部的宽度（最大延迟，以秒为单位）。
+  - Gets or setsWidth per voice (max delay, seconds).
 
 #### 2. LfoFrequencies
 - `public float[] LfoFrequencies { get; set; }`
-  - 获取或设置每个声部的 LFO 频率。
+  - Gets or sets LFO frequency per voice.
 
-### 方法
+### Methods
 
-#### 1. ChorusEffect 构造函数
+#### 1. ChorusEffect constructor
 - `public ChorusEffect(int samplingRate, float[] lfoFrequencies, float[] widths)`
-  - 构造 ChorusEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfoFrequencies`: 每个声部的 LFO 频率。
-    - `widths`: 每个声部的宽度（最大延迟，以秒为单位）。
+  - Constructs ChorusEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfoFrequencies`: LFO frequency per voice.
+    - `widths`: Width per voice (max delay, seconds).
 
-#### 2. ChorusEffect 构造函数
+#### 2. ChorusEffect constructor
 - `public ChorusEffect(int samplingRate, SignalBuilder[] lfos, float[] widths)`
-  - 从 LFO 构造 ChorusEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfos`: LFO（以信号生成器的形式）。
-    - `widths`: 每个声部的宽度（最大延迟，以秒为单位）。
+  - Constructs ChorusEffect from LFO.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfos`: LFOs as signal builders.
+    - `widths`: Width per voice (max delay, seconds).
 
 #### 3. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 4. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 ChorusEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses ChorusEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects;
@@ -869,59 +869,59 @@ public class ChorusEffectExample
 {
     public static void Main()
     {
-        // 创建 ChorusEffect 实例
+        // Create ChorusEffect instance
         float[] lfoFrequencies = { 0.25f, 0.3f, 0.35f };
         float[] widths = { 0.002f, 0.003f, 0.004f };
         var chorusEffect = new ChorusEffect(44100, lfoFrequencies, widths);
 
-        // 处理样本
+        // Process sample
         float sample = 0.5f;
         float processedSample = chorusEffect.Process(sample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Sample: {processedSample}");
     }
 }
 ```
-## Vorcyc.Mathematics.SignalProcessing.Effects.DelayEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.DelayEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.DelayEffect 是一个用于延迟音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.DelayEffect is a delay effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Delay
 - `public float Delay { get; set; }`
-  - 获取或设置延迟时间（以秒为单位）。
+  - Gets or setsDelay time (seconds).
 
 #### 2. Feedback
 - `public float Feedback { get; set; }`
-  - 获取或设置反馈参数。
+  - Gets or setsFeedback parameter.
 
-### 方法
+### Methods
 
-#### 1. DelayEffect 构造函数
+#### 1. DelayEffect constructor
 - `public DelayEffect(int samplingRate, float delay, float feedback = 0.5f, InterpolationMode interpolationMode = InterpolationMode.Nearest, float reserveDelay = 0f)`
-  - 构造 DelayEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `delay`: 延迟时间（以秒为单位）。
-    - `feedback`: 反馈参数，默认为 0.5。
-    - `interpolationMode`: 分数延迟线的插值模式，默认为 `InterpolationMode.Nearest`。
-    - `reserveDelay`: 保留延迟的最大时间，默认为 0 秒。
+  - Constructs DelayEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `delay`: Delay time (seconds).
+    - `feedback`: Feedback; default 0.5.
+    - `interpolationMode`: Fractional delay interpolation; default `InterpolationMode.Nearest`.
+    - `reserveDelay`: Maximum reserved delay; default 0 s.
 
 #### 2. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 DelayEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses DelayEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects;
@@ -930,64 +930,64 @@ public class DelayEffectExample
 {
     public static void Main()
     {
-        // 创建 DelayEffect 实例
+        // Create DelayEffect instance
         var delayEffect = new DelayEffect(44100, 0.5f, 0.6f);
 
-        // 设置延迟和反馈
+        // Set delay and feedback
         delayEffect.Delay = 0.4f;
         delayEffect.Feedback = 0.7f;
 
-        // 处理样本
+        // Process sample
         float sample = 0.5f;
         float processedSample = delayEffect.Process(sample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Sample: {processedSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.DistortionEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.DistortionEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.DistortionEffect 是一个用于失真音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.DistortionEffect is a distortion effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Mode
 - `public DistortionMode Mode { get; set; }`
-  - 获取或设置失真模式（软/硬削波、指数、全波/半波整流）。
+  - Gets or setsDistortion mode (soft/hard clipping, exponential, full/half-wave rectification).
 
 #### 2. InputGain
 - `public float InputGain { get; set; }`
-  - 获取或设置输入增益（以 dB 为单位）。
+  - Gets or setsInput gain (dB).
 
 #### 3. OutputGain
 - `public float OutputGain { get; set; }`
-  - 获取或设置输出增益（以 dB 为单位）。
+  - Gets or setsOutput gain (dB).
 
-### 方法
+### Methods
 
-#### 1. DistortionEffect 构造函数
+#### 1. DistortionEffect constructor
 - `public DistortionEffect(DistortionMode mode, float inputGain = 12f, float outputGain = -12f)`
-  - 构造 DistortionEffect 实例。
-  - 参数:
-    - `mode`: 失真模式。
-    - `inputGain`: 输入增益（以 dB 为单位），默认为 12 dB。
-    - `outputGain`: 输出增益（以 dB 为单位），默认为 -12 dB。
+  - Constructs DistortionEffect instance.
+  - Parameters:
+    - `mode`: Distortion mode.
+    - `inputGain`: Input gain (dB); default 12 dB.
+    - `outputGain`: Output gain (dB); default -12 dB.
 
 #### 2. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 DistortionEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses DistortionEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects;
@@ -996,64 +996,64 @@ public class DistortionEffectExample
 {
     public static void Main()
     {
-        // 创建 DistortionEffect 实例
+        // Create DistortionEffect instance
         var distortionEffect = new DistortionEffect(DistortionMode.HardClipping, 12f, -12f);
 
-        // 设置失真模式和增益
+        // Set distortion mode and gain
         distortionEffect.Mode = DistortionMode.SoftClipping;
         distortionEffect.InputGain = 10f;
         distortionEffect.OutputGain = -10f;
 
-        // 处理样本
+        // Process sample
         float sample = 0.5f;
         float processedSample = distortionEffect.Process(sample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Sample: {processedSample}");
     }
 }
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.EchoEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.EchoEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.EchoEffect 是一个用于回声音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.EchoEffect is an echo effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Delay
 - `public float Delay { get; set; }`
-  - 获取或设置延迟时间（以秒为单位）。
+  - Gets or setsDelay time (seconds).
 
 #### 2. Feedback
 - `public float Feedback { get; set; }`
-  - 获取或设置反馈参数。
+  - Gets or setsFeedback parameter.
 
-### 方法
+### Methods
 
-#### 1. EchoEffect 构造函数
+#### 1. EchoEffect constructor
 - `public EchoEffect(int samplingRate, float delay, float feedback = 0.5f, InterpolationMode interpolationMode = InterpolationMode.Nearest, float reserveDelay = 0f)`
-  - 构造 EchoEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `delay`: 延迟时间（以秒为单位）。
-    - `feedback`: 反馈参数，默认为 0.5。
-    - `interpolationMode`: 分数延迟线的插值模式，默认为 `InterpolationMode.Nearest`。
-    - `reserveDelay`: 保留延迟的最大时间，默认为 0 秒。
+  - Constructs EchoEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `delay`: Delay time (seconds).
+    - `feedback`: Feedback; default 0.5.
+    - `interpolationMode`: Fractional delay interpolation; default `InterpolationMode.Nearest`.
+    - `reserveDelay`: Maximum reserved delay; default 0 s.
 
 #### 2. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 EchoEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses EchoEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects;
@@ -1062,98 +1062,98 @@ public class EchoEffectExample
 {
     public static void Main()
     {
-        // 创建 EchoEffect 实例
+        // Create EchoEffect instance
         var echoEffect = new EchoEffect(44100, 0.5f, 0.6f);
 
-        // 设置延迟和反馈
+        // Set delay and feedback
         echoEffect.Delay = 0.4f;
         echoEffect.Feedback = 0.7f;
 
-        // 处理样本
+        // Process sample
         float sample = 0.5f;
         float processedSample = echoEffect.Process(sample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Sample: {processedSample}");
     }
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.FlangerEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.FlangerEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.FlangerEffect 是一个用于镶边音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.FlangerEffect is a flanger effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Width
 - `public float Width { get; set; }`
-  - 获取或设置宽度（以秒为单位）。
+  - Gets or setsWidth (seconds).
 
 #### 2. LfoFrequency
 - `public float LfoFrequency { get; set; }`
-  - 获取或设置 LFO 频率（以 Hz 为单位）。
+  - Gets or sets LFO frequency (Hz).
 
 #### 3. Lfo
 - `public SignalBuilder Lfo { get; set; }`
-  - 获取或设置 LFO 信号生成器。
+  - Gets or sets LFO signal builder.
 
 #### 4. Depth
 - `public float Depth { get; set; }`
-  - 获取或设置深度。
+  - Gets or setsDepth.
 
 #### 5. Feedback
 - `public float Feedback { get; set; }`
-  - 获取或设置反馈参数。
+  - Gets or setsFeedback parameter.
 
 #### 6. Inverted
 - `public bool Inverted { get; set; }`
-  - 获取或设置反转模式标志。
+  - Gets or setsInverted mode flag.
 
 #### 7. InterpolationMode
 - `public InterpolationMode InterpolationMode { get; set; }`
-  - 获取或设置插值模式。
+  - Gets or setsInterpolation mode.
 
-### 方法
+### Methods
 
-#### 1. FlangerEffect 构造函数
+#### 1. FlangerEffect constructor
 - `public FlangerEffect(int samplingRate, float lfoFrequency = 1f, float width = 0.003f, float depth = 0.5f, float feedback = 0, bool inverted = false, InterpolationMode interpolationMode = InterpolationMode.Linear, float reserveWidth = 0f)`
-  - 构造 FlangerEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfoFrequency`: LFO 频率（以 Hz 为单位），默认为 1 Hz。
-    - `width`: 宽度（以秒为单位），默认为 0.003 秒。
-    - `depth`: 深度，默认为 0.5。
-    - `feedback`: 反馈参数，默认为 0。
-    - `inverted`: 反转模式，默认为 false。
-    - `interpolationMode`: 分数延迟线的插值模式，默认为 `InterpolationMode.Linear`。
-    - `reserveWidth`: 保留宽度的最大时间，默认为 0 秒。
+  - Constructs FlangerEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfoFrequency`: LFO frequency (Hz); default 1 Hz.
+    - `width`: Width (seconds); default 0.003 s.
+    - `depth`: Depth; default 0.5.
+    - `feedback`: Feedback; default 0.
+    - `inverted`: Inverted mode; default false.
+    - `interpolationMode`: Fractional delay line interpolation; default `InterpolationMode.Linear`.
+    - `reserveWidth`: Maximum reserved width; default 0 s.
 
-#### 2. FlangerEffect 构造函数
+#### 2. FlangerEffect constructor
 - `public FlangerEffect(int samplingRate, SignalBuilder lfo, float width = 0.003f, float depth = 0.5f, float feedback = 0, bool inverted = false, InterpolationMode interpolationMode = InterpolationMode.Linear, float reserveWidth = 0f)`
-  - 从 LFO 构造 FlangerEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfo`: LFO 信号生成器。
-    - `width`: 宽度（以秒为单位），默认为 0.003 秒。
-    - `depth`: 深度，默认为 0.5。
-    - `feedback`: 反馈参数，默认为 0。
-    - `inverted`: 反转模式，默认为 false。
-    - `interpolationMode`: 分数延迟线的插值模式，默认为 `InterpolationMode.Linear`。
-    - `reserveWidth`: 保留宽度的最大时间，默认为 0 秒。
+  - Constructs FlangerEffect from LFO.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfo`: LFO signal builder.
+    - `width`: Width (seconds); default 0.003 s.
+    - `depth`: Depth; default 0.5.
+    - `feedback`: Feedback; default 0.
+    - `inverted`: Inverted mode; default false.
+    - `interpolationMode`: Fractional delay line interpolation; default `InterpolationMode.Linear`.
+    - `reserveWidth`: Maximum reserved width; default 0 s.
 
 #### 3. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 4. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 FlangerEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses FlangerEffect with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Effects;
@@ -1161,77 +1161,77 @@ public class FlangerEffectExample
 {
     public static void Main()
     {
-        // 创建 FlangerEffect 实例
+        // Create FlangerEffect instance
         var flangerEffect = new FlangerEffect(44100, 0.25f, 0.003f, 0.5f, 0.6f, false);
 
-        // 设置参数
+        // Set parameters
         flangerEffect.Width = 0.004f;
         flangerEffect.LfoFrequency = 0.5f;
         flangerEffect.Depth = 0.7f;
         flangerEffect.Feedback = 0.8f;
         flangerEffect.Inverted = true;
 
-        // 处理样本
+        // Process sample
         float sample = 0.5f;
         float processedSample = flangerEffect.Process(sample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Sample: {processedSample}");
     }
 }
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.MorphEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.MorphEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.MorphEffect 是一个用于混合（变形）两个声音信号的音频效果类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.MorphEffect is a morph effect mixing two signals, inheriting AudioEffect.
 
-### 属性
+### Properties
 
-无公开属性。
+No public properties.
 
-### 方法
+### Methods
 
-#### 1. MorphEffect 构造函数
+#### 1. MorphEffect constructor
 - `public MorphEffect(int hopSize, int fftSize = 0)`
-  - 构造 MorphEffect 实例。
-  - 参数:
-    - `hopSize`: 跳跃长度（样本数）。
-    - `fftSize`: FFT 大小，默认为 0。
+  - Constructs MorphEffect instance.
+  - Parameters:
+    - `hopSize`: Hop size (samples).
+    - `fftSize`: FFT size; default 0.
 
 #### 2. Process
 - `public float Process(float sample, float mix)`
-  - 处理一个输入信号样本和一个要混合的信号样本。
-  - 参数:
-    - `sample`: 输入信号样本。
-    - `mix`: 要与输入信号混合的信号样本。
-  - 返回值: 处理后的样本。
+  - Processes one input sample and one mix sample.
+  - Parameters:
+    - `sample`: input signalSample.
+    - `mix`: Mix signal sample.
+  - Returns: processed sample.
 
 #### 3. ProcessFrame
 - `protected void ProcessFrame()`
-  - 处理一个帧（块）。
+  - Processes one frame (block).
 
 #### 4. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
 #### 5. ApplyTo
 - `public DiscreteSignal ApplyTo(DiscreteSignal signal, DiscreteSignal mix)`
-  - 将效果应用于整个输入信号和混合信号。
-  - 参数:
-    - `signal`: 输入信号。
-    - `mix`: 要与输入信号混合的信号。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Applies effect to entire input and mix signals.
+  - Parameters:
+    - `signal`: input signal.
+    - `mix`: Signal to mix with input.
+  - Returns: Processed `DiscreteSignal`.
 
 #### 6. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。此方法在 MorphEffect 类中未实现。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample. Not implemented in MorphEffect.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
-### 代码示例
-以下是一个使用 MorphEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses MorphEffect with comments:
 
 ```csharp
 using System;
@@ -1242,18 +1242,18 @@ public class MorphEffectExample
 {
     public static void Main()
     {
-        // 创建 MorphEffect 实例
+        // Create MorphEffect instance
         var morphEffect = new MorphEffect(256, 1024);
-        // 定义输入信号和混合信号
+        // Define input and mix signals
         float[] inputSamples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         float[] mixSamples = { 0.4f, 0.5f, 0.45f, 0.6f, 0.55f };
         var inputSignal = new DiscreteSignal(44100, inputSamples);
         var mixSignal = new DiscreteSignal(44100, mixSamples);
 
-        // 将效果应用于整个信号
+        // Apply effect to entire signal
         var processedSignal = morphEffect.ApplyTo(inputSignal, mixSignal);
 
-        // 输出处理后的信号样本
+        // Output processed signal samples
         Console.WriteLine("Processed Signal:");
         foreach (var sample in processedSignal.Samples)
         {
@@ -1264,65 +1264,65 @@ public class MorphEffectExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.PhaserEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.PhaserEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.PhaserEffect 是一个用于移相音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.PhaserEffect is a phaser effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Q
 - `public float Q { get; set; }`
-  - 获取或设置 Q 因子（也称为质量因子，谐振）。
+  - Gets or sets Q factor (quality factor / resonance).
 
 #### 2. LfoFrequency
 - `public float LfoFrequency { get; set; }`
-  - 获取或设置 LFO 频率（以 Hz 为单位）。
+  - Gets or sets LFO frequency (Hz).
 
 #### 3. MinFrequency
 - `public float MinFrequency { get; set; }`
-  - 获取或设置最小 LFO 频率（以 Hz 为单位）。
+  - Gets or setsMinimum LFO frequency (Hz).
 
 #### 4. MaxFrequency
 - `public float MaxFrequency { get; set; }`
-  - 获取或设置最大 LFO 频率（以 Hz 为单位）。
+  - Gets or setsMaximum LFO frequency (Hz).
 
 #### 5. Lfo
 - `public SignalBuilder Lfo { get; set; }`
-  - 获取或设置 LFO 信号生成器。
+  - Gets or sets LFO signal builder.
 
-### 方法
+### Methods
 
-#### 1. PhaserEffect 构造函数
+#### 1. PhaserEffect constructor
 - `public PhaserEffect(int samplingRate, float lfoFrequency = 1.0f, float minFrequency = 300, float maxFrequency = 3000, float q = 0.5f)`
-  - 构造 PhaserEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfoFrequency`: LFO 频率（以 Hz 为单位），默认为 1.0 Hz。
-    - `minFrequency`: 最小 LFO 频率（以 Hz 为单位），默认为 300 Hz。
-    - `maxFrequency`: 最大 LFO 频率（以 Hz 为单位），默认为 3000 Hz。
-    - `q`: Q 因子（也称为质量因子，谐振），默认为 0.5。
+  - Constructs PhaserEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfoFrequency`: LFO frequency (Hz); default 1.0 Hz.
+    - `minFrequency`: Minimum LFO frequency (Hz); default 300 Hz.
+    - `maxFrequency`: Maximum LFO frequency (Hz); default 3000 Hz.
+    - `q`: Q factor; default 0.5.
 
-#### 2. PhaserEffect 构造函数
+#### 2. PhaserEffect constructor
 - `public PhaserEffect(int samplingRate, SignalBuilder lfo, float q = 0.5f)`
-  - 从 LFO 构造 PhaserEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfo`: LFO 信号生成器。
-    - `q`: Q 因子（也称为质量因子，谐振），默认为 0.5。
+  - Constructs PhaserEffect from LFO.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfo`: LFO signal builder.
+    - `q`: Q factor; default 0.5.
 
 #### 3. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 4. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 PhaserEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses PhaserEffect with comments:
 
 
 ```csharp
@@ -1333,86 +1333,86 @@ public class PhaserEffectExample
 {
     public static void Main()
     {
-        // 创建 PhaserEffect 实例
+        // Create PhaserEffect instance
         var phaserEffect = new PhaserEffect(44100, 0.5f, 300, 3000, 0.7f);
-        // 设置参数
+        // Set parameters
         phaserEffect.LfoFrequency = 0.8f;
         phaserEffect.MinFrequency = 200;
         phaserEffect.MaxFrequency = 4000;
         phaserEffect.Q = 0.6f;
 
-        // 处理样本
+        // Process sample
         float sample = 0.5f;
         float processedSample = phaserEffect.Process(sample);
 
-        // 输出处理后的样本
+        // Output processed sample
         Console.WriteLine($"Processed Sample: {processedSample}");
     }
 }
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftEffect 是一个用于离线音高移位音频效果的类，基于可用的 TSM 算法和线性插值。PitchShiftEffect 不实现在线处理（方法 Process(float)）。
+Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftEffect is an offline pitch-shift effect using TSM algorithms and linear interpolation. Does not support online `Process(float)`.
 
-### 属性
+### Properties
 
 #### 1. Shift
 - `public float Shift { get; set; }`
-  - 获取或设置音高移位比率。
+  - Gets or setsPitch shift ratio.
 
 #### 2. Tsm
 - `public TsmAlgorithm Tsm { get; set; }`
-  - 获取或设置时间尺度修改算法。
+  - Gets or setsTime-scale modification algorithm.
 
 #### 3. WindowSize
 - `public int WindowSize { get; set; }`
-  - 获取或设置窗口大小（帧长度）。
+  - Gets or setsWindow size (frame length).
 
 #### 4. HopSize
 - `public int HopSize { get; set; }`
-  - 获取或设置跳跃长度。
+  - Gets or setsHop size.
 
-### 方法
+### Methods
 
-#### 1. PitchShiftEffect 构造函数
+#### 1. PitchShiftEffect constructor
 - `public PitchShiftEffect(float shift, int windowSize = 1024, int hopSize = 128, TsmAlgorithm tsm = TsmAlgorithm.PhaseVocoderPhaseLocking)`
-  - 构造 PitchShiftEffect 实例。
-  - 参数:
-    - `shift`: 音高移位比率。
-    - `windowSize`: 窗口大小（帧长度），默认为 1024。
-    - `hopSize`: 跳跃长度，默认为 128。
-    - `tsm`: 时间尺度修改算法，默认为 `TsmAlgorithm.PhaseVocoderPhaseLocking`。
+  - Constructs PitchShiftEffect instance.
+  - Parameters:
+    - `shift`: Pitch shift ratio.
+    - `windowSize`: Window size; default 1024.
+    - `hopSize`: Hop size; default 128.
+    - `tsm`: TSM algorithm; default `TsmAlgorithm.PhaseVocoderPhaseLocking`.
 
 #### 2. ApplyTo
 - `public override DiscreteSignal ApplyTo(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 将效果应用于整个信号，并返回新的音高移位信号。
-  - 参数:
-    - `signal`: 输入信号。
-    - `method`: 过滤方法，默认为 `FilteringMethod.Auto`。
-  - 返回值: 处理后的 `DiscreteSignal` 对象。
+  - Applies effect to entire signal; returns pitch-shifted signal.
+  - Parameters:
+    - `signal`: input signal.
+    - `method`: Filtering method; default `FilteringMethod.Auto`.
+  - Returns: Processed `DiscreteSignal`.
 
 #### 3. Apply
 - `public override void Apply(DiscreteSignal signal, FilteringMethod method = FilteringMethod.Auto)`
-  - 将效果应用于整个信号（就地处理）。
-  - 参数:
-    - `signal`: 输入信号。
-    - `method`: 过滤方法，默认为 `FilteringMethod.Auto`。
+  - Applies effect to entire signal (in-place).
+  - Parameters:
+    - `signal`: input signal.
+    - `method`: Filtering method; default `FilteringMethod.Auto`.
 
 #### 4. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。此方法在 PitchShiftEffect 类中未实现。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample. Not implemented in PitchShiftEffect.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 5. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 PitchShiftEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses PitchShiftEffect with comments:
 
 ```csharp
 using System;
@@ -1423,16 +1423,16 @@ public class PitchShiftEffectExample
 {
     public static void Main()
     {
-        // 创建 PitchShiftEffect 实例
+        // Create PitchShiftEffect instance
         var pitchShiftEffect = new PitchShiftEffect(1.2f, 1024, 128, TsmAlgorithm.PhaseVocoderPhaseLocking);
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 将效果应用于整个信号
+        // Apply effect to entire signal
         var processedSignal = pitchShiftEffect.ApplyTo(signal);
 
-        // 输出处理后的信号样本
+        // Output processed signal samples
         Console.WriteLine("Processed Signal:");
         foreach (var sample in processedSignal.Samples)
         {
@@ -1444,42 +1444,42 @@ public class PitchShiftEffectExample
 
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftVocoderEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftVocoderEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftVocoderEffect 是一个基于重叠加法滤波和频域音高移位的音频效果类，继承了 OverlapAddFilter 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.PitchShiftVocoderEffect is a pitch-shift vocoder effect via overlap-add, inheriting OverlapAddFilter.
 
-### 属性
+### Properties
 
 #### 1. Shift
 - `public float Shift { get; set; }`
-  - 获取或设置音高移位比率。
+  - Gets or setsPitch shift ratio.
 
-### 方法
+### Methods
 
-#### 1. PitchShiftVocoderEffect 构造函数
+#### 1. PitchShiftVocoderEffect constructor
 - `public PitchShiftVocoderEffect(int samplingRate, float shift, int fftSize = 1024, int hopSize = 64)`
-  - 构造 PitchShiftVocoderEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `shift`: 音高移位比率。
-    - `fftSize`: FFT 大小，默认为 1024。
-    - `hopSize`: 跳跃长度，默认为 64。
+  - Constructs PitchShiftVocoderEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `shift`: Pitch shift ratio.
+    - `fftSize`: FFT size; default 1024.
+    - `hopSize`: Hop size; default 64.
 
 #### 2. ProcessSpectrum
 - `protected override void ProcessSpectrum(float[] re, float[] im, float[] filteredRe, float[] filteredIm)`
-  - 在每个重叠加法 STFT 步骤中处理一个频谱。
-  - 参数:
-    - `re`: 输入频谱的实部。
-    - `im`: 输入频谱的虚部。
-    - `filteredRe`: 输出频谱的实部。
-    - `filteredIm`: 输出频谱的虚部。
+  - Processes one spectrum per overlap-add STFT step.
+  - Parameters:
+    - `re`: Real part of input spectrum.
+    - `im`: Imaginary part of input spectrum.
+    - `filteredRe`: Real part of output spectrum.
+    - `filteredIm`: Imaginary part of output spectrum.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 PitchShiftVocoderEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses PitchShiftVocoderEffect with comments:
 
 ```csharp
 using System;
@@ -1490,16 +1490,17 @@ public class PitchShiftVocoderEffectExample
 {
     public static void Main()
     {
-        // 创建 PitchShiftVocoderEffect
-        实例 var pitchShiftVocoderEffect = new PitchShiftVocoderEffect(44100, 1.2f, 1024, 64);
-        // 定义输入信号
+        // Create PitchShiftVocoderEffect
+        instance
+        var pitchShiftVocoderEffect = new PitchShiftVocoderEffect(44100, 1.2f, 1024, 64);
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 将效果应用于整个信号
+        // Apply effect to entire signal
         var processedSignal = pitchShiftVocoderEffect.ApplyTo(signal);
 
-        // 输出处理后的信号样本
+        // Output processed signal samples
         Console.WriteLine("Processed Signal:");
         foreach (var sample in processedSignal.Samples)
         {
@@ -1510,30 +1511,30 @@ public class PitchShiftVocoderEffectExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.RobotEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.RobotEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.RobotEffect 是一个用于语音机器人化的音频效果类，继承了 OverlapAddFilter 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.RobotEffect is a robot voice effect, inheriting OverlapAddFilter.
 
-### 方法
+### Methods
 
-#### 1. RobotEffect 构造函数
+#### 1. RobotEffect constructor
 - `public RobotEffect(int hopSize, int fftSize = 0)`
-  - 构造 RobotEffect 实例。
-  - 参数:
-    - `hopSize`: 跳跃长度（样本数）。
-    - `fftSize`: FFT 大小，默认为 0。
+  - Constructs RobotEffect instance.
+  - Parameters:
+    - `hopSize`: Hop size (samples).
+    - `fftSize`: FFT size; default 0.
 
 #### 2. ProcessSpectrum
 - `protected override void ProcessSpectrum(float[] re, float[] im, float[] filteredRe, float[] filteredIm)`
-  - 在每个重叠加法 STFT 步骤中处理一个频谱（简单地将相位设置为 0）。
-  - 参数:
-    - `re`: 输入频谱的实部。
-    - `im`: 输入频谱的虚部。
-    - `filteredRe`: 输出频谱的实部。
-    - `filteredIm`: 输出频谱的虚部。
+  - Processes spectrum per overlap-add STFT step (sets phase to 0).
+  - Parameters:
+    - `re`: Real part of input spectrum.
+    - `im`: Imaginary part of input spectrum.
+    - `filteredRe`: Real part of output spectrum.
+    - `filteredIm`: Imaginary part of output spectrum.
 
-### 代码示例
-以下是一个使用 RobotEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses RobotEffect with comments:
 
 ```csharp
 using System;
@@ -1544,16 +1545,16 @@ public class RobotEffectExample
 {
     public static void Main()
     {
-        // 创建 RobotEffect 实例
+        // Create RobotEffect instance
         var robotEffect = new RobotEffect(256, 1024);
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 将效果应用于整个信号
+        // Apply effect to entire signal
         var processedSignal = robotEffect.ApplyTo(signal);
 
-        // 输出处理后的信号样本
+        // Output processed signal samples
         Console.WriteLine("Processed Signal:");
         foreach (var sample in processedSignal.Samples)
         {
@@ -1564,59 +1565,59 @@ public class RobotEffectExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.TremoloEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.TremoloEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.TremoloEffect 是一个用于颤音音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.TremoloEffect is a tremolo effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Depth
 - `public float Depth { get; set; }`
-  - 获取或设置深度。
+  - Gets or setsDepth.
 
 #### 2. Frequency
 - `public float Frequency { get; set; }`
-  - 获取或设置颤音频率（调制频率）（以 Hz 为单位）。
+  - Gets or setsTremolo frequency (modulation rate) (Hz).
 
 #### 3. Index
 - `public float Index { get; set; }`
-  - 获取或设置颤音指数（调制指数）。
+  - Gets or setsTremolo index (modulation index).
 
 #### 4. Lfo
 - `public SignalBuilder Lfo { get; set; }`
-  - 获取或设置 LFO 信号生成器。
+  - Gets or sets LFO signal builder.
 
-### 方法
+### Methods
 
-#### 1. TremoloEffect 构造函数
+#### 1. TremoloEffect constructor
 - `public TremoloEffect(int samplingRate, float depth = 0.5f, float frequency = 10f, float tremoloIndex = 0.5f)`
-  - 构造 TremoloEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `depth`: 深度，默认为 0.5。
-    - `frequency`: 颤音频率（调制频率）（以 Hz 为单位），默认为 10 Hz。
-    - `tremoloIndex`: 颤音指数（调制指数），默认为 0.5。
+  - Constructs TremoloEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `depth`: Depth; default 0.5.
+    - `frequency`: Tremolo frequency (Hz); default 10 Hz.
+    - `tremoloIndex`: Tremolo index; default 0.5.
 
-#### 2. TremoloEffect 构造函数
+#### 2. TremoloEffect constructor
 - `public TremoloEffect(SignalBuilder lfo, float depth = 0.5f)`
-  - 从 LFO 构造 TremoloEffect 实例。
-  - 参数:
-    - `lfo`: LFO 信号生成器。
-    - `depth`: 深度，默认为 0.5。
+  - Constructs TremoloEffect from LFO.
+  - Parameters:
+    - `lfo`: LFO signal builder.
+    - `depth`: Depth; default 0.5.
 
 #### 3. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 4. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 TremoloEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses TremoloEffect with comments:
 
 ```csharp
 using System;
@@ -1627,13 +1628,13 @@ public class TremoloEffectExample
 {
     public static void Main()
     {
-        // 创建 TremoloEffect 实例
+        // Create TremoloEffect instance
         var tremoloEffect = new TremoloEffect(44100, 0.5f, 10f, 0.5f);
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 处理样本
+        // Process sample
         foreach (var sample in signal.Samples)
         {
             var processedSample = tremoloEffect.Process(sample);
@@ -1643,62 +1644,62 @@ public class TremoloEffectExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.TubeDistortionEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.TubeDistortionEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.TubeDistortionEffect 是一个用于管失真音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.TubeDistortionEffect is a tube distortion effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. InputGain
 - `public float InputGain { get; set; }`
-  - 获取或设置输入增益（以 dB 为单位）。
+  - Gets or setsInput gain (dB).
 
 #### 2. OutputGain
 - `public float OutputGain { get; set; }`
-  - 获取或设置输出增益（以 dB 为单位）。
+  - Gets or setsOutput gain (dB).
 
 #### 3. Q
 - `public float Q { get; set; }`
-  - 获取或设置 Q 因子（工作点）。控制低输入电平的传递函数的线性度。越负越线性。
+  - Gets or sets Q factor (operating point). Controls linearity at low input levels; more negative is more linear.
 
 #### 4. Dist
 - `public float Dist { get; set; }`
-  - 获取或设置失真的特性。数值越高，失真越硬。
+  - Gets or setsDistortion character; higher values yield harder distortion.
 
 #### 5. Rh
 - `public float Rh { get; }`
-  - 获取滤波器系数（接近 1.0），定义高通滤波器中极点的位置，用于去除直流分量。
+  - Gets Filter coefficient (near 1.0) for highpass pole position (DC removal).
 
 #### 6. Rl
 - `public float Rl { get; }`
-  - 获取滤波器系数（范围 [0, 1]），定义低通滤波器中极点的位置，用于模拟管放大器中的电容。
+  - Gets Filter coefficient [0,1] for lowpass pole (tube amp capacitance model).
 
-### 方法
+### Methods
 
-#### 1. TubeDistortionEffect 构造函数
+#### 1. TubeDistortionEffect constructor
 - `public TubeDistortionEffect(float inputGain = 20f, float outputGain = -12f, float q = -0.2f, float dist = 5, float rh = 0.995f, float rl = 0.5f)`
-  - 构造 TubeDistortionEffect 实例。
-  - 参数:
-    - `inputGain`: 输入增益（以 dB 为单位），默认为 20 dB。
-    - `outputGain`: 输出增益（以 dB 为单位），默认为 -12 dB。
-    - `q`: Q 因子，默认为 -0.2。
-    - `dist`: 失真的特性，默认为 5。
-    - `rh`: 高通滤波器系数，默认为 0.995。
-    - `rl`: 低通滤波器系数，默认为 0.5。
+  - Constructs TubeDistortionEffect instance.
+  - Parameters:
+    - `inputGain`: Input gain (dB); default 20 dB.
+    - `outputGain`: Output gain (dB); default -12 dB.
+    - `q`: Q factor; default -0.2.
+    - `dist`: Distortion character; default 5.
+    - `rh`: Highpass coefficient; default 0.995.
+    - `rl`: Lowpass coefficient; default 0.5.
 
 #### 2. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 3. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 TubeDistortionEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses TubeDistortionEffect with comments:
 
 ```csharp
 using System;
@@ -1708,13 +1709,13 @@ public class TubeDistortionEffectExample
 {
     public static void Main()
     {
-        // 创建 TubeDistortionEffect 实例
+        // Create TubeDistortionEffect instance
         var tubeDistortionEffect = new TubeDistortionEffect(20f, -12f, -0.2f, 5, 0.995f, 0.5f);
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 处理样本
+        // Process sample
         foreach (var sample in signal.Samples)
         {
             var processedSample = tubeDistortionEffect.Process(sample);
@@ -1725,63 +1726,63 @@ public class TubeDistortionEffectExample
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.VibratoEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.VibratoEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.VibratoEffect 是一个用于颤音音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.VibratoEffect is a tremolo effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. Width
 - `public float Width { get; set; }`
-  - 获取或设置宽度（以秒为单位）。
+  - Gets or setsWidth (seconds).
 
 #### 2. LfoFrequency
 - `public float LfoFrequency { get; set; }`
-  - 获取或设置 LFO 频率（以 Hz 为单位）。
+  - Gets or sets LFO frequency (Hz).
 
 #### 3. Lfo
 - `public SignalBuilder Lfo { get; set; }`
-  - 获取或设置 LFO 信号生成器。
+  - Gets or sets LFO signal builder.
 
 #### 4. InterpolationMode
 - `public InterpolationMode InterpolationMode { get; set; }`
-  - 获取或设置插值模式。
+  - Gets or setsInterpolation mode.
 
-### 方法
+### Methods
 
-#### 1. VibratoEffect 构造函数
+#### 1. VibratoEffect constructor
 - `public VibratoEffect(int samplingRate, float lfoFrequency = 1f, float width = 0.003f, InterpolationMode interpolationMode = InterpolationMode.Linear, float reserveWidth = 0f)`
-  - 构造 VibratoEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfoFrequency`: LFO 频率（以 Hz 为单位），默认为 1 Hz。
-    - `width`: 宽度（以秒为单位），默认为 0.003 秒。
-    - `interpolationMode`: 插值模式，默认为 `InterpolationMode.Linear`。
-    - `reserveWidth`: 保留宽度的最大时间，默认为 0 秒。
+  - Constructs VibratoEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfoFrequency`: LFO frequency (Hz); default 1 Hz.
+    - `width`: Width (seconds); default 0.003 s.
+    - `interpolationMode`: Interpolation mode; default `InterpolationMode.Linear`.
+    - `reserveWidth`: Maximum reserved width; default 0 s.
 
-#### 2. VibratoEffect 构造函数
+#### 2. VibratoEffect constructor
 - `public VibratoEffect(int samplingRate, SignalBuilder lfo, float width = 0.003f, InterpolationMode interpolationMode = InterpolationMode.Linear, float reserveWidth = 0f)`
-  - 从 LFO 构造 VibratoEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfo`: LFO 信号生成器。
-    - `width`: 宽度（以秒为单位），默认为 0.003 秒。
-    - `interpolationMode`: 插值模式，默认为 `InterpolationMode.Linear`。
-    - `reserveWidth`: 保留宽度的最大时间，默认为 0 秒。
+  - Constructs VibratoEffect from LFO.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfo`: LFO signal builder.
+    - `width`: Width (seconds); default 0.003 s.
+    - `interpolationMode`: Interpolation mode; default `InterpolationMode.Linear`.
+    - `reserveWidth`: Maximum reserved width; default 0 s.
 
 #### 3. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 4. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 VibratoEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses VibratoEffect with comments:
 
 ```csharp
 using System;
@@ -1792,13 +1793,13 @@ public class VibratoEffectExample
 {
     public static void Main()
     {
-        // 创建 VibratoEffect 实例
+        // Create VibratoEffect instance
         var vibratoEffect = new VibratoEffect(44100, 1f, 0.003f, InterpolationMode.Linear, 0f);
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 处理样本
+        // Process sample
         foreach (var sample in signal.Samples)
         {
             var processedSample = vibratoEffect.Process(sample);
@@ -1810,65 +1811,65 @@ public class VibratoEffectExample
 
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.WahwahEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.WahwahEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.WahwahEffect 是一个用于 Wah-Wah 音频效果的类，继承了 AudioEffect 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.WahwahEffect is a wah-wah effect, inheriting AudioEffect.
 
-### 属性
+### Properties
 
 #### 1. LfoFrequency
 - `public float LfoFrequency { get; set; }`
-  - 获取或设置 LFO 频率（以 Hz 为单位）。
+  - Gets or sets LFO frequency (Hz).
 
 #### 2. MinFrequency
 - `public float MinFrequency { get; set; }`
-  - 获取或设置最小 LFO 频率（以 Hz 为单位）。
+  - Gets or setsMinimum LFO frequency (Hz).
 
 #### 3. MaxFrequency
 - `public float MaxFrequency { get; set; }`
-  - 获取或设置最大 LFO 频率（以 Hz 为单位）。
+  - Gets or setsMaximum LFO frequency (Hz).
 
 #### 4. Q
 - `public float Q { get; set; }`
-  - 获取或设置 Q 因子（也称为质量因子，谐振）。
+  - Gets or sets Q factor (quality factor / resonance).
 
 #### 5. Lfo
 - `public SignalBuilder Lfo { get; set; }`
-  - 获取或设置 LFO 信号生成器。
+  - Gets or sets LFO signal builder.
 
-### 方法
+### Methods
 
-#### 1. WahwahEffect 构造函数
+#### 1. WahwahEffect constructor
 - `public WahwahEffect(int samplingRate, float lfoFrequency = 1.0f, float minFrequency = 300, float maxFrequency = 1500, float q = 0.5f)`
-  - 构造 WahwahEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfoFrequency`: LFO 频率（以 Hz 为单位），默认为 1.0 Hz。
-    - `minFrequency`: 最小 LFO 频率（以 Hz 为单位），默认为 300 Hz。
-    - `maxFrequency`: 最大 LFO 频率（以 Hz 为单位），默认为 1500 Hz。
-    - `q`: Q 因子（也称为质量因子，谐振），默认为 0.5。
+  - Constructs WahwahEffect instance.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfoFrequency`: LFO frequency (Hz); default 1.0 Hz.
+    - `minFrequency`: Minimum LFO frequency (Hz); default 300 Hz.
+    - `maxFrequency`: Maximum LFO frequency (Hz); default 1500 Hz.
+    - `q`: Q factor; default 0.5.
 
-#### 2. WahwahEffect 构造函数
+#### 2. WahwahEffect constructor
 - `public WahwahEffect(int samplingRate, SignalBuilder lfo, float q = 0.5f)`
-  - 从 LFO 构造 WahwahEffect 实例。
-  - 参数:
-    - `samplingRate`: 采样率。
-    - `lfo`: LFO 信号生成器。
-    - `q`: Q 因子（也称为质量因子，谐振），默认为 0.5。
+  - Constructs WahwahEffect from LFO.
+  - Parameters:
+    - `samplingRate`: Sampling rate.
+    - `lfo`: LFO signal builder.
+    - `q`: Q factor; default 0.5.
 
 #### 3. Process
 - `public override float Process(float sample)`
-  - 处理一个样本。
-  - 参数:
-    - `sample`: 输入样本。
-  - 返回值: 处理后的样本。
+  - Processes one sample.
+  - Parameters:
+    - `sample`: Input sample.
+  - Returns: processed sample.
 
 #### 4. Reset
 - `public override void Reset()`
-  - 重置效果。
+  - Resets the effect.
 
-### 代码示例
-以下是一个使用 WahwahEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses WahwahEffect with comments:
 
 ```csharp
 using System;
@@ -1879,13 +1880,13 @@ public class WahwahEffectExample
 {
     public static void Main()
     {
-        // 创建 WahwahEffect 实例
+        // Create WahwahEffect instance
         var wahwahEffect = new WahwahEffect(44100, 1.0f, 300, 1500, 0.5f);
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 处理样本
+        // Process sample
         foreach (var sample in signal.Samples)
         {
             var processedSample = wahwahEffect.Process(sample);
@@ -1897,30 +1898,30 @@ public class WahwahEffectExample
 
 
 
-## Vorcyc.Mathematics.SignalProcessing.Effects.WhisperEffect 类
+## Vorcyc.Mathematics.SignalProcessing.Effects.WhisperEffect class
 
-Vorcyc.Mathematics.SignalProcessing.Effects.WhisperEffect 是一个用于语音耳语化的音频效果类，继承了 OverlapAddFilter 类。
+Vorcyc.Mathematics.SignalProcessing.Effects.WhisperEffect is a whisper voice effect, inheriting OverlapAddFilter.
 
-### 方法
+### Methods
 
-#### 1. WhisperEffect 构造函数
+#### 1. WhisperEffect constructor
 - `public WhisperEffect(int hopSize, int fftSize = 0)`
-  - 构造 WhisperEffect 实例。
-  - 参数:
-    - `hopSize`: 跳跃长度（样本数）。
-    - `fftSize`: FFT 大小，默认为 0。
+  - Constructs WhisperEffect instance.
+  - Parameters:
+    - `hopSize`: Hop size (samples).
+    - `fftSize`: FFT size; default 0.
 
 #### 2. ProcessSpectrum
 - `protected override void ProcessSpectrum(float[] re, float[] im, float[] filteredRe, float[] filteredIm)`
-  - 在每个重叠加法 STFT 步骤中处理一个频谱。
-  - 参数:
-    - `re`: 输入频谱的实部。
-    - `im`: 输入频谱的虚部。
-    - `filteredRe`: 输出频谱的实部。
-    - `filteredIm`: 输出频谱的虚部。
+  - Processes one spectrum per overlap-add STFT step.
+  - Parameters:
+    - `re`: Real part of input spectrum.
+    - `im`: Imaginary part of input spectrum.
+    - `filteredRe`: Real part of output spectrum.
+    - `filteredIm`: Imaginary part of output spectrum.
 
-### 代码示例
-以下是一个使用 WhisperEffect 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses WhisperEffect with comments:
 
 ```csharp
 using System;
@@ -1931,16 +1932,16 @@ public class WhisperEffectExample
 {
     public static void Main()
     {
-        // 创建 WhisperEffect 实例        
+        // Create WhisperEffect instance        
         var whisperEffect = new WhisperEffect(256, 1024);
-        // 定义输入信号
+        // Define input signal
         float[] samples = { 0.5f, 0.6f, 0.55f, 0.7f, 0.65f };
         var signal = new DiscreteSignal(44100, samples);
 
-        // 将效果应用于整个信号
+        // Apply effect to entire signal
         var processedSignal = whisperEffect.ApplyTo(signal);
 
-        // 输出处理后的信号样本
+        // Output processed signal samples
         Console.WriteLine("Processed Signal:");
         foreach (var sample in processedSignal.Samples)
         {

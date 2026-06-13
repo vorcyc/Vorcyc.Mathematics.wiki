@@ -1,80 +1,80 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[信号处理模块](Module_SignalProcessing)/[变换操作](Module_SignalProcessing_Transforms)
+Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Transforms](Module_SignalProcessing_Transforms.md)
 
-# 信号处理模块 - Signal Processing Module
-## 变换操作 - Transforms
+# Signal Processing Module
+## Transforms
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms` 命名空间包含多种变换操作类，包括 `Dct1`、`Dct2`、`Dct3`、`Dct4`、`FastDct2`、`FastDct3`、`FastDct4`、`FastMdct` 和 `Mdct`。这些类提供了离散余弦变换（DCT）和修正离散余弦变换（MDCT）的实现，支持不同类型的 DCT 变换（I、II、III、IV）以及基于 FFT 的快速实现。每个类都提供了直接变换、归一化变换、逆变换和归一化逆变换的方法，适用于各种信号处理需求。
+The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, `Dct2`, `Dct3`, `Dct4`, `FastDct2`, `FastDct3`, `FastDct4`, `FastMdct`, and `Mdct` for discrete cosine transform (DCT) types I–IV and modified DCT (MDCT), including FFT-based fast implementations. Each class provides direct, normalized, inverse, and normalized inverse transforms.
 
 
-> 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Transforms
-
----
-
-:ledger:目录  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 类](#vorcycmathematicssignalprocessingtransformsdct1-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 类](#vorcycmathematicssignalprocessingtransformsdct2-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 类](#vorcycmathematicssignalprocessingtransformsdct3-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct4 类](#vorcycmathematicssignalprocessingtransformsdct4-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct2 类](#vorcycmathematicssignalprocessingtransformsfastdct2-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct3 类](#vorcycmathematicssignalprocessingtransformsfastdct3-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct4 类](#vorcycmathematicssignalprocessingtransformsfastdct4-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastMdct 类](#vorcycmathematicssignalprocessingtransformsfastmdct-类)  
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Mdct 类](#vorcycmathematicssignalprocessingtransformsmdct-类)  
+> All types below are in namespace:Vorcyc.Mathematics.SignalProcessing.Transforms
 
 ---
 
+:ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 class](#vorcycmathematicssignalprocessingtransformsdct1-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 class](#vorcycmathematicssignalprocessingtransformsdct2-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 class](#vorcycmathematicssignalprocessingtransformsdct3-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct4 class](#vorcycmathematicssignalprocessingtransformsdct4-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct2 class](#vorcycmathematicssignalprocessingtransformsfastdct2-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct3 class](#vorcycmathematicssignalprocessingtransformsfastdct3-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct4 class](#vorcycmathematicssignalprocessingtransformsfastdct4-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.FastMdct class](#vorcycmathematicssignalprocessingtransformsfastmdct-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Mdct class](#vorcycmathematicssignalprocessingtransformsmdct-class)  
 
-> 以下类型均位于 Vorcyc.Mathematics.SignalProcessing.Transforms 命名空间。
+---
 
 
-  ## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 类
+> All types below are in Vorcyc.Mathematics.SignalProcessing.Transforms namespace。
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1` 表示离散余弦变换的类型-I (DCT-I)。
 
-### 属性
+  ## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 class
+
+`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1` represents discrete cosine transform type I (DCT-I).
+
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 DCT-I 的大小。
+  - Gets  DCT-I size.
 
-### 方法
+### Methods
 
-#### 1. Dct1 构造函数
+#### 1. Dct1 constructor
 - `public Dct1(int dctSize)`
-  - 构造给定 `dctSize` 的 `Dct1` 并预计算 DCT 矩阵。
-  - 参数:
-    - `dctSize`: DCT-I 的大小。
+  - Constructs Dct1 for given `dctSize` and precomputes DCT matrix.
+  - Parameters:
+    - `dctSize`: DCT-I size.
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 DCT-I。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs DCT-I.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 DCT-I。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs normalized DCT-I.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 DCT-I。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs inverse DCT-I.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 DCT-I。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs normalized inverse DCT-I.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 Dct1 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Dct1 with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -83,17 +83,17 @@ public class Dct1Example
 {
     public static void Main()
     {
-        // 定义 DCT 大小
+        // Define DCT size
         int dctSize = 8;
 
-        // 创建 Dct1 实例
+        // Create Dct1 instance
         var dct = new Dct1(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 DCT-I
+        // Perform DCT-I
         dct.Direct(input, output);
         Console.WriteLine("DCT-I Output:");
 
@@ -102,7 +102,7 @@ public class Dct1Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 DCT-I
+        // Perform normalized DCT-I
         dct.DirectNorm(input, output);
         Console.WriteLine("Normalized DCT-I Output:");
 
@@ -111,7 +111,7 @@ public class Dct1Example
             Console.WriteLine(value);
         }
 
-        // 执行逆 DCT-I
+        // Perform inverse DCT-I
         dct.Inverse(output, input);
         Console.WriteLine("Inverse DCT-I Output:");
 
@@ -120,7 +120,7 @@ public class Dct1Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 DCT-I
+        // Perform normalized inverse DCT-I
         dct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse DCT-I Output:");
 
@@ -133,54 +133,54 @@ public class Dct1Example
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2` 表示离散余弦变换的类型-II (DCT-II)。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2` represents DCT-II.
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 DCT-II 的大小。
+  - Gets  DCT-II size.
 
-### 方法
+### Methods
 
-#### 1. Dct2 构造函数
+#### 1. Dct2 constructor
 - `public Dct2(int dctSize)`
-  - 构造给定 `dctSize` 的 `Dct2` 并预计算 DCT 矩阵。
-  - 参数:
-    - `dctSize`: DCT-II 的大小。
+  - Constructs Dct2 for given `dctSize` and precomputes DCT matrix.
+  - Parameters:
+    - `dctSize`: DCT-II size.
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform inverse DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized inverse DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 Dct2 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Dct2 with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -189,17 +189,17 @@ public class Dct2Example
 {
     public static void Main()
     {
-        // 定义 DCT 大小
+        // Define DCT size
         int dctSize = 8;
 
-        // 创建 Dct2 实例
+        // Create Dct2 instance
         var dct = new Dct2(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 DCT-II
+        // Perform DCT-II
         dct.Direct(input, output);
         Console.WriteLine("DCT-II Output:");
 
@@ -208,7 +208,7 @@ public class Dct2Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 DCT-II
+        // Perform normalized DCT-II
         dct.DirectNorm(input, output);
         Console.WriteLine("Normalized DCT-II Output:");
 
@@ -217,7 +217,7 @@ public class Dct2Example
             Console.WriteLine(value);
         }
 
-        // 执行逆 DCT-II
+        // Perform inverse DCT-II
         dct.Inverse(output, input);
         Console.WriteLine("Inverse DCT-II Output:");
 
@@ -226,7 +226,7 @@ public class Dct2Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 DCT-II
+        // Perform normalized inverse DCT-II
         dct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse DCT-II Output:");
 
@@ -238,54 +238,54 @@ public class Dct2Example
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3` 表示离散余弦变换的类型-III (DCT-III)。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3` represents DCT-III.
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 DCT-III 的大小。
+  - Gets  DCT-III size.
 
-### 方法
+### Methods
 
-#### 1. Dct3 构造函数
+#### 1. Dct3 constructor
 - `public Dct3(int dctSize)`
-  - 构造给定 `dctSize` 的 `Dct3` 并预计算 DCT 矩阵。
-  - 参数:
-    - `dctSize`: DCT-III 的大小。
+  - Constructs Dct3 for given `dctSize` and precomputes DCT matrix.
+  - Parameters:
+    - `dctSize`: DCT-III size.
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform inverse DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized inverse DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 Dct3 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Dct3 with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -294,17 +294,17 @@ public class Dct3Example
 {
     public static void Main()
     {
-        // 定义 DCT 大小
+        // Define DCT size
         int dctSize = 8;
 
-        // 创建 Dct3 实例
+        // Create Dct3 instance
         var dct = new Dct3(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 DCT-III
+        // Perform DCT-III
         dct.Direct(input, output);
         Console.WriteLine("DCT-III Output:");
 
@@ -313,7 +313,7 @@ public class Dct3Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 DCT-III
+        // Perform normalized DCT-III
         dct.DirectNorm(input, output);
         Console.WriteLine("Normalized DCT-III Output:");
 
@@ -322,7 +322,7 @@ public class Dct3Example
             Console.WriteLine(value);
         }
 
-        // 执行逆 DCT-III
+        // Perform inverse DCT-III
         dct.Inverse(output, input);
         Console.WriteLine("Inverse DCT-III Output:");
 
@@ -331,7 +331,7 @@ public class Dct3Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 DCT-III
+        // Perform normalized inverse DCT-III
         dct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse DCT-III Output:");
 
@@ -343,54 +343,54 @@ public class Dct3Example
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct4 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct4 class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct4` 表示离散余弦变换的类型-IV (DCT-IV)。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.Dct4` represents DCT-IV.
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 DCT-IV 的大小。
+  - Gets  DCT-IV size.
 
-### 方法
+### Methods
 
-#### 1. Dct4 构造函数
+#### 1. Dct4 constructor
 - `public Dct4(int dctSize)`
-  - 构造给定 `dctSize` 的 `Dct4` 并预计算 DCT 矩阵。
-  - 参数:
-    - `dctSize`: DCT-IV 的大小。
+  - Constructs Dct4 for given `dctSize` and precomputes DCT matrix.
+  - Parameters:
+    - `dctSize`: DCT-IV size.
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform inverse DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized inverse DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 Dct4 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Dct4 with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -399,17 +399,17 @@ public class Dct4Example
 {
     public static void Main()
     {
-        // 定义 DCT 大小
+        // Define DCT size
         int dctSize = 8;
 
-        // 创建 Dct4 实例
+        // Create Dct4 instance
         var dct = new Dct4(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 DCT-IV
+        // Perform DCT-IV
         dct.Direct(input, output);
         Console.WriteLine("DCT-IV Output:");
 
@@ -418,7 +418,7 @@ public class Dct4Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 DCT-IV
+        // Perform normalized DCT-IV
         dct.DirectNorm(input, output);
         Console.WriteLine("Normalized DCT-IV Output:");
 
@@ -427,7 +427,7 @@ public class Dct4Example
             Console.WriteLine(value);
         }
 
-        // 执行逆 DCT-IV
+        // Perform inverse DCT-IV
         dct.Inverse(output, input);
         Console.WriteLine("Inverse DCT-IV Output:");
 
@@ -436,7 +436,7 @@ public class Dct4Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 DCT-IV
+        // Perform normalized inverse DCT-IV
         dct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse DCT-IV Output:");
 
@@ -449,54 +449,54 @@ public class Dct4Example
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct2 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct2 class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct2` 表示离散余弦变换的类型-II (DCT-II)。这种基于 FFT 的 DCT-II 实现对于较大的 DCT 尺寸更快。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct2` represents DCT-II.FFT-based DCT-II; faster for large DCT sizes.
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 DCT-II 的大小。
+  - Gets  DCT-II size.
 
-### 方法
+### Methods
 
-#### 1. FastDct2 构造函数
+#### 1. FastDct2 constructor
 - `public FastDct2(int dctSize)`
-  - 构造给定 `dctSize` 的 `FastDct2`。
-  - 参数:
-    - `dctSize`: DCT-II 的大小。
+  - Constructs FastDct2 for given `dctSize`.
+  - Parameters:
+    - `dctSize`: DCT-II size.
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform inverse DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 DCT-II。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized inverse DCT-II。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 FastDct2 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses FastDct2 with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -505,17 +505,17 @@ public class FastDct2Example
 {
     public static void Main()
     {
-        // 定义 DCT 大小
+        // Define DCT size
         int dctSize = 8;
 
-        // 创建 FastDct2 实例
+        // Create FastDct2 instance
         var dct = new FastDct2(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 DCT-II
+        // Perform DCT-II
         dct.Direct(input, output);
         Console.WriteLine("DCT-II Output:");
 
@@ -524,7 +524,7 @@ public class FastDct2Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 DCT-II
+        // Perform normalized DCT-II
         dct.DirectNorm(input, output);
         Console.WriteLine("Normalized DCT-II Output:");
 
@@ -533,7 +533,7 @@ public class FastDct2Example
             Console.WriteLine(value);
         }
 
-        // 执行逆 DCT-II
+        // Perform inverse DCT-II
         dct.Inverse(output, input);
         Console.WriteLine("Inverse DCT-II Output:");
 
@@ -542,7 +542,7 @@ public class FastDct2Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 DCT-II
+        // Perform normalized inverse DCT-II
         dct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse DCT-II Output:");
 
@@ -556,54 +556,54 @@ public class FastDct2Example
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct3 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct3 class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct3` 表示离散余弦变换的类型-III (DCT-III)。这种基于 FFT 的 DCT-III 实现对于较大的 DCT 尺寸更快。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct3` represents DCT-III.FFT-based DCT-III; faster for large sizes.
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 DCT-III 的大小。
+  - Gets  DCT-III size.
 
-### 方法
+### Methods
 
-#### 1. FastDct3 构造函数
+#### 1. FastDct3 constructor
 - `public FastDct3(int dctSize)`
-  - 构造给定 `dctSize` 的 `FastDct3`。
-  - 参数:
-    - `dctSize`: DCT-III 的大小。
+  - Constructs FastDct3 for given `dctSize`.
+  - Parameters:
+    - `dctSize`: DCT-III size.
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform inverse DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 DCT-III。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized inverse DCT-III。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 FastDct3 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses FastDct3 with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -612,17 +612,17 @@ public class FastDct3Example
 {
     public static void Main()
     {
-        // 定义 DCT 大小
+        // Define DCT size
         int dctSize = 8;
 
-        // 创建 FastDct3 实例
+        // Create FastDct3 instance
         var dct = new FastDct3(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 DCT-III
+        // Perform DCT-III
         dct.Direct(input, output);
         Console.WriteLine("DCT-III Output:");
 
@@ -631,7 +631,7 @@ public class FastDct3Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 DCT-III
+        // Perform normalized DCT-III
         dct.DirectNorm(input, output);
         Console.WriteLine("Normalized DCT-III Output:");
 
@@ -640,7 +640,7 @@ public class FastDct3Example
             Console.WriteLine(value);
         }
 
-        // 执行逆 DCT-III
+        // Perform inverse DCT-III
         dct.Inverse(output, input);
         Console.WriteLine("Inverse DCT-III Output:");
 
@@ -649,7 +649,7 @@ public class FastDct3Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 DCT-III
+        // Perform normalized inverse DCT-III
         dct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse DCT-III Output:");
 
@@ -662,54 +662,54 @@ public class FastDct3Example
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct4 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct4 class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct4` 表示离散余弦变换的类型-IV (DCT-IV)。这种基于 FFT 的 DCT-IV 实现对于较大的 DCT 尺寸更快。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.FastDct4` represents DCT-IV.FFT-based DCT-IV; faster for large sizes.
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 DCT-IV 的大小。
+  - Gets  DCT-IV size.
 
-### 方法
+### Methods
 
-#### 1. FastDct4 构造函数
+#### 1. FastDct4 constructor
 - `public FastDct4(int dctSize)`
-  - 构造给定 `dctSize` 的 `FastDct4`。
-  - 参数:
-    - `dctSize`: DCT-IV 的大小。
+  - Constructs FastDct4 for given `dctSize`.
+  - Parameters:
+    - `dctSize`: DCT-IV size.
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform inverse DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 DCT-IV。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Perform normalized inverse DCT-IV。
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 FastDct4 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses FastDct4 with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -718,17 +718,17 @@ public class FastDct4Example
 {
     public static void Main()
     {
-        // 定义 DCT 大小
+        // Define DCT size
         int dctSize = 8;
 
-        // 创建 FastDct4 实例
+        // Create FastDct4 instance
         var dct = new FastDct4(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 DCT-IV
+        // Perform DCT-IV
         dct.Direct(input, output);
         Console.WriteLine("DCT-IV Output:");
 
@@ -737,7 +737,7 @@ public class FastDct4Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 DCT-IV
+        // Perform normalized DCT-IV
         dct.DirectNorm(input, output);
         Console.WriteLine("Normalized DCT-IV Output:");
 
@@ -746,7 +746,7 @@ public class FastDct4Example
             Console.WriteLine(value);
         }
 
-        // 执行逆 DCT-IV
+        // Perform inverse DCT-IV
         dct.Inverse(output, input);
         Console.WriteLine("Inverse DCT-IV Output:");
 
@@ -755,7 +755,7 @@ public class FastDct4Example
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 DCT-IV
+        // Perform normalized inverse DCT-IV
         dct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse DCT-IV Output:");
 
@@ -768,20 +768,20 @@ public class FastDct4Example
 ```
 
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.FastMdct 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.FastMdct class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.FastMdct` 表示修正离散余弦变换 (MDCT)。这种基于 FFT 的 MDCT 实现对于较大的 DCT 尺寸更快。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.FastMdct` represents modified discrete cosine transform (MDCT).FFT-based MDCT; faster for large sizes.
 
-### 方法
+### Methods
 
-#### 1. FastMdct 构造函数
+#### 1. FastMdct constructor
 - `public FastMdct(int dctSize)`
-  - 构造给定 `dctSize` 的 `FastMdct`。
-  - 参数:
-    - `dctSize`: MDCT 的大小。
+  - Constructs FastMdct for given `dctSize`.
+  - Parameters:
+    - `dctSize`: MDCT size.
 
-### 代码示例
-以下是一个使用 FastMdct 类的示例，并在示例中加入了注释：
+### Code example
+The following example uses FastMdct with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -790,17 +790,17 @@ public class FastMdctExample
 {
     public static void Main()
     {
-        // 定义 MDCT 大小
+        // Define MDCT size
         int dctSize = 8;
 
-        // 创建 FastMdct 实例
+        // Create FastMdct instance
         var mdct = new FastMdct(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f };
         float[] output = new float[dctSize];
 
-        // 执行 MDCT
+        // Perform MDCT
         mdct.Direct(input, output);
         Console.WriteLine("MDCT Output:");
 
@@ -809,7 +809,7 @@ public class FastMdctExample
             Console.WriteLine(value);
         }
 
-        // 执行逆 MDCT
+        // Perform inverse MDCT
         mdct.Inverse(output, input);
         Console.WriteLine("Inverse MDCT Output:");
 
@@ -821,55 +821,55 @@ public class FastMdctExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Transforms.Mdct 类
+## Vorcyc.Mathematics.SignalProcessing.Transforms.Mdct class
 
-`Vorcyc.Mathematics.SignalProcessing.Transforms.Mdct` 表示修正离散余弦变换 (MDCT)。
+`Vorcyc.Mathematics.SignalProcessing.Transforms.Mdct` represents modified discrete cosine transform (MDCT).
 
-### 属性
+### Properties
 
 #### 1. Size
 - `public int Size { get; }`
-  - 获取 MDCT 的大小。
+  - Gets  MDCT size.
 
-### 方法
+### Methods
 
-#### 1. Mdct 构造函数
+#### 1. Mdct constructor
 - `public Mdct(int dctSize, IDct dct = null)`
-  - 构造给定 `dctSize` 的 `Mdct`。
-  - 参数:
-    - `dctSize`: MDCT 的大小。
-    - `dct`: 内部 DCT 变换器（默认使用 `Dct4`）。
+  - Constructs Mdct for given `dctSize`.
+  - Parameters:
+    - `dctSize`: MDCT size.
+    - `dct`: Internal DCT transformer (default `Dct4`).
 
 #### 2. Direct
 - `public void Direct(float[] input, float[] output)`
-  - 执行 MDCT。`input` 的长度必须等于 2 * `Mdct.Size`，`output` 的长度必须等于 `Mdct.Size`。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs MDCT. `input` length must be 2 * `Mdct.Size`; `output` length must be `Mdct.Size`.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 3. DirectNorm
 - `public void DirectNorm(float[] input, float[] output)`
-  - 执行归一化的 MDCT。`input` 的长度必须等于 2 * `Mdct.Size`，`output` 的长度必须等于 `Mdct.Size`。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs normalized MDCT. Same length constraints.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 4. Inverse
 - `public void Inverse(float[] input, float[] output)`
-  - 执行逆 MDCT。`input` 的长度必须等于 `Mdct.Size`，`output` 的长度必须等于 2 * `Mdct.Size`。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs inverse MDCT. `input` length must be `Mdct.Size`; `output` length must be 2 * `Mdct.Size`.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
 #### 5. InverseNorm
 - `public void InverseNorm(float[] input, float[] output)`
-  - 执行归一化的逆 MDCT。`input` 的长度必须等于 `Mdct.Size`，`output` 的长度必须等于 2 * `Mdct.Size`。
-  - 参数:
-    - `input`: 输入数据。
-    - `output`: 输出数据。
+  - Performs normalized inverse MDCT. Same length constraints.
+  - Parameters:
+    - `input`: Input data.
+    - `output`: Output data.
 
-### 代码示例
-以下是一个使用 Mdct 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses Mdct with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Transforms;
@@ -877,17 +877,17 @@ public class MdctExample
 {
     public static void Main()
     {
-        // 定义 MDCT 大小
+        // Define MDCT size
         int dctSize = 8;
 
-        // 创建 Mdct 实例
+        // Create Mdct instance
         var mdct = new Mdct(dctSize);
 
-        // 定义输入数据
+        // Define input data
         float[] input = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f, 16.0f };
         float[] output = new float[dctSize];
 
-        // 执行 MDCT
+        // Perform MDCT
         mdct.Direct(input, output);
         Console.WriteLine("MDCT Output:");
 
@@ -896,7 +896,7 @@ public class MdctExample
             Console.WriteLine(value);
         }
 
-        // 执行归一化的 MDCT
+        // Perform normalized MDCT
         mdct.DirectNorm(input, output);
         Console.WriteLine("Normalized MDCT Output:");
 
@@ -905,7 +905,7 @@ public class MdctExample
             Console.WriteLine(value);
         }
 
-        // 执行逆 MDCT
+        // Perform inverse MDCT
         mdct.Inverse(output, input);
         Console.WriteLine("Inverse MDCT Output:");
 
@@ -914,7 +914,7 @@ public class MdctExample
             Console.WriteLine(value);
         }
 
-        // 执行归一化的逆 MDCT
+        // Perform normalized inverse MDCT
         mdct.InverseNorm(output, input);
         Console.WriteLine("Normalized Inverse MDCT Output:");
 

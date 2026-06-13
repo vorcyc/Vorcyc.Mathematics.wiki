@@ -144,7 +144,20 @@ NHWC 四维批张量，`Values` 为 `Span<T>`。主要成员：
 
 单步 API：`TrainBatchSequentialStep`、`TrainBatchParallelConcatStep` 等，便于自定义循环。
 
-学习率调度：`ILearningRateScheduler<T>` 在 epoch 开始时回调。
+学习率调度：`ILearningRateScheduler<T>` — 可在每个 epoch 开始时回调（亦用于 `MlpTrainingOptions<T>`）。
+
+| 调度器 | 行为 |
+|--------|------|
+| `ConstantLearningRateScheduler<T>` | 固定学习率 |
+| `StepDecayScheduler<T>` | 每 `StepEpochs` 乘以 `DecayFactor` |
+| `ExponentialDecayScheduler<T>` | `initial * exp(-decayRate * (epoch-1))` |
+| `CosineAnnealingScheduler<T>` | 从初始 LR 余弦衰减至最小值 |
+
+`BatchTrainingSample<T>` — `FitCnnMlp` 用的 `record struct`：NHWC `Input` + 旧式 `1×N×F` `Target`。
+
+`MlpTrainingOptions<T>` — 曲线拟合 MLP 训练：`OptimizerKind`（Sgd/Adam）、学习率、momentum、Adam 超参、可选 `LearningRateScheduler`、`RandomSeed`、`ComputingContext`；`CreateOptimizer()` 构造 `IOptimizer<T>`。
+
+`MlpRegressor` — 为 `CurveFitter<T>` 构建/训练小型 MLP 的静态辅助（见 [实验性模块](Module_Experimental_zh.md)）。
 
 `Fit`、`FitBatched`、`FitBatchSequential`、`FitBatchParallelConcat`、`FitCnnMlp` 均支持可选参数 `computingContext`（或使用外层 [`ComputingScope`](Module_ComputingContext_zh.md)）。批层前向会读取执行策略；详见计算上下文手册。
 
@@ -192,6 +205,18 @@ ModelSerializer.LoadFromFile(model, "model.vmdl"); // 模型结构须先按相�
 ```
 
 `ModelArchitectureCatalog.Describe(model)` 可导出层描述列表供调试或单元测试。
+
+`ModelArchitectureBuilder` — 由 `LayerDescriptor` 列表重建可训练模型：
+
+| 方法 | 输出 |
+|------|------|
+| `BuildBatchSequential<T>(layers)` | `BatchSequential<T>` |
+| `BuildCnnMlp<T>(layers)` | `CnnMlpModel<T>`（识别 `backbone.*` / `head.*` 前缀） |
+| `BuildBatchLayer<T>(descriptor)` | 单个 `IBatchLayer<T>` |
+
+`LayerBase<T>` / `BatchLayerBase<T>` — 自定义层的可选基类。
+
+`BatchTensorUtilities` / `TensorUtilities` — 形状检查、转换与调试辅助。
 
 ---
 

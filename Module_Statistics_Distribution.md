@@ -1,152 +1,153 @@
-﻿当前位置 : [根目录](https://github.com/vorcyc/Vorcyc.Mathematics/wiki)/[统计模块](Module_Statistics)/[分布计算](Module_Statistics_Distribution)
+Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Distribution](Module_Statistics_Distribution.md)
 
-# 统计模块 - Statistics Module
-## 分布计算 - Distribution
+# Statistics module
+## Distribution
 
-`Vorcyc.Mathematics.Statistics.Distribution` 是一个提供各种概率分布计算方法的类，包括正态分布、泊松分布、指数分布、二项分布、多项分布、Gamma分布和Beta分布。
+`Vorcyc.Mathematics.Statistics.Distribution` is a class that provides methods for computing various probability distributions, including normal, Poisson, exponential, binomial, multinomial, Gamma, and Beta distributions.
 
-> 以下方法均位于类 ：Vorcyc.Mathematics.Statistics.Distribution
+> All methods below are located in class: Vorcyc.Mathematics.Statistics.Distribution
 
-
----
-
-:ledger:目录  
-- :bookmark: [NormalPDF 方法](#1-normalpdf-方法)  
-- :bookmark: [NormalCDF 方法](#2-normalcdf-方法)  
-- :bookmark: [PoissonPMF 方法](#3-poissonpmf-方法)  
-- :bookmark: [PoissonCDF 方法](#4-poissoncdf-方法)  
-- :bookmark: [ExponentialPDF 方法](#5-exponentialpdf-方法)  
-- :bookmark: [ExponentialCDF 方法](#6-exponentialcdf-方法)  
-- :bookmark: [BinomialPMF 方法](#7-binomialpmf-方法)  
-- :bookmark: [BinomialCDF 方法](#8-binomialcdf-方法)  
-- :bookmark: [MultinomialPMF 方法](#9-multinomialpmf-方法)  
-- :bookmark: [GammaPDF 方法](#10-gammapdf-方法)  
-- :bookmark: [GammaCDF 方法](#11-gammacdf-方法)  
-- :bookmark: [BetaPDF 方法](#12-betapdf-方法)  
-- :bookmark: [BetaCDF 方法](#13-betacdf-方法)  
 
 ---
 
-## Vorcyc.Mathematics.Statistics.Distribution 类
+:ledger:Contents  
+- :bookmark: [NormalPDF method](#1-normalpdf-method)  
+- :bookmark: [NormalCDF method](#2-normalcdf-method)  
+- :bookmark: [PoissonPMF method](#3-poissonpmf-method)  
+- :bookmark: [PoissonCDF method](#4-poissoncdf-method)  
+- :bookmark: [ExponentialPDF method](#5-exponentialpdf-method)  
+- :bookmark: [ExponentialCDF method](#6-exponentialcdf-method)  
+- :bookmark: [BinomialPMF method](#7-binomialpmf-method)  
+- :bookmark: [BinomialCDF method](#8-binomialcdf-method)  
+- :bookmark: [MultinomialPMF method](#9-multinomialpmf-method)  
+- :bookmark: [GammaPDF method](#10-gammapdf-method)  
+- :bookmark: [GammaCDF method](#11-gammacdf-method)  
+- :bookmark: [BetaPDF method](#12-betapdf-method)  
+- :bookmark: [BetaCDF method](#13-betacdf-method)  
 
-Vorcyc.Mathematics.Statistics.Distribution 是一个提供各种概率分布计算方法的类，包括正态分布、泊松分布、指数分布、二项分布、多项分布、Gamma分布和Beta分布。
+---
 
-### 方法
+## Vorcyc.Mathematics.Statistics.Distribution class
 
-#### 1. NormalPDF 方法
+`Vorcyc.Mathematics.Statistics.Distribution` is a class that provides methods for computing various probability distributions, including normal, Poisson, exponential, binomial, multinomial, Gamma, and Beta distributions.
+
+### Methods
+
+#### 1. NormalPDF method
 - `public static T NormalPDF<T>(T x, T mean, T stdDev) where T : IFloatingPointIeee754<T>`
-  - 计算正态分布的概率密度函数。
-  - 参数:
-    - `x`: 变量值。
-    - `mean`: 均值。
-    - `stdDev`: 标准差。
-  - 返回值: 正态分布的概率密度值。
+  - Computes the probability density function of the normal distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `mean`: The mean.
+    - `stdDev`: The standard deviation.
+  - Returns: The probability density value of the normal distribution.
 
-#### 2. NormalCDF 方法
+#### 2. NormalCDF method
 - `public static T NormalCDF<T>(T x, T mean, T stdDev) where T : IFloatingPointIeee754<T>`
-  - 计算正态分布的累积分布函数。
-  - 参数:
-    - `x`: 变量值。
-    - `mean`: 均值。
-    - `stdDev`: 标准差。
-  - 返回值: 正态分布的累积分布值。
+  - Computes the cumulative distribution function of the normal distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `mean`: The mean.
+    - `stdDev`: The standard deviation.
+  - Returns: The cumulative distribution value of the normal distribution.
 
-#### 3. PoissonPMF 方法
+#### 3. PoissonPMF method
 - `public static T PoissonPMF<T>(int k, T lambda) where T : IFloatingPointIeee754<T>`
-  - 计算泊松分布的概率质量函数。
-  - 参数:
-    - `k`: 事件发生的次数。
-    - `lambda`: 单位时间内事件的平均发生率。
-  - 返回值: 泊松分布的概率质量值。
+  - Computes the probability mass function of the Poisson distribution.
+  - Parameters:
+    - `k`: The number of event occurrences.
+    - `lambda`: The average rate of events per unit time.
+  - Returns: The probability mass value of the Poisson distribution.
 
-#### 4. PoissonCDF 方法
+#### 4. PoissonCDF method
 - `public static T PoissonCDF<T>(int k, T lambda) where T : IFloatingPointIeee754<T>`
-  - 计算泊松分布的累积分布函数。
-  - 参数:
-    - `k`: 事件发生的次数。
-    - `lambda`: 单位时间内事件的平均发生率。
-  - 返回值: 泊松分布的累积分布值。
+  - Computes the cumulative distribution function of the Poisson distribution.
+  - Parameters:
+    - `k`: The number of event occurrences.
+    - `lambda`: The average rate of events per unit time.
+  - Returns: The cumulative distribution value of the Poisson distribution.
 
-#### 5. ExponentialPDF 方法
+#### 5. ExponentialPDF method
 - `public static T ExponentialPDF<T>(T x, T lambda) where T : IFloatingPointIeee754<T>`
-  - 计算指数分布的概率密度函数。
-  - 参数:
-    - `x`: 变量值。
-    - `lambda`: 分布的参数。
-  - 返回值: 指数分布的概率密度值。
+  - Computes the probability density function of the exponential distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `lambda`: The distribution parameter.
+  - Returns: The probability density value of the exponential distribution.
 
-#### 6. ExponentialCDF 方法
+#### 6. ExponentialCDF method
 - `public static T ExponentialCDF<T>(T x, T lambda) where T : IFloatingPointIeee754<T>`
-  - 计算指数分布的累积分布函数。
-  - 参数:
-    - `x`: 变量值。
-    - `lambda`: 分布的参数。
-  - 返回值: 指数分布的累积分布值。
+  - Computes the cumulative distribution function of the exponential distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `lambda`: The distribution parameter.
+  - Returns: The cumulative distribution value of the exponential distribution.
 
-#### 7. BinomialPMF 方法
+#### 7. BinomialPMF method
 - `public static T BinomialPMF<T>(int k, int n, T p) where T : IFloatingPointIeee754<T>`
-  - 计算二项分布的概率质量函数。
-  - 参数:
-    - `k`: 成功的次数。
-    - `n`: 试验的总次数。
-    - `p`: 每次试验成功的概率。
-  - 返回值: 二项分布的概率质量值。
+  - Computes the probability mass function of the binomial distribution.
+  - Parameters:
+    - `k`: The number of successes.
+    - `n`: The total number of trials.
+    - `p`: The probability of success on each trial.
+  - Returns: The probability mass value of the binomial distribution.
 
-#### 8. BinomialCDF 方法
+#### 8. BinomialCDF method
 - `public static T BinomialCDF<T>(int k, int n, T p) where T : IFloatingPointIeee754<T>`
-  - 计算二项分布的累积分布函数。
-  - 参数:
-    - `k`: 成功的次数。
-    - `n`: 试验的总次数。
-    - `p`: 每次试验成功的概率。
-  - 返回值: 二项分布的累积分布值。
+  - Computes the cumulative distribution function of the binomial distribution.
+  - Parameters:
+    - `k`: The number of successes.
+    - `n`: The total number of trials.
+    - `p`: The probability of success on each trial.
+  - Returns: The cumulative distribution value of the binomial distribution.
 
-#### 9. MultinomialPMF 方法
+#### 9. MultinomialPMF method
 - `public static T MultinomialPMF<T>(int[] counts, T[] probabilities) where T : IFloatingPointIeee754<T>`
-  - 计算多项分布的概率质量函数。
-  - 参数:
-    - `counts`: 每个类别的计数。
-    - `probabilities`: 每个类别的概率。
-  - 返回值: 多项分布的概率质量值。
+  - Computes the probability mass function of the multinomial distribution.
+  - Parameters:
+    - `counts`: The count for each category.
+    - `probabilities`: The probability for each category.
+  - Returns: The probability mass value of the multinomial distribution.
 
-#### 10. GammaPDF 方法
+#### 10. GammaPDF method
 - `public static T GammaPDF<T>(T x, T shape, T scale) where T : IFloatingPointIeee754<T>`
-  - 计算Gamma分布的概率密度函数。
-  - 参数:
-    - `x`: 变量值。
-    - `shape`: 形状参数。
-    - `scale`: 尺度参数。
-  - 返回值: Gamma分布的概率密度值。
+  - Computes the probability density function of the Gamma distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `shape`: The shape parameter.
+    - `scale`: The scale parameter.
+  - Returns: The probability density value of the Gamma distribution.
 
-#### 11. GammaCDF 方法
+#### 11. GammaCDF method
 - `public static T GammaCDF<T>(T x, T shape, T scale) where T : IFloatingPointIeee754<T>`
-  - 计算Gamma分布的累积分布函数。
-  - 参数:
-    - `x`: 变量值。
-    - `shape`: 形状参数。
-    - `scale`: 尺度参数。
-  - 返回值: Gamma分布的累积分布值。
+  - Computes the cumulative distribution function of the Gamma distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `shape`: The shape parameter.
+    - `scale`: The scale parameter.
+  - Returns: The cumulative distribution value of the Gamma distribution.
 
-#### 12. BetaPDF 方法
+#### 12. BetaPDF method
 - `public static T BetaPDF<T>(T x, T alpha, T beta) where T : IFloatingPointIeee754<T>`
-  - 计算Beta分布的概率密度函数。
-  - 参数:
-    - `x`: 变量值。
-    - `alpha`: 形状参数α。
-    - `beta`: 形状参数β。
-  - 返回值: Beta分布的概率密度值。
+  - Computes the probability density function of the Beta distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `alpha`: Shape parameter α.
+    - `beta`: Shape parameter β.
+  - Returns: The probability density value of the Beta distribution.
 
-#### 13. BetaCDF 方法
+#### 13. BetaCDF method
 - `public static T BetaCDF<T>(T x, T alpha, T beta) where T : IFloatingPointIeee754<T>`
-  - 计算Beta分布的累积分布函数。
-  - 参数:
-    - `x`: 变量值。
-    - `alpha`: 形状参数α。
-    - `beta`: 形状参数β。
-  - 返回值: Beta分布的累积分布值。
+  - Computes the cumulative distribution function of the Beta distribution.
+  - Parameters:
+    - `x`: The variable value.
+    - `alpha`: Shape parameter α.
+    - `beta`: Shape parameter β.
+  - Returns: The cumulative distribution value of the Beta distribution.
 
-### 代码示例
-以下是一个使用 Distribution 类中多个方法的示例，并在示例中加入了注释：
+### Code example
+The following example uses several methods from the `Distribution` class, with comments in the sample:
+
 ```csharp
 using System;
 using Vorcyc.Mathematics.Statistics;
@@ -155,38 +156,38 @@ public class DistributionExample
 {
     public static void Main()
     { 
-        // 正态分布示例
+        // Normal distribution example
         double normalPDF = Distribution.NormalPDF(1.0, 0.0, 1.0); 
         double normalCDF = Distribution.NormalCDF(1.0, 0.0, 1.0); 
         Console.WriteLine($"Normal PDF: {normalPDF}, Normal CDF: {normalCDF}");
 
-      // 泊松分布示例
+      // Poisson distribution example
         double poissonPMF = Distribution.PoissonPMF(3, 2.0);
         double poissonCDF = Distribution.PoissonCDF(3, 2.0);
         Console.WriteLine($"Poisson PMF: {poissonPMF}, Poisson CDF: {poissonCDF}");
 
-        // 指数分布示例
+        // Exponential distribution example
         double exponentialPDF = Distribution.ExponentialPDF(1.0, 1.0);
         double exponentialCDF = Distribution.ExponentialCDF(1.0, 1.0);
         Console.WriteLine($"Exponential PDF: {exponentialPDF}, Exponential CDF: {exponentialCDF}");
 
-        // 二项分布示例
+        // Binomial distribution example
         double binomialPMF = Distribution.BinomialPMF(2, 5, 0.5);
         double binomialCDF = Distribution.BinomialCDF(2, 5, 0.5);
         Console.WriteLine($"Binomial PMF: {binomialPMF}, Binomial CDF: {binomialCDF}");
 
-        // 多项分布示例
+        // Multinomial distribution example
         int[] counts = { 2, 3, 1 };
         double[] probabilities = { 0.2, 0.5, 0.3 };
         double multinomialPMF = Distribution.MultinomialPMF(counts, probabilities);
         Console.WriteLine($"Multinomial PMF: {multinomialPMF}");
 
-        // Gamma分布示例
+        // Gamma distribution example
         double gammaPDF = Distribution.GammaPDF(2.0, 2.0, 2.0);
         double gammaCDF = Distribution.GammaCDF(2.0, 2.0, 2.0);
         Console.WriteLine($"Gamma PDF: {gammaPDF}, Gamma CDF: {gammaCDF}");
 
-        // Beta分布示例
+        // Beta distribution example
         double betaPDF = Distribution.BetaPDF(0.5, 2.0, 2.0);
         double betaCDF = Distribution.BetaCDF(0.5, 2.0, 2.0);
         Console.WriteLine($"Beta PDF: {betaPDF}, Beta CDF: {betaCDF}");
