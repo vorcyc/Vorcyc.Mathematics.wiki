@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[信号处理模块](Module_SignalProcessing_zh.md)/[音频特征提取](Module_SignalProcessing_FeatureExtractors_zh.md)
+当前位置 : [首页](HOME_zh)/[信号处理模块](Module_SignalProcessing_zh)/[音频特征提取](Module_SignalProcessing_FeatureExtractors_zh)
 
 # 信号处理模块 - Signal Processing Module
 ## 音频特征提取 - Feature Extractors

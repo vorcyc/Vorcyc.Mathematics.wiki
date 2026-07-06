@@ -1,11 +1,11 @@
-当前位置 : [首页](HOME_zh.md)/[信号处理模块](Module_SignalProcessing_zh.md)/[变换操作](Module_SignalProcessing_Transforms_zh.md)
+当前位置 : [首页](HOME_zh)/[信号处理模块](Module_SignalProcessing_zh)/[变换操作](Module_SignalProcessing_Transforms_zh)
 
 # 信号处理模块 - Signal Processing Module
 ## 变换操作 - Transforms
 
 `Vorcyc.Mathematics.SignalProcessing.Transforms` 命名空间包含多种变换操作类，包括 `Dct1`、`Dct2`、`Dct3`、`Dct4`、`FastDct2`、`FastDct3`、`FastDct4`、`FastMdct` 和 `Mdct`。这些类提供了离散余弦变换（DCT）和修正离散余弦变换（MDCT）的实现，支持不同类型的 DCT 变换（I、II、III、IV）以及基于 FFT 的快速实现。每个类都提供了直接变换、归一化变换、逆变换和归一化逆变换的方法，适用于各种信号处理需求。
 
-> **0.10.1**：实输入 FFT 类型 `RealFft` / `RealFft64` 与短时傅立叶变换 `Stft` 已从本命名空间迁移至 `Vorcyc.Mathematics.SignalProcessing.Fourier`，详见 [傅立叶变换](Module_SignalProcessing_Fourier_zh.md)。本页仅文档化 DCT / MDCT 家族。
+> **0.10.1**：实输入 FFT 类型 `RealFft` / `RealFft64` 与短时傅立叶变换 `Stft` 已从本命名空间迁移至 `Vorcyc.Mathematics.SignalProcessing.Fourier`，详见 [傅立叶变换](Module_SignalProcessing_Fourier_zh)。本页仅文档化 DCT / MDCT 家族。
 
 
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Transforms

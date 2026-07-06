@@ -1,10 +1,10 @@
-Location: [Home](HOME.md) / [ComputingContext module](Module_ComputingContext.md)
+Location: [Home](HOME) / [ComputingContext module](Module_ComputingContext)
 
 # ComputingContext module — ComputingContext
 
 Lightweight **CPU execution policy** for choosing scalar, SIMD, or parallel implementations per call or code block without global mutable state. Covers FFT, statistics, linear algebra, batch deep learning, MFCC/audio frontends, and training entry points (see “Integrated APIs” below).
 
-> **No GPU:** `ComputingContext` schedules CPU work only (scalar / SIMD / multithreaded). The main package has dropped built-in CUDA/ILGPU; see [GPU policy](Module_GPU_Policy.md).
+> **No GPU:** `ComputingContext` schedules CPU work only (scalar / SIMD / multithreaded). The main package has dropped built-in CUDA/ILGPU; see [GPU policy](Module_GPU_Policy).
 
 Namespace: `Vorcyc.Mathematics`
 
@@ -179,7 +179,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 }
 ```
 
-> Each parallel kernel writes only disjoint indices with thread-local scratch, so results are bit-for-bit identical to the serial path (see `TESTS/ML_module_test`). `AdaBoostClassifier` and `SupportVectorMachine` expose `Context` for uniformity but currently run serially. Full inventory: [Machine learning module](Module_MachineLearning.md#computingcontext-integration-parallel-execution).
+> Each parallel kernel writes only disjoint indices with thread-local scratch, so results are bit-for-bit identical to the serial path (see `TESTS/ML_module_test`). `AdaBoostClassifier` and `SupportVectorMachine` expose `Context` for uniformity but currently run serially. Full inventory: [Machine learning module](Module_MachineLearning#computingcontext-integration-parallel-execution).
 
 - Curve fitting: `CurveFitter<T>.Linear / Polynomial / Exponential / Logarithmic / Power` accept an optional `ComputingContext? computingContext = null`, sharing the same CPU execution policy as `DeepLearning.Training.MlpTrainingOptions.ComputingContext` (replacing the former `OptimizationMode` enum). `null` resolves to `ComputingContext.Default`, which decides SIMD vs. scalar by problem size; only `float` / `double` take the SIMD path, other types fall back to scalar.
 
@@ -219,7 +219,7 @@ Pointer-based FFT overloads without a `context` parameter still use the global `
 
 - Matrix decomposition (SVD / LU / QR) — no parallel hot spots
 - `RealFft`, overlap-add filters — single-threaded implementations
-- GPU / CUDA — **not provided in the main package**; see [GPU policy](Module_GPU_Policy.md)
+- GPU / CUDA — **not provided in the main package**; see [GPU policy](Module_GPU_Policy)
 - Removal of `FftVersion` and `FastFourierTransform.Version`
 
 > **Note:** Legacy APIs without a `context` parameter keep their previous behavior; only hot paths listed in this document read `ComputingContext` / `ComputingScope`.
@@ -245,7 +245,7 @@ The main package executes on **CPU only** today. These enums describe a future e
 
 Maps a backend choice to an execution style: `Sequential_Normal`, `Sequential_SIMD`, `Parallel`.
 
-See [GPU policy](Module_GPU_Policy.md) for why GPU is not shipped in the main NuGet package.
+See [GPU policy](Module_GPU_Policy) for why GPU is not shipped in the main NuGet package.
 
 ---
 

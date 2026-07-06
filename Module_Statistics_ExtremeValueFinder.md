@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Extreme value finder](Module_Statistics_ExtremeValueFinder.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Extreme value finder](Module_Statistics_ExtremeValueFinder)
 
 # Statistics module
 ## Extreme value finder

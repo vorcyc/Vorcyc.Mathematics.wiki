@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[时间序列分析](Module_Statistics_TimeSeriesAnalysis_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[时间序列分析](Module_Statistics_TimeSeriesAnalysis_zh)
 
 # 统计模块 - Statistics Module
 ## 时间序列分析 - Time Series Analysis

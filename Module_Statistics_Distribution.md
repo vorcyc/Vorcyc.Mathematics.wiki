@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Distribution](Module_Statistics_Distribution.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Distribution](Module_Statistics_Distribution)
 
 # Statistics module
 ## Distribution

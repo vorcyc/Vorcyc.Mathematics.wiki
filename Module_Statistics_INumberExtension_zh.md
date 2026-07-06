@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[INumberExtension](Module_Statistics_INumberExtension_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[INumberExtension](Module_Statistics_INumberExtension_zh)
 
 # 统计模块 - Statistics Module
 ## INumberExtension

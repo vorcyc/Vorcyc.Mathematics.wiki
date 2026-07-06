@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[基础统计函数](Module_Statistics_Basic_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[基础统计函数](Module_Statistics_Basic_zh)
 
 # 统计模块 - Statistics Module
 ## 基础统计函数 - Basic Statistics Functions

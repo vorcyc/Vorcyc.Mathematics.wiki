@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[其他统计函数](Module_Statistics_Others_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[其他统计函数](Module_Statistics_Others_zh)
 
 # 统计模块 - Statistics Module
 ## 其他统计函数 - Others Statistics Functions

@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics)
 
 # Statistics module — Statistics Module
 
@@ -7,14 +7,14 @@ The `Vorcyc.Mathematics.Statistics` namespace provides comprehensive statistical
 > Root namespace for all types in this module: `Vorcyc.Mathematics.Statistics`
 
 :ledger:Contents  
-- :bookmark: [Basic statistics functions](Module_Statistics_Basic.md)
-- :bookmark: [Advanced statistics functions](Module_Statistics_Advanced.md)
-- :bookmark: [Other statistics functions](Module_Statistics_Others.md)
-- :bookmark: [Distribution functions](Module_Statistics_Distribution.md)
-- :bookmark: [Time series analysis](Module_Statistics_TimeSeriesAnalysis.md)
-- :bookmark: [IComparable extensions](Module_Statistics_IComparableExtension.md)
-- :bookmark: [ExtremeValueFinder](Module_Statistics_ExtremeValueFinder.md)
-- :bookmark: [INumber extensions](Module_Statistics_INumberExtension.md)
+- :bookmark: [Basic statistics functions](Module_Statistics_Basic)
+- :bookmark: [Advanced statistics functions](Module_Statistics_Advanced)
+- :bookmark: [Other statistics functions](Module_Statistics_Others)
+- :bookmark: [Distribution functions](Module_Statistics_Distribution)
+- :bookmark: [Time series analysis](Module_Statistics_TimeSeriesAnalysis)
+- :bookmark: [IComparable extensions](Module_Statistics_IComparableExtension)
+- :bookmark: [ExtremeValueFinder](Module_Statistics_ExtremeValueFinder)
+- :bookmark: [INumber extensions](Module_Statistics_INumberExtension)
 
 
 ---

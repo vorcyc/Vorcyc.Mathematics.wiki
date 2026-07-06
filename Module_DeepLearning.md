@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Deep learning module](Module_DeepLearning.md)
+Location: [Home](HOME) / [Deep learning module](Module_DeepLearning)
 
 # Deep Learning Module
 
@@ -35,7 +35,7 @@ Starting with **0.9**, this module provides a complete differentiable training s
 - :bookmark: [Signal processing integration](#signal-processing-integration)  
 - :bookmark: [Feature batching (Phase B)](#feature-batching-phase-b)  
 - :bookmark: [DSP frontend layers (Phase C)](#dsp-frontend-layers-phase-c)  
-- :bookmark: [Audio integration overview (Phase D)](Module_DeepLearning_Audio.md)  
+- :bookmark: [Audio integration overview (Phase D)](Module_DeepLearning_Audio)  
 - :bookmark: [Legacy: Layers static class](#legacy-layers-static-class)  
   - :bookmark: [BatchNorm method](#1-batchnorm-method)  
   - :bookmark: [Conv2D method](#2-conv2d-method)  
@@ -159,7 +159,7 @@ Learning-rate scheduling: `ILearningRateScheduler<T>` — optional callback at e
 
 `MlpRegressor` — builds/trains small MLPs for neural-network regression (`DeepLearning.Training`); see `Examples/DeepLearning_example/CurveFitDemo.cs`.
 
-`Fit`, `FitBatched`, `FitBatchSequential`, `FitBatchParallelConcat`, and `FitCnnMlp` all accept an optional `computingContext` parameter (or use an outer [`ComputingScope`](Module_ComputingContext.md)). Batch layer forwards read the execution policy; see the computing context guide for details.
+`Fit`, `FitBatched`, `FitBatchSequential`, `FitBatchParallelConcat`, and `FitCnnMlp` all accept an optional `computingContext` parameter (or use an outer [`ComputingScope`](Module_ComputingContext)). Batch layer forwards read the execution policy; see the computing context guide for details.
 
 ---
 
@@ -356,7 +356,7 @@ trainer.FitBatchSequential(model, loss, optimizer,
 
 - **Neural regression**: for neural-network curve fitting use `MlpRegressor` (`DeepLearning.Training`) — see `Examples/DeepLearning_example/CurveFitDemo.cs`. (`CurveFitter<T>` itself lives in `MachineLearning.CurveFitting` and covers classical curve fitting, not neural networks.)
 - **Batch regression loss**: `BatchMeanSquaredErrorLoss<T>`, paired with `AudioTrainingSamples.WaveformRegression`.
-- **Documentation and examples**: see [Module_DeepLearning_Audio.md](Module_DeepLearning_Audio.md).
+- **Documentation and examples**: see [Module_DeepLearning_Audio.md](Module_DeepLearning_Audio).
 
 ---
 

@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Feature extractors](Module_SignalProcessing_FeatureExtractors.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Feature extractors](Module_SignalProcessing_FeatureExtractors)
 
 # Signal Processing Module
 ## Feature Extractors

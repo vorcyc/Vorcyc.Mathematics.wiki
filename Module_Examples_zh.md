@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[示例](Module_Examples_zh.md)
+当前位置 : [首页](HOME_zh)/[示例](Module_Examples_zh)
 
 # 示例 - Examples
 
@@ -116,7 +116,7 @@ Examples/Audio_example/
 
 ## Core_example — 核心与 ComputingContext
 
-演示 **ComputingContext**、**Matrix.Multiply**、**Span 统计扩展**与 **VectorSpan** 热点 API。无额外 NuGet，跨平台可运行。与 [`Module_ComputingContext`](Module_ComputingContext_zh.md) 手册互补。
+演示 **ComputingContext**、**Matrix.Multiply**、**Span 统计扩展**与 **VectorSpan** 热点 API。无额外 NuGet，跨平台可运行。与 [`Module_ComputingContext`](Module_ComputingContext_zh) 手册互补。
 
 ### 命令行用法
 
@@ -172,7 +172,7 @@ Examples/MachineLearning_example/
 批量推理性能对比见 `benchmarks/basic_benchmark/MachineLearning_batch_benchmark.cs`（在 `Program.cs` 中取消注释后运行）。
 ```
 
-完整 API 说明与可复制片段见 [机器学习模块 — 0.9 分类器完整示例](Module_MachineLearning_zh.md#09-分类器完整示例)。
+完整 API 说明与可复制片段见 [机器学习模块 — 0.9 分类器完整示例](Module_MachineLearning_zh#09-分类器完整示例)。
 
 ---
 
@@ -295,7 +295,7 @@ CvInvoke.Imwrite(@"result.jpg", output);
 | 层 API | `Modules.*` | 同左 + 遗留 `Layers.JoinLayer` / `Fusion` / `Upsample2D` |
 | 序列化 | 架构 `LayerDescriptor` + 权重 | 固定拓扑，仅按序读写命名张量 |
 
-完整训练栈说明见 [深度学习模块](Module_DeepLearning_zh.md)。本示例仅演示**推理**与**旧权重迁移**；若需训练同类网络，需在主库容器之上自行实现 `Forward` / `Backward` 或扩展 `ModelSerializer`。
+完整训练栈说明见 [深度学习模块](Module_DeepLearning_zh)。本示例仅演示**推理**与**旧权重迁移**；若需训练同类网络，需在主库容器之上自行实现 `Forward` / `Backward` 或扩展 `ModelSerializer`。
 
 ---
 
@@ -329,7 +329,7 @@ Examples/SignalProcessing_example/
 └── ContextDemo.cs      # GetRms、ParallelComputeFrom(MFCC)
 ```
 
-`FftDemo` 与 `ContextDemo` 演示 [`ComputingContext` / `ComputingScope`](Module_ComputingContext_zh.md)（FFT、RMS、并行 MFCC）。
+`FftDemo` 与 `ContextDemo` 演示 [`ComputingContext` / `ComputingScope`](Module_ComputingContext_zh)（FFT、RMS、并行 MFCC）。
 
 ---
 

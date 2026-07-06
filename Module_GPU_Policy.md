@@ -1,8 +1,8 @@
-Location: [Home](HOME.md) / [GPU policy](Module_GPU_Policy.md)
+Location: [Home](HOME) / [GPU policy](Module_GPU_Policy)
 
 # GPU / CUDA policy
 
-**Conclusion (0.9+):** The main `Vorcyc.Mathematics` **NuGet package does not include and does not plan to ship built-in GPU / CUDA acceleration**. Historical ILGPU dependencies and experimental `CudaFFT` code have been removed. All numerical computation runs on the **CPU**, with execution policy provided by [`ComputingContext`](Module_ComputingContext.md) (scalar / SIMD / multithreaded parallel).
+**Conclusion (0.9+):** The main `Vorcyc.Mathematics` **NuGet package does not include and does not plan to ship built-in GPU / CUDA acceleration**. Historical ILGPU dependencies and experimental `CudaFFT` code have been removed. All numerical computation runs on the **CPU**, with execution policy provided by [`ComputingContext`](Module_ComputingContext) (scalar / SIMD / multithreaded parallel).
 
 ---
 
@@ -82,7 +82,7 @@ The main package uses a unified **CPU execution strategy**:
 
 | Mechanism | Description |
 |-----------|-------------|
-| [`ComputingContext`](Module_ComputingContext.md) | `Normal` / `Simd` / `Parallel` / `Auto` |
+| [`ComputingContext`](Module_ComputingContext) | `Normal` / `Simd` / `Parallel` / `Auto` |
 | `ComputingScope` | Block-level default policy |
 | Hot-path coverage | FFT, statistical reductions, matrix multiply, VectorSpan, batch DL forward, parallel MFCC, training entry points, etc. |
 
@@ -99,7 +99,7 @@ Matrix.Multiply(a, b, ComputingContext.Parallel);
 trainer.FitBatchSequential(..., computingContext: ComputingContext.Parallel);
 ```
 
-See the [ComputingContext manual](Module_ComputingContext.md) and the “Verification and tests” section.
+See the [ComputingContext manual](Module_ComputingContext) and the “Verification and tests” section.
 
 ---
 
@@ -109,7 +109,7 @@ Choose **solutions outside the main package** rather than expecting built-in CUD
 
 | Need | Recommendation |
 |------|----------------|
-| Faster FFT (CPU native library) | Optional package [`Vorcyc.Mathematics.Extensions.FFTW`](Module_Extensions_FFTW.md) |
+| Faster FFT (CPU native library) | Optional package [`Vorcyc.Mathematics.Extensions.FFTW`](Module_Extensions_FFTW) |
 | Large-model / large-batch DL **inference** | Export to ONNX or similar; use **ONNX Runtime** (including CUDA EP) |
 | Large-batch **training** | Use mature frameworks such as PyTorch / TensorFlow; this library’s DL module targets teaching and small-scale differentiable experiments |
 | NVIDIA acceleration inside this solution | Wait for or implement an **optional extension package** (see below); **do not** assume the main package enables GPU by default |
@@ -141,7 +141,7 @@ Principles:
 ### Upgrading from early internal / documentation versions
 
 - Do not reference `CudaFFT` or ILGPU-related types; builds will fail.  
-- For FFT, use [`FastFourierTransform`](Module_SignalProcessing_Fourier.md) + `ComputingContext`, or the FFTW extension.  
+- For FFT, use [`FastFourierTransform`](Module_SignalProcessing_Fourier) + `ComputingContext`, or the FFTW extension.  
 - README “Dependencies” no longer lists ILGPU.
 
 ### API design
@@ -156,4 +156,4 @@ If you believe a **specific scenario** must have GPU support within the Vorcyc e
 
 ---
 
-[Return to Home](HOME.md) · [ComputingContext manual](Module_ComputingContext.md)
+[Return to Home](HOME) · [ComputingContext manual](Module_ComputingContext)

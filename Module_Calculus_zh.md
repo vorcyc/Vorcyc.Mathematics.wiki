@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[微积分模块](Module_Calculus_zh.md)
+当前位置 : [首页](HOME_zh)/[微积分模块](Module_Calculus_zh)
 
 ---
 

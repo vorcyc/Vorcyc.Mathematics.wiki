@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[分布计算](Module_Statistics_Distribution_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[分布计算](Module_Statistics_Distribution_zh)
 
 # 统计模块 - Statistics Module
 ## 分布计算 - Distribution

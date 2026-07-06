@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [IComparableExtension](Module_Statistics_IComparableExtension.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics) / [IComparableExtension](Module_Statistics_IComparableExtension)
 
 # Statistics module
 ## IComparableExtension

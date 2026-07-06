@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Numerics module](Module_Numerics.md)
+Location: [Home](HOME) / [Numerics module](Module_Numerics)
 
 # Numerics module
 

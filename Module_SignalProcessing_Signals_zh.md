@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[信号处理模块](Module_SignalProcessing_zh.md)/[信号定义和相关操作](Module_SignalProcessing_Signals_zh.md)
+当前位置 : [首页](HOME_zh)/[信号处理模块](Module_SignalProcessing_zh)/[信号定义和相关操作](Module_SignalProcessing_Signals_zh)
 
 # 信号处理模块 - Signal Processing Module
 ## 信号定义和相关操作 - Signals
@@ -115,7 +115,7 @@ Signal tone = gen.ToSignal(length: 48_000, samplingRate: 48_000f);
 ### 频域与重采样
 
 - `TransformToFrequencyDomain(ComputingContext?, WindowType?)` → `FrequencyDomain`（推荐）
-- `TransformToFrequencyDomain(WindowType?, FftVersion)` → `FrequencyDomain`（**已过时**，见 [ComputingContext](Module_ComputingContext_zh.md)）
+- `TransformToFrequencyDomain(WindowType?, FftVersion)` → `FrequencyDomain`（**已过时**，见 [ComputingContext](Module_ComputingContext_zh)）
 - `ISingleThreadTimeDomainSignal.GetRms(context)` 等时域特征（可选执行策略）
 - `Resample(float destinationSamplingRate, FirFilter?, int order)` → 新 `Signal`
 

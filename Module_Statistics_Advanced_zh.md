@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[高级统计函数](Module_Statistics_Advanced_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[高级统计函数](Module_Statistics_Advanced_zh)
 
 # 统计模块 - Statistics Module
 ## 高级统计函数 - Advanced Statistics Functions

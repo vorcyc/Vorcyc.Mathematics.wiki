@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[数值模块](Module_Numerics_zh.md)
+当前位置 : [首页](HOME_zh)/[数值模块](Module_Numerics_zh)
 
 # 数值模块 - Numerics Module
 

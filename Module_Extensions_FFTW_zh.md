@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[FFTW 扩展](Module_Extensions_FFTW_zh.md)
+当前位置 : [首页](HOME_zh)/[FFTW 扩展](Module_Extensions_FFTW_zh)
 
 # FFTW 扩展 - FFTW Extension
 

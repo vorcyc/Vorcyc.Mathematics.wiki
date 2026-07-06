@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [FFTW extension](Module_Extensions_FFTW.md)
+Location: [Home](HOME) / [FFTW extension](Module_Extensions_FFTW)
 
 # FFTW extension
 

@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[深度学习模块](Module_DeepLearning_zh.md)/[音频集成](Module_DeepLearning_Audio_zh.md)
+当前位置 : [首页](HOME_zh)/[深度学习模块](Module_DeepLearning_zh)/[音频集成](Module_DeepLearning_Audio_zh)
 
 # 深度学习 × 信号处理集成
 
@@ -63,4 +63,4 @@ trainer.FitBatchSequential(model, new BatchMeanSquaredErrorLoss<float>(), optimi
 | `AudioFrontend_training_test` | 波形 → 前端 → CNN |
 | `WaveformScalarRegression_test` | 波形 → 幅度回归 |
 
-更完整的模块说明见 [Module_DeepLearning_zh.md](Module_DeepLearning_zh.md)。
+更完整的模块说明见 [Module_DeepLearning_zh.md](Module_DeepLearning_zh)。

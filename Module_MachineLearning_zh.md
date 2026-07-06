@@ -1,4 +1,4 @@
-    当前位置 : [首页](HOME_zh.md)/[机器学习模块](Module_MachineLearning_zh.md)
+    当前位置 : [首页](HOME_zh)/[机器学习模块](Module_MachineLearning_zh)
 
 # 机器学习模块 - Machine Learning Module
 
@@ -250,7 +250,7 @@ var projected = lda.Transform([2.1, 1.8]); // 降维后的特征
 
 ### ComputingContext 集成（并行执行）
 
-大多数模型都接受可选的 `ComputingContext? context` 构造参数，并/或提供可写的 `Context` 属性，可按模型、按作用域或全进程粒度启用 SIMD/并行 CPU 执行。解析顺序为 **显式 `context` → `ComputingScope` → `ComputingContext.Default`**；`null` 表示「未指定」（仍沿用上述链路），并非「强制标量」。预设与阈值参见 [ComputingContext 模块](Module_ComputingContext_zh.md)。
+大多数模型都接受可选的 `ComputingContext? context` 构造参数，并/或提供可写的 `Context` 属性，可按模型、按作用域或全进程粒度启用 SIMD/并行 CPU 执行。解析顺序为 **显式 `context` → `ComputingScope` → `ComputingContext.Default`**；`null` 表示「未指定」（仍沿用上述链路），并非「强制标量」。预设与阈值参见 [ComputingContext 模块](Module_ComputingContext_zh)。
 
 **已并行化的范围**
 

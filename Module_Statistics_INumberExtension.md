@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [INumberExtension](Module_Statistics_INumberExtension.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics) / [INumberExtension](Module_Statistics_INumberExtension)
 
 # Statistics module
 ## INumberExtension

@@ -5,7 +5,7 @@
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
 0.10.1
 
-:ledger:[Full navigation](NavTree.md)
+:ledger:[Full navigation](NavTree)
 
 Vorcyc® Mathematics is a .NET-oriented math library designed to leverage the latest .NET features and deliver high-performance, accurate mathematical functions and operations. It is written in C# and can be used in any .NET application.
 
@@ -32,7 +32,7 @@ Main goals:
 - Generic math
 
 **GPU / CUDA policy**: The main package **does not include** GPU acceleration; ILGPU and experimental `CudaFFT` have been removed. Computation runs on the CPU by default (`ComputingContext`). See the dedicated note for rationale, alternatives, and future extension principles.  
-:blue_book:[GPU policy](Module_GPU_Policy.md)
+:blue_book:[GPU policy](Module_GPU_Policy)
 
 ## Dependencies
 - System.Numerics.Tensors: version 10.0.9  
@@ -42,60 +42,60 @@ Main goals:
 ---
 
 **Core module**: Provides basic math operations, common functions, and extension methods, covering array operations, base conversion, bit math, combinatorics, constants, number mapping, pinnable arrays, random number generation, trigonometry, and various math functions.  
-:blue_book:[Manual](Module_Core.md)
+:blue_book:[Manual](Module_Core)
 
 ---
 
 **ComputingContext**: Lightweight CPU execution policy (scalar / SIMD / parallel / auto), supporting `context` parameters and `ComputingScope`; integrated into FFT, statistics, matrix/vector ops, batch DL, parallel MFCC, Mel audio frontends, and `Trainer.Fit*` training entry points. `FftVersion` is obsolete. Includes numerical equivalence tests (see the manual section "Verification and tests").  
-:blue_book:[Manual](Module_ComputingContext.md)
+:blue_book:[Manual](Module_ComputingContext)
 
 ---
 
 ***Deep learning module***: **0.9** provides a differentiable training stack: `BatchTensor` (NHWC), `BatchSequential` / `Sequential` model containers, 20+ batch layers (convolution, depthwise, LayerNorm, Dropout, residual/SE, etc.), `Trainer.FitBatchSequential` / `FitCnnMlp`, `IBatchLoss`, Adam/SGD optimizers, and **ModelSerializer v3** (architecture metadata + weights). The legacy static `Layers` class remains.  
-:blue_book:[Manual](Module_DeepLearning.md)
+:blue_book:[Manual](Module_DeepLearning)
 
 ---
 
 **Linear algebra module**:
-:blue_book:[Manual](Module_LinearAlgebra.md)
+:blue_book:[Manual](Module_LinearAlgebra)
 
 ---
 
 Also includes SVM, KNN regression, clustering (DBSCAN, GMM, KMeans, etc.), dimensionality reduction (PCA, t-SNE, LDA), blind source separation (ICA / FastICA), and various distance metrics. Runnable examples: `Examples/MachineLearning_example/`.  
-:blue_book:[Manual](Module_MachineLearning.md)
+:blue_book:[Manual](Module_MachineLearning)
 
 ---
 
-**Signal processing module**: Rich signal processing across audio effects, feature extraction, filtering, Fourier transforms, common operations, signal definition and manipulation, transforms, and window functions. **From 0.9, `Signal` / `SignalSegment` are the primary time-domain APIs** (`float` sample rate, zero-copy slicing, `ReadOnlySpan` hot paths); `DiscreteSignal` remains but is obsolete. See [Signal definition and related operations](Module_SignalProcessing_Signals.md).  
-:blue_book:[Manual](Module_SignalProcessing.md)
+**Signal processing module**: Rich signal processing across audio effects, feature extraction, filtering, Fourier transforms, common operations, signal definition and manipulation, transforms, and window functions. **From 0.9, `Signal` / `SignalSegment` are the primary time-domain APIs** (`float` sample rate, zero-copy slicing, `ReadOnlySpan` hot paths); `DiscreteSignal` remains but is obsolete. See [Signal definition and related operations](Module_SignalProcessing_Signals).  
+:blue_book:[Manual](Module_SignalProcessing)
 
 ---
 
 ***Numerics module***: Types for numerical computation including integers, floating-point numbers, complex numbers, rationals, fractions, and more. High-precision numeric operations with conversion between numeric types.  
-:blue_book:[Manual](Module_Numerics.md)
+:blue_book:[Manual](Module_Numerics)
 
 ---
 
 **Statistics module**: Statistical analysis of numeric data across multiple data structures and numeric types. Includes extreme value search, sum, mean, variance, and methods to find max/min values and their indices. Uses hardware acceleration where possible.  
-:blue_book:[Manual](Module_Statistics.md)
+:blue_book:[Manual](Module_Statistics)
 
 ---
 
 **Calculus module**: Comprehensive tools including limits, integration, derivatives, Taylor series, Fourier series, Runge-Kutta ODE solvers, and Newton-Raphson root finding.  
-:blue_book:[Manual](Module_Calculus.md)
+:blue_book:[Manual](Module_Calculus)
 
 ---
 
 ## Extension packages
 
 ***FFTW extension*** (separate NuGet package: `Vorcyc.Mathematics.Extensions.FFTW`): .NET wrapper over the native FFTW library for high-performance discrete Fourier transforms. Supports single- and double-precision 1D / 2D / 3D / N-D complex-to-complex (C2C), real-to-complex (R2C), complex-to-real (C2R), and real-to-real (R2R) transforms. Also includes FFT-based Hilbert transform, envelope computation, and extension methods to convert experimental signal types to the frequency domain.  
-:blue_book:[Manual](Module_Extensions_FFTW.md)
+:blue_book:[Manual](Module_Extensions_FFTW)
 
 ---
 
 ## Examples
 
 The `Examples/` directory contains standalone runnable projects that demonstrate real-world use of the main library (not published on NuGet). Currently includes: **Audio_example** (NAudio WAV I/O, MFCC analysis, training and inference); **Core_example** (matrix multiply, Span statistics, VectorSpan, ComputingContext scope); **MachineLearning_example** (classification/regression pipelines); **Colorization_example** (image colorization, Emgu.CV); **SignalProcessing_example** (Signal, FFT, MFCC, filtering, and effects); **DeepLearning_example** (training, serialization, curve fitting); **Calculus_example** (integration, ODEs, root finding, series).  
-:blue_book:[Manual](Module_Examples.md)
+:blue_book:[Manual](Module_Examples)
 
 ---

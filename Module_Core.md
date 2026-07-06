@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Core module](Module_Core.md)
+Location: [Home](HOME) / [Core module](Module_Core)
 
 ---
 

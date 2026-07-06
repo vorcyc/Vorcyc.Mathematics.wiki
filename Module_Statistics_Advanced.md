@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Advanced statistics functions](Module_Statistics_Advanced.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Advanced statistics functions](Module_Statistics_Advanced)
 
 # Statistics module
 ## Advanced statistics functions

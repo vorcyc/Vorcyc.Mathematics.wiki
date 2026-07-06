@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[信号处理模块](Module_SignalProcessing_zh.md)/[傅立叶变换](Module_SignalProcessing_Fourier_zh.md)
+当前位置 : [首页](HOME_zh)/[信号处理模块](Module_SignalProcessing_zh)/[傅立叶变换](Module_SignalProcessing_Fourier_zh)
 
 # 信号处理模块 - Signal Processing Module
 ## 傅立叶变换 - Fourier Transform
@@ -9,9 +9,9 @@
 
 静态类 `FastFourierTransform` 仍是基于指针 / `ComplexFp32` 变换的高层入口。
 
-> **0.9+**：请使用 [`ComputingContext`](Module_ComputingContext_zh.md) 指定 FFT 执行策略（`Forward(..., context)`、`Direct(..., context)` 或 `ComputingScope`）。`FftVersion` 枚举与 `FastFourierTransform.Version` 全局属性已过时。
+> **0.9+**：请使用 [`ComputingContext`](Module_ComputingContext_zh) 指定 FFT 执行策略（`Forward(..., context)`、`Direct(..., context)` 或 `ComputingScope`）。`FftVersion` 枚举与 `FastFourierTransform.Version` 全局属性已过时。
 
-> **GPU / CUDA**：主包不含 CUDA FFT（已移除 `CudaFFT` / ILGPU）。说明见 [GPU 策略说明](Module_GPU_Policy_zh.md)。CPU 原生 FFT 可选 [`Extensions.FFTW`](Module_Extensions_FFTW_zh.md)。
+> **GPU / CUDA**：主包不含 CUDA FFT（已移除 `CudaFFT` / ILGPU）。说明见 [GPU 策略说明](Module_GPU_Policy_zh)。CPU 原生 FFT 可选 [`Extensions.FFTW`](Module_Extensions_FFTW_zh)。
 
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Fourier
 

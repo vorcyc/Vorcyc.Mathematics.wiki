@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[核心模块](Module_Core_zh.md)
+当前位置 : [首页](HOME_zh)/[核心模块](Module_Core_zh)
 
 # 核心模块 - Core Module
 

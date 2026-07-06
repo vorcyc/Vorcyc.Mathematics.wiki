@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[信号处理模块](Module_SignalProcessing_zh.md)/[窗函数](Module_SignalProcessing_Windowing_zh.md)
+当前位置 : [首页](HOME_zh)/[信号处理模块](Module_SignalProcessing_zh)/[窗函数](Module_SignalProcessing_Windowing_zh)
 
 # 信号处理模块 - Signal Processing Module
 ## 窗函数 - Windowing

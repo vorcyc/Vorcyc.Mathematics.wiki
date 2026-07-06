@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Time series analysis](Module_Statistics_TimeSeriesAnalysis.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Time series analysis](Module_Statistics_TimeSeriesAnalysis)
 
 # Statistics module — Statistics Module
 ## Time series analysis — Time Series Analysis

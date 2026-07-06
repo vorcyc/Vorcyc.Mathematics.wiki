@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Linear algebra](Module_LinearAlgebra.md)
+Location: [Home](HOME) / [Linear algebra](Module_LinearAlgebra)
 
 # Linear algebra module
 

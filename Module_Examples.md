@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Examples](Module_Examples.md)
+Location: [Home](HOME) / [Examples](Module_Examples)
 
 # Examples - Examples
 
@@ -116,7 +116,7 @@ Examples/Audio_example/
 
 ## Core_example — Core and ComputingContext
 
-Demonstrates **ComputingContext**, **Matrix.Multiply**, **Span statistics extensions**, and **VectorSpan** hot-path APIs. No extra NuGet packages; runs cross-platform. Complements the [`Module_ComputingContext`](Module_ComputingContext.md) manual.
+Demonstrates **ComputingContext**, **Matrix.Multiply**, **Span statistics extensions**, and **VectorSpan** hot-path APIs. No extra NuGet packages; runs cross-platform. Complements the [`Module_ComputingContext`](Module_ComputingContext) manual.
 
 ### Command-Line Usage
 
@@ -172,7 +172,7 @@ Examples/MachineLearning_example/
 For batch inference performance comparison, see `benchmarks/basic_benchmark/MachineLearning_batch_benchmark.cs` (uncomment in `Program.cs` to run).
 ```
 
-Full API documentation and copy-paste snippets: [Machine Learning Module — 0.9 classifier walkthrough](Module_MachineLearning.md#09-classifier-walkthrough).
+Full API documentation and copy-paste snippets: [Machine Learning Module — 0.9 classifier walkthrough](Module_MachineLearning#09-classifier-walkthrough).
 
 ---
 
@@ -295,7 +295,7 @@ CvInvoke.Imwrite(@"result.jpg", output);
 | Layer API | `Modules.*` | Same + legacy `Layers.JoinLayer` / `Fusion` / `Upsample2D` |
 | Serialization | Architecture `LayerDescriptor` + weights | Fixed topology; read/write named tensors in order |
 
-Full training stack documentation: [Deep Learning Module](Module_DeepLearning.md). This sample demonstrates **inference** and **legacy weight migration** only; to train similar networks, implement `Forward` / `Backward` on top of main library containers or extend `ModelSerializer`.
+Full training stack documentation: [Deep Learning Module](Module_DeepLearning). This sample demonstrates **inference** and **legacy weight migration** only; to train similar networks, implement `Forward` / `Backward` on top of main library containers or extend `ModelSerializer`.
 
 ---
 
@@ -329,7 +329,7 @@ Examples/SignalProcessing_example/
 └── ContextDemo.cs      # GetRms, ParallelComputeFrom(MFCC)
 ```
 
-`FftDemo` and `ContextDemo` demonstrate [`ComputingContext` / `ComputingScope`](Module_ComputingContext.md) (FFT, RMS, parallel MFCC).
+`FftDemo` and `ContextDemo` demonstrate [`ComputingContext` / `ComputingScope`](Module_ComputingContext) (FFT, RMS, parallel MFCC).
 
 ---
 

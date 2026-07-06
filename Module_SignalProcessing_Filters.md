@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Filters](Module_SignalProcessing_Filters.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Filters](Module_SignalProcessing_Filters)
 
 # Signal Processing Module
 ## Filters

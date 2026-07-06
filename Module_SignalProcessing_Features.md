@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Features](Module_SignalProcessing_Features.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Features](Module_SignalProcessing_Features)
 
 # Signal Processing Module
 ## Features

@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[深度学习模块](Module_DeepLearning_zh.md)
+当前位置 : [首页](HOME_zh)/[深度学习模块](Module_DeepLearning_zh)
 
 # 深度学习模块 - Deep Learning Module
 
@@ -35,7 +35,7 @@
 - :bookmark: [与信号处理集成](#与信号处理集成)  
 - :bookmark: [特征打包（阶段 B）](#特征打包阶段-b)  
 - :bookmark: [DSP 前端层（阶段 C）](#dsp-前端层阶段-c)  
-- :bookmark: [音频集成总览（阶段 D）](Module_DeepLearning_Audio_zh.md)  
+- :bookmark: [音频集成总览（阶段 D）](Module_DeepLearning_Audio_zh)  
 - :bookmark: [遗留：Layers 静态类](#vorcycmathematicsdeeplearninglayerslayers-类)  
   - :bookmark: [BatchNorm 方法](#1-batchnorm-方法)  
   - :bookmark: [Conv2D 方法](#2-conv2d-方法)  
@@ -159,7 +159,7 @@ NHWC 四维批张量，`Values` 为 `Span<T>`。主要成员：
 
 `MlpRegressor` — 为神经回归构建/训练小型 MLP（`DeepLearning.Training`）；见 `Examples/DeepLearning_example/CurveFitDemo.cs`。
 
-`Fit`、`FitBatched`、`FitBatchSequential`、`FitBatchParallelConcat`、`FitCnnMlp` 均支持可选参数 `computingContext`（或使用外层 [`ComputingScope`](Module_ComputingContext_zh.md)）。批层前向会读取执行策略；详见计算上下文手册。
+`Fit`、`FitBatched`、`FitBatchSequential`、`FitBatchParallelConcat`、`FitCnnMlp` 均支持可选参数 `computingContext`（或使用外层 [`ComputingScope`](Module_ComputingContext_zh)）。批层前向会读取执行策略；详见计算上下文手册。
 
 ---
 
@@ -355,7 +355,7 @@ trainer.FitBatchSequential(model, loss, optimizer,
 
 - **神经回归**：神经网络曲线拟合请使用 `MlpRegressor`（`DeepLearning.Training`）——见 `Examples/DeepLearning_example/CurveFitDemo.cs`。（`CurveFitter<T>` 本身位于 `MachineLearning.CurveFitting`，覆盖经典曲线拟合，非神经网络。）
 - **批回归损失**：`BatchMeanSquaredErrorLoss<T>`，配合 `AudioTrainingSamples.WaveformRegression`。
-- **文档与示例**：详见 [Module_DeepLearning_Audio_zh.md](Module_DeepLearning_Audio_zh.md)。
+- **文档与示例**：详见 [Module_DeepLearning_Audio_zh.md](Module_DeepLearning_Audio_zh)。
 
 ---
 

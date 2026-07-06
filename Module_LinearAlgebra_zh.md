@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[线性代数模块](Module_LinearAlgebra_zh.md)
+当前位置 : [首页](HOME_zh)/[线性代数模块](Module_LinearAlgebra_zh)
 
 # 线性代数模块 - Linear Algebra Module
 

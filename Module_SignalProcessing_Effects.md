@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Audio effects](Module_SignalProcessing_Effects.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Audio effects](Module_SignalProcessing_Effects)
 
 # Signal Processing Module
 ## Audio Effects

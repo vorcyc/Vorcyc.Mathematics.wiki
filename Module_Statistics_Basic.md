@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Statistics module](Module_Statistics.md) / [Basic statistics functions](Module_Statistics_Basic.md)
+Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Basic statistics functions](Module_Statistics_Basic)
 
 # Statistics module
 ## Basic statistics functions

@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Signals](Module_SignalProcessing_Signals.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Signals](Module_SignalProcessing_Signals)
 
 # Signal Processing Module
 ## Signals
@@ -115,7 +115,7 @@ Signal tone = gen.ToSignal(length: 48_000, samplingRate: 48_000f);
 ### Frequency domain and resampling
 
 - `TransformToFrequencyDomain(ComputingContext?, WindowType?)` → `FrequencyDomain` (recommended)
-- `TransformToFrequencyDomain(WindowType?, FftVersion)` → `FrequencyDomain` (**obsolete**; see [ComputingContext](Module_ComputingContext.md))
+- `TransformToFrequencyDomain(WindowType?, FftVersion)` → `FrequencyDomain` (**obsolete**; see [ComputingContext](Module_ComputingContext))
 - `ISingleThreadTimeDomainSignal.GetRms(context)` and other time-domain features (optional execution policy)
 - `Resample(float destinationSamplingRate, FirFilter?, int order)` → new `Signal`
 

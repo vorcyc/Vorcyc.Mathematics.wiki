@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Others](Module_SignalProcessing_Others.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Others](Module_SignalProcessing_Others)
 
 # Signal Processing Module
 ## Others

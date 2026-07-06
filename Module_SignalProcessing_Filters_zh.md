@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[信号处理模块](Module_SignalProcessing_zh.md)/[一维滤波器](Module_SignalProcessing_Filters_zh.md)
+当前位置 : [首页](HOME_zh)/[信号处理模块](Module_SignalProcessing_zh)/[一维滤波器](Module_SignalProcessing_Filters_zh)
 
 # 信号处理模块 - Signal Processing Module
 ## 一维滤波器 - Filters

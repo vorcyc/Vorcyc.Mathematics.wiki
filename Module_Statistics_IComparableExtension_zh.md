@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[IComparableExtension](Module_Statistics_IComparableExtension_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[IComparableExtension](Module_Statistics_IComparableExtension_zh)
 
 # 统计模块 - Statistics Module
 ## IComparableExtension

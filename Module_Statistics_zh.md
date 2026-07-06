@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)
 
 # 统计模块 - Statistics Module
 
@@ -7,14 +7,14 @@ Vorcyc.Mathematics.Statistics 命名空间提供了全面的统计分析工具�
 > 本模块所有类型的根命名空间为 ：Vorcyc.Mathematics.Statistics
 
 :ledger:目录  
-- :bookmark: [基础统计函数](Module_Statistics_Basic_zh.md)
-- :bookmark: [高级统计函数](Module_Statistics_Advanced_zh.md)
-- :bookmark: [其它统计函数](Module_Statistics_Others_zh.md)
-- :bookmark: [分布相关函数](Module_Statistics_Distribution_zh.md)
-- :bookmark: [时间序列分析](Module_Statistics_TimeSeriesAnalysis_zh.md)
-- :bookmark: [IComparable 扩展](Module_Statistics_IComparableExtension_zh.md)
-- :bookmark: [ExtremeValueFinder](Module_Statistics_ExtremeValueFinder_zh.md)
-- :bookmark: [INumber 扩展](Module_Statistics_INumberExtension_zh.md)
+- :bookmark: [基础统计函数](Module_Statistics_Basic_zh)
+- :bookmark: [高级统计函数](Module_Statistics_Advanced_zh)
+- :bookmark: [其它统计函数](Module_Statistics_Others_zh)
+- :bookmark: [分布相关函数](Module_Statistics_Distribution_zh)
+- :bookmark: [时间序列分析](Module_Statistics_TimeSeriesAnalysis_zh)
+- :bookmark: [IComparable 扩展](Module_Statistics_IComparableExtension_zh)
+- :bookmark: [ExtremeValueFinder](Module_Statistics_ExtremeValueFinder_zh)
+- :bookmark: [INumber 扩展](Module_Statistics_INumberExtension_zh)
 
 
 ---

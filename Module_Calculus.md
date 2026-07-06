@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Calculus module](Module_Calculus.md)
+Location: [Home](HOME) / [Calculus module](Module_Calculus)
 
 ---
 

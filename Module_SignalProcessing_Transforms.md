@@ -1,11 +1,11 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Transforms](Module_SignalProcessing_Transforms.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Transforms](Module_SignalProcessing_Transforms)
 
 # Signal Processing Module
 ## Transforms
 
 The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, `Dct2`, `Dct3`, `Dct4`, `FastDct2`, `FastDct3`, `FastDct4`, `FastMdct`, and `Mdct` for discrete cosine transform (DCT) types I–IV and modified DCT (MDCT), including FFT-based fast implementations. Each class provides direct, normalized, inverse, and normalized inverse transforms.
 
-> **0.10.1**: The real-input FFT types `RealFft` / `RealFft64` and the short-time Fourier transform `Stft` have moved from this namespace to `Vorcyc.Mathematics.SignalProcessing.Fourier`; see [Fourier transforms](Module_SignalProcessing_Fourier.md). This page documents the DCT / MDCT family.
+> **0.10.1**: The real-input FFT types `RealFft` / `RealFft64` and the short-time Fourier transform `Stft` have moved from this namespace to `Vorcyc.Mathematics.SignalProcessing.Fourier`; see [Fourier transforms](Module_SignalProcessing_Fourier). This page documents the DCT / MDCT family.
 
 
 > All types below are in namespace:Vorcyc.Mathematics.SignalProcessing.Transforms

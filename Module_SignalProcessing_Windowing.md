@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Windowing](Module_SignalProcessing_Windowing.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Windowing](Module_SignalProcessing_Windowing)
 
 # Signal Processing Module
 ## Windowing

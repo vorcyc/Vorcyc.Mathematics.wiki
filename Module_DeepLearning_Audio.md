@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Deep learning module](Module_DeepLearning.md) / [Audio integration](Module_DeepLearning_Audio.md)
+Location: [Home](HOME) / [Deep learning module](Module_DeepLearning) / [Audio integration](Module_DeepLearning_Audio)
 
 # Deep learning × signal processing integration
 
@@ -63,4 +63,4 @@ trainer.FitBatchSequential(model, new BatchMeanSquaredErrorLoss<float>(), optimi
 | `AudioFrontend_training_test` | Waveform → frontend → CNN |
 | `WaveformScalarRegression_test` | Waveform → amplitude regression |
 
-See [Module_DeepLearning.md](Module_DeepLearning.md) for the full module manual.
+See [Module_DeepLearning.md](Module_DeepLearning) for the full module manual.

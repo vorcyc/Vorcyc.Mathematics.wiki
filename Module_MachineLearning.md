@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Machine learning](Module_MachineLearning.md)
+Location: [Home](HOME) / [Machine learning](Module_MachineLearning)
 
 # Machine learning module
 
@@ -250,7 +250,7 @@ var projected = lda.Transform([2.1, 1.8]); // reduced features
 
 ### ComputingContext integration (parallel execution)
 
-Most estimators accept an optional `ComputingContext? context` constructor argument and/or expose a settable `Context` property, letting you opt into SIMD/parallel CPU execution per model, per scope, or process-wide. Resolution order is **explicit `context` → `ComputingScope` → `ComputingContext.Default`**; `null` means "unspecified" (it still follows the chain), not "force scalar". See the [ComputingContext module](Module_ComputingContext.md) for presets and thresholds.
+Most estimators accept an optional `ComputingContext? context` constructor argument and/or expose a settable `Context` property, letting you opt into SIMD/parallel CPU execution per model, per scope, or process-wide. Resolution order is **explicit `context` → `ComputingScope` → `ComputingContext.Default`**; `null` means "unspecified" (it still follows the chain), not "force scalar". See the [ComputingContext module](Module_ComputingContext) for presets and thresholds.
 
 **What is parallelized**
 

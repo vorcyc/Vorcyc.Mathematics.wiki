@@ -1,4 +1,4 @@
-Location: [Home](HOME.md) / [Signal processing](Module_SignalProcessing.md) / [Fourier transform](Module_SignalProcessing_Fourier.md)
+Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Fourier transform](Module_SignalProcessing_Fourier)
 
 # Signal Processing Module
 ## Fourier Transform
@@ -9,9 +9,9 @@ The `Vorcyc.Mathematics.SignalProcessing.Fourier` namespace provides CPU-side Fo
 
 The static `FastFourierTransform` class remains the high-level entry point for pointer / `ComplexFp32`-based transforms.
 
-> **0.9+**: Use [`ComputingContext`](Module_ComputingContext.md) to specify FFT execution strategy (`Forward(..., context)`, `Direct(..., context)`, or `ComputingScope`). The `FftVersion` enum and `FastFourierTransform.Version` global property are obsolete.
+> **0.9+**: Use [`ComputingContext`](Module_ComputingContext) to specify FFT execution strategy (`Forward(..., context)`, `Direct(..., context)`, or `ComputingScope`). The `FftVersion` enum and `FastFourierTransform.Version` global property are obsolete.
 
-> **GPU / CUDA**: The main package does not include CUDA FFT (`CudaFFT` / ILGPU removed). See [GPU policy](Module_GPU_Policy.md). For native CPU FFT, see optional [`Extensions.FFTW`](Module_Extensions_FFTW.md).
+> **GPU / CUDA**: The main package does not include CUDA FFT (`CudaFFT` / ILGPU removed). See [GPU policy](Module_GPU_Policy). For native CPU FFT, see optional [`Extensions.FFTW`](Module_Extensions_FFTW).
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Fourier
 

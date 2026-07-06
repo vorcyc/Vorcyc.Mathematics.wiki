@@ -1,8 +1,8 @@
-当前位置 : [首页](HOME_zh.md)/[GPU 策略说明](Module_GPU_Policy_zh.md)
+当前位置 : [首页](HOME_zh)/[GPU 策略说明](Module_GPU_Policy_zh)
 
 # GPU / CUDA 策略说明
 
-**结论（0.9+）**：`Vorcyc.Mathematics` **主 NuGet 包不包含、也不计划内置 GPU / CUDA 加速**。历史 ILGPU 依赖与 `CudaFFT` 实验代码已移除。数值计算统一在 **CPU** 上完成，执行策略由 [`ComputingContext`](Module_ComputingContext_zh.md) 提供（标量 / SIMD / 多线程并行）。
+**结论（0.9+）**：`Vorcyc.Mathematics` **主 NuGet 包不包含、也不计划内置 GPU / CUDA 加速**。历史 ILGPU 依赖与 `CudaFFT` 实验代码已移除。数值计算统一在 **CPU** 上完成，执行策略由 [`ComputingContext`](Module_ComputingContext_zh) 提供（标量 / SIMD / 多线程并行）。
 
 ---
 
@@ -82,7 +82,7 @@
 
 | 机制 | 说明 |
 |------|------|
-| [`ComputingContext`](Module_ComputingContext_zh.md) | `Normal` / `Simd` / `Parallel` / `Auto` |
+| [`ComputingContext`](Module_ComputingContext_zh) | `Normal` / `Simd` / `Parallel` / `Auto` |
 | `ComputingScope` | 代码块级默认策略 |
 | 热点覆盖 | FFT、统计归约、矩阵乘、VectorSpan、批 DL 前向、MFCC 并行、训练入口等 |
 
@@ -99,7 +99,7 @@ Matrix.Multiply(a, b, ComputingContext.Parallel);
 trainer.FitBatchSequential(..., computingContext: ComputingContext.Parallel);
 ```
 
-详见 [计算上下文手册](Module_ComputingContext_zh.md) 与「验证与测试」章节。
+详见 [计算上下文手册](Module_ComputingContext_zh) 与「验证与测试」章节。
 
 ---
 
@@ -109,7 +109,7 @@ trainer.FitBatchSequential(..., computingContext: ComputingContext.Parallel);
 
 | 需求 | 建议 |
 |------|------|
-| 更快 FFT（CPU 原生库） | 可选包 [`Vorcyc.Mathematics.Extensions.FFTW`](Module_Extensions_FFTW_zh.md) |
+| 更快 FFT（CPU 原生库） | 可选包 [`Vorcyc.Mathematics.Extensions.FFTW`](Module_Extensions_FFTW_zh) |
 | 大模型 / 大批量 DL **推理** | 将模型导出为 ONNX 等格式，使用 **ONNX Runtime**（含 CUDA EP）等运行时 |
 | 大 batch **训练** | 使用 PyTorch / TensorFlow 等成熟框架；本库 DL 模块侧重教学与小规模可微分实验 |
 | 必须在本解决方案内做 NVIDIA 加速 | 等待或自行实现 **可选扩展包**（见下文）；**不要**假设主包会默认启用 GPU |
@@ -141,7 +141,7 @@ Vorcyc.Mathematics.Extensions.*   ← 未来若有：CUDA / 其他原生后端�
 ### 升级自早期内部 / 文档版本
 
 - 请勿再引用 `CudaFFT`、`ILGPU` 相关类型；编译将失败。  
-- FFT 请使用 [`FastFourierTransform`](Module_SignalProcessing_Fourier_zh.md) + `ComputingContext`，或 FFTW 扩展。  
+- FFT 请使用 [`FastFourierTransform`](Module_SignalProcessing_Fourier_zh) + `ComputingContext`，或 FFTW 扩展。  
 - README「依赖项」中不再列出 ILGPU。
 
 ### API 设计
@@ -156,4 +156,4 @@ Vorcyc.Mathematics.Extensions.*   ← 未来若有：CUDA / 其他原生后端�
 
 ---
 
-[返回首页](HOME_zh.md) · [ComputingContext 手册](Module_ComputingContext_zh.md)
+[返回首页](HOME_zh) · [ComputingContext 手册](Module_ComputingContext_zh)

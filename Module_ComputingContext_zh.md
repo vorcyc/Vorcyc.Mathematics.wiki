@@ -1,10 +1,10 @@
-当前位置 : [首页](HOME_zh.md)/[计算上下文模块](Module_ComputingContext_zh.md)
+当前位置 : [首页](HOME_zh)/[计算上下文模块](Module_ComputingContext_zh)
 
 # 计算上下文模块 - ComputingContext
 
 轻量级 **CPU 执行策略**，用于在单次调用或代码块级别选择标量、SIMD 或并行实现，而无需全局可变状态。已覆盖 FFT、统计、线性代数、批深度学习、MFCC/音频前端与训练入口（见下文「已接入 API」）。
 
-> **不含 GPU**：`ComputingContext` 仅调度 CPU（标量 / SIMD / 多线程）。主包已放弃内置 CUDA/ILGPU，详见 [GPU 策略说明](Module_GPU_Policy_zh.md)。
+> **不含 GPU**：`ComputingContext` 仅调度 CPU（标量 / SIMD / 多线程）。主包已放弃内置 CUDA/ILGPU，详见 [GPU 策略说明](Module_GPU_Policy_zh)。
 
 命名空间：`Vorcyc.Mathematics`
 
@@ -179,7 +179,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 }
 ```
 
-> 每个并行核都只写入互不相交的索引并使用线程本地暂存，因此结果与串行路径逐位一致（见 `TESTS/ML_module_test`）。`AdaBoostClassifier` 与 `SupportVectorMachine` 为保持一致暴露 `Context`，但当前仍为串行执行。完整清单：[机器学习模块](Module_MachineLearning_zh.md#computingcontext-集成并行执行)。
+> 每个并行核都只写入互不相交的索引并使用线程本地暂存，因此结果与串行路径逐位一致（见 `TESTS/ML_module_test`）。`AdaBoostClassifier` 与 `SupportVectorMachine` 为保持一致暴露 `Context`，但当前仍为串行执行。完整清单：[机器学习模块](Module_MachineLearning_zh#computingcontext-集成并行执行)。
 
 - 曲线拟合：`CurveFitter<T>.Linear / Polynomial / Exponential / Logarithmic / Power` 提供可选 `ComputingContext? computingContext = null`，与 `DeepLearning.Training.MlpTrainingOptions.ComputingContext` 使用统一的 CPU 执行策略（取代旧的 `OptimizationMode` 枚举）。`null` 解析为 `ComputingContext.Default`，按问题规模决定是否启用 SIMD；仅 `float` / `double` 走 SIMD，其它类型回退到标量。
 
@@ -219,7 +219,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 - 矩阵分解（SVD / LU / QR）— 无并行热点
 - `RealFft`、重叠相加滤波器 — 单线程实现
-- GPU / CUDA — **主包不提供**；见 [GPU 策略说明](Module_GPU_Policy_zh.md)
+- GPU / CUDA — **主包不提供**；见 [GPU 策略说明](Module_GPU_Policy_zh)
 - 移除 `FftVersion` 与 `FastFourierTransform.Version`
 
 > **说明**：无 `context` 参数的旧 API 行为不变；仅文档列出的热点会读取 `ComputingContext` / `ComputingScope`。
@@ -245,7 +245,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 将后端选择与执行风格对应：`Sequential_Normal`、`Sequential_SIMD`、`Parallel`。
 
-详见 [GPU 策略说明](Module_GPU_Policy_zh.md)。
+详见 [GPU 策略说明](Module_GPU_Policy_zh)。
 
 ---
 

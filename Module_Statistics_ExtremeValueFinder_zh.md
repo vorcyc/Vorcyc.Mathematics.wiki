@@ -1,4 +1,4 @@
-当前位置 : [首页](HOME_zh.md)/[统计模块](Module_Statistics_zh.md)/[极值查找器](Module_Statistics_ExtremeValueFinder_zh.md)
+当前位置 : [首页](HOME_zh)/[统计模块](Module_Statistics_zh)/[极值查找器](Module_Statistics_ExtremeValueFinder_zh)
 
 # 统计模块 - Statistics Module
 ## 极值查找器 - ExtremeValueFinder
