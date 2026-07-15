@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.1
+0.10.2
 
 :ledger:[完整导航](NavTree_zh)
 
