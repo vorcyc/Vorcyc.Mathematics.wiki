@@ -87,6 +87,14 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 - `FastFourierTransform.Forward / Inverse(..., ComputingContext?)` (real/complex span and array overloads)
 - `TimeDomainCharacteristicOps.GetRms / GetAmplitude / GetAveragePower / ...`
 - `ISingleThreadTimeDomainSignal.GetRms(context)` and related extensions (bypass cached properties)
+- Mode decomposition (`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`):
+  - `EmpiricalModeDecomposition` / `EnsembleEmpiricalModeDecomposition` (EEMD) / `CompleteEnsembleEmd` (CEEMDAN)
+  - `VariationalModeDecomposition` / `MultivariateVariationalModeDecomposition` (MVMD)
+  - `MultivariateEmpiricalModeDecomposition` (MEMD)
+  - `SingularSpectrumAnalysis` (SSA) / `EmpiricalWaveletTransform` (EWT)
+  - `HilbertHuangTransform` (instantaneous a/f + sparse Hilbert spectrum)
+  - All accept `CancellationToken` + `IProgress<ModeDecompositionProgress>`; honor `ComputingContext` where applicable
+  - Facade: `ModeDecomposer.Emd / Eemd / Ceemdan / Vmd / Hht / Instantaneous / Memd / Mvmd / Ssa / Ewt`
 
 ### Statistics
 
@@ -290,6 +298,7 @@ See [GPU policy](Module_GPU_Policy) for why GPU is not shipped in the main NuGet
 | `TESTS/core_module_test` | `ComputingContext_test`: statistics, matrices, VectorSpan, FFT roundtrip, large-array parallelism |
 | `TESTS/DL_module_test` | `ComputingContext_equivalence_test`: 27 forward/backward/training/MFCC/frontend-layer Normal vs Parallel cases |
 | `TESTS/ML_module_test` | `ComputingContext_equivalence_test` (estimators / clustering / DR) + `CurveFitting_Sinusoidal_test` (Sinusoidal correctness and Normal / Simd / Parallel / Auto / `ComputingScope` equivalence) |
+| `TESTS/SP_module_test` | `EMD_test` / `VMD_test` / `HHT_test` (mode decomposition) |
 
 Run (Release):
 
@@ -297,6 +306,7 @@ Run (Release):
 dotnet run --project TESTS/core_module_test/core_module_test.csproj -c Release
 dotnet run --project TESTS/DL_module_test/DL_module_test.csproj -c Release
 dotnet run --project TESTS/ML_module_test/ML_module_test.csproj -c Release
+dotnet run --project TESTS/SP_module_test/SP_module_test.csproj -c Release
 ```
 
 Equivalence tolerances: forward/backward **1e-4**; post-training inference **5e-3** (floating-point accumulation order differences). Curve-fitting modes should match within a small absolute/relative tolerance (see the ML test harness).

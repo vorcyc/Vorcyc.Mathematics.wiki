@@ -87,6 +87,14 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 - `FastFourierTransform.Forward / Inverse(..., ComputingContext?)`（实数/复数 span 与 array 重载）
 - `TimeDomainCharacteristicOps.GetRms / GetAmplitude / GetAveragePower / ...`
 - `ISingleThreadTimeDomainSignal.GetRms(context)` 等扩展（绕过缓存属性）
+- 模态分解（`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`）：
+  - `EmpiricalModeDecomposition` / `EnsembleEmpiricalModeDecomposition`（EEMD）/ `CompleteEnsembleEmd`（CEEMDAN）
+  - `VariationalModeDecomposition` / `MultivariateVariationalModeDecomposition`（MVMD）
+  - `MultivariateEmpiricalModeDecomposition`（MEMD）
+  - `SingularSpectrumAnalysis`（SSA）/ `EmpiricalWaveletTransform`（EWT）
+  - `HilbertHuangTransform`（瞬时幅值/频率 + 稀疏 Hilbert 谱）
+  - 均支持 `CancellationToken` + `IProgress<ModeDecompositionProgress>`；适用处尊重 `ComputingContext`
+  - 门面：`ModeDecomposer.Emd / Eemd / Ceemdan / Vmd / Hht / Instantaneous / Memd / Mvmd / Ssa / Ewt`
 
 ### 统计
 
@@ -290,6 +298,7 @@ Normal / Parallel（及 SIMD）路径的**数值等价性**由测试保障：
 | `TESTS/core_module_test` | `ComputingContext_test`：统计、矩阵、VectorSpan、FFT roundtrip、大数组并行 |
 | `TESTS/DL_module_test` | `ComputingContext_equivalence_test`：27 项前向/反向/训练/MFCC/前端层 Normal vs Parallel |
 | `TESTS/ML_module_test` | `ComputingContext_equivalence_test`（估计器 / 聚类 / 降维）+ `CurveFitting_Sinusoidal_test`（正弦拟合正确性及 Normal / Simd / Parallel / Auto / `ComputingScope` 等价） |
+| `TESTS/SP_module_test` | `EMD_test` / `VMD_test` / `HHT_test`（模态分解） |
 
 运行方式（Release）：
 
@@ -297,6 +306,7 @@ Normal / Parallel（及 SIMD）路径的**数值等价性**由测试保障：
 dotnet run --project TESTS/core_module_test/core_module_test.csproj -c Release
 dotnet run --project TESTS/DL_module_test/DL_module_test.csproj -c Release
 dotnet run --project TESTS/ML_module_test/ML_module_test.csproj -c Release
+dotnet run --project TESTS/SP_module_test/SP_module_test.csproj -c Release
 ```
 
 等价容差：前向/反向 **1e-4**；训练后推理 **5e-3**（浮点累加顺序差异）。曲线拟合各模式应在较小绝对/相对容差内一致（见 ML 测试脚手架）。
