@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.4
+0.10.5
 
 :ledger:[Full navigation](NavTree)
 
@@ -46,7 +46,7 @@ Main goals:
 
 ---
 
-**ComputingContext**: Lightweight CPU execution policy (scalar / SIMD / parallel / auto), supporting `context` parameters and `ComputingScope`; integrated into FFT, statistics, matrix/vector ops, batch DL, parallel MFCC, Mel audio frontends, and `Trainer.Fit*` training entry points. `FftVersion` is obsolete. Includes numerical equivalence tests (see the manual section "Verification and tests").  
+**ComputingContext**: Lightweight CPU execution policy (scalar / SIMD / parallel / auto), supporting `context` parameters and `ComputingScope`; integrated into FFT, statistics, matrix/vector ops, curve fitting, batch DL, parallel MFCC, Mel audio frontends, and `Trainer.Fit*` training entry points. `FftVersion` is obsolete. Includes numerical equivalence tests (see the manual section "Verification and tests").  
 :blue_book:[Manual](Module_ComputingContext)
 
 ---

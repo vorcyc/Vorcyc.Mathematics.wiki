@@ -66,6 +66,24 @@ var gen = new SineOscillator(frequency: 440f, samplingRate: 48_000f);
 Signal tone = gen.ToSignal(length: 48_000, samplingRate: 48_000f);
 ```
 
+### `WaveShape` / `GenerateWave`
+
+For one-shot fill of an existing `Signal` / `DiscreteSignal`, use `GenerateWave(WaveShape, frequency, Behaviour)` (extension on `ITimeDomainSignal`). Shapes map onto the generators above:
+
+| `WaveShape` | Notes |
+|-------------|--------|
+| `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | Periodic waves; `frequency` in Hz |
+| `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | Noise; `frequency` ignored (AWGN uses fixed default σ) |
+| `Chirp` | Linear chirp; `frequency` is start Hz (end defaults to `min(f×10, 0.45×Nyquist)`) |
+| `Pulse` | Pulse train at `frequency` Hz, 50% duty |
+| `Ramp` | Linear ramp −1…+1 over the buffer; `frequency` ignored |
+| `Sinc` | Scaled sinc; `frequency` sets width (same as `SincGenerator.Frequency`) |
+
+```csharp
+var chirp = new Signal(48_000, 48_000f);
+chirp.GenerateWave(WaveShape.Chirp, frequency: 100f);
+```
+
 > Namespace `Vorcyc.Mathematics.SignalProcessing.Signals` (types below)
 
 ---

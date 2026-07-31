@@ -2,7 +2,7 @@
 
 # 计算上下文模块 - ComputingContext
 
-轻量级 **CPU 执行策略**，用于在单次调用或代码块级别选择标量、SIMD 或并行实现，而无需全局可变状态。已覆盖 FFT、统计、线性代数、批深度学习、MFCC/音频前端与训练入口（见下文「已接入 API」）。
+轻量级 **CPU 执行策略**，用于在单次调用或代码块级别选择标量、SIMD 或并行实现，而无需全局可变状态。已覆盖 FFT、统计、线性代数、曲线拟合、批深度学习、MFCC/音频前端与训练入口（见下文「已接入 API」）。
 
 > **不含 GPU**：`ComputingContext` 仅调度 CPU（标量 / SIMD / 多线程）。主包已放弃内置 CUDA/ILGPU，详见 [GPU 策略说明](Module_GPU_Policy_zh)。
 
@@ -162,6 +162,7 @@ trainer.FitCnnMlp(model, loss, opt, batches, epochs, computingContext: Computing
 - 并行训练：`GradientBoostingClassifier`（按类）、`OneVsRestClassifier`（按类）、`NumericRandomForest`（按树，确定性种子）
 - 聚类 / 降维 / 源分离：`KMeansClusterer`、`ExpectationMaximization` / `GMM`、`DBSCAN`、`HierarchicalClustering`、`VectorQuantization`、`PCA`、`LinearDiscriminantAnalysis`、`FactorAnalysis`、`TSNE`、`Decomposition.ICA`
 - 辅助：`ClassificationMetrics.ConfusionMatrix(..., context)`、`ModelBatchExtensions.PredictBatch(..., context)`（非批量分类器的泛型回退）
+- 曲线拟合：全部 `CurveFitter<T>` 方法 — 见下文 [曲线拟合](#曲线拟合vorcycmathematicsmachinelearningcurvefitting)
 
 ```csharp
 using Vorcyc.Mathematics.MachineLearning;
@@ -181,7 +182,38 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 > 每个并行核都只写入互不相交的索引并使用线程本地暂存，因此结果与串行路径逐位一致（见 `TESTS/ML_module_test`）。`AdaBoostClassifier` 与 `SupportVectorMachine` 为保持一致暴露 `Context`，但当前仍为串行执行。完整清单：[机器学习模块](Module_MachineLearning_zh#computingcontext-集成并行执行)。
 
-- 曲线拟合：`CurveFitter<T>.Linear / Polynomial / Exponential / Logarithmic / Power` 提供可选 `ComputingContext? computingContext = null`，与 `DeepLearning.Training.MlpTrainingOptions.ComputingContext` 使用统一的 CPU 执行策略（取代旧的 `OptimizationMode` 枚举）。`null` 解析为 `ComputingContext.Default`，按问题规模决定是否启用 SIMD；仅 `float` / `double` 走 SIMD，其它类型回退到标量。
+### 曲线拟合（`Vorcyc.Mathematics.MachineLearning.CurveFitting`）
+
+`CurveFitter<T>` 各方法均接受可选参数 `ComputingContext? computingContext = null`，分发语义与 Statistics / `VectorSpan` 一致：
+
+1. `UseParallelIndexed` 达到共享阈值 → 并行（`ComputingContextExecution.ForEach`；工作项内保持标量）
+2. 否则 `Normal`（或非 `float`/`double`）→ 标量
+3. 否则 → SIMD（显式 `Parallel` 但总工作量未达 65 536 时同样回退到 SIMD）
+
+| 方法 | 说明 |
+|------|------|
+| `Linear` / `Polynomial` / `Exponential` / `Logarithmic` / `Power` | 既有 `Fit_SIMD` Vector 内核；暂无独立并行核 — `Parallel` 回退到 SIMD（与 Statistics 在未达并行阈值时回退 SIMD 同思路） |
+| `Sinusoidal` | 解析雅可比 LM；残差/雅可比装配可并行；Simd 模式下向量化归约 |
+| `CubicSpline` | 三对角求解仍串行；MSE / 预测装配遵循 context |
+| `LocallyWeighted` | 各查询点经 `ForEach`；Simd 模式下加权和向量化 |
+| `MovingAverage` | 各窗口经 `ForEach`；Simd 模式下窗口求和向量化 |
+| `GaussianProcess` | 核行 / α / MSE 经 `ForEach` + SIMD（一维）；多列走 `ForEach` + SIMD 点积 |
+| `Nonlinear`（一维 / 多列） | LM 残差/雅可比经 `ForEach`；Simd 模式下 `JᵀJ` / `Jᵀr` 点积向量化 |
+| `BayesianLinear` | 设计矩阵装配经 `ForEach` |
+
+```csharp
+using Vorcyc.Mathematics;
+using Vorcyc.Mathematics.MachineLearning.CurveFitting;
+
+var fit = CurveFitter<double>.Sinusoidal(x, y, maxIterations: 200, ComputingContext.Simd);
+
+using (ComputingScope.Enter(ComputingContext.Parallel))
+{
+    var ma = CurveFitter<float>.MovingAverage(xs, ys, windowSize: 9); // null → 作用域
+}
+```
+
+`null` 经 `ComputingContext.Resolve` 解析（显式 → 作用域 → `Default`）。仅 `float` / `double` 走 SIMD。
 
 ---
 
@@ -257,12 +289,14 @@ Normal / Parallel（及 SIMD）路径的**数值等价性**由测试保障：
 |----------|------|
 | `TESTS/core_module_test` | `ComputingContext_test`：统计、矩阵、VectorSpan、FFT roundtrip、大数组并行 |
 | `TESTS/DL_module_test` | `ComputingContext_equivalence_test`：27 项前向/反向/训练/MFCC/前端层 Normal vs Parallel |
+| `TESTS/ML_module_test` | `ComputingContext_equivalence_test`（估计器 / 聚类 / 降维）+ `CurveFitting_Sinusoidal_test`（正弦拟合正确性及 Normal / Simd / Parallel / Auto / `ComputingScope` 等价） |
 
 运行方式（Release）：
 
 ```powershell
 dotnet run --project TESTS/core_module_test/core_module_test.csproj -c Release
 dotnet run --project TESTS/DL_module_test/DL_module_test.csproj -c Release
+dotnet run --project TESTS/ML_module_test/ML_module_test.csproj -c Release
 ```
 
-等价容差：前向/反向 **1e-4**；训练后推理 **5e-3**（浮点累加顺序差异）。
+等价容差：前向/反向 **1e-4**；训练后推理 **5e-3**（浮点累加顺序差异）。曲线拟合各模式应在较小绝对/相对容差内一致（见 ML 测试脚手架）。

@@ -66,6 +66,24 @@ var gen = new SineOscillator(frequency: 440f, samplingRate: 48_000f);
 Signal tone = gen.ToSignal(length: 48_000, samplingRate: 48_000f);
 ```
 
+### `WaveShape` / `GenerateWave`
+
+对已有 `Signal` / `DiscreteSignal` 做一次性填充时，使用 `GenerateWave(WaveShape, frequency, Behaviour)`（`ITimeDomainSignal` 扩展）。波形映射到上方生成器：
+
+| `WaveShape` | 说明 |
+|-------------|------|
+| `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | 周期波；`frequency` 为 Hz |
+| `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | 噪声；`frequency` 忽略（AWGN 使用固定默认 σ） |
+| `Chirp` | 线性啁啾；`frequency` 为起始 Hz（终止默认为 `min(f×10, 0.45×Nyquist)`） |
+| `Pulse` | `frequency` Hz 脉冲串，占空比 50% |
+| `Ramp` | 缓冲区内 −1…+1 线性斜坡；`frequency` 忽略 |
+| `Sinc` | 缩放 sinc；`frequency` 控制宽度（同 `SincGenerator.Frequency`） |
+
+```csharp
+var chirp = new Signal(48_000, 48_000f);
+chirp.GenerateWave(WaveShape.Chirp, frequency: 100f);
+```
+
 > 以下类型位于命名空间：`Vorcyc.Mathematics.SignalProcessing.Signals`
 
 ---

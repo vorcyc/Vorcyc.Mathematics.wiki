@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.4
+0.10.5
 
 :ledger:[完整导航](NavTree_zh)
 
@@ -45,7 +45,7 @@ Vorcyc® Mathematics 是一套主要面向.NET的数学库，旨在充分利用.
 
 ---
 
-**计算上下文（ComputingContext）**：轻量级 CPU 执行策略（标量 / SIMD / 并行 / 自动），支持 `context` 参数与 `ComputingScope`；已接入 FFT、统计、矩阵/向量、批 DL、MFCC 并行、Mel 音频前端及 `Trainer.Fit*` 训练入口。`FftVersion` 已过时。含数值等价性测试（见手册「验证与测试」）。  
+**计算上下文（ComputingContext）**：轻量级 CPU 执行策略（标量 / SIMD / 并行 / 自动），支持 `context` 参数与 `ComputingScope`；已接入 FFT、统计、矩阵/向量、曲线拟合、批 DL、MFCC 并行、Mel 音频前端及 `Trainer.Fit*` 训练入口。`FftVersion` 已过时。含数值等价性测试（见手册「验证与测试」）。  
 :blue_book:[手册](Module_ComputingContext_zh)
 
 ---

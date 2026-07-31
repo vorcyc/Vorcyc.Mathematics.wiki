@@ -261,6 +261,7 @@ var projected = lda.Transform([2.1, 1.8]); // 降维后的特征
 | 聚类 | `KMeansClusterer`、`ExpectationMaximization` / `GMM`、`DBSCAN`、`HierarchicalClustering`、`VectorQuantization` | 分配 / E 步 / 邻域 / 连接计算 |
 | 降维与源分离 | `PCA`、`LinearDiscriminantAnalysis`、`FactorAnalysis`、`TSNE`、`Decomposition.ICA` | 协方差 / 投影 / 亲和度 / 白化计算 |
 | 指标与辅助 | `ClassificationMetrics.ConfusionMatrix(..., context)`、`ModelBatchExtensions.PredictBatch(..., context)` | 直方图 / 泛型批量预测 |
+| 曲线拟合 | `CurveFitter<T>`（`Linear` … `Power`、`Sinusoidal`、`CubicSpline`、`LocallyWeighted`、`MovingAverage`、`GaussianProcess`、`Nonlinear`、`BayesianLinear`） | 可选 `computingContext`；与 Statistics 同构的 Normal / Simd / Parallel 分发（见 [ComputingContext](Module_ComputingContext_zh#曲线拟合vorcycmathematicsmachinelearningcurvefitting)） |
 
 每个并行核都只写入互不相交的索引并使用线程本地的暂存缓冲区，因此并行结果与串行路径**完全一致**（见 `TESTS/ML_module_test`）。
 

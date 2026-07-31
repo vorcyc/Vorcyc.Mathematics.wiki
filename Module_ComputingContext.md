@@ -2,7 +2,7 @@ Location: [Home](HOME) / [ComputingContext module](Module_ComputingContext)
 
 # ComputingContext module — ComputingContext
 
-Lightweight **CPU execution policy** for choosing scalar, SIMD, or parallel implementations per call or code block without global mutable state. Covers FFT, statistics, linear algebra, batch deep learning, MFCC/audio frontends, and training entry points (see “Integrated APIs” below).
+Lightweight **CPU execution policy** for choosing scalar, SIMD, or parallel implementations per call or code block without global mutable state. Covers FFT, statistics, linear algebra, curve fitting, batch deep learning, MFCC/audio frontends, and training entry points (see “Integrated APIs” below).
 
 > **No GPU:** `ComputingContext` schedules CPU work only (scalar / SIMD / multithreaded). The main package has dropped built-in CUDA/ILGPU; see [GPU policy](Module_GPU_Policy).
 
@@ -162,6 +162,7 @@ Most estimators in `Vorcyc.Mathematics.MachineLearning` accept an optional `Comp
 - Parallel training: `GradientBoostingClassifier` (per class), `OneVsRestClassifier` (per class), `NumericRandomForest` (per tree, deterministic seeds)
 - Clustering / reduction / separation: `KMeansClusterer`, `ExpectationMaximization` / `GMM`, `DBSCAN`, `HierarchicalClustering`, `VectorQuantization`, `PCA`, `LinearDiscriminantAnalysis`, `FactorAnalysis`, `TSNE`, `Decomposition.ICA`
 - Helpers: `ClassificationMetrics.ConfusionMatrix(..., context)`, `ModelBatchExtensions.PredictBatch(..., context)` (generic fallback for non-batch classifiers)
+- Curve fitting: all `CurveFitter<T>` methods — see [Curve fitting](#curve-fitting-vorcycmathematicsmachinelearningcurvefitting) below
 
 ```csharp
 using Vorcyc.Mathematics.MachineLearning;
@@ -181,7 +182,38 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 > Each parallel kernel writes only disjoint indices with thread-local scratch, so results are bit-for-bit identical to the serial path (see `TESTS/ML_module_test`). `AdaBoostClassifier` and `SupportVectorMachine` expose `Context` for uniformity but currently run serially. Full inventory: [Machine learning module](Module_MachineLearning#computingcontext-integration-parallel-execution).
 
-- Curve fitting: `CurveFitter<T>.Linear / Polynomial / Exponential / Logarithmic / Power` accept an optional `ComputingContext? computingContext = null`, sharing the same CPU execution policy as `DeepLearning.Training.MlpTrainingOptions.ComputingContext` (replacing the former `OptimizationMode` enum). `null` resolves to `ComputingContext.Default`, which decides SIMD vs. scalar by problem size; only `float` / `double` take the SIMD path, other types fall back to scalar.
+### Curve fitting (`Vorcyc.Mathematics.MachineLearning.CurveFitting`)
+
+`CurveFitter<T>` methods accept optional `ComputingContext? computingContext = null` and follow the same dispatch as Statistics / `VectorSpan`:
+
+1. `UseParallelIndexed` meets the shared threshold → parallel (`ComputingContextExecution.ForEach`; workers stay scalar)
+2. else `Normal` (or non-`float`/`double`) → scalar
+3. else → SIMD (also when explicit `Parallel` is below the 65 536 total-work threshold)
+
+| Method | Notes |
+|--------|--------|
+| `Linear` / `Polynomial` / `Exponential` / `Logarithmic` / `Power` | Existing `Fit_SIMD` Vector kernels; no dedicated parallel kernel yet — `Parallel` falls through to SIMD (same idea as Statistics when Parallel is below threshold) |
+| `Sinusoidal` | LM with analytic Jacobian; parallel residual/Jacobian fill; SIMD reductions when in Simd mode |
+| `CubicSpline` | Tridiagonal solve stays serial; MSE / predict assembly honors context |
+| `LocallyWeighted` | Per-query fits via `ForEach`; SIMD weighted sums in Simd mode |
+| `MovingAverage` | Per-window smooth via `ForEach`; SIMD window sums in Simd mode |
+| `GaussianProcess` | Kernel rows / α / MSE via `ForEach` + SIMD kernels (1D); multi-column uses `ForEach` + SIMD dots |
+| `Nonlinear` (1D / multi-column) | LM residual/Jacobian via `ForEach`; SIMD `JᵀJ` / `Jᵀr` dots in Simd mode |
+| `BayesianLinear` | Design-matrix assembly via `ForEach` |
+
+```csharp
+using Vorcyc.Mathematics;
+using Vorcyc.Mathematics.MachineLearning.CurveFitting;
+
+var fit = CurveFitter<double>.Sinusoidal(x, y, maxIterations: 200, ComputingContext.Simd);
+
+using (ComputingScope.Enter(ComputingContext.Parallel))
+{
+    var ma = CurveFitter<float>.MovingAverage(xs, ys, windowSize: 9); // null → scope
+}
+```
+
+`null` resolves through `ComputingContext.Resolve` (explicit → scope → `Default`). Only `float` / `double` take SIMD paths.
 
 ---
 
@@ -257,12 +289,14 @@ See [GPU policy](Module_GPU_Policy) for why GPU is not shipped in the main NuGet
 |--------------|---------|
 | `TESTS/core_module_test` | `ComputingContext_test`: statistics, matrices, VectorSpan, FFT roundtrip, large-array parallelism |
 | `TESTS/DL_module_test` | `ComputingContext_equivalence_test`: 27 forward/backward/training/MFCC/frontend-layer Normal vs Parallel cases |
+| `TESTS/ML_module_test` | `ComputingContext_equivalence_test` (estimators / clustering / DR) + `CurveFitting_Sinusoidal_test` (Sinusoidal correctness and Normal / Simd / Parallel / Auto / `ComputingScope` equivalence) |
 
 Run (Release):
 
 ```powershell
 dotnet run --project TESTS/core_module_test/core_module_test.csproj -c Release
 dotnet run --project TESTS/DL_module_test/DL_module_test.csproj -c Release
+dotnet run --project TESTS/ML_module_test/ML_module_test.csproj -c Release
 ```
 
-Equivalence tolerances: forward/backward **1e-4**; post-training inference **5e-3** (floating-point accumulation order differences).
+Equivalence tolerances: forward/backward **1e-4**; post-training inference **5e-3** (floating-point accumulation order differences). Curve-fitting modes should match within a small absolute/relative tolerance (see the ML test harness).
