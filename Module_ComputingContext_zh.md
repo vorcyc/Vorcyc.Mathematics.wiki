@@ -87,13 +87,15 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 - `FastFourierTransform.Forward / Inverse(..., ComputingContext?)`（实数/复数 span 与 array 重载）
 - `TimeDomainCharacteristicOps.GetRms / GetAmplitude / GetAveragePower / ...`
 - `ISingleThreadTimeDomainSignal.GetRms(context)` 等扩展（绕过缓存属性）
-- 模态分解（`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`）：
-  - `EmpiricalModeDecomposition` / `EnsembleEmpiricalModeDecomposition`（EEMD）/ `CompleteEnsembleEmd`（CEEMDAN）
+- 模态分解（`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`）— 详见 [变换操作](Module_SignalProcessing_Transforms_zh#模态分解-mode-decomposition)：
+  - `EmpiricalModeDecomposition` / `EnsembleEmpiricalModeDecomposition`（EEMD）/ `CompleteEnsembleEmd`（CEEMDAN，Torres 2011）
   - `VariationalModeDecomposition` / `MultivariateVariationalModeDecomposition`（MVMD）
   - `MultivariateEmpiricalModeDecomposition`（MEMD）
   - `SingularSpectrumAnalysis`（SSA）/ `EmpiricalWaveletTransform`（EWT）
-  - `HilbertHuangTransform`（瞬时幅值/频率 + 稀疏 Hilbert 谱）
-  - 均支持 `CancellationToken` + `IProgress<ModeDecompositionProgress>`；适用处尊重 `ComputingContext`
+  - `HilbertHuangTransform`（`Analyze` 始终跑 EMD；已有模态用 `AnalyzeModes` / `ModeDecomposer.Instantaneous`）
+  - 均支持 `CancellationToken` + `IProgress<ModeDecompositionProgress>`；选项含 `ComputingContext?`（为 null 时尊重 `ComputingScope`）
+  - **并行 / 集成：** EEMD 与 CEEMDAN 集成成员走 `ComputingContextExecution.ForEach`；VMD / MVMD / EWT 的 FFT 路径始终传入已解析 context；SSA 将 context 转发到 SVD
+  - **仍以串行为主：** EMD / MEMD 样条与极值循环；CEEMDAN 噪声 EMD 预计算按 realization 并行
   - 门面：`ModeDecomposer.Emd / Eemd / Ceemdan / Vmd / Hht / Instantaneous / Memd / Mvmd / Ssa / Ewt`
 
 ### 统计
@@ -109,6 +111,7 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 - `Matrix.Multiply(a, b, context)`、`Matrix<T>.Multiply(...)`
 - `Matrix.Multiply(vector, result, context)`
 - `VectorSpan.Dot / Sum / Norm / Add / Subtract / Axpy / Scale(..., context)`
+- `MatrixDecomposition.SingularValueDecomposition(matrix, tolerance, context, cancellationToken)` — Householder 应用与因子合成尊重 context；双对角 QR 迭代仍串行（每轮轮询取消）
 
 ### 作用域解析（Phase 2 修正）
 
@@ -257,8 +260,9 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 ## 尚未接入（有意保留或低收益）
 
-- 矩阵分解（SVD / LU / QR）— 无并行热点
-- `RealFft`、重叠相加滤波器 — 单线程实现
+- LU / QR 分解 — 无并行热点（薄 SVD **已**接入 context；见上文线性代数）
+- SVD 内双对角 QR 迭代 — 有意串行（轮询取消）
+- 重叠相加滤波器 — 单线程实现
 - GPU / CUDA — **主包不提供**；见 [GPU 策略说明](Module_GPU_Policy_zh)
 - 移除 `FftVersion` 与 `FastFourierTransform.Version`
 
@@ -298,7 +302,7 @@ Normal / Parallel（及 SIMD）路径的**数值等价性**由测试保障：
 | `TESTS/core_module_test` | `ComputingContext_test`：统计、矩阵、VectorSpan、FFT roundtrip、大数组并行 |
 | `TESTS/DL_module_test` | `ComputingContext_equivalence_test`：27 项前向/反向/训练/MFCC/前端层 Normal vs Parallel |
 | `TESTS/ML_module_test` | `ComputingContext_equivalence_test`（估计器 / 聚类 / 降维）+ `CurveFitting_Sinusoidal_test`（正弦拟合正确性及 Normal / Simd / Parallel / Auto / `ComputingScope` 等价） |
-| `TESTS/SP_module_test` | `EMD_test` / `VMD_test` / `HHT_test`（模态分解） |
+| `TESTS/SP_module_test` | 模态分解套件（EMD / VMD / HHT / CEEMDAN 重构 / 并行 CEEMDAN / SSA+Parallel 等） |
 
 运行方式（Release）：
 

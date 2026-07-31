@@ -9,6 +9,8 @@
 
 > **0.10.1 重组**：傅立叶家族已统一归入 `Vorcyc.Mathematics.SignalProcessing.Fourier` —— `Fft`、`Fft64`、`RealFft`、`RealFft64`、`Stft` 以及共享的 `FftButterflyFp32` / `FftButterflyFp64` SIMD/并行内核现均位于该命名空间。`RealOnlyFFT_Fp32` 已移除，请改用 `RealFft`（或需要完整复数 I/O 时使用 `Fft`）。详见 [傅立叶变换](Module_SignalProcessing_Fourier_zh)。
 
+> **0.10.7：** 模态分解（EMD / EEMD / CEEMDAN / VMD / … / HHT）位于 `Transforms.ModeDecomposition`；见 [变换操作](Module_SignalProcessing_Transforms_zh#模态分解-mode-decomposition)。
+
 > 本模块的所有类型均的根命名空间为：Vorcyc.Mathematics.SignalProcessing
 
 ---

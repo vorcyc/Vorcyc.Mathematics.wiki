@@ -5,7 +5,9 @@
 
 `Vorcyc.Mathematics.SignalProcessing.Transforms` 命名空间包含多种变换操作类，包括 `Dct1`、`Dct2`、`Dct3`、`Dct4`、`FastDct2`、`FastDct3`、`FastDct4`、`FastMdct` 和 `Mdct`。这些类提供了离散余弦变换（DCT）和修正离散余弦变换（MDCT）的实现，支持不同类型的 DCT 变换（I、II、III、IV）以及基于 FFT 的快速实现。每个类都提供了直接变换、归一化变换、逆变换和归一化逆变换的方法，适用于各种信号处理需求。
 
-> **0.10.1**：实输入 FFT 类型 `RealFft` / `RealFft64` 与短时傅立叶变换 `Stft` 已从本命名空间迁移至 `Vorcyc.Mathematics.SignalProcessing.Fourier`，详见 [傅立叶变换](Module_SignalProcessing_Fourier_zh)。本页仅文档化 DCT / MDCT 家族。
+> **0.10.1**：实输入 FFT 类型 `RealFft` / `RealFft64` 与短时傅立叶变换 `Stft` 已从本命名空间迁移至 `Vorcyc.Mathematics.SignalProcessing.Fourier`，详见 [傅立叶变换](Module_SignalProcessing_Fourier_zh)。本页文档化 DCT / MDCT 家族与模态分解。
+
+> **0.10.7**：模态分解位于 `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`（见下文 [模态分解](#模态分解-mode-decomposition)）。
 
 
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Transforms
@@ -13,6 +15,7 @@
 ---
 
 :ledger:目录  
+- :bookmark: [模态分解](#模态分解-mode-decomposition)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 类](#vorcycmathematicssignalprocessingtransformsdct1-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 类](#vorcycmathematicssignalprocessingtransformsdct2-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 类](#vorcycmathematicssignalprocessingtransformsdct3-类)  
@@ -27,6 +30,49 @@
 
 
 > 以下类型均位于 Vorcyc.Mathematics.SignalProcessing.Transforms 命名空间。
+
+---
+
+## 模态分解 (Mode decomposition)
+
+命名空间：`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`
+
+对实信号（`float` / `double`）做自适应 / 变分 / 谱模态分离。应用侧优先使用门面 `ModeDecomposer`。各算法均接受可选 options、`CancellationToken` 与 `IProgress<ModeDecompositionProgress>`。CPU 策略通过 options 的 `ComputingContext?`（或外围 `ComputingScope`）设置。详见 [计算上下文](Module_ComputingContext_zh#信号处理)。
+
+| 类型 | 作用 |
+|------|------|
+| `EmpiricalModeDecomposition` | 经典 EMD（筛分 → IMF + 残差） |
+| `EnsembleEmpiricalModeDecomposition` | EEMD — 噪声集成平均 EMD |
+| `CompleteEnsembleEmd` | CEEMDAN（Torres 2011）：噪声模态辅助的分阶段 IMF，精确重构 |
+| `VariationalModeDecomposition` | VMD — 频域带限模态 |
+| `MultivariateEmpiricalModeDecomposition` | MEMD — 多通道 EMD |
+| `MultivariateVariationalModeDecomposition` | MVMD — 多通道 VMD |
+| `SingularSpectrumAnalysis` | SSA — 轨迹矩阵 + SVD + 分组 |
+| `EmpiricalWaveletTransform` | EWT — 自适应小波滤波器组 |
+| `HilbertHuangTransform` | 瞬时幅值 / 频率 + 可选稀疏 Hilbert 谱 |
+| `ModeDecomposer` | 静态门面：`Emd` / `Eemd` / `Ceemdan` / `Vmd` / `Hht` / `Instantaneous` / `Memd` / `Mvmd` / `Ssa` / `Ewt` |
+
+### Hilbert–Huang 说明
+
+- `HilbertHuangTransform.Analyze` 始终先跑 EMD（无 `RunEmd` 开关）。
+- 已有模态（例如 VMD 之后）请用 `AnalyzeModes` 或 `ModeDecomposer.Instantaneous`。
+- `HhtOptions.AnalyzeResidual` 在 `Analyze` 与 `AnalyzeModes` 上均生效。
+
+### 快速示例
+
+```csharp
+using Vorcyc.Mathematics;
+using Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition;
+
+using (ComputingScope.Enter(ComputingContext.Parallel))
+{
+    var emd = ModeDecomposer.Emd(signal.AsSpan());
+    var ceemdan = ModeDecomposer.Ceemdan(signal.AsSpan(), new CeemdanOptions { EnsembleSize = 50 });
+    var hht = ModeDecomposer.Hht(signal.AsSpan(), samplingRate: 1000f);
+}
+```
+
+---
 
 
   ## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 类

@@ -5,7 +5,9 @@ Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Transfo
 
 The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, `Dct2`, `Dct3`, `Dct4`, `FastDct2`, `FastDct3`, `FastDct4`, `FastMdct`, and `Mdct` for discrete cosine transform (DCT) types I–IV and modified DCT (MDCT), including FFT-based fast implementations. Each class provides direct, normalized, inverse, and normalized inverse transforms.
 
-> **0.10.1**: The real-input FFT types `RealFft` / `RealFft64` and the short-time Fourier transform `Stft` have moved from this namespace to `Vorcyc.Mathematics.SignalProcessing.Fourier`; see [Fourier transforms](Module_SignalProcessing_Fourier). This page documents the DCT / MDCT family.
+> **0.10.1**: The real-input FFT types `RealFft` / `RealFft64` and the short-time Fourier transform `Stft` have moved from this namespace to `Vorcyc.Mathematics.SignalProcessing.Fourier`; see [Fourier transforms](Module_SignalProcessing_Fourier). This page documents the DCT / MDCT family and mode decomposition.
+
+> **0.10.7**: Mode decomposition lives under `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition` (see [Mode decomposition](#mode-decomposition) below).
 
 
 > All types below are in namespace:Vorcyc.Mathematics.SignalProcessing.Transforms
@@ -13,6 +15,7 @@ The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, 
 ---
 
 :ledger: Contents  
+- :bookmark: [Mode decomposition](#mode-decomposition)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 class](#vorcycmathematicssignalprocessingtransformsdct1-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 class](#vorcycmathematicssignalprocessingtransformsdct2-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 class](#vorcycmathematicssignalprocessingtransformsdct3-class)  
@@ -27,6 +30,49 @@ The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, 
 
 
 > All types below are in Vorcyc.Mathematics.SignalProcessing.Transforms namespace。
+
+---
+
+## Mode decomposition
+
+Namespace: `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`
+
+Adaptive / variational / spectral mode separation for real signals (`float` / `double`). Prefer the facade `ModeDecomposer` from apps. Every algorithm accepts optional options, `CancellationToken`, and `IProgress<ModeDecompositionProgress>`. CPU policy is set via options’ `ComputingContext?` (or ambient `ComputingScope`). Details: [ComputingContext](Module_ComputingContext#signal-processing).
+
+| Type | Role |
+|------|------|
+| `EmpiricalModeDecomposition` | Classical EMD (sifting → IMFs + residual) |
+| `EnsembleEmpiricalModeDecomposition` | EEMD — noise ensemble average of EMD |
+| `CompleteEnsembleEmd` | CEEMDAN (Torres 2011): noise-mode–assisted stage-wise IMFs, exact reconstruction |
+| `VariationalModeDecomposition` | VMD — band-limited modes in the frequency domain |
+| `MultivariateEmpiricalModeDecomposition` | MEMD — multi-channel EMD |
+| `MultivariateVariationalModeDecomposition` | MVMD — multi-channel VMD |
+| `SingularSpectrumAnalysis` | SSA — trajectory matrix + SVD + grouping |
+| `EmpiricalWaveletTransform` | EWT — adaptive wavelet filter bank |
+| `HilbertHuangTransform` | Instantaneous amplitude / frequency + optional sparse Hilbert spectrum |
+| `ModeDecomposer` | Static facade: `Emd` / `Eemd` / `Ceemdan` / `Vmd` / `Hht` / `Instantaneous` / `Memd` / `Mvmd` / `Ssa` / `Ewt` |
+
+### Hilbert–Huang notes
+
+- `HilbertHuangTransform.Analyze` always runs EMD first (there is no `RunEmd` switch).
+- For existing modes (e.g. after VMD), use `AnalyzeModes` or `ModeDecomposer.Instantaneous`.
+- `HhtOptions.AnalyzeResidual` is honored by both `Analyze` and `AnalyzeModes`.
+
+### Quick example
+
+```csharp
+using Vorcyc.Mathematics;
+using Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition;
+
+using (ComputingScope.Enter(ComputingContext.Parallel))
+{
+    var emd = ModeDecomposer.Emd(signal.AsSpan());
+    var ceemdan = ModeDecomposer.Ceemdan(signal.AsSpan(), new CeemdanOptions { EnsembleSize = 50 });
+    var hht = ModeDecomposer.Hht(signal.AsSpan(), samplingRate: 1000f);
+}
+```
+
+---
 
 
   ## Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 class

@@ -2004,12 +2004,14 @@ matrix.Multiply(a, product);
 
 - `SymmetricEigendecomposition<T>(Matrix<T> matrix, T? tolerance = null, int maxIterations = 100)` — Jacobi symmetric eigendecomposition; eigenvectors in **columns** of result matrix, sorted by eigenvalue descending
 - `SingularValueDecomposition<T>(Matrix<T> matrix, T? tolerance = null)` — thin SVD: A ≈ U·diag(Σ)·Vᵀ, k = min(m, n)
+- `SingularValueDecomposition<T>(Matrix<T> matrix, T? tolerance, ComputingContext? context, CancellationToken cancellationToken = default)` — same; Householder apply + factor combine honor `ComputingContext`; bidiagonal QR iteration stays sequential (cancel polled each sweep)
 - `Pseudoinverse<T>(Matrix<T> matrix, T? tolerance = null)` — Moore–Penrose pseudoinverse A⁺
 - `Reconstruct<T>(SingularValueDecompositionResult<T> svd)` — reconstruct A from U, Σ, Vᵀ
 
 ### Code example
 
 ```csharp
+using Vorcyc.Mathematics;
 using Vorcyc.Mathematics.LinearAlgebra;
 
 var symmetric = new Matrix<double>(new double[,] { { 2, 1 }, { 1, 2 } });
@@ -2021,7 +2023,7 @@ var design = new Matrix<double>(new double[,]
     { 1, 2 },
     { 1, 3 }
 });
-var svd = MatrixDecomposition.SingularValueDecomposition(design);
+var svd = MatrixDecomposition.SingularValueDecomposition(design, tolerance: null, ComputingContext.Parallel);
 var x = LinearEquationSolver.SolveLeastSquaresSvd(design, new double[] { 6, 8, 10 });
 ```
 

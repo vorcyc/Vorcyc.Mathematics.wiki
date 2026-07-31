@@ -87,13 +87,15 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 - `FastFourierTransform.Forward / Inverse(..., ComputingContext?)` (real/complex span and array overloads)
 - `TimeDomainCharacteristicOps.GetRms / GetAmplitude / GetAveragePower / ...`
 - `ISingleThreadTimeDomainSignal.GetRms(context)` and related extensions (bypass cached properties)
-- Mode decomposition (`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`):
-  - `EmpiricalModeDecomposition` / `EnsembleEmpiricalModeDecomposition` (EEMD) / `CompleteEnsembleEmd` (CEEMDAN)
+- Mode decomposition (`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`) — see [Transforms](Module_SignalProcessing_Transforms#mode-decomposition):
+  - `EmpiricalModeDecomposition` / `EnsembleEmpiricalModeDecomposition` (EEMD) / `CompleteEnsembleEmd` (CEEMDAN, Torres 2011)
   - `VariationalModeDecomposition` / `MultivariateVariationalModeDecomposition` (MVMD)
   - `MultivariateEmpiricalModeDecomposition` (MEMD)
   - `SingularSpectrumAnalysis` (SSA) / `EmpiricalWaveletTransform` (EWT)
-  - `HilbertHuangTransform` (instantaneous a/f + sparse Hilbert spectrum)
-  - All accept `CancellationToken` + `IProgress<ModeDecompositionProgress>`; honor `ComputingContext` where applicable
+  - `HilbertHuangTransform` (`Analyze` always runs EMD; `AnalyzeModes` / `ModeDecomposer.Instantaneous` for existing modes)
+  - All accept `CancellationToken` + `IProgress<ModeDecompositionProgress>`; options expose `ComputingContext?` (honors `ComputingScope` when null)
+  - **Parallel / ensemble:** EEMD & CEEMDAN ensemble members via `ComputingContextExecution.ForEach`; VMD / MVMD / EWT FFT paths always take resolved context; SSA forwards context into SVD
+  - **Still mostly serial:** EMD / MEMD spline & extrema loops; CEEMDAN noise EMD precompute is parallelized per realization
   - Facade: `ModeDecomposer.Emd / Eemd / Ceemdan / Vmd / Hht / Instantaneous / Memd / Mvmd / Ssa / Ewt`
 
 ### Statistics
@@ -109,6 +111,7 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 - `Matrix.Multiply(a, b, context)`, `Matrix<T>.Multiply(...)`
 - `Matrix.Multiply(vector, result, context)`
 - `VectorSpan.Dot / Sum / Norm / Add / Subtract / Axpy / Scale(..., context)`
+- `MatrixDecomposition.SingularValueDecomposition(matrix, tolerance, context, cancellationToken)` — Householder apply + factor combine honor context; bidiagonal QR iteration remains sequential (cancel polled each sweep)
 
 ### Scope resolution (Phase 2 fix)
 
@@ -257,8 +260,9 @@ Pointer-based FFT overloads without a `context` parameter still use the global `
 
 ## Not yet integrated (intentional or low ROI)
 
-- Matrix decomposition (SVD / LU / QR) — no parallel hot spots
-- `RealFft`, overlap-add filters — single-threaded implementations
+- LU / QR decompositions — no parallel hot spots (thin SVD *is* context-aware; see Linear algebra above)
+- Bidiagonal QR iteration inside SVD — sequential by design (cancel polled)
+- Overlap-add filters — single-threaded implementations
 - GPU / CUDA — **not provided in the main package**; see [GPU policy](Module_GPU_Policy)
 - Removal of `FftVersion` and `FastFourierTransform.Version`
 
@@ -298,7 +302,7 @@ See [GPU policy](Module_GPU_Policy) for why GPU is not shipped in the main NuGet
 | `TESTS/core_module_test` | `ComputingContext_test`: statistics, matrices, VectorSpan, FFT roundtrip, large-array parallelism |
 | `TESTS/DL_module_test` | `ComputingContext_equivalence_test`: 27 forward/backward/training/MFCC/frontend-layer Normal vs Parallel cases |
 | `TESTS/ML_module_test` | `ComputingContext_equivalence_test` (estimators / clustering / DR) + `CurveFitting_Sinusoidal_test` (Sinusoidal correctness and Normal / Simd / Parallel / Auto / `ComputingScope` equivalence) |
-| `TESTS/SP_module_test` | `EMD_test` / `VMD_test` / `HHT_test` (mode decomposition) |
+| `TESTS/SP_module_test` | Mode decomposition suite (EMD / VMD / HHT / CEEMDAN recon / parallel CEEMDAN / SSA+Parallel, …) |
 
 Run (Release):
 

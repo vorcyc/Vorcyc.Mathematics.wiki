@@ -2015,12 +2015,14 @@ matrix.Multiply(a, product);
 
 - `SymmetricEigendecomposition<T>(Matrix<T> matrix, T? tolerance = null, int maxIterations = 100)` — Jacobi 对称特征分解；特征向量在结果矩阵的**列**中，按特征值降序排列
 - `SingularValueDecomposition<T>(Matrix<T> matrix, T? tolerance = null)` — 薄 SVD：A ≈ U·diag(Σ)·Vᵀ，k = min(m, n)
+- `SingularValueDecomposition<T>(Matrix<T> matrix, T? tolerance, ComputingContext? context, CancellationToken cancellationToken = default)` — 同上；Householder 应用与因子合成尊重 `ComputingContext`；双对角 QR 迭代仍串行（每轮轮询取消）
 - `Pseudoinverse<T>(Matrix<T> matrix, T? tolerance = null)` — Moore–Penrose 伪逆 A⁺
 - `Reconstruct<T>(SingularValueDecompositionResult<T> svd)` — 由 U、Σ、Vᵀ 重构 A
 
 ### 代码示例
 
 ```csharp
+using Vorcyc.Mathematics;
 using Vorcyc.Mathematics.LinearAlgebra;
 
 var symmetric = new Matrix<double>(new double[,] { { 2, 1 }, { 1, 2 } });
@@ -2032,7 +2034,7 @@ var design = new Matrix<double>(new double[,]
     { 1, 2 },
     { 1, 3 }
 });
-var svd = MatrixDecomposition.SingularValueDecomposition(design);
+var svd = MatrixDecomposition.SingularValueDecomposition(design, tolerance: null, ComputingContext.Parallel);
 var x = LinearEquationSolver.SolveLeastSquaresSvd(design, new double[] { 6, 8, 10 });
 ```
 
