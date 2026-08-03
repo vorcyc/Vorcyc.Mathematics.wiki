@@ -17,7 +17,7 @@ Namespace: `Vorcyc.Mathematics`
 | `ComputingContext` | Immutable execution policy (`Normal` / `Simd` / `Parallel` / `Auto`) |
 | `ComputingScope` | `AsyncLocal` scope; `using (ComputingScope.Enter(ctx)) { ... }` |
 | `CpuExecutionMode` | CPU mode enum |
-| `ComputingContextExecution` | Parallel thresholds and worker-count helpers |
+| `ComputingContextExecution` | Parallel thresholds, worker-count helpers, and indexed `ForEach` (optional `CancellationToken`) |
 
 ### Resolution order
 
@@ -97,6 +97,10 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
   - **Parallel / ensemble:** EEMD & CEEMDAN ensemble members via `ComputingContextExecution.ForEach`; VMD / MVMD / EWT FFT paths always take resolved context; SSA forwards context into SVD
   - **Still mostly serial:** EMD / MEMD spline & extrema loops; CEEMDAN noise EMD precompute is parallelized per realization
   - Facade: `ModeDecomposer.Emd / Eemd / Ceemdan / Vmd / Hht / Instantaneous / Memd / Mvmd / Ssa / Ewt`
+- Z / Laplace (`Vorcyc.Mathematics.SignalProcessing.Transforms`):
+  - `ZTransform.Dtft` / `Transform` / multi-ω `EvaluateFrequencyResponse` — `UseParallelIndexed` → `ForEach` (scalar workers); else explicit/resolved **Simd** → frequency-lane SIMD; **Normal** → scalar. Explicit `ComputingContext.Simd` / `Parallel` / `Normal` bypass Auto’s 1K/16K ladders (`ResolveCpuMode`); the shared parallel *work* gate (`UseParallelIndexed`, ≥65 536 total work) still decides whether threads start.
+  - `LaplaceTransform.FrequencyResponse` — same dispatch over ω (SIMD Horner on `jω` lanes)
+  - Single-point `Evaluate` / `IsStable` / bilinear maps — O(order); no context (intentional)
 
 ### Statistics
 
@@ -208,7 +212,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 | `CubicSpline` | Tridiagonal solve stays serial; MSE / predict assembly honors context |
 | `LocallyWeighted` | Per-query fits via `ForEach`; SIMD weighted sums in Simd mode |
 | `MovingAverage` | Per-window smooth via `ForEach`; SIMD window sums in Simd mode |
-| `GaussianProcess` | Kernel rows / α / MSE via `ForEach` + SIMD kernels (1D); multi-column uses `ForEach` + SIMD dots |
+| `GaussianProcess` | Kernel / α / predict / Gauss–Jordan elimination rows via `ForEach` + SIMD kernels; optional `CancellationToken` (0.10.9) |
 | `Nonlinear` (1D / multi-column) | LM residual/Jacobian via `ForEach`; SIMD `JᵀJ` / `Jᵀr` dots in Simd mode |
 | `BayesianLinear` | Design-matrix assembly via `ForEach` |
 
@@ -250,6 +254,8 @@ Pointer-based FFT overloads without a `context` parameter still use the global `
 |----------|-------|-----|
 | `ParallelReductionThreshold` | 65536 | Sum, variance, dot product, etc. |
 | `ParallelMatrixMultiplyThreshold` | 262144 | Matrix multiply |
+
+`ForEach(context, from, to, body, workPerItem, …, cancellationToken)` honors the same `UseParallelIndexed` gate. When parallel, `CancellationToken` is attached to `ParallelOptions`; when serial, it is polled before each index.
 
 ---
 

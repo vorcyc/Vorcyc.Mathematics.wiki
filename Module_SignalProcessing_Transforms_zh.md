@@ -9,6 +9,8 @@
 
 > **0.10.7**：模态分解位于 `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`（见下文 [模态分解](#模态分解-mode-decomposition)）。
 
+> **0.10.8**：Z / 拉普拉斯 / 双线性 — 见 [Z 与拉普拉斯](#z-与拉普拉斯)。
+
 
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Transforms
 
@@ -16,6 +18,7 @@
 
 :ledger:目录  
 - :bookmark: [模态分解](#模态分解-mode-decomposition)  
+- :bookmark: [Z 与拉普拉斯](#z-与拉普拉斯)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 类](#vorcycmathematicssignalprocessingtransformsdct1-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 类](#vorcycmathematicssignalprocessingtransformsdct2-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 类](#vorcycmathematicssignalprocessingtransformsdct3-类)  
@@ -71,6 +74,24 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
     var hht = ModeDecomposer.Hht(signal.AsSpan(), samplingRate: 1000f);
 }
 ```
+
+---
+
+## Z 与拉普拉斯
+
+命名空间：`Vorcyc.Mathematics.SignalProcessing.Transforms`
+
+| 类型 | 作用 |
+|------|------|
+| `ZTransform` | 有限长精确 DTFT（`Dtft`）、有理 `H(z)` 求值/频响、离散稳定性 |
+| `LaplaceTransform` | 有理 `H(s)`（s 升幂）、`H(jω)`、模拟稳定性、双线性与逆双线性 |
+| `AnalogDigitalTransform` | 模拟极零 → 离散 `TransferFunction`；`InverseBilinear` |
+
+`Dtft` / `Transform` / 多 ω `EvaluateFrequencyResponse` / `LaplaceTransform.FrequencyResponse` 尊重 `ComputingContext?`：共享工作量门闩触发时用 `ForEach` 并行；否则显式 **Simd**（或 Auto→Simd）走频率维 SIMD，`Normal` 走标量。显式模式不经 Auto 的 1K/16K 阶梯。单点求值 / 稳定性 / 双线性映射保持串行。详见 [计算上下文](Module_ComputingContext_zh#信号处理)。
+
+离散 TF 系数约定同 `TransferFunction`；模拟多项式为升幂。预畸变截止为归一化频率 `(0, 0.5)`（与 `DesignFilter.IirLpTf` 一致）。
+
+> 极零点请用 `TransferFunction.Poles` / `Zeros`。`ZTransform.GetPolesAndZeros` 已废弃且不正确。
 
 ---
 

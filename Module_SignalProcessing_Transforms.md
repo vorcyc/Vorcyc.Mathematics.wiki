@@ -9,6 +9,8 @@ The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, 
 
 > **0.10.7**: Mode decomposition lives under `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition` (see [Mode decomposition](#mode-decomposition) below).
 
+> **0.10.8**: Z / Laplace / bilinear helpers — see [Z and Laplace](#z-and-laplace).
+
 
 > All types below are in namespace:Vorcyc.Mathematics.SignalProcessing.Transforms
 
@@ -16,6 +18,7 @@ The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, 
 
 :ledger: Contents  
 - :bookmark: [Mode decomposition](#mode-decomposition)  
+- :bookmark: [Z and Laplace](#z-and-laplace)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct1 class](#vorcycmathematicssignalprocessingtransformsdct1-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct2 class](#vorcycmathematicssignalprocessingtransformsdct2-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Transforms.Dct3 class](#vorcycmathematicssignalprocessingtransformsdct3-class)  
@@ -71,6 +74,33 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
     var hht = ModeDecomposer.Hht(signal.AsSpan(), samplingRate: 1000f);
 }
 ```
+
+---
+
+## Z and Laplace
+
+Namespace: `Vorcyc.Mathematics.SignalProcessing.Transforms`
+
+| Type | Role |
+|------|------|
+| `ZTransform` | Finite-length DTFT (`Dtft`), rational `H(z)` evaluate / FR, discrete stability (`IsStable`, `MaxPoleRadius`) |
+| `LaplaceTransform` | Rational `H(s)` (ascending powers of s), `H(jω)`, analog stability, bilinear + inverse bilinear maps |
+| `AnalogDigitalTransform` | Analog poles/zeros → discrete `TransferFunction` (`Bilinear` / `BilinearLowpass`); `InverseBilinear` |
+
+`Dtft` / `Transform` / multi-ω `EvaluateFrequencyResponse` / `LaplaceTransform.FrequencyResponse` honor `ComputingContext?`: parallel via `ForEach` when the shared work gate fires; otherwise **explicit** `Simd` (or Auto→Simd) uses frequency-lane SIMD, `Normal` uses scalar. Explicit modes bypass Auto’s 1K/16K ladders. Single-point evaluate / stability / bilinear maps stay serial (filter order). Details: [ComputingContext](Module_ComputingContext#signal-processing).
+
+Discrete TF coefficients match `TransferFunction`: `b0 + b1·z⁻¹ + …`. Analog polys use ascending `s`: `b0 + b1·s + …`. Pre-warp cutoff is normalized frequency in `(0, 0.5)` (same as `DesignFilter.IirLpTf`).
+
+```csharp
+using Vorcyc.Mathematics.SignalProcessing.Filters.Butterworth;
+using Vorcyc.Mathematics.SignalProcessing.Transforms;
+
+var X = ZTransform.Dtft(signal, numPoints: 1024);
+var tf = AnalogDigitalTransform.BilinearLowpass(0.1f, PrototypeButterworth.Poles(4));
+bool ok = ZTransform.IsStable(tf.Poles);
+```
+
+> Prefer `TransferFunction.Poles` / `Zeros` for pole-zero extraction. `ZTransform.GetPolesAndZeros` is obsolete and incorrect.
 
 ---
 

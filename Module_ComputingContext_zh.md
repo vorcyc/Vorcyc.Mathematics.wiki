@@ -17,7 +17,7 @@
 | `ComputingContext` | 不可变执行策略（`Normal` / `Simd` / `Parallel` / `Auto`） |
 | `ComputingScope` | `AsyncLocal` 作用域；`using (ComputingScope.Enter(ctx)) { ... }` |
 | `CpuExecutionMode` | CPU 模式枚举 |
-| `ComputingContextExecution` | 并行阈值与 worker 数辅助 |
+| `ComputingContextExecution` | 并行阈值、worker 数辅助，以及带可选 `CancellationToken` 的索引 `ForEach` |
 
 ### 解析顺序
 
@@ -97,6 +97,10 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
   - **并行 / 集成：** EEMD 与 CEEMDAN 集成成员走 `ComputingContextExecution.ForEach`；VMD / MVMD / EWT 的 FFT 路径始终传入已解析 context；SSA 将 context 转发到 SVD
   - **仍以串行为主：** EMD / MEMD 样条与极值循环；CEEMDAN 噪声 EMD 预计算按 realization 并行
   - 门面：`ModeDecomposer.Emd / Eemd / Ceemdan / Vmd / Hht / Instantaneous / Memd / Mvmd / Ssa / Ewt`
+- Z / 拉普拉斯（`Vorcyc.Mathematics.SignalProcessing.Transforms`）：
+  - `ZTransform.Dtft` / `Transform` / 多 ω `EvaluateFrequencyResponse` — `UseParallelIndexed` → `ForEach`（worker 标量）；否则显式/解析为 **Simd** → 频率维 SIMD；**Normal** → 标量。显式 `ComputingContext.Simd` / `Parallel` / `Normal` **不经** Auto 的 1K/16K 阶梯（`ResolveCpuMode`）；是否开线程仍由共享并行工作量门闩（`UseParallelIndexed`，总工作量 ≥65 536）决定。
+  - `LaplaceTransform.FrequencyResponse` — 对 ω 同样调度（`jω` lane 上 SIMD Horner）
+  - 单点 `Evaluate` / `IsStable` / 双线性映射 — O(阶数)；无 context（有意）
 
 ### 统计
 
@@ -208,7 +212,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 | `CubicSpline` | 三对角求解仍串行；MSE / 预测装配遵循 context |
 | `LocallyWeighted` | 各查询点经 `ForEach`；Simd 模式下加权和向量化 |
 | `MovingAverage` | 各窗口经 `ForEach`；Simd 模式下窗口求和向量化 |
-| `GaussianProcess` | 核行 / α / MSE 经 `ForEach` + SIMD（一维）；多列走 `ForEach` + SIMD 点积 |
+| `GaussianProcess` | 核 / α / 预测 / 高斯–约当消元行经 `ForEach` + SIMD；可选 `CancellationToken`（0.10.9） |
 | `Nonlinear`（一维 / 多列） | LM 残差/雅可比经 `ForEach`；Simd 模式下 `JᵀJ` / `Jᵀr` 点积向量化 |
 | `BayesianLinear` | 设计矩阵装配经 `ForEach` |
 
@@ -250,6 +254,8 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 |------|-----|------|
 | `ParallelReductionThreshold` | 65536 | Sum、方差、点积等归约 |
 | `ParallelMatrixMultiplyThreshold` | 262144 | 矩阵乘 |
+
+`ForEach(context, from, to, body, workPerItem, …, cancellationToken)` 沿用同一套 `UseParallelIndexed` 门闩。并行时将 `CancellationToken` 挂到 `ParallelOptions`；串行时在每个下标前轮询。
 
 ---
 

@@ -261,7 +261,7 @@ Most estimators accept an optional `ComputingContext? context` constructor argum
 | Clustering | `KMeansClusterer`, `ExpectationMaximization` / `GMM`, `DBSCAN`, `HierarchicalClustering`, `VectorQuantization` | assignment / E-step / neighbor / linkage passes |
 | Dimensionality reduction & separation | `PCA`, `LinearDiscriminantAnalysis`, `FactorAnalysis`, `TSNE`, `Decomposition.ICA` | covariance / projection / affinity / whitening passes |
 | Metrics & helpers | `ClassificationMetrics.ConfusionMatrix(..., context)`, `ModelBatchExtensions.PredictBatch(..., context)` | histogram / generic batch prediction |
-| Curve fitting | `CurveFitter<T>` (`Linear` … `Power`, `Sinusoidal`, `CubicSpline`, `LocallyWeighted`, `MovingAverage`, `GaussianProcess`, `Nonlinear`, `BayesianLinear`) | optional `computingContext`; Statistics-style Normal / Simd / Parallel dispatch (see [ComputingContext](Module_ComputingContext#curve-fitting-vorcycmathematicsmachinelearningcurvefitting)) |
+| Curve fitting | `CurveFitter<T>` (`Linear` … `Power`, `Sinusoidal`, `CubicSpline`, `LocallyWeighted`, `MovingAverage`, `GaussianProcess`, `Nonlinear`, `BayesianLinear`) | optional `computingContext`; Statistics-style Normal / Simd / Parallel dispatch (see [ComputingContext](Module_ComputingContext#curve-fitting-vorcycmathematicsmachinelearningcurvefitting)); `GaussianProcess` also accepts `CancellationToken` (0.10.9) |
 
 Every parallel kernel writes only to disjoint indices with thread-local scratch buffers, so parallel results are **identical** to the serial path (see `TESTS/ML_module_test`).
 
