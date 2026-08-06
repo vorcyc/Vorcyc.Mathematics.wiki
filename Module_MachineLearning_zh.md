@@ -16,7 +16,8 @@
 | 工具 | `DataSplit`、`CrossValidation`、`GridSearch`、`ModelBatchExtensions`、`IBatchClassifier` / `IBatchRegressor` | 划分、K 折 CV、网格搜索、批量预测 |
 | 降维 | `DimensionalityReduction.LDA` | 线性判别分析 |
 | 源分离 | `Decomposition.ICA` | FastICA 盲源分离（log-cosh / exp / cube，对称 / 逐次提取）|
-| 序列化 | `Serialization.ModelJsonPersistence` | Scaler / Softmax JSON 持久化 |
+| 序列化 | `Serialization.ModelJsonPersistence` | Scaler / Softmax / Scaler 链 / kNN / RF / SVM JSON 持久化（0.10.10） |
+| 异常检测 | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict（0.10.10） |
 
 ### 快速示例
 
@@ -215,7 +216,7 @@ bestModel.Fit(x, y);
 label = bestModel.Predict([2.1, 1.8]);
 ```
 
-**JSON 持久化（Scaler + Softmax）**
+**JSON 持久化（Scaler + Softmax + kNN / RF / SVM，0.10.10）**
 
 ```csharp
 using Vorcyc.Mathematics.MachineLearning.Classfication;
@@ -235,6 +236,31 @@ ModelJsonPersistence.SaveSoftmaxRegression(model, "softmax.json");
 var loadedScaler = ModelJsonPersistence.LoadStandardScaler("scaler.json");
 var loadedModel = ModelJsonPersistence.LoadSoftmaxRegression("softmax.json");
 label = loadedModel.Predict(loadedScaler.Transform([2.1, 1.8]));
+
+// 另有（0.10.10）：Save/LoadStandardScalerChain、Save/LoadKnnClassifier、
+// Save/LoadNumericRandomForest、Save/LoadSupportVectorMachine
+```
+
+**高斯过程预测标准差（0.10.10）**
+
+```csharp
+using Vorcyc.Mathematics.MachineLearning.CurveFitting;
+
+var gpr = CurveFitter<float>.GaussianProcess(xs, ys, lengthScale: 1f, signalVariance: 1f, noiseVariance: 0.01f);
+float mean = gpr.PredictMean(xStar);   // 或 gpr.Predict(xStar)
+float std  = gpr.PredictStd(xStar);    // 置信带：mean ± k * std
+float var  = gpr.PredictVariance(xStar);
+```
+
+**Isolation Forest 异常打分（0.10.10）**
+
+```csharp
+using Vorcyc.Mathematics.MachineLearning;
+
+var forest = new IsolationForest<float>(numTrees: 100, subsampleSize: 256, seed: 42);
+forest.Fit(featureMatrix);                 // 行 = 样本
+float[] scores = forest.Score(featureMatrix); // 越高越异常
+int[] flags = forest.Predict(featureMatrix, threshold: 0.6f); // 1 = 异常
 ```
 
 **线性判别分析（LDA）**
@@ -261,7 +287,7 @@ var projected = lda.Transform([2.1, 1.8]); // 降维后的特征
 | 聚类 | `KMeansClusterer`、`ExpectationMaximization` / `GMM`、`DBSCAN`、`HierarchicalClustering`、`VectorQuantization` | 分配 / E 步 / 邻域 / 连接计算 |
 | 降维与源分离 | `PCA`、`LinearDiscriminantAnalysis`、`FactorAnalysis`、`TSNE`、`Decomposition.ICA` | 协方差 / 投影 / 亲和度 / 白化计算 |
 | 指标与辅助 | `ClassificationMetrics.ConfusionMatrix(..., context)`、`ModelBatchExtensions.PredictBatch(..., context)` | 直方图 / 泛型批量预测 |
-| 曲线拟合 | `CurveFitter<T>`（`Linear` … `Power`、`Sinusoidal`、`CubicSpline`、`LocallyWeighted`、`MovingAverage`、`GaussianProcess`、`Nonlinear`、`BayesianLinear`） | 可选 `computingContext`；与 Statistics 同构的 Normal / Simd / Parallel 分发（见 [ComputingContext](Module_ComputingContext_zh#曲线拟合vorcycmathematicsmachinelearningcurvefitting)）；`GaussianProcess` 另接受 `CancellationToken`（0.10.9） |
+| 曲线拟合 | `CurveFitter<T>`（`Linear` … `Power`、`Sinusoidal`、`CubicSpline`、`LocallyWeighted`、`MovingAverage`、`GaussianProcess`、`Nonlinear`、`BayesianLinear`） | 可选 `computingContext`；与 Statistics 同构的 Normal / Simd / Parallel 分发（见 [ComputingContext](Module_ComputingContext_zh#曲线拟合vorcycmathematicsmachinelearningcurvefitting)）；`GaussianProcess` 接受 `CancellationToken`（0.10.9），返回带 `PredictStd` / `PredictVariance` 的 `GaussianProcessFitResult`（0.10.10） |
 
 每个并行核都只写入互不相交的索引并使用线程本地的暂存缓冲区，因此并行结果与串行路径**完全一致**（见 `TESTS/ML_module_test`）。
 

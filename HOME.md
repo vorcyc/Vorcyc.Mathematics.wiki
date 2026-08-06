@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.9
+0.10.10
 
 :ledger:[Full navigation](NavTree)
 
@@ -61,7 +61,7 @@ Main goals:
 
 ---
 
-Also includes SVM, KNN regression, clustering (DBSCAN, GMM, KMeans, etc.), dimensionality reduction (PCA, t-SNE, LDA), blind source separation (ICA / FastICA), and various distance metrics. Runnable examples: `Examples/MachineLearning_example/`.  
+Also includes SVM, KNN regression, clustering (DBSCAN, GMM, KMeans, etc.), dimensionality reduction (PCA, t-SNE, LDA), blind source separation (ICA / FastICA), Isolation Forest anomaly detection (0.10.10), GPR predictive std / variance (0.10.10), extended model JSON persistence, and various distance metrics. Runnable examples: `Examples/MachineLearning_example/`.  
 :blue_book:[Manual](Module_MachineLearning)
 
 ---

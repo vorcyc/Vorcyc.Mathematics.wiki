@@ -212,7 +212,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 | `CubicSpline` | Tridiagonal solve stays serial; MSE / predict assembly honors context |
 | `LocallyWeighted` | Per-query fits via `ForEach`; SIMD weighted sums in Simd mode |
 | `MovingAverage` | Per-window smooth via `ForEach`; SIMD window sums in Simd mode |
-| `GaussianProcess` | Kernel / α / predict / Gauss–Jordan elimination rows via `ForEach` + SIMD kernels; optional `CancellationToken` (0.10.9) |
+| `GaussianProcess` | Kernel / α / predict / Gauss–Jordan elimination rows via `ForEach` + SIMD kernels; optional `CancellationToken` (0.10.9); result exposes `PredictStd` / `PredictVariance` (0.10.10) |
 | `Nonlinear` (1D / multi-column) | LM residual/Jacobian via `ForEach`; SIMD `JᵀJ` / `Jᵀr` dots in Simd mode |
 | `BayesianLinear` | Design-matrix assembly via `ForEach` |
 

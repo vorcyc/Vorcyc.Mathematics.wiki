@@ -16,7 +16,8 @@ factor analysis, principal component analysis (PCA), t-SNE dimensionality reduct
 | Utilities | `DataSplit`, `CrossValidation`, `GridSearch`, `ModelBatchExtensions`, `IBatchClassifier` / `IBatchRegressor` | Split, K-fold CV, grid search, batch prediction |
 | Dimensionality reduction | `DimensionalityReduction.LDA` | Linear discriminant analysis |
 | Source separation | `Decomposition.ICA` | FastICA blind source separation (log-cosh / exp / cube, symmetric / deflation) |
-| Serialization | `Serialization.ModelJsonPersistence` | Scaler / Softmax JSON persistence |
+| Serialization | `Serialization.ModelJsonPersistence` | Scaler / Softmax / scaler-chain / kNN / RF / SVM JSON persistence (0.10.10) |
+| Anomaly detection | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict (0.10.10) |
 
 ### Quick examples
 
@@ -215,7 +216,7 @@ bestModel.Fit(x, y);
 label = bestModel.Predict([2.1, 1.8]);
 ```
 
-**JSON persistence (scaler + Softmax)**
+**JSON persistence (scaler + Softmax + kNN / RF / SVM, 0.10.10)**
 
 ```csharp
 using Vorcyc.Mathematics.MachineLearning.Classfication;
@@ -235,6 +236,31 @@ ModelJsonPersistence.SaveSoftmaxRegression(model, "softmax.json");
 var loadedScaler = ModelJsonPersistence.LoadStandardScaler("scaler.json");
 var loadedModel = ModelJsonPersistence.LoadSoftmaxRegression("softmax.json");
 label = loadedModel.Predict(loadedScaler.Transform([2.1, 1.8]));
+
+// Also available (0.10.10): Save/LoadStandardScalerChain, Save/LoadKnnClassifier,
+// Save/LoadNumericRandomForest, Save/LoadSupportVectorMachine
+```
+
+**Gaussian process with predictive std (0.10.10)**
+
+```csharp
+using Vorcyc.Mathematics.MachineLearning.CurveFitting;
+
+var gpr = CurveFitter<float>.GaussianProcess(xs, ys, lengthScale: 1f, signalVariance: 1f, noiseVariance: 0.01f);
+float mean = gpr.PredictMean(xStar);   // or gpr.Predict(xStar)
+float std  = gpr.PredictStd(xStar);    // band: mean ± k * std
+float var  = gpr.PredictVariance(xStar);
+```
+
+**Isolation Forest anomaly scores (0.10.10)**
+
+```csharp
+using Vorcyc.Mathematics.MachineLearning;
+
+var forest = new IsolationForest<float>(numTrees: 100, subsampleSize: 256, seed: 42);
+forest.Fit(featureMatrix);                 // rows = samples
+float[] scores = forest.Score(featureMatrix); // higher ≈ more anomalous
+int[] flags = forest.Predict(featureMatrix, threshold: 0.6f); // 1 = anomaly
 ```
 
 **Linear discriminant analysis (LDA)**
@@ -261,7 +287,7 @@ Most estimators accept an optional `ComputingContext? context` constructor argum
 | Clustering | `KMeansClusterer`, `ExpectationMaximization` / `GMM`, `DBSCAN`, `HierarchicalClustering`, `VectorQuantization` | assignment / E-step / neighbor / linkage passes |
 | Dimensionality reduction & separation | `PCA`, `LinearDiscriminantAnalysis`, `FactorAnalysis`, `TSNE`, `Decomposition.ICA` | covariance / projection / affinity / whitening passes |
 | Metrics & helpers | `ClassificationMetrics.ConfusionMatrix(..., context)`, `ModelBatchExtensions.PredictBatch(..., context)` | histogram / generic batch prediction |
-| Curve fitting | `CurveFitter<T>` (`Linear` … `Power`, `Sinusoidal`, `CubicSpline`, `LocallyWeighted`, `MovingAverage`, `GaussianProcess`, `Nonlinear`, `BayesianLinear`) | optional `computingContext`; Statistics-style Normal / Simd / Parallel dispatch (see [ComputingContext](Module_ComputingContext#curve-fitting-vorcycmathematicsmachinelearningcurvefitting)); `GaussianProcess` also accepts `CancellationToken` (0.10.9) |
+| Curve fitting | `CurveFitter<T>` (`Linear` … `Power`, `Sinusoidal`, `CubicSpline`, `LocallyWeighted`, `MovingAverage`, `GaussianProcess`, `Nonlinear`, `BayesianLinear`) | optional `computingContext`; Statistics-style Normal / Simd / Parallel dispatch (see [ComputingContext](Module_ComputingContext#curve-fitting-vorcycmathematicsmachinelearningcurvefitting)); `GaussianProcess` accepts `CancellationToken` (0.10.9) and returns `GaussianProcessFitResult` with `PredictStd` / `PredictVariance` (0.10.10) |
 
 Every parallel kernel writes only to disjoint indices with thread-local scratch buffers, so parallel results are **identical** to the serial path (see `TESTS/ML_module_test`).
 

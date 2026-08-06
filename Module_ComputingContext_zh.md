@@ -212,7 +212,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 | `CubicSpline` | 三对角求解仍串行；MSE / 预测装配遵循 context |
 | `LocallyWeighted` | 各查询点经 `ForEach`；Simd 模式下加权和向量化 |
 | `MovingAverage` | 各窗口经 `ForEach`；Simd 模式下窗口求和向量化 |
-| `GaussianProcess` | 核 / α / 预测 / 高斯–约当消元行经 `ForEach` + SIMD；可选 `CancellationToken`（0.10.9） |
+| `GaussianProcess` | 核 / α / 预测 / 高斯–约当消元行经 `ForEach` + SIMD；可选 `CancellationToken`（0.10.9）；结果含 `PredictStd` / `PredictVariance`（0.10.10） |
 | `Nonlinear`（一维 / 多列） | LM 残差/雅可比经 `ForEach`；Simd 模式下 `JᵀJ` / `Jᵀr` 点积向量化 |
 | `BayesianLinear` | 设计矩阵装配经 `ForEach` |
 
