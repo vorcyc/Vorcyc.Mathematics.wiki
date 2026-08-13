@@ -16,8 +16,8 @@ factor analysis, principal component analysis (PCA), t-SNE dimensionality reduct
 | Utilities | `DataSplit`, `CrossValidation`, `GridSearch`, `ModelBatchExtensions`, `IBatchClassifier` / `IBatchRegressor` | Split, K-fold CV, grid search, batch prediction |
 | Dimensionality reduction | `DimensionalityReduction.LDA` | Linear discriminant analysis |
 | Source separation | `Decomposition.ICA` | FastICA blind source separation (log-cosh / exp / cube, symmetric / deflation) |
-| Serialization | `Serialization.ModelJsonPersistence` | Scaler / Softmax / scaler-chain / kNN / RF / SVM JSON persistence (0.10.10) |
-| Anomaly detection | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict (0.10.10) |
+| Serialization | `Serialization.ModelJsonPersistence` | Scaler / Softmax / scaler-chain / kNN / RF / SVM / IsolationForest JSON persistence (IF Save/Load: 0.10.11) |
+| Anomaly detection | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot (persist: 0.10.11) |
 
 ### Quick examples
 
@@ -239,6 +239,7 @@ label = loadedModel.Predict(loadedScaler.Transform([2.1, 1.8]));
 
 // Also available (0.10.10): Save/LoadStandardScalerChain, Save/LoadKnnClassifier,
 // Save/LoadNumericRandomForest, Save/LoadSupportVectorMachine
+// Also available (0.10.11): Save/LoadIsolationForest
 ```
 
 **Gaussian process with predictive std (0.10.10)**
@@ -252,15 +253,18 @@ float std  = gpr.PredictStd(xStar);    // band: mean ± k * std
 float var  = gpr.PredictVariance(xStar);
 ```
 
-**Isolation Forest anomaly scores (0.10.10)**
+**Isolation Forest anomaly scores (0.10.10) + JSON snapshot (0.10.11)**
 
 ```csharp
 using Vorcyc.Mathematics.MachineLearning;
+using Vorcyc.Mathematics.MachineLearning.Serialization;
 
 var forest = new IsolationForest<float>(numTrees: 100, subsampleSize: 256, seed: 42);
 forest.Fit(featureMatrix);                 // rows = samples
 float[] scores = forest.Score(featureMatrix); // higher ≈ more anomalous
 int[] flags = forest.Predict(featureMatrix, threshold: 0.6f); // 1 = anomaly
+ModelJsonPersistence.SaveIsolationForest(forest, "iforest.json"); // 0.10.11
+var loaded = ModelJsonPersistence.LoadIsolationForest("iforest.json");
 ```
 
 **Linear discriminant analysis (LDA)**

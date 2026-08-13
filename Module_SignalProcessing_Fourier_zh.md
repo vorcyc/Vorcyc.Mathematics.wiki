@@ -9,7 +9,11 @@
 
 静态类 `FastFourierTransform` 仍是基于指针 / `ComplexFp32` 变换的高层入口。
 
-> **0.9+**：请使用 [`ComputingContext`](Module_ComputingContext_zh) 指定 FFT 执行策略（`Forward(..., context)`、`Direct(..., context)` 或 `ComputingScope`）。`FftVersion` 枚举与 `FastFourierTransform.Version` 全局属性已过时。
+> **0.10.12**：所有 `FastFourierTransform.Forward` / `Inverse` 重载（span、array、指针、就地，因而 `ITimeDomainSignal.TransformToFrequencyDomain`）在 SIMD / 并行划算时走与 `Fft` / `RealFft` 相同的 SoA `FftButterflyFp32` 核；低于 SIMD 交叉点仍用原来的标量 `FastFourierTransformNormal`。AoS `FastFourierTransformSIMD` / `FastFourierTransformParallel`、`FftVersion` 枚举与 `FastFourierTransform.Version` **已删除**。请用 `ComputingContext` / `ComputingScope`。
+>
+> **0.10.13**：`Stft.AveragePeriodogram` 仅平均**完整窗**（SciPy/MATLAB `welch`）；`Operation.Welch` 增加 `ComputingContext?` 且 onesided DC/Nyquist 不 ×2；`RealFft`/`Fft` 谱接口带策略重载；STFT 帧并行 `NestedFrameFftContext`；`WindowBuilder.OfType` 支持周期窗。
+
+> **0.9+**：请使用 [`ComputingContext`](Module_ComputingContext_zh) 指定 FFT 执行策略（`Forward(..., context)`、`Direct(..., context)` 或 `ComputingScope`）。
 
 > **GPU / CUDA**：主包不含 CUDA FFT（已移除 `CudaFFT` / ILGPU）。说明见 [GPU 策略说明](Module_GPU_Policy_zh)。CPU 原生 FFT 可选 [`Extensions.FFTW`](Module_Extensions_FFTW_zh)。
 
@@ -32,12 +36,6 @@
 ## Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 类
 
 Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 是一个用于实现快速傅里叶变换（FFT）的静态类。
-
-### 属性
-
-#### 1. Version（已过时）
-- `public static FftVersion Version { get; set; }`
-  - 获取或设置全局 FFT 版本，供不带 `context` 参数的遗留指针 / 数组重载使用。**已过时** —— 请改用逐调用 `Forward(..., ComputingContext?)` / `Inverse(..., ComputingContext?)` 或 `ComputingScope.Enter`。
 
 ### 方法
 
@@ -112,7 +110,7 @@ Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 是一个用于
   - 返回值: 是否成功。
 
 - `public static bool Forward(float[] input, int offset, out ComplexFp32[] output, int N, ComputingContext? context)`
-  - `Forward(float[], int, out ComplexFp32[], int)` 的带策略重载；按 `context` 选择标量 / SIMD / 并行。
+  - `Forward(float[], int, out ComplexFp32[], int)` 的带策略重载。0.10.12 起在划算时走 SoA `FftButterflyFp32` 的 SIMD / 并行核，否则走标量 `FastFourierTransformNormal`。
 
 - `public static bool Forward(ReadOnlySpan<float> input, Span<ComplexFp32> output, ComputingContext? context)`
   - `Forward(ReadOnlySpan<float>, Span<ComplexFp32>)` 的带策略重载。
@@ -174,7 +172,7 @@ Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 是一个用于
   - 返回值: 是否成功。
 
 - `public static bool Inverse(ComplexFp32[] input, int inOffset, out ComplexFp32[] output, int outOffset, int N, bool scale, ComputingContext? context)`
-  - 数组版 `Inverse(...)` 的带策略重载；按 `context` 选择标量 / SIMD / 并行。
+  - 数组版 `Inverse(...)` 的带策略重载。0.10.12 起在划算时走 `FftButterflyFp32`（与 `Forward` 同一套策略）。
 
 - `public static bool Inverse(ReadOnlySpan<ComplexFp32> input, Span<ComplexFp32> output, bool scale, ComputingContext? context)`
   - `Inverse(ReadOnlySpan<ComplexFp32>, Span<ComplexFp32>, bool)` 的带策略重载。
@@ -643,7 +641,9 @@ public class RealFft64Example
 - `public float[] AveragePeriodogram(float[] input, ComputingContext? context = null)`
 - `public float[] AveragePeriodogram(ReadOnlySpan<float> input, ComputingContext? context = null)`
 - `public float[] AveragePeriodogram(Signal signal, ComputingContext? context = null)`
-  - 计算平均周期图（Welch 风格）；内存高效的单谱累加。
+  - 计算 Welch 风格平均周期图：仅对**完整窗**的逐帧功率谱取均值（凑不满一窗的尾部样本丢弃，对齐 SciPy / MATLAB `welch`）。尊重 `ComputingContext` 做帧级并行；帧已并行时，帧内 FFT 走 SIMD（避免嵌套 Parallel）。
+
+> **0.10.13**：去掉原先的末尾不完整帧及 `/ (N+1)` 平均。短信号 / 少帧场景为破坏性变更。
 
 #### 6. MagnitudePhaseSpectrogram
 - `public MagnitudePhaseList MagnitudePhaseSpectrogram(float[] input, ComputingContext? context = null)`
@@ -693,7 +693,7 @@ public class StftExample
 
 ## FftButterflyFp32 / FftButterflyFp64（内部内核）
 
-`FftButterflyFp32` 与 `FftButterflyFp64` 是 `internal static` 的结构数组（SoA）radix-2 蝶形内核，分别由 `Fft` / `RealFft` 与 `Fft64` / `RealFft64` 共享。它们不属于公开 API，但此处说明它们实现了由 `ComputingContext` 选择的 SIMD 与并行执行路径。
+`FftButterflyFp32` 与 `FftButterflyFp64` 是 `internal static` 的结构数组（SoA）radix-2 蝶形内核，分别由 `Fft` / `RealFft`、`Fft64` / `RealFft64` 与 `FastFourierTransform.Forward` / `Inverse` 共享。它们不属于公开 API，但此处说明它们实现了由 `ComputingContext` 选择的 SIMD 与并行执行路径。
 
 每个内核暴露：
 

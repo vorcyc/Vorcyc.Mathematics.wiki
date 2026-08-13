@@ -9,7 +9,11 @@ The `Vorcyc.Mathematics.SignalProcessing.Fourier` namespace provides CPU-side Fo
 
 The static `FastFourierTransform` class remains the high-level entry point for pointer / `ComplexFp32`-based transforms.
 
-> **0.9+**: Use [`ComputingContext`](Module_ComputingContext) to specify FFT execution strategy (`Forward(..., context)`, `Direct(..., context)`, or `ComputingScope`). The `FftVersion` enum and `FastFourierTransform.Version` global property are obsolete.
+> **0.10.12**: All `FastFourierTransform.Forward` / `Inverse` overloads (span, array, pointer, in-place — and therefore `ITimeDomainSignal.TransformToFrequencyDomain`) use the same SoA `FftButterflyFp32` kernel as `Fft` / `RealFft` when SIMD or parallel is beneficial. Below the SIMD crossover they keep the original scalar `FastFourierTransformNormal`. The AoS `FastFourierTransformSIMD` / `FastFourierTransformParallel` kernels, the `FftVersion` enum, and `FastFourierTransform.Version` have been **removed**. Use `ComputingContext` / `ComputingScope`.
+>
+> **0.10.13**: `Stft.AveragePeriodogram` averages **complete** windows only (SciPy/MATLAB `welch`); `Operation.Welch` accepts `ComputingContext?` and applies SciPy onesided scaling (DC/Nyquist not ×2); `RealFft`/`Fft` spectrum APIs gain context overloads; STFT frame-parallel uses `NestedFrameFftContext`; `WindowBuilder.OfType` supports periodic windows.
+
+> **0.9+**: Use [`ComputingContext`](Module_ComputingContext) to specify FFT execution strategy (`Forward(..., context)`, `Direct(..., context)`, or `ComputingScope`).
 
 > **GPU / CUDA**: The main package does not include CUDA FFT (`CudaFFT` / ILGPU removed). See [GPU policy](Module_GPU_Policy). For native CPU FFT, see optional [`Extensions.FFTW`](Module_Extensions_FFTW).
 
@@ -32,12 +36,6 @@ The static `FastFourierTransform` class remains the high-level entry point for p
 ## Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform class
 
 `Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform` is a static class for fast Fourier transform (FFT).
-
-### Properties
-
-#### 1. Version (obsolete)
-- `public static FftVersion Version { get; set; }`
-  - Gets or sets the global FFT version used by the legacy pointer / array overloads that do not take a `context` parameter. **Obsolete** — prefer per-call `Forward(..., ComputingContext?)` / `Inverse(..., ComputingContext?)` or `ComputingScope.Enter`.
 
 ### Methods
 
@@ -112,7 +110,7 @@ The static `FastFourierTransform` class remains the high-level entry point for p
   - Returns: Whether the operation succeeded.
 
 - `public static bool Forward(float[] input, int offset, out ComplexFp32[] output, int N, ComputingContext? context)`
-  - Context-aware overload of `Forward(float[], int, out ComplexFp32[], int)`; selects scalar / SIMD / parallel according to `context`.
+  - Context-aware overload of `Forward(float[], int, out ComplexFp32[], int)`. From 0.10.12 this selects the SoA `FftButterflyFp32` SIMD / parallel kernel when beneficial, otherwise scalar `FastFourierTransformNormal`.
 
 - `public static bool Forward(ReadOnlySpan<float> input, Span<ComplexFp32> output, ComputingContext? context)`
   - Context-aware overload of `Forward(ReadOnlySpan<float>, Span<ComplexFp32>)`.
@@ -174,7 +172,7 @@ The static `FastFourierTransform` class remains the high-level entry point for p
   - Returns: Whether the operation succeeded.
 
 - `public static bool Inverse(ComplexFp32[] input, int inOffset, out ComplexFp32[] output, int outOffset, int N, bool scale, ComputingContext? context)`
-  - Context-aware overload of the array `Inverse(...)`; selects scalar / SIMD / parallel according to `context`.
+  - Context-aware overload of the array `Inverse(...)`. From 0.10.12 uses `FftButterflyFp32` when beneficial (same policy as `Forward`).
 
 - `public static bool Inverse(ReadOnlySpan<ComplexFp32> input, Span<ComplexFp32> output, bool scale, ComputingContext? context)`
   - Context-aware overload of `Inverse(ReadOnlySpan<ComplexFp32>, Span<ComplexFp32>, bool)`.
@@ -644,7 +642,9 @@ public class RealFft64Example
 - `public float[] AveragePeriodogram(float[] input, ComputingContext? context = null)`
 - `public float[] AveragePeriodogram(ReadOnlySpan<float> input, ComputingContext? context = null)`
 - `public float[] AveragePeriodogram(Signal signal, ComputingContext? context = null)`
-  - Computes the averaged periodogram (Welch-style); memory-efficient single-spectrum accumulation.
+  - Computes a Welch-style averaged periodogram: mean of per-frame power spectra over **complete** windows only (trailing samples that do not fill a window are discarded — SciPy / MATLAB `welch` convention). Honors `ComputingContext` for frame-level parallel dispatch; when frames are parallelized, each frame FFT uses SIMD (not nested Parallel).
+
+> **0.10.13**: Dropped the previous trailing incomplete frame (and `/ (N+1)` average). Breaking change for short signals / few frames.
 
 #### 6. MagnitudePhaseSpectrogram
 - `public MagnitudePhaseList MagnitudePhaseSpectrogram(float[] input, ComputingContext? context = null)`
@@ -694,7 +694,7 @@ public class StftExample
 
 ## FftButterflyFp32 / FftButterflyFp64 (internal kernels)
 
-`FftButterflyFp32` and `FftButterflyFp64` are `internal static` structure-of-arrays radix-2 butterfly kernels shared by `Fft` / `RealFft` and `Fft64` / `RealFft64` respectively. They are not part of the public API, but are documented here because they implement the SIMD and parallel execution paths selected by `ComputingContext`.
+`FftButterflyFp32` and `FftButterflyFp64` are `internal static` structure-of-arrays radix-2 butterfly kernels shared by `Fft` / `RealFft`, `Fft64` / `RealFft64`, and `FastFourierTransform.Forward` / `Inverse`. They are not part of the public API, but are documented here because they implement the SIMD and parallel execution paths selected by `ComputingContext`.
 
 Each kernel exposes:
 

@@ -16,8 +16,8 @@
 | 工具 | `DataSplit`、`CrossValidation`、`GridSearch`、`ModelBatchExtensions`、`IBatchClassifier` / `IBatchRegressor` | 划分、K 折 CV、网格搜索、批量预测 |
 | 降维 | `DimensionalityReduction.LDA` | 线性判别分析 |
 | 源分离 | `Decomposition.ICA` | FastICA 盲源分离（log-cosh / exp / cube，对称 / 逐次提取）|
-| 序列化 | `Serialization.ModelJsonPersistence` | Scaler / Softmax / Scaler 链 / kNN / RF / SVM JSON 持久化（0.10.10） |
-| 异常检测 | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict（0.10.10） |
+| 序列化 | `Serialization.ModelJsonPersistence` | Scaler / Softmax / Scaler 链 / kNN / RF / SVM / IsolationForest JSON 持久化（IF Save/Load：0.10.11） |
+| 异常检测 | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot（持久化：0.10.11） |
 
 ### 快速示例
 
@@ -239,6 +239,7 @@ label = loadedModel.Predict(loadedScaler.Transform([2.1, 1.8]));
 
 // 另有（0.10.10）：Save/LoadStandardScalerChain、Save/LoadKnnClassifier、
 // Save/LoadNumericRandomForest、Save/LoadSupportVectorMachine
+// 另有（0.10.11）：Save/LoadIsolationForest
 ```
 
 **高斯过程预测标准差（0.10.10）**
@@ -252,15 +253,18 @@ float std  = gpr.PredictStd(xStar);    // 置信带：mean ± k * std
 float var  = gpr.PredictVariance(xStar);
 ```
 
-**Isolation Forest 异常打分（0.10.10）**
+**Isolation Forest 异常打分（0.10.10）+ JSON 快照（0.10.11）**
 
 ```csharp
 using Vorcyc.Mathematics.MachineLearning;
+using Vorcyc.Mathematics.MachineLearning.Serialization;
 
 var forest = new IsolationForest<float>(numTrees: 100, subsampleSize: 256, seed: 42);
 forest.Fit(featureMatrix);                 // 行 = 样本
 float[] scores = forest.Score(featureMatrix); // 越高越异常
 int[] flags = forest.Predict(featureMatrix, threshold: 0.6f); // 1 = 异常
+ModelJsonPersistence.SaveIsolationForest(forest, "iforest.json"); // 0.10.11
+var loaded = ModelJsonPersistence.LoadIsolationForest("iforest.json");
 ```
 
 **线性判别分析（LDA）**

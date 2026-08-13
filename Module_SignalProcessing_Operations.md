@@ -1113,8 +1113,8 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
   - Returns: RMS-adjusted  `Signal`.
 
 #### 17. Welch
-- `public static float[] Welch(Signal signal, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
-  - Computes periodogram via Welch method; if `samplingRate`=0 evaluates power spectrum, else PSD.
+- `public static float[] Welch(Signal signal, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0, ComputingContext? context = null)`
+  - Computes periodogram via Welch method; if `samplingRate`=0 evaluates power spectrum, else PSD. Averages **complete** STFT windows only (via `Stft.AveragePeriodogram`). Optional `context` for frame-level parallel / SIMD.
   - Parameters:
     - `signal`: input signal.
     - `windowSize`: window size (samples); default 1024..
@@ -1122,6 +1122,7 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
     - `window`: window function; default `WindowType.Hann`..
     - `fftSize`: FFT size; default 0.
     - `samplingRate`: if sample rate=0 evaluates power spectrum, else power spectral density..
+    - `context`: optional `ComputingContext` (0.10.13+).
   - Returns: periodogram array.
 
 #### 18. LombScargle

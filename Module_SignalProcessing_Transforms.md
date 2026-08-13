@@ -100,7 +100,7 @@ var tf = AnalogDigitalTransform.BilinearLowpass(0.1f, PrototypeButterworth.Poles
 bool ok = ZTransform.IsStable(tf.Poles);
 ```
 
-> Prefer `TransferFunction.Poles` / `Zeros` for pole-zero extraction. `ZTransform.GetPolesAndZeros` is obsolete and incorrect.
+> Prefer `TransferFunction.Poles` / `Zeros` for pole-zero extraction. `ZTransform.GetPolesAndZeros` was removed (inferring poles/zeros from DTFT samples is incorrect).
 
 ---
 

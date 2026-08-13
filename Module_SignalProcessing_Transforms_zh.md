@@ -91,7 +91,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 离散 TF 系数约定同 `TransferFunction`；模拟多项式为升幂。预畸变截止为归一化频率 `(0, 0.5)`（与 `DesignFilter.IirLpTf` 一致）。
 
-> 极零点请用 `TransferFunction.Poles` / `Zeros`。`ZTransform.GetPolesAndZeros` 已废弃且不正确。
+> 极零点请用 `TransferFunction.Poles` / `Zeros`。`ZTransform.GetPolesAndZeros` 已删除（从 DTFT 反推极零点不正确）。
 
 ---
 

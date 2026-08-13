@@ -83,8 +83,8 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 
 ### 信号处理
 
-- `ITimeDomainSignal.TransformToFrequencyDomain(ComputingContext?, WindowType?)`
-- `FastFourierTransform.Forward / Inverse(..., ComputingContext?)`（实数/复数 span 与 array 重载）
+- `ITimeDomainSignal.TransformToFrequencyDomain(ComputingContext?, WindowType?)` — 经 `FastFourierTransform` 走 SoA `FftButterflyFp32`
+- `FastFourierTransform.Forward / Inverse(..., ComputingContext?)`（span / array / 指针 / 就地；`WillAccelerate` 时走 SoA 蝶形）
 - `TimeDomainCharacteristicOps.GetRms / GetAmplitude / GetAveragePower / ...`
 - `ISingleThreadTimeDomainSignal.GetRms(context)` 等扩展（绕过缓存属性）
 - 模态分解（`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`）— 详见 [变换操作](Module_SignalProcessing_Transforms_zh#模态分解-mode-decomposition)：
@@ -232,11 +232,11 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 ---
 
-## 迁移：`FftVersion`（已过时）
+## 迁移：FftVersion
 
-以下 API 已标记 `[Obsolete]`，请改用 `ComputingContext`：
+`FftVersion`、`FastFourierTransform.Version` 与 `TransformToFrequencyDomain(WindowType?, FftVersion)` 已在 0.10.12 删除。请用 `ComputingContext` / `ComputingScope`：
 
-| 旧 API | 新 API |
+| 已删除 API | 替代 |
 |--------|--------|
 | `FftVersion.SIMD` | `ComputingContext.Simd` |
 | `FftVersion.Parallel` | `ComputingContext.Parallel` |
@@ -244,7 +244,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 | `TransformToFrequencyDomain(window, fftVersion)` | `TransformToFrequencyDomain(context, window)` |
 | `FastFourierTransform.Version = ...` | `ComputingScope.Enter(...)` 或 per-call `context` |
 
-无 `context` 参数的指针版 FFT 重载仍使用全局 `Version` 委托；新代码请优先 span/array 重载。
+无显式 `context` 的指针 / 就地重载传入 `null`，仍尊重 `ComputingScope`，并走同一套 SoA `FftButterflyFp32`。
 
 ---
 
@@ -270,7 +270,6 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 - SVD 内双对角 QR 迭代 — 有意串行（轮询取消）
 - 重叠相加滤波器 — 单线程实现
 - GPU / CUDA — **主包不提供**；见 [GPU 策略说明](Module_GPU_Policy_zh)
-- 移除 `FftVersion` 与 `FastFourierTransform.Version`
 
 > **说明**：无 `context` 参数的旧 API 行为不变；仅文档列出的热点会读取 `ComputingContext` / `ComputingScope`。
 

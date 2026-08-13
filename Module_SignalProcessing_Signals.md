@@ -132,8 +132,7 @@ chirp.GenerateWave(WaveShape.Chirp, frequency: 100f);
 
 ### Frequency domain and resampling
 
-- `TransformToFrequencyDomain(ComputingContext?, WindowType?)` → `FrequencyDomain` (recommended)
-- `TransformToFrequencyDomain(WindowType?, FftVersion)` → `FrequencyDomain` (**obsolete**; see [ComputingContext](Module_ComputingContext))
+- `TransformToFrequencyDomain(ComputingContext?, WindowType?)` → `FrequencyDomain` (recommended; uses the SoA `FftButterflyFp32` kernel when SIMD/parallel is beneficial)
 - `ISingleThreadTimeDomainSignal.GetRms(context)` and other time-domain features (optional execution policy)
 - `Resample(float destinationSamplingRate, FirFilter?, int order)` → new `Signal`
 

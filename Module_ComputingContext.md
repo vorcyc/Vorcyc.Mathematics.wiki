@@ -83,8 +83,8 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 
 ### Signal processing
 
-- `ITimeDomainSignal.TransformToFrequencyDomain(ComputingContext?, WindowType?)`
-- `FastFourierTransform.Forward / Inverse(..., ComputingContext?)` (real/complex span and array overloads)
+- `ITimeDomainSignal.TransformToFrequencyDomain(ComputingContext?, WindowType?)` — uses the SoA `FftButterflyFp32` kernel via `FastFourierTransform`
+- `FastFourierTransform.Forward / Inverse(..., ComputingContext?)` (span, array, pointer, and in-place; SoA butterfly when `WillAccelerate`)
 - `TimeDomainCharacteristicOps.GetRms / GetAmplitude / GetAveragePower / ...`
 - `ISingleThreadTimeDomainSignal.GetRms(context)` and related extensions (bypass cached properties)
 - Mode decomposition (`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`) — see [Transforms](Module_SignalProcessing_Transforms#mode-decomposition):
@@ -232,11 +232,11 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 
 ---
 
-## Migration: `FftVersion` (obsolete)
+## Migration: FftVersion
 
-The following APIs are marked `[Obsolete]`; migrate to `ComputingContext`:
+`FftVersion`, `FastFourierTransform.Version`, and `TransformToFrequencyDomain(WindowType?, FftVersion)` were removed in 0.10.12. Use `ComputingContext` / `ComputingScope`:
 
-| Legacy API | New API |
+| Removed API | Replacement |
 |------------|---------|
 | `FftVersion.SIMD` | `ComputingContext.Simd` |
 | `FftVersion.Parallel` | `ComputingContext.Parallel` |
@@ -244,7 +244,7 @@ The following APIs are marked `[Obsolete]`; migrate to `ComputingContext`:
 | `TransformToFrequencyDomain(window, fftVersion)` | `TransformToFrequencyDomain(context, window)` |
 | `FastFourierTransform.Version = ...` | `ComputingScope.Enter(...)` or per-call `context` |
 
-Pointer-based FFT overloads without a `context` parameter still use the global `Version` delegate; prefer span/array overloads in new code.
+Pointer / in-place overloads without an explicit `context` argument pass `null`, which still honors `ComputingScope` and dispatches through the same SoA `FftButterflyFp32` path.
 
 ---
 
@@ -270,7 +270,6 @@ Pointer-based FFT overloads without a `context` parameter still use the global `
 - Bidiagonal QR iteration inside SVD — sequential by design (cancel polled)
 - Overlap-add filters — single-threaded implementations
 - GPU / CUDA — **not provided in the main package**; see [GPU policy](Module_GPU_Policy)
-- Removal of `FftVersion` and `FastFourierTransform.Version`
 
 > **Note:** Legacy APIs without a `context` parameter keep their previous behavior; only hot paths listed in this document read `ComputingContext` / `ComputingScope`.
 

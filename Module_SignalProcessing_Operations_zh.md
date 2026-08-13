@@ -1113,8 +1113,8 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
   - 返回值: 改变 RMS 后的 `Signal`。
 
 #### 17. Welch
-- `public static float[] Welch(Signal signal, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
-  - 使用 Welch 方法计算周期图。如果 `samplingRate`=0，则评估功率谱，否则评估功率谱密度。
+- `public static float[] Welch(Signal signal, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0, ComputingContext? context = null)`
+  - 使用 Welch 方法计算周期图。如果 `samplingRate`=0，则评估功率谱，否则评估功率谱密度。仅平均**完整** STFT 窗（经 `Stft.AveragePeriodogram`）。可选 `context` 驱动帧级并行 / SIMD。
   - 参数:
     - `signal`: 输入信号。
     - `windowSize`: 窗口大小（样本数），默认为 1024。
@@ -1122,6 +1122,7 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
     - `window`: 窗口函数，默认为 `WindowType.Hann`。
     - `fftSize`: FFT 大小，默认为 0。
     - `samplingRate`: 如果采样率=0，则评估功率谱，否则评估功率谱密度。
+    - `context`: 可选 `ComputingContext`（0.10.13+）。
   - 返回值: 周期图数组。
 
 #### 18. LombScargle
