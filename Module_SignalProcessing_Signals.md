@@ -73,7 +73,7 @@ For one-shot fill of an existing `Signal` / `DiscreteSignal`, use `GenerateWave(
 | `WaveShape` | Notes |
 |-------------|--------|
 | `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | Periodic waves; `frequency` in Hz |
-| `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | Noise; `frequency` ignored (AWGN uses fixed default σ) |
+| `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | Noise; `frequency` ignored (AWGN uses fixed default σ). **0.10.14**: `PinkNoise` uses Paul Kellet `PinkNoiseGenerator` (~±1; prior custom IIR removed) |
 | `Chirp` | Linear chirp; `frequency` is start Hz (end defaults to `min(f×10, 0.45×Nyquist)`) |
 | `Pulse` | Pulse train at `frequency` Hz, 50% duty |
 | `Ramp` | Linear ramp −1…+1 over the buffer; `frequency` ignored |

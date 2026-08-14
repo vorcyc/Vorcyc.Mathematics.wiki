@@ -11,7 +11,8 @@
 
 > **0.10.12**：所有 `FastFourierTransform.Forward` / `Inverse` 重载（span、array、指针、就地，因而 `ITimeDomainSignal.TransformToFrequencyDomain`）在 SIMD / 并行划算时走与 `Fft` / `RealFft` 相同的 SoA `FftButterflyFp32` 核；低于 SIMD 交叉点仍用原来的标量 `FastFourierTransformNormal`。AoS `FastFourierTransformSIMD` / `FastFourierTransformParallel`、`FftVersion` 枚举与 `FastFourierTransform.Version` **已删除**。请用 `ComputingContext` / `ComputingScope`。
 >
-> **0.10.13**：`Stft.AveragePeriodogram` 仅平均**完整窗**（SciPy/MATLAB `welch`）；`Operation.Welch` 增加 `ComputingContext?` 且 onesided DC/Nyquist 不 ×2；`RealFft`/`Fft` 谱接口带策略重载；STFT 帧并行 `NestedFrameFftContext`；`WindowBuilder.OfType` 支持周期窗。
+> **0.10.13**：`Stft.AveragePeriodogram` 仅平均**完整窗**（SciPy/MATLAB `welch`）；`Operation.Welch` 增加 `ComputingContext?`；`RealFft.PowerSpectrum` 增加带策略重载。
+> **0.10.14**：`Operation.Welch` onesided DC/Nyquist 不 ×2；`RealFft`/`Fft` 谱接口带策略重载；STFT 帧并行 `NestedFrameFftContext`；`WindowBuilder.OfType` 支持周期窗。
 
 > **0.9+**：请使用 [`ComputingContext`](Module_ComputingContext_zh) 指定 FFT 执行策略（`Forward(..., context)`、`Direct(..., context)` 或 `ComputingScope`）。
 

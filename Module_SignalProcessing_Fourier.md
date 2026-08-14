@@ -11,7 +11,8 @@ The static `FastFourierTransform` class remains the high-level entry point for p
 
 > **0.10.12**: All `FastFourierTransform.Forward` / `Inverse` overloads (span, array, pointer, in-place — and therefore `ITimeDomainSignal.TransformToFrequencyDomain`) use the same SoA `FftButterflyFp32` kernel as `Fft` / `RealFft` when SIMD or parallel is beneficial. Below the SIMD crossover they keep the original scalar `FastFourierTransformNormal`. The AoS `FastFourierTransformSIMD` / `FastFourierTransformParallel` kernels, the `FftVersion` enum, and `FastFourierTransform.Version` have been **removed**. Use `ComputingContext` / `ComputingScope`.
 >
-> **0.10.13**: `Stft.AveragePeriodogram` averages **complete** windows only (SciPy/MATLAB `welch`); `Operation.Welch` accepts `ComputingContext?` and applies SciPy onesided scaling (DC/Nyquist not ×2); `RealFft`/`Fft` spectrum APIs gain context overloads; STFT frame-parallel uses `NestedFrameFftContext`; `WindowBuilder.OfType` supports periodic windows.
+> **0.10.13**: `Stft.AveragePeriodogram` averages **complete** windows only (SciPy/MATLAB `welch`); `Operation.Welch` accepts `ComputingContext?`; `RealFft.PowerSpectrum` gains context-aware overloads.
+> **0.10.14**: SciPy onesided Welch scaling (DC/Nyquist not ×2); `RealFft`/`Fft` spectrum APIs gain context overloads; STFT frame-parallel uses `NestedFrameFftContext`; `WindowBuilder.OfType` supports periodic windows.
 
 > **0.9+**: Use [`ComputingContext`](Module_ComputingContext) to specify FFT execution strategy (`Forward(..., context)`, `Direct(..., context)`, or `ComputingScope`).
 

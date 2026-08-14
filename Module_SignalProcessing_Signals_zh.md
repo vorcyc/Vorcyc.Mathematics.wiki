@@ -73,7 +73,7 @@ Signal tone = gen.ToSignal(length: 48_000, samplingRate: 48_000f);
 | `WaveShape` | 说明 |
 |-------------|------|
 | `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | 周期波；`frequency` 为 Hz |
-| `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | 噪声；`frequency` 忽略（AWGN 使用固定默认 σ） |
+| `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | 噪声；`frequency` 忽略（AWGN 使用固定默认 σ）。**0.10.14**：`PinkNoise` 走 Paul Kellet `PinkNoiseGenerator`（约 ±1；旧自定义 IIR 已移除） |
 | `Chirp` | 线性啁啾；`frequency` 为起始 Hz（终止默认为 `min(f×10, 0.45×Nyquist)`） |
 | `Pulse` | `frequency` Hz 脉冲串，占空比 50% |
 | `Ramp` | 缓冲区内 −1…+1 线性斜坡；`frequency` 忽略 |
