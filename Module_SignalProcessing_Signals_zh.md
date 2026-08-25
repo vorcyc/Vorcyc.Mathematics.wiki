@@ -133,6 +133,7 @@ chirp.GenerateWave(WaveShape.Chirp, frequency: 100f);
 ### 频域与重采样
 
 - `TransformToFrequencyDomain(ComputingContext?, WindowType?)` → `FrequencyDomain`（推荐；SIMD/并行划算时走 SoA `FftButterflyFp32`）
+- `FrequencyDomain.IndexToFrequency`：**0.10.15** 起按 `TransformLength`（FFT 长度）映射；onesided 幅值 bin `0…N/2` 恒为非负 `bin·Δf`（勿再误用未补零的 `ActualLength`）
 - `ISingleThreadTimeDomainSignal.GetRms(context)` 等时域特征（可选执行策略）
 - `Resample(float destinationSamplingRate, FirFilter?, int order)` → 新 `Signal`
 

@@ -13,6 +13,7 @@
 >
 > **0.10.13**：`Stft.AveragePeriodogram` 仅平均**完整窗**（SciPy/MATLAB `welch`）；`Operation.Welch` 增加 `ComputingContext?`；`RealFft.PowerSpectrum` 增加带策略重载。
 > **0.10.14**：`Operation.Welch` onesided DC/Nyquist 不 ×2；`RealFft`/`Fft` 谱接口带策略重载；STFT 帧并行 `NestedFrameFftContext`；`WindowBuilder.OfType` 支持周期窗。
+> **0.10.15**：`FrequencyDomain.IndexToFrequency` 按 **`TransformLength`（FFT 长度）** 映射 bin，不再误用 `ActualLength`（未补零样点数）。补零 / Welch 后 onesided 谱右半 bin 不再读成错误负频率。
 
 > **0.9+**：请使用 [`ComputingContext`](Module_ComputingContext_zh) 指定 FFT 执行策略（`Forward(..., context)`、`Direct(..., context)` 或 `ComputingScope`）。
 

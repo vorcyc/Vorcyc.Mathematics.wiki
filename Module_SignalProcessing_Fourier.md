@@ -13,6 +13,7 @@ The static `FastFourierTransform` class remains the high-level entry point for p
 >
 > **0.10.13**: `Stft.AveragePeriodogram` averages **complete** windows only (SciPy/MATLAB `welch`); `Operation.Welch` accepts `ComputingContext?`; `RealFft.PowerSpectrum` gains context-aware overloads.
 > **0.10.14**: SciPy onesided Welch scaling (DC/Nyquist not ×2); `RealFft`/`Fft` spectrum APIs gain context overloads; STFT frame-parallel uses `NestedFrameFftContext`; `WindowBuilder.OfType` supports periodic windows.
+> **0.10.15**: `FrequencyDomain.IndexToFrequency` maps bins with **`TransformLength`** (FFT size), not `ActualLength` (unpadded samples). Zero-pad / Welch no longer yield bogus negative Hz on the upper half of a onesided spectrum.
 
 > **0.9+**: Use [`ComputingContext`](Module_ComputingContext) to specify FFT execution strategy (`Forward(..., context)`, `Direct(..., context)`, or `ComputingScope`).
 
