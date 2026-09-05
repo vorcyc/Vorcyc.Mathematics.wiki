@@ -253,6 +253,10 @@ float std  = gpr.PredictStd(xStar);    // band: mean ± k * std
 float var  = gpr.PredictVariance(xStar);
 ```
 
+> **0.10.17**: classic `CurveFitter` methods (Linear / Polynomial / Exponential / Logarithmic / Power / Sinusoidal / CubicSpline / LOWESS / MovingAverage / Nonlinear / BayesianLinear) take optional `CancellationToken`. GPR already did. Cubic spline `Predict` is binary search.
+
+> **0.10.16**: `CurveFitter` Polynomial / Exponential / Logarithmic / Power `Fit_SIMD` paths hoist `stackalloc` out of hot loops, avoiding large-N (~≥5×10⁵) `StackOverflow` under Auto/Simd. Linear SIMD was already safe.
+
 **Isolation Forest anomaly scores (0.10.10) + JSON snapshot (0.10.11)**
 
 ```csharp

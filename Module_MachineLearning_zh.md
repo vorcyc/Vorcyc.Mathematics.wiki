@@ -253,6 +253,10 @@ float std  = gpr.PredictStd(xStar);    // 置信带：mean ± k * std
 float var  = gpr.PredictVariance(xStar);
 ```
 
+> **0.10.17**：经典 `CurveFitter`（线性 / 多项式 / 指数 / 对数 / 幂 / 正弦 / 样条 / LOWESS / 移动平均 / 非线性 / 贝叶斯）增加可选 `CancellationToken`。GPR 原先已支持。三次样条 `Predict` 改为二分查找。
+
+> **0.10.16**：`CurveFitter` 多项式 / 指数 / 对数 / 幂的 `Fit_SIMD` 将 `stackalloc` 移出热循环复用，避免大 N（约 ≥5×10⁵）在 Auto/Simd 下 `StackOverflow`。线性回归 SIMD 不受影响。
+
 **Isolation Forest 异常打分（0.10.10）+ JSON 快照（0.10.11）**
 
 ```csharp

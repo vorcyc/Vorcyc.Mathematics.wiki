@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.15
+0.10.17
 
 :ledger:[完整导航](NavTree_zh)
 
@@ -60,7 +60,7 @@ Vorcyc® Mathematics 是一套主要面向.NET的数学库，旨在充分利用.
 
 ---
 
-另含 SVM、KNN 回归、聚类（DBSCAN、GMM、KMeans 等）、降维（PCA、t-SNE、LDA）、盲源分离（ICA / FastICA）、Isolation Forest 异常检测与 JSON 快照（0.10.11）、GPR 预测标准差/方差（0.10.10）、扩展模型 JSON 持久化与多种距离度量。可运行示例见 `Examples/MachineLearning_example/`。  
+另含 SVM、KNN 回归、聚类（DBSCAN、GMM、KMeans 等）、降维（PCA、t-SNE、LDA）、盲源分离（ICA / FastICA）、Isolation Forest 异常检测与 JSON 快照（0.10.11）、GPR 预测标准差/方差（0.10.10）、曲线拟合 SIMD 大 N `StackOverflow` 修复（0.10.16）、经典拟合 `CancellationToken`（0.10.17）、扩展模型 JSON 持久化与多种距离度量。可运行示例见 `Examples/MachineLearning_example/`。  
 :blue_book:[手册](Module_MachineLearning_zh)
 
 ---
