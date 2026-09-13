@@ -14,6 +14,7 @@
 > **0.10.13**：`Stft.AveragePeriodogram` 仅平均**完整窗**（SciPy/MATLAB `welch`）；`Operation.Welch` 增加 `ComputingContext?`；`RealFft.PowerSpectrum` 增加带策略重载。
 > **0.10.14**：`Operation.Welch` onesided DC/Nyquist 不 ×2；`RealFft`/`Fft` 谱接口带策略重载；STFT 帧并行 `NestedFrameFftContext`；`WindowBuilder.OfType` 支持周期窗。
 > **0.10.15**：`FrequencyDomain.IndexToFrequency` 按 **`TransformLength`（FFT 长度）** 映射 bin，不再误用 `ActualLength`（未补零样点数）。补零 / Welch 后 onesided 谱右半 bin 不再读成错误负频率。
+> **0.10.18**：`Fft<T>` / `RealFft<T>` 将 `float` 派发到 `Fft`/`RealFft`，将 `double` 派发到 `Fft64`/`RealFft64`。模态分解走这些门面，样本缓冲留在 `T`。
 
 > **0.9+**：请使用 [`ComputingContext`](Module_ComputingContext_zh) 指定 FFT 执行策略（`Forward(..., context)`、`Direct(..., context)` 或 `ComputingScope`）。
 
@@ -27,8 +28,10 @@
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform 类](#vorcycmathematicssignalprocessingfourierfastfouriertransform-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Fft 类](#vorcycmathematicssignalprocessingfourierfft-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Fft64 类](#vorcycmathematicssignalprocessingfourierfft64-类)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Fft&lt;T> 类](#vorcycmathematicssignalprocessingfourierfftt-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft 类](#vorcycmathematicssignalprocessingfourierrealfft-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft64 类](#vorcycmathematicssignalprocessingfourierrealfft64-类)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft&lt;T> 类](#vorcycmathematicssignalprocessingfourierrealfftt-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Stft 类](#vorcycmathematicssignalprocessingfourierstft-类)  
 - :bookmark: [FftButterflyFp32 / FftButterflyFp64（内部内核）](#fftbutterflyfp32--fftbutterflyfp64内部内核)  
 
@@ -419,6 +422,34 @@ public class Fft64Example
     }
 }
 ```
+
+
+## Vorcyc.Mathematics.SignalProcessing.Fourier.Fft&lt;T> 类
+
+`Fft<T>`（0.10.18）是泛型复数 FFT 门面：`float` 派发到 `Fft`，`double` 派发到 `Fft64`。其他 `T` 抛 `NotSupportedException`。
+
+### 方法
+
+- `public Fft(int fftSize = 512)`
+- `public void Direct(T[] re, T[] im, ComputingContext? context = null)`
+- `public void Inverse(T[] re, T[] im, ComputingContext? context = null)`
+- `public void InverseNorm(T[] re, T[] im, ComputingContext? context = null)`
+
+```csharp
+var fft = new Fft<float>(256);
+fft.Direct(re, im, ComputingContext.Simd);
+```
+
+## Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft&lt;T> 类
+
+`RealFft<T>`（0.10.18）是对应的实输入门面：`float` → `RealFft`，`double` → `RealFft64`。
+
+### 方法
+
+- `public RealFft(int size)`
+- `public void Direct(T[] input, T[] re, T[] im, ComputingContext? context = null)`
+- `public void Inverse(T[] re, T[] im, T[] output, ComputingContext? context = null)`
+- `public void InverseNorm(T[] re, T[] im, T[] output, ComputingContext? context = null)`
 
 
 ## Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft 类

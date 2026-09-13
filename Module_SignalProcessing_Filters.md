@@ -5,6 +5,30 @@ Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Filters
 
 The `Vorcyc.Mathematics.SignalProcessing.Filters` namespace includes 1D filters: adaptive (`LmfFilter`, `LmsFilter`, `NlmfFilter`, `NlmsFilter`, `RlsFilter`, etc.), base types (`FilterChain`, `FirFilter`, `IirFilter`, `StereoFilter`, etc.), Bessel, biquad, Butterworth, Chebyshev, elliptic, FIR design (`Fda`), one-pole, polyphase, comb, DC removal, de-emphasis, Hilbert, median, moving average, pre-emphasis, RASTA, Savitzky–Golay, Thiran, and Wiener filters.
 
+> **0.10.18**: Filter kernels, FDA, and analog prototypes have a `T` track (`float` / `double`) alongside the existing float types. `new IirFilter(IEnumerable<double>, …)` / `FirFilter(IEnumerable<double>)` / `ZiFilter(IEnumerable<double>, …)` still cast to float — use the generic / `*64` types to keep precision.
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter&lt;T&gt; / IirFilter64
+
+`IirFilter<T>` implements the same delay-line difference equation as `IirFilter`, for `float` and `double` only (`IOnlineFilter<T>`). `IirFilter64` is `IirFilter<double>`.
+
+```csharp
+var tf = DesignFilter.IirLpTf(0.1, PrototypeButterworth.Poles<double>(4));
+var f64 = new IirFilter<double>(tf);
+double[] y = f64.ApplyTo(x);
+```
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction&lt;T&gt;
+
+Coefficients, zpk (`Zeros` / `Poles` / `ZpToTf` / `TfToZp`), `StateSpace` / `StateSpace<T>`, `Zi`, `ImpulseResponse`, `FrequencyResponse` (`Fft<T>`), `GroupDelay` / `PhaseDelay`, `Normalize` / `NormalizeAt`, series / parallel `*` / `+`.
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter&lt;T&gt; / ZiFilter&lt;T&gt;
+
+`FirFilter<T>` is the delay-line FIR kernel; `ZiFilter<T>` keeps a state vector and `ZeroPhase` (filtfilt). `FirFilter64` / `ZiFilter64` are the `double` aliases.
+
+## FDA in T
+
+`DesignFilter.IirLpTf<T>` / `IirHpTf` / `IirBpTf` / `IirBsTf`, notch / peak / comb, SOS, `FirWin*` / `Fir` / `FirEquiripple*` / `Remez<T>`. Prototypes: `PrototypeButterworth.Poles<T>`, Chebyshev I/II, elliptic, Bessel. Designed wrappers (`Butterworth.LowPassFilter<T>`, BiQuad / OnePole cookbook, …) inherit `ZiFilter<T>` or `IirFilter<T>`.
+
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters
 
@@ -21,6 +45,8 @@ The `Vorcyc.Mathematics.SignalProcessing.Filters` namespace includes 1D filters:
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.FilterChain class](#vorcycmathematicssignalprocessingfiltersbasefilterchain-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter class](#vorcycmathematicssignalprocessingfiltersbasefirfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter class](#vorcycmathematicssignalprocessingfiltersbaseiirfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter&lt;T&gt; / IirFilter64](#vorcycmathematicssignalprocessingfiltersbaseiirfiltert--iirfilter64)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction&lt;T&gt;](#vorcycmathematicssignalprocessingfiltersbasetransferfunctiont)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.StereoFilter class](#vorcycmathematicssignalprocessingfiltersbasestereofilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction class](#vorcycmathematicssignalprocessingfiltersbasetransferfunction-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.ZiFilter class](#vorcycmathematicssignalprocessingfiltersbasezifilter-class)  

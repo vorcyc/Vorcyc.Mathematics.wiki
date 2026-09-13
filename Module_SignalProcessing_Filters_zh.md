@@ -5,6 +5,30 @@
 
 `Vorcyc.Mathematics.SignalProcessing.Filters` 命名空间包含多种一维滤波器类，包括自适应滤波器（如 `LmfFilter`、`LmsFilter`、`NlmfFilter`、`NlmsFilter`、`RlsFilter` 等）、基础滤波器（如 `FilterChain`、`FirFilter`、`IirFilter`、`StereoFilter` 等）、贝塞尔滤波器、双二阶滤波器、巴特沃斯滤波器、切比雪夫滤波器、椭圆滤波器、FIR 滤波器设计器、单极滤波器、多相滤波器、梳状滤波器、直流去除滤波器、去加重滤波器、Hilbert 滤波器、中值滤波器、移动平均滤波器、预加重滤波器、RASTA 滤波器、Savitzky-Golay 滤波器、Thiran 滤波器和维纳滤波器。这些类提供了丰富的滤波功能，适用于各种信号处理需求。
 
+> **0.10.18**：滤波核、FDA 与模拟原型都有 `T` 轨（`float` / `double`），与现有 float 类型并存。`new IirFilter(IEnumerable<double>, …)` / `FirFilter(IEnumerable<double>)` / `ZiFilter(IEnumerable<double>, …)` 仍会窄成 float — 要保精度用泛型或 `*64`。
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter&lt;T&gt; / IirFilter64
+
+`IirFilter<T>` 与 `IirFilter` 使用同一套 delay-line 差分方程，仅支持 `float` / `double`（`IOnlineFilter<T>`）。`IirFilter64` 即 `IirFilter<double>`。
+
+```csharp
+var tf = DesignFilter.IirLpTf(0.1, PrototypeButterworth.Poles<double>(4));
+var f64 = new IirFilter<double>(tf);
+double[] y = f64.ApplyTo(x);
+```
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction&lt;T&gt;
+
+系数、零极点（`Zeros` / `Poles` / `ZpToTf` / `TfToZp`）、`StateSpace` / `StateSpace<T>`、`Zi`、冲激响应、频响（`Fft<T>`）、`GroupDelay` / `PhaseDelay`、`Normalize` / `NormalizeAt`、串联 `*` / 并联 `+`。
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter&lt;T&gt; / ZiFilter&lt;T&gt;
+
+`FirFilter<T>` 是 delay-line FIR 核；`ZiFilter<T>` 带状态向量和 `ZeroPhase`（filtfilt）。`FirFilter64` / `ZiFilter64` 是 `double` 别名。
+
+## FDA（T）
+
+`DesignFilter.IirLpTf<T>` / `IirHpTf` / `IirBpTf` / `IirBsTf`、notch / peak / comb、SOS、`FirWin*` / `Fir` / `FirEquiripple*` / `Remez<T>`。原型：`PrototypeButterworth.Poles<T>`、Chebyshev I/II、椭圆、Bessel。设计包装（`Butterworth.LowPassFilter<T>`、BiQuad / OnePole cookbook 等）继承 `ZiFilter<T>` 或 `IirFilter<T>`。
+
 
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Filters
 
@@ -21,6 +45,8 @@
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.FilterChain 类](#vorcycmathematicssignalprocessingfiltersbasefilterchain-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter 类](#vorcycmathematicssignalprocessingfiltersbasefirfilter-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter 类](#vorcycmathematicssignalprocessingfiltersbaseiirfilter-类)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter&lt;T&gt; / IirFilter64](#vorcycmathematicssignalprocessingfiltersbaseiirfiltert--iirfilter64)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction&lt;T&gt;](#vorcycmathematicssignalprocessingfiltersbasetransferfunctiont)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.StereoFilter 类](#vorcycmathematicssignalprocessingfiltersbasestereofilter-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction 类](#vorcycmathematicssignalprocessingfiltersbasetransferfunction-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.ZiFilter 类](#vorcycmathematicssignalprocessingfiltersbasezifilter-类)  

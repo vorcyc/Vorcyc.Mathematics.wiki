@@ -10,6 +10,8 @@ This module provides rich signal processing across audio effects, feature extrac
 > **0.10.1 reorganization:** The Fourier family is consolidated under `Vorcyc.Mathematics.SignalProcessing.Fourier` — `Fft`, `Fft64`, `RealFft`, `RealFft64`, `Stft`, and the shared `FftButterflyFp32` / `FftButterflyFp64` SIMD/parallel kernels all live there now. `RealOnlyFFT_Fp32` has been removed; use `RealFft` (or `Fft` for full complex I/O) instead. See [Fourier transforms](Module_SignalProcessing_Fourier).
 
 > **0.10.7:** Mode decomposition (EMD / EEMD / CEEMDAN / VMD / … / HHT) is under `Transforms.ModeDecomposition`; see [Transform operations](Module_SignalProcessing_Transforms#mode-decomposition).
+>
+> **0.10.18:** `Fft<T>` / `RealFft<T>` / `HilbertTransform<T>` facades; mode-decomposition sample buffers stay in `T`; filter kernels + FDA in `T` (`IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / `TransferFunction<T>` / `DesignFilter.*<T>` / BiQuad / OnePole / analog prototypes).
 
 > Root namespace for all types in this module: `Vorcyc.Mathematics.SignalProcessing`
 

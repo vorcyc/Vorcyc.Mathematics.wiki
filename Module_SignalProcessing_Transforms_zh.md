@@ -10,6 +10,8 @@
 > **0.10.7**：模态分解位于 `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`（见下文 [模态分解](#模态分解-mode-decomposition)）。
 
 > **0.10.8**：Z / 拉普拉斯 / 双线性 — 见 [Z 与拉普拉斯](#z-与拉普拉斯)。
+>
+> **0.10.18**：模态分解样本缓冲通过 `Fft<T>` / `HilbertTransform<T>` / `NaturalCubicSpline<T>` 留在 `T`（EEMD / CEEMDAN 仍用 `double` 做集成平均）。非泛型 `HilbertTransform`（float）保留。
 
 
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Transforms
@@ -40,7 +42,7 @@
 
 命名空间：`Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`
 
-对实信号（`float` / `double`）做自适应 / 变分 / 谱模态分离。应用侧优先使用门面 `ModeDecomposer`。各算法均接受可选 options、`CancellationToken` 与 `IProgress<ModeDecompositionProgress>`。CPU 策略通过 options 的 `ComputingContext?`（或外围 `ComputingScope`）设置。详见 [计算上下文](Module_ComputingContext_zh#信号处理)。
+对实信号（`float` / `double`）做自适应 / 变分 / 谱模态分离。应用侧优先使用门面 `ModeDecomposer`。各算法均接受可选 options、`CancellationToken` 与 `IProgress<ModeDecompositionProgress>`。CPU 策略通过 options 的 `ComputingContext?`（或外围 `ComputingScope`）设置。0.10.18 起 VMD / MVMD / EWT / HHT / SSA / EMD / MEMD 的 FFT、解析信号与包络样条留在 `T`，不再为调用 `Fft64` 把整段缓冲抬到 `double`。详见 [计算上下文](Module_ComputingContext_zh#信号处理)。
 
 | 类型 | 作用 |
 |------|------|
@@ -52,7 +54,7 @@
 | `MultivariateVariationalModeDecomposition` | MVMD — 多通道 VMD |
 | `SingularSpectrumAnalysis` | SSA — 轨迹矩阵 + SVD + 分组 |
 | `EmpiricalWaveletTransform` | EWT — 自适应小波滤波器组 |
-| `HilbertHuangTransform` | 瞬时幅值 / 频率 + 可选稀疏 Hilbert 谱 |
+| `HilbertHuangTransform` | 经 `HilbertTransform<T>` 的瞬时幅值 / 频率 + 可选稀疏 Hilbert 谱 |
 | `ModeDecomposer` | 静态门面：`Emd` / `Eemd` / `Ceemdan` / `Vmd` / `Hht` / `Instantaneous` / `Memd` / `Mvmd` / `Ssa` / `Ewt` |
 
 ### Hilbert–Huang 说明

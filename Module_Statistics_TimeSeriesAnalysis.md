@@ -17,6 +17,7 @@ Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Time series a
 - :bookmark: [PartialAutocorrelation method](#5-partialautocorrelation-method)  
 - :bookmark: [MovingAverage method](#6-movingaverage-method)  
 - :bookmark: [ExponentialSmoothing method](#7-exponentialsmoothing-method)  
+- :bookmark: [Holt / Holt–Winters (0.10.18)](#8-holt--holt–winters-01018)  
 
 ---
 
@@ -81,6 +82,26 @@ Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Time series a
     - `series`: Time series data.
     - `alpha`: Smoothing coefficient.
   - Returns: Exponentially smoothed time series.
+
+#### 8. Holt / Holt–Winters (0.10.18)
+These live on the same `TimeSeriesAnalysis` partial class (`TimeSeriesAnalysis_Extended.cs`).
+
+- `public static T[] Holt<T>(this ReadOnlySpan<T> series, T alpha, T beta)`
+  - Double exponential smoothing fitted values.
+- `public static (T[] Fitted, HoltState<T> State) HoltWithState<T>(this ReadOnlySpan<T> series, T alpha, T beta)`
+  - Same recurrence, plus the terminal **level** and **trend** (not `fitted[^1] - fitted[^2]`).
+- `public static T[] ForecastHolt<T>(this ReadOnlySpan<T> series, int forecastPeriod, T alpha, T beta)`
+  - Extrapolates `LastLevel + h · LastTrend`.
+- `public static (T[] Fitted, T[] Forecast) HoltWinters<T>(...)`
+  - Additive Holt–Winters; forecast uses the last-season vector `S[(h-1) mod m]`.
+- `public static (T[] Fitted, T[] Forecast, HoltWintersState<T> State) HoltWintersWithState<T>(...)`
+  - Also returns `LastLevel`, `LastTrend`, and `LastSeasonal` so a caller can continue without refitting.
+
+```csharp
+var (fitted, state) = series.HoltWithState(0.8, 0.3);
+double[] ahead = series.ForecastHolt(5, 0.8, 0.3);
+var (hwFit, hwFc, hwState) = series.HoltWintersWithState(12, 6, 0.4, 0.1, 0.2);
+```
 
 ### Code example
 Example using multiple methods from the `TimeSeriesAnalysis` class, with comments:

@@ -4,6 +4,8 @@
 
 Vorcyc.Mathematics.Statistics 命名空间提供了全面的统计分析工具，包括基本统计函数、高级统计函数、概率分布计算、序列比较与查找、协方差与相关系数分析、极值查找、数值操作扩展和时间序列分析。
 
+> **0.10.18**：Holt / Holt–Winters 暴露末状态（`HoltWithState` / `HoltWintersWithState`）；`ForecastHolt` 使用递推末趋势。详见 [时间序列分析](Module_Statistics_TimeSeriesAnalysis_zh)。
+
 > 本模块所有类型的根命名空间为 ：Vorcyc.Mathematics.Statistics
 
 :ledger:目录  

@@ -14,7 +14,7 @@ factor analysis, principal component analysis (PCA), t-SNE dimensionality reduct
 | Preprocessing | `Preprocessing.*` | `StandardScaler`, `MinMaxScaler`, `LabelEncoder`, `OneHotEncoder` |
 | Evaluation | `EvaluationMetrics`, `ClassificationMetrics` | MSE/RMSE/accuracy, confusion matrix, P/R/F1 |
 | Utilities | `DataSplit`, `CrossValidation`, `GridSearch`, `ModelBatchExtensions`, `IBatchClassifier` / `IBatchRegressor` | Split, K-fold CV, grid search, batch prediction |
-| Dimensionality reduction | `DimensionalityReduction.LDA` | Linear discriminant analysis |
+| Dimensionality reduction | `DimensionalityReduction.LDA`, `PCA<TSelf>` | LDA; PCA with out-of-sample `Transform` (0.10.18) |
 | Source separation | `Decomposition.ICA` | FastICA blind source separation (log-cosh / exp / cube, symmetric / deflation) |
 | Serialization | `Serialization.ModelJsonPersistence` | Scaler / Softmax / scaler-chain / kNN / RF / SVM / IsolationForest JSON persistence (IF Save/Load: 0.10.11) |
 | Anomaly detection | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot (persist: 0.10.11) |
@@ -1384,6 +1384,14 @@ public class FactorAnalysisExample
 - `public MachineLearningTask Task { get; }`
   - Task type; supports dimensionality reduction.
 
+#### 2. Means / Eigenvalues / Eigenvectors (0.10.18)
+- `public TSelf[] Means { get; }`
+  - Per-feature means used to center training and out-of-sample rows.
+- `public TSelf[] Eigenvalues { get; }`
+  - Covariance eigenvalues, already sorted descending.
+- `public TSelf[][] Eigenvectors { get; }`
+  - Principal axes; index `j` is component `j`.
+
 ### Constructors
 
 #### 1. PCA
@@ -1397,10 +1405,14 @@ public class FactorAnalysisExample
 
 #### 1. Transform
 - `public TSelf[,] Transform()`
-  - Transforms data to principal components.
+  - Transforms the (already centered) training data to principal components.
   - Returns: Transformed principal components.
 
-#### 2. GetExplainedVarianceRatio
+#### 2. Transform (out-of-sample, 0.10.18)
+- `public TSelf[,] Transform(TSelf[,] x, int? components = null)`
+  - Centers `x` with the fitted means and projects onto the first `components` axes (all of them when null).
+
+#### 3. GetExplainedVarianceRatio
 - `public TSelf[] GetExplainedVarianceRatio()`
   - Gets explained variance ratios.
   - Returns: Explained variance ratio array.

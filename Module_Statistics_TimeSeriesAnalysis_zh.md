@@ -17,6 +17,7 @@
 - :bookmark: [PartialAutocorrelation 方法](#5-partialautocorrelation-方法)  
 - :bookmark: [MovingAverage 方法](#6-movingaverage-方法)  
 - :bookmark: [ExponentialSmoothing 方法](#7-exponentialsmoothing-方法)  
+- :bookmark: [Holt / Holt–Winters（0.10.18）](#8-holt--holt–winters01018)  
 
 ---
 
@@ -81,6 +82,26 @@ Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis 是一个提供时间序列分�
     - `series`: 时间序列数据。
     - `alpha`: 平滑系数。
   - 返回值: 指数平滑后的时间序列。
+
+#### 8. Holt / Holt–Winters（0.10.18）
+这些方法在同一个 `TimeSeriesAnalysis` 分部类（`TimeSeriesAnalysis_Extended.cs`）。
+
+- `public static T[] Holt<T>(this ReadOnlySpan<T> series, T alpha, T beta)`
+  - 二次指数平滑的拟合值。
+- `public static (T[] Fitted, HoltState<T> State) HoltWithState<T>(this ReadOnlySpan<T> series, T alpha, T beta)`
+  - 同一递推，另返回末 **level** 与 **trend**（不是 `fitted[^1] - fitted[^2]`）。
+- `public static T[] ForecastHolt<T>(this ReadOnlySpan<T> series, int forecastPeriod, T alpha, T beta)`
+  - 按 `LastLevel + h · LastTrend` 外推。
+- `public static (T[] Fitted, T[] Forecast) HoltWinters<T>(...)`
+  - 加法 Holt–Winters；预报使用末季向量 `S[(h-1) mod m]`。
+- `public static (T[] Fitted, T[] Forecast, HoltWintersState<T> State) HoltWintersWithState<T>(...)`
+  - 同时返回 `LastLevel`、`LastTrend`、`LastSeasonal`，便于不重新拟合地继续预报。
+
+```csharp
+var (fitted, state) = series.HoltWithState(0.8, 0.3);
+double[] ahead = series.ForecastHolt(5, 0.8, 0.3);
+var (hwFit, hwFc, hwState) = series.HoltWintersWithState(12, 6, 0.4, 0.1, 0.2);
+```
 
 ### 代码示例
 以下是一个使用 TimeSeriesAnalysis 类中多个方法的示例，并在示例中加入了注释：

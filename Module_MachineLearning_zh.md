@@ -14,7 +14,7 @@
 | 预处理 | `Preprocessing.*` | `StandardScaler`、`MinMaxScaler`、`LabelEncoder`、`OneHotEncoder` |
 | 评估 | `EvaluationMetrics`、`ClassificationMetrics` | MSE/RMSE/准确率、混淆矩阵、P/R/F1 |
 | 工具 | `DataSplit`、`CrossValidation`、`GridSearch`、`ModelBatchExtensions`、`IBatchClassifier` / `IBatchRegressor` | 划分、K 折 CV、网格搜索、批量预测 |
-| 降维 | `DimensionalityReduction.LDA` | 线性判别分析 |
+| 降维 | `DimensionalityReduction.LDA`、`PCA<TSelf>` | LDA；PCA 样本外 `Transform`（0.10.18） |
 | 源分离 | `Decomposition.ICA` | FastICA 盲源分离（log-cosh / exp / cube，对称 / 逐次提取）|
 | 序列化 | `Serialization.ModelJsonPersistence` | Scaler / Softmax / Scaler 链 / kNN / RF / SVM / IsolationForest JSON 持久化（IF Save/Load：0.10.11） |
 | 异常检测 | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot（持久化：0.10.11） |
@@ -1396,6 +1396,14 @@ Vorcyc.Mathematics.MachineLearning.DimensionalityReduction.PCA&lt;TSelf> 是一�
 - `public MachineLearningTask Task { get; }`
   - 获取 PCA 的任务类型，支持降维。
 
+#### 2. Means / Eigenvalues / Eigenvectors（0.10.18）
+- `public TSelf[] Means { get; }`
+  - 拟合时的逐特征均值，用于中心化训练与样本外行。
+- `public TSelf[] Eigenvalues { get; }`
+  - 协方差特征值，已按降序排列。
+- `public TSelf[][] Eigenvectors { get; }`
+  - 主轴；下标 `j` 对应第 `j` 个主成分。
+
 ### 构造器
 
 #### 1. PCA
@@ -1409,10 +1417,14 @@ Vorcyc.Mathematics.MachineLearning.DimensionalityReduction.PCA&lt;TSelf> 是一�
 
 #### 1. Transform
 - `public TSelf[,] Transform()`
-  - 将原始数据转换为主成分。
+  - 将（已中心化的）训练数据转换为主成分。
   - 返回值: 转换后的主成分数据。
 
-#### 2. GetExplainedVarianceRatio
+#### 2. Transform（样本外，0.10.18）
+- `public TSelf[,] Transform(TSelf[,] x, int? components = null)`
+  - 用拟合均值中心化 `x`，再投影到前 `components` 个主轴（为 null 时用全部）。
+
+#### 3. GetExplainedVarianceRatio
 - `public TSelf[] GetExplainedVarianceRatio()`
   - 获取解释的方差比例。
   - 返回值: 解释的方差比例数组。

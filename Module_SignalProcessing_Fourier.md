@@ -14,6 +14,7 @@ The static `FastFourierTransform` class remains the high-level entry point for p
 > **0.10.13**: `Stft.AveragePeriodogram` averages **complete** windows only (SciPy/MATLAB `welch`); `Operation.Welch` accepts `ComputingContext?`; `RealFft.PowerSpectrum` gains context-aware overloads.
 > **0.10.14**: SciPy onesided Welch scaling (DC/Nyquist not ×2); `RealFft`/`Fft` spectrum APIs gain context overloads; STFT frame-parallel uses `NestedFrameFftContext`; `WindowBuilder.OfType` supports periodic windows.
 > **0.10.15**: `FrequencyDomain.IndexToFrequency` maps bins with **`TransformLength`** (FFT size), not `ActualLength` (unpadded samples). Zero-pad / Welch no longer yield bogus negative Hz on the upper half of a onesided spectrum.
+> **0.10.18**: `Fft<T>` / `RealFft<T>` dispatch `float` to `Fft`/`RealFft` and `double` to `Fft64`/`RealFft64`. Mode decomposition uses these facades so sample buffers stay in `T`.
 
 > **0.9+**: Use [`ComputingContext`](Module_ComputingContext) to specify FFT execution strategy (`Forward(..., context)`, `Direct(..., context)`, or `ComputingScope`).
 
@@ -27,8 +28,10 @@ The static `FastFourierTransform` class remains the high-level entry point for p
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.FastFourierTransform class](#vorcycmathematicssignalprocessingfourierfastfouriertransform-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Fft class](#vorcycmathematicssignalprocessingfourierfft-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Fft64 class](#vorcycmathematicssignalprocessingfourierfft64-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Fft&lt;T> class](#vorcycmathematicssignalprocessingfourierfftt-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft class](#vorcycmathematicssignalprocessingfourierrealfft-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft64 class](#vorcycmathematicssignalprocessingfourierrealfft64-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft&lt;T> class](#vorcycmathematicssignalprocessingfourierrealfftt-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Fourier.Stft class](#vorcycmathematicssignalprocessingfourierstft-class)  
 - :bookmark: [FftButterflyFp32 / FftButterflyFp64 (internal kernels)](#fftbutterflyfp32--fftbutterflyfp64-internal-kernels)  
 
@@ -420,6 +423,34 @@ public class Fft64Example
     }
 }
 ```
+
+
+## Vorcyc.Mathematics.SignalProcessing.Fourier.Fft&lt;T> class
+
+`Fft<T>` (0.10.18) is a generic complex-FFT facade: `float` dispatches to `Fft`, `double` to `Fft64`. Other `T` types throw `NotSupportedException`.
+
+### Methods
+
+- `public Fft(int fftSize = 512)`
+- `public void Direct(T[] re, T[] im, ComputingContext? context = null)`
+- `public void Inverse(T[] re, T[] im, ComputingContext? context = null)`
+- `public void InverseNorm(T[] re, T[] im, ComputingContext? context = null)`
+
+```csharp
+var fft = new Fft<float>(256);
+fft.Direct(re, im, ComputingContext.Simd);
+```
+
+## Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft&lt;T> class
+
+`RealFft<T>` (0.10.18) is the matching real-input facade: `float` → `RealFft`, `double` → `RealFft64`.
+
+### Methods
+
+- `public RealFft(int size)`
+- `public void Direct(T[] input, T[] re, T[] im, ComputingContext? context = null)`
+- `public void Inverse(T[] re, T[] im, T[] output, ComputingContext? context = null)`
+- `public void InverseNorm(T[] re, T[] im, T[] output, ComputingContext? context = null)`
 
 
 ## Vorcyc.Mathematics.SignalProcessing.Fourier.RealFft class

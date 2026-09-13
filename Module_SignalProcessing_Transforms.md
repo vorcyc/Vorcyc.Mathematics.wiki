@@ -10,6 +10,8 @@ The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, 
 > **0.10.7**: Mode decomposition lives under `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition` (see [Mode decomposition](#mode-decomposition) below).
 
 > **0.10.8**: Z / Laplace / bilinear helpers — see [Z and Laplace](#z-and-laplace).
+>
+> **0.10.18**: Mode decomposition keeps sample buffers in `T` via `Fft<T>` / `HilbertTransform<T>` / `NaturalCubicSpline<T>` (EEMD / CEEMDAN still average in `double`). The non-generic `HilbertTransform` (float) remains.
 
 
 > All types below are in namespace:Vorcyc.Mathematics.SignalProcessing.Transforms
@@ -40,7 +42,7 @@ The `Vorcyc.Mathematics.SignalProcessing.Transforms` namespace contains `Dct1`, 
 
 Namespace: `Vorcyc.Mathematics.SignalProcessing.Transforms.ModeDecomposition`
 
-Adaptive / variational / spectral mode separation for real signals (`float` / `double`). Prefer the facade `ModeDecomposer` from apps. Every algorithm accepts optional options, `CancellationToken`, and `IProgress<ModeDecompositionProgress>`. CPU policy is set via options’ `ComputingContext?` (or ambient `ComputingScope`). Details: [ComputingContext](Module_ComputingContext#signal-processing).
+Adaptive / variational / spectral mode separation for real signals (`float` / `double`). Prefer the facade `ModeDecomposer` from apps. Every algorithm accepts optional options, `CancellationToken`, and `IProgress<ModeDecompositionProgress>`. CPU policy is set via options’ `ComputingContext?` (or ambient `ComputingScope`). From 0.10.18 VMD / MVMD / EWT / HHT / SSA / EMD / MEMD stay in `T` (FFT, Hilbert analytic signal, and envelope spline); they no longer promote the whole buffer to `double` just to call `Fft64`. Details: [ComputingContext](Module_ComputingContext#signal-processing).
 
 | Type | Role |
 |------|------|
@@ -52,7 +54,7 @@ Adaptive / variational / spectral mode separation for real signals (`float` / `d
 | `MultivariateVariationalModeDecomposition` | MVMD — multi-channel VMD |
 | `SingularSpectrumAnalysis` | SSA — trajectory matrix + SVD + grouping |
 | `EmpiricalWaveletTransform` | EWT — adaptive wavelet filter bank |
-| `HilbertHuangTransform` | Instantaneous amplitude / frequency + optional sparse Hilbert spectrum |
+| `HilbertHuangTransform` | Instantaneous amplitude / frequency via `HilbertTransform<T>` + optional sparse Hilbert spectrum |
 | `ModeDecomposer` | Static facade: `Emd` / `Eemd` / `Ceemdan` / `Vmd` / `Hht` / `Instantaneous` / `Memd` / `Mvmd` / `Ssa` / `Ewt` |
 
 ### Hilbert–Huang notes
