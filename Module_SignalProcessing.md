@@ -12,6 +12,8 @@ This module provides rich signal processing across audio effects, feature extrac
 > **0.10.7:** Mode decomposition (EMD / EEMD / CEEMDAN / VMD / … / HHT) is under `Transforms.ModeDecomposition`; see [Transform operations](Module_SignalProcessing_Transforms#mode-decomposition).
 >
 > **0.10.18:** `Fft<T>` / `RealFft<T>` / `HilbertTransform<T>` facades; mode-decomposition sample buffers stay in `T`; filter kernels + FDA in `T` (`IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / `TransferFunction<T>` / `DesignFilter.*<T>` / BiQuad / OnePole / analog prototypes).
+>
+> **0.10.19:** `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` and `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` keep FFT conv / xcorr / block / complex in `T`. Classic float types unchanged (OLA/OLS `IEnumerable<double>` ctors still cast).
 
 > Root namespace for all types in this module: `Vorcyc.Mathematics.SignalProcessing`
 

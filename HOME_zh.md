@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.18
+0.10.19
 
 :ledger:[完整导航](NavTree_zh)
 
@@ -65,7 +65,7 @@ Vorcyc® Mathematics 是一套主要面向.NET的数学库，旨在充分利用.
 
 ---
 
-**信号处理模块**：该模块提供了丰富的信号处理功能，涵盖了音效处理、特征提取、滤波（0.10.18 起 `IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / FDA 留在 `T`）、傅里叶变换（0.10.18 起 `Fft<T>` / `RealFft<T>`）、常用操作、信号定义与操作、变换操作（0.10.18 起模态分解样本缓冲留在 `T`）和窗函数等多个方面。**0.9 起以 `Signal` / `SignalSegment` 作为时域信号主 API**（`float` 采样率、零拷贝切片、`ReadOnlySpan` 热路径）；`DiscreteSignal` 保留但已标记过时。详见 [信号定义和相关操作](Module_SignalProcessing_Signals_zh)。  
+**信号处理模块**：该模块提供了丰富的信号处理功能，涵盖了音效处理、特征提取、滤波（0.10.18 起 `IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / FDA 留在 `T`）、傅里叶变换（0.10.18 起 `Fft<T>` / `RealFft<T>`）、卷积（0.10.19 起 `Convolver<T>` / `Operation.Convolve<T>`）、常用操作、信号定义与操作、变换操作（0.10.18 起模态分解样本缓冲留在 `T`）和窗函数等多个方面。**0.9 起以 `Signal` / `SignalSegment` 作为时域信号主 API**（`float` 采样率、零拷贝切片、`ReadOnlySpan` 热路径）；`DiscreteSignal` 保留但已标记过时。详见 [信号定义和相关操作](Module_SignalProcessing_Signals_zh)。  
 :blue_book:[手册](Module_SignalProcessing_zh)
 
 ---
@@ -87,7 +87,7 @@ Vorcyc® Mathematics 是一套主要面向.NET的数学库，旨在充分利用.
 
 ## 扩展库
 
-***FFTW 扩展***（独立 NuGet 包：`Vorcyc.Mathematics.Extensions.FFTW`，0.10.18；FFTW API 无变更）：基于 FFTW 本地库的 .NET 封装，提供高性能的离散傅里叶变换。支持单精度与双精度的 1D / 2D / 3D / N-D 复数到复数 (C2C)、实数到复数 (R2C)、复数到实数 (C2R) 以及实数到实数 (R2R) 变换。还包括基于 FFT 的希尔伯特变换、包络计算以及将实验性信号类型转换到频域的扩展方法。  
+***FFTW 扩展***（独立 NuGet 包：`Vorcyc.Mathematics.Extensions.FFTW`，0.10.19；FFTW API 无变更）：基于 FFTW 本地库的 .NET 封装，提供高性能的离散傅里叶变换。支持单精度与双精度的 1D / 2D / 3D / N-D 复数到复数 (C2C)、实数到复数 (R2C)、复数到实数 (C2R) 以及实数到实数 (R2R) 变换。还包括基于 FFT 的希尔伯特变换、包络计算以及将实验性信号类型转换到频域的扩展方法。  
 :blue_book:[手册](Module_Extensions_FFTW_zh)
 
 ---

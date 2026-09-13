@@ -7,6 +7,8 @@ The `Vorcyc.Mathematics.SignalProcessing.Operations` namespace includes common s
 
 > **0.9 API note**: Preferred overloads for the types below **accept `Signal`** (return `Signal` or write to `Signal.Samples`). `Operation.Convolve`, `CrossCorrelate`, `BlockConvolve`, `Resample`, `TimeStretch`, `Envelope`, `FullRectify`, `HalfRectify`, `SpectralSubtract`, and others have `Signal` versions; `Convolver` / `Modulator` / `SpectralSubtractor` use zero-copy `ReadOnlySpan<float>` internally. `DiscreteSignal` is `[Obsolete]`; use `Signal` (sample rate as `float`). `ComplexDiscreteSignal` is retained for complex-valued operations.
 
+> **0.10.19**: `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` and `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` take `float` / `double` (`N+M-1`). Classic float types unchanged; OLA/OLS `IEnumerable<double>` ctors still cast.
+
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Operations
 
 ---
@@ -14,6 +16,7 @@ The `Vorcyc.Mathematics.SignalProcessing.Operations` namespace includes common s
 :ledger: Contents  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver class](#vorcycmathematicssignalprocessingoperationsconvolutioncomplexconvolver-class)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver class](#vorcycmathematicssignalprocessingoperationsconvolutionconvolver-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver&lt;T&gt; / Convolver64](#vorcycmathematicssignalprocessingoperationsconvolutionconvolvert--convolver64)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver class](#vorcycmathematicssignalprocessingoperationsconvolutionolablockconvolver-class)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver class](#vorcycmathematicssignalprocessingoperationsconvolutionolsblockconvolver-class)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode enum](#vorcycmathematicssignalprocessingoperationsdynamicsmode-enum)
@@ -184,6 +187,18 @@ public class ConvolverExample
         }
     }
 }
+```
+
+
+## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver&lt;T&gt; / Convolver64
+
+`Convolver<T>` (0.10.19) is the FFT conv / xcorr kernel for `float` and `double`. `Convolver64` is `Convolver<double>`. Result length is `N + M - 1`. Inputs are not mutated.
+
+```csharp
+double[] y = new Convolver<double>().Convolve(x, kernel);
+double[] r = Operation.CrossCorrelate(x, kernel);
+double[] b = new OlaBlockConvolver64(kernel, 64).ApplyTo(x);
+var z = new ComplexConvolver<double>().Convolve(a, k);
 ```
 
 
@@ -934,6 +949,9 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
     - `kernel`: kernel array..
   - Returns: convolution result array.
 
+- `public static T[] Convolve<T>(T[] signal, T[] kernel, ComputingContext? context = null)`
+  - 0.10.19: FFT convolution in `T` (`float` / `double`). Length `N + M - 1`.
+
 #### 2. CrossCorrelate
 - `public static Signal CrossCorrelate(Signal signal1, Signal signal2)`
   - Uses FFT for fast cross-correlation of `signal1` and `signal2`.
@@ -948,6 +966,10 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
     - `signal1`: input signal1.
     - `signal2`: input signal2.
   - Returns: `ComplexDiscreteSignal` cross-correlation result.
+
+- `public static float[] CrossCorrelate(float[] signal1, float[] signal2)`
+- `public static T[] CrossCorrelate<T>(T[] signal1, T[] signal2, ComputingContext? context = null)`
+  - 0.10.19: FFT cross-correlation in `T`. Length `N + M - 1`. Inputs are not mutated.
 
 #### 3. BlockConvolve
 - `public static Signal BlockConvolve(Signal signal, Signal kernel, int fftSize, FilteringMethod method = FilteringMethod.OverlapSave)`

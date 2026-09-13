@@ -7,6 +7,8 @@
 
 > **0.9 API 说明**：下列各类的 **首选重载均接受 `Signal`**（返回 `Signal` 或写入 `Signal.Samples`）。`Operation.Convolve`、`CrossCorrelate`、`BlockConvolve`、`Resample`、`TimeStretch`、`Envelope`、`FullRectify`、`HalfRectify`、`SpectralSubtract` 等均已提供 `Signal` 版本；`Convolver` / `Modulator` / `SpectralSubtractor` 内部使用 `ReadOnlySpan<float>` 零拷贝路径。`DiscreteSignal` 已标记 `[Obsolete]`，请使用 `Signal`（采样率改为 `float`）。`ComplexDiscreteSignal` 保留用于复数值操作。
 
+> **0.10.19**：`Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` 与 `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` 接受 `float` / `double`（长度 `N+M-1`）。现有 float 类型不动；OLA/OLS 的 `IEnumerable<double>` 旧构造函数仍会窄化。
+
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Operations
 
 ---
@@ -14,6 +16,7 @@
 :ledger:目录  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver 类](#vorcycmathematicssignalprocessingoperationsconvolutioncomplexconvolver-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver 类](#vorcycmathematicssignalprocessingoperationsconvolutionconvolver-类)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver&lt;T&gt; / Convolver64](#vorcycmathematicssignalprocessingoperationsconvolutionconvolvert--convolver64)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlaBlockConvolver 类](#vorcycmathematicssignalprocessingoperationsconvolutionolablockconvolver-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.OlsBlockConvolver 类](#vorcycmathematicssignalprocessingoperationsconvolutionolsblockconvolver-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Operations.DynamicsMode 枚举](#vorcycmathematicssignalprocessingoperationsdynamicsmode-枚举)
@@ -184,6 +187,18 @@ public class ConvolverExample
         }
     }
 }
+```
+
+
+## Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.Convolver&lt;T&gt; / Convolver64
+
+`Convolver<T>`（0.10.19）是 `float` / `double` 的 FFT conv / xcorr 核。`Convolver64` 即 `Convolver<double>`。结果长度 `N + M - 1`，不改输入。
+
+```csharp
+double[] y = new Convolver<double>().Convolve(x, kernel);
+double[] r = Operation.CrossCorrelate(x, kernel);
+double[] b = new OlaBlockConvolver64(kernel, 64).ApplyTo(x);
+var z = new ComplexConvolver<double>().Convolve(a, k);
 ```
 
 
@@ -934,6 +949,9 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
     - `kernel`: 卷积核数组。
   - 返回值: 卷积结果的数组。
 
+- `public static T[] Convolve<T>(T[] signal, T[] kernel, ComputingContext? context = null)`
+  - 0.10.19：`T`（`float` / `double`）上的 FFT 卷积。长度 `N + M - 1`。
+
 #### 2. CrossCorrelate
 - `public static Signal CrossCorrelate(Signal signal1, Signal signal2)`
   - 使用 FFT 对 `signal1` 和 `signal2` 进行快速互相关。
@@ -948,6 +966,10 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
     - `signal1`: 输入信号1。
     - `signal2`: 输入信号2。
   - 返回值: 互相关结果的 `ComplexDiscreteSignal`。
+
+- `public static float[] CrossCorrelate(float[] signal1, float[] signal2)`
+- `public static T[] CrossCorrelate<T>(T[] signal1, T[] signal2, ComputingContext? context = null)`
+  - 0.10.19：`T` 上的 FFT 互相关。长度 `N + M - 1`，不改输入。
 
 #### 3. BlockConvolve
 - `public static Signal BlockConvolve(Signal signal, Signal kernel, int fftSize, FilteringMethod method = FilteringMethod.OverlapSave)`

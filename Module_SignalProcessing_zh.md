@@ -12,6 +12,8 @@
 > **0.10.7：** 模态分解（EMD / EEMD / CEEMDAN / VMD / … / HHT）位于 `Transforms.ModeDecomposition`；见 [变换操作](Module_SignalProcessing_Transforms_zh#模态分解-mode-decomposition)。
 >
 > **0.10.18：** 泛型门面 `Fft<T>` / `RealFft<T>` / `HilbertTransform<T>`；模态分解样本缓冲留在 `T`；滤波核与 FDA 留在 `T`（`IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / `TransferFunction<T>` / `DesignFilter.*<T>` / BiQuad / OnePole / 模拟原型）。
+>
+> **0.10.19：** `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` 与 `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` 让 FFT conv / xcorr / 块卷积 / 复数路径留在 `T`。现有 float 类型不动（OLA/OLS 的 `IEnumerable<double>` 旧构造函数仍会窄化）。
 
 > 本模块的所有类型均的根命名空间为：Vorcyc.Mathematics.SignalProcessing
 
