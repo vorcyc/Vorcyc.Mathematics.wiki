@@ -6,7 +6,7 @@
 
 > 程序集名称：Vorcyc.Mathematics.Extensions.FFTW  
 > 命名空间：Vorcyc.Mathematics.Extensions.FFTW  
-> 包版本：0.10.19（与 `Vorcyc.Mathematics` 对齐；FFTW API 无变更）  
+> 包版本：0.10.20（与 `Vorcyc.Mathematics` 对齐；FFTW API 无变更）  
 > 依赖：Vorcyc.Mathematics（主库）+ FFTW 本地 DLL（随包分发于 `runtimes/win-x64/native`）
 
 ---

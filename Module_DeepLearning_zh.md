@@ -380,7 +380,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `scale`: 缩放因子张量。
   - 返回值: 归一化后的张量。
 
-- `public static Tensor BatchNorm(Tensor input, Tensor mean, Tensor variance, Tensor shift, Tensor scale)`
+- `public static TensorFp32 BatchNorm(TensorFp32 input, TensorFp32 mean, TensorFp32 variance, TensorFp32 shift, TensorFp32 scale)`
   - 对输入张量进行批量归一化。
   - 参数:
     - `input`: 输入的张量。
@@ -401,7 +401,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `dilation`: 卷积扩张率，默认为 1。
   - 返回值: 卷积结果的张量。
 
-- `public static Tensor Conv2D(Tensor input, Tensor[] filters, Tensor biases, int stride = 1, int dilation = 1)`
+- `public static TensorFp32 Conv2D(TensorFp32 input, TensorFp32[] filters, TensorFp32 biases, int stride = 1, int dilation = 1)`
   - 对 2D 张量执行卷积操作。
   - 参数:
     - `input`: 输入的 2D 张量。
@@ -420,7 +420,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `biases`: 偏置张量。
   - 返回值: 执行密集操作后的张量。
 
-- `public static Tensor Dense(Tensor input, Tensor[] weights, Tensor biases)`
+- `public static TensorFp32 Dense(TensorFp32 input, TensorFp32[] weights, TensorFp32 biases)`
   - 对输入张量执行密集（全连接）层操作。
   - 参数:
     - `input`: 输入的张量。
@@ -436,7 +436,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `joint`: 要合并的张量。
   - 返回值: 合并后的张量。
 
-- `public static Tensor Fusion(Tensor input, Tensor joint)`
+- `public static TensorFp32 Fusion(TensorFp32 input, TensorFp32 joint)`
   - 合并两个张量。
   - 参数:
     - `input`: 输入的张量。
@@ -451,7 +451,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `joint`: 要合并的张量。
   - 返回值: 合并后的张量。
 
-- `public static Tensor JoinLayer(Tensor input, Tensor joint)`
+- `public static TensorFp32 JoinLayer(TensorFp32 input, TensorFp32 joint)`
   - 合并两个张量层。
   - 参数:
     - `input`: 输入的张量。
@@ -467,7 +467,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `biases`: 偏置张量。
   - 返回值: 执行线性操作后的张量。
 
-- `public static Tensor LinearLayer(Tensor input, Tensor[] weights, Tensor biases)`
+- `public static TensorFp32 LinearLayer(TensorFp32 input, TensorFp32[] weights, TensorFp32 biases)`
   - 对输入张量执行线性（全连接）层操作。
   - 参数:
     - `input`: 输入的张量。
@@ -482,7 +482,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `input`: 输入的张量。
   - 返回值: 执行最大池化操作后的张量。
 
-- `public static Tensor MaxPool2D(Tensor input)`
+- `public static TensorFp32 MaxPool2D(TensorFp32 input)`
   - 对输入张量执行二维最大池化操作。
   - 参数:
     - `input`: 输入的张量。
@@ -495,7 +495,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `input`: 输入的张量。
   - 返回值: 执行 ReLU 操作后的张量。
 
-- `public static Tensor ReLU(Tensor input)`
+- `public static TensorFp32 ReLU(TensorFp32 input)`
   - 对输入张量执行 ReLU 激活函数操作。
   - 参数:
     - `input`: 输入的张量。
@@ -508,7 +508,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `input`: 输入的张量。
   - 返回值: 执行 Sigmoid 操作后的张量。
 
-- `public static Tensor Sigmoid(Tensor input)`
+- `public static TensorFp32 Sigmoid(TensorFp32 input)`
   - 对输入张量执行 Sigmoid 激活函数操作。
   - 参数:
     - `input`: 输入的张量。
@@ -521,7 +521,7 @@ Vorcyc.Mathematics.DeepLearning.Layers.Layers 是一个实现神经网络层的�
     - `input`: 输入的张量。
   - 返回值: 上采样后的张量。
 
-- `public static Tensor Upsample2D(Tensor input)`
+- `public static TensorFp32 Upsample2D(TensorFp32 input)`
   - 对输入张量执行二维上采样操作。
   - 参数:
     - `input`: 输入的张量。

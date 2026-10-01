@@ -381,7 +381,7 @@ The following are **early non-autodiff** parallel forward operators. New project
     - `scale`: Scale tensor.
   - Returns: Normalized tensor.
 
-- `public static Tensor BatchNorm(Tensor input, Tensor mean, Tensor variance, Tensor shift, Tensor scale)`
+- `public static TensorFp32 BatchNorm(TensorFp32 input, TensorFp32 mean, TensorFp32 variance, TensorFp32 shift, TensorFp32 scale)`
   - Applies batch normalization to the input tensor.
   - Parameters:
     - `input`: Input tensor.
@@ -402,7 +402,7 @@ The following are **early non-autodiff** parallel forward operators. New project
     - `dilation`: Convolution dilation rate; default is 1.
   - Returns: Convolution result tensor.
 
-- `public static Tensor Conv2D(Tensor input, Tensor[] filters, Tensor biases, int stride = 1, int dilation = 1)`
+- `public static TensorFp32 Conv2D(TensorFp32 input, TensorFp32[] filters, TensorFp32 biases, int stride = 1, int dilation = 1)`
   - Performs convolution on a 2D tensor.
   - Parameters:
     - `input`: Input 2D tensor.
@@ -419,29 +419,29 @@ The following are **early non-autodiff** parallel forward operators. New project
     - `input`: Input tensor.
     - `weights`: Array of weight tensors.
     - `biases`: Bias tensor.
-  - Returns: Tensor after the dense operation.
+  - Returns: TensorFp32 after the dense operation.
 
-- `public static Tensor Dense(Tensor input, Tensor[] weights, Tensor biases)`
+- `public static TensorFp32 Dense(TensorFp32 input, TensorFp32[] weights, TensorFp32 biases)`
   - Applies a dense (fully connected) layer to the input tensor.
   - Parameters:
     - `input`: Input tensor.
     - `weights`: Array of weight tensors.
     - `biases`: Bias tensor.
-  - Returns: Tensor after the dense operation.
+  - Returns: TensorFp32 after the dense operation.
 
 #### 4. Fusion method
 - `public static Tensor<T> Fusion<T>(Tensor<T> input, Tensor<T> joint) where T : IBinaryFloatingPointIeee754<T>`
   - Merges two tensors.
   - Parameters:
     - `input`: Input tensor.
-    - `joint`: Tensor to merge.
+    - `joint`: TensorFp32 to merge.
   - Returns: Merged tensor.
 
-- `public static Tensor Fusion(Tensor input, Tensor joint)`
+- `public static TensorFp32 Fusion(TensorFp32 input, TensorFp32 joint)`
   - Merges two tensors.
   - Parameters:
     - `input`: Input tensor.
-    - `joint`: Tensor to merge.
+    - `joint`: TensorFp32 to merge.
   - Returns: Merged tensor.
 
 #### 5. JoinLayer method
@@ -449,14 +449,14 @@ The following are **early non-autodiff** parallel forward operators. New project
   - Joins two tensor layers.
   - Parameters:
     - `input`: Input tensor.
-    - `joint`: Tensor to join.
+    - `joint`: TensorFp32 to join.
   - Returns: Joined tensor.
 
-- `public static Tensor JoinLayer(Tensor input, Tensor joint)`
+- `public static TensorFp32 JoinLayer(TensorFp32 input, TensorFp32 joint)`
   - Joins two tensor layers.
   - Parameters:
     - `input`: Input tensor.
-    - `joint`: Tensor to join.
+    - `joint`: TensorFp32 to join.
   - Returns: Joined tensor.
 
 #### 6. LinearLayer method
@@ -466,54 +466,54 @@ The following are **early non-autodiff** parallel forward operators. New project
     - `input`: Input tensor.
     - `weights`: Array of weight tensors.
     - `biases`: Bias tensor.
-  - Returns: Tensor after the linear operation.
+  - Returns: TensorFp32 after the linear operation.
 
-- `public static Tensor LinearLayer(Tensor input, Tensor[] weights, Tensor biases)`
+- `public static TensorFp32 LinearLayer(TensorFp32 input, TensorFp32[] weights, TensorFp32 biases)`
   - Applies a linear (fully connected) layer to the input tensor.
   - Parameters:
     - `input`: Input tensor.
     - `weights`: Array of weight tensors.
     - `biases`: Bias tensor.
-  - Returns: Tensor after the linear operation.
+  - Returns: TensorFp32 after the linear operation.
 
 #### 7. MaxPool2D method
 - `public static Tensor<T> MaxPool2D<T>(Tensor<T> input) where T : IBinaryFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Applies 2D max pooling to the input tensor.
   - Parameters:
     - `input`: Input tensor.
-  - Returns: Tensor after max pooling.
+  - Returns: TensorFp32 after max pooling.
 
-- `public static Tensor MaxPool2D(Tensor input)`
+- `public static TensorFp32 MaxPool2D(TensorFp32 input)`
   - Applies 2D max pooling to the input tensor.
   - Parameters:
     - `input`: Input tensor.
-  - Returns: Tensor after max pooling.
+  - Returns: TensorFp32 after max pooling.
 
 #### 8. ReLU method
 - `public static Tensor<T> ReLU<T>(Tensor<T> input) where T : IBinaryFloatingPointIeee754<T>`
   - Applies the ReLU activation function to the input tensor.
   - Parameters:
     - `input`: Input tensor.
-  - Returns: Tensor after ReLU.
+  - Returns: TensorFp32 after ReLU.
 
-- `public static Tensor ReLU(Tensor input)`
+- `public static TensorFp32 ReLU(TensorFp32 input)`
   - Applies the ReLU activation function to the input tensor.
   - Parameters:
     - `input`: Input tensor.
-  - Returns: Tensor after ReLU.
+  - Returns: TensorFp32 after ReLU.
 
 #### 9. Sigmoid method
 - `public static Tensor<T> Sigmoid<T>(Tensor<T> input) where T : IBinaryFloatingPointIeee754<T>`
   - Applies the Sigmoid activation function to the input tensor.
   - Parameters:
     - `input`: Input tensor.
-  - Returns: Tensor after Sigmoid.
+  - Returns: TensorFp32 after Sigmoid.
 
-- `public static Tensor Sigmoid(Tensor input)`
+- `public static TensorFp32 Sigmoid(TensorFp32 input)`
   - Applies the Sigmoid activation function to the input tensor.
   - Parameters:
     - `input`: Input tensor.
-  - Returns: Tensor after Sigmoid.
+  - Returns: TensorFp32 after Sigmoid.
 
 #### 10. Upsample2D method
 - `public static Tensor<T> Upsample2D<T>(Tensor<T> input) where T : IBinaryFloatingPointIeee754<T>`
@@ -522,7 +522,7 @@ The following are **early non-autodiff** parallel forward operators. New project
     - `input`: Input tensor.
   - Returns: Upsampled tensor.
 
-- `public static Tensor Upsample2D(Tensor input)`
+- `public static TensorFp32 Upsample2D(TensorFp32 input)`
   - Applies 2D upsampling to the input tensor.
   - Parameters:
     - `input`: Input tensor.

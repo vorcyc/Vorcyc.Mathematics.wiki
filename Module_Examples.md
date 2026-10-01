@@ -7,7 +7,7 @@ The `Examples/` folder at the repository root contains **standalone runnable sam
 | Project | Path | Primary Modules | Description |
 |------|------|----------|------|
 | Audio WAV + MFCC | `Examples/Audio_example/` | SignalProcessing, DeepLearning, NAudio | NAudio read/write WAV, MFCC analysis, training and inference |
-| Core / linear algebra / statistics | `Examples/Core_example/` | ComputingContext, LinearAlgebra, Statistics | Matrix multiply, Span statistics, VectorSpan, scope resolution |
+| Core / linear algebra / statistics | `Examples/Core_example/` | ComputingContext, LinearAlgebra, Statistics | MatrixFp32 multiply, Span statistics, VectorSpan, scope resolution |
 | Machine learning | `Examples/MachineLearning_example/` | MachineLearning | 0.9 classification/regression pipelines, trees/forests, ensemble learning, CV/grid search |
 | Image colorization | `Examples/Colorization_example/` | DeepLearning, LinearAlgebra | ColorNet / ChromaGAN black-and-white image colorization |
 | Signal processing | `Examples/SignalProcessing_example/` | SignalProcessing | Signal synthesis, FFT, filtering, MFCC, effects, parallel features |
@@ -116,7 +116,7 @@ Examples/Audio_example/
 
 ## Core_example — Core and ComputingContext
 
-Demonstrates **ComputingContext**, **Matrix.Multiply**, **Span statistics extensions**, and **VectorSpan** hot-path APIs. No extra NuGet packages; runs cross-platform. Complements the [`Module_ComputingContext`](Module_ComputingContext) manual.
+Demonstrates **ComputingContext**, **MatrixFp32.Multiply**, **Span statistics extensions**, and **VectorSpan** hot-path APIs. No extra NuGet packages; runs cross-platform. Complements the [`Module_ComputingContext`](Module_ComputingContext) manual.
 
 ### Command-Line Usage
 
@@ -134,7 +134,7 @@ dotnet run --project Examples/Core_example -- help
 ```
 Examples/Core_example/
 ├── Program.cs
-├── MatrixDemo.cs           # Matrix.Multiply + ComputingScope
+├── MatrixDemo.cs           # MatrixFp32.Multiply + ComputingScope
 ├── StatisticsDemo.cs       # Sum / Average / StandardDeviation
 ├── VectorDemo.cs           # Dot / Norm / Axpy
 └── ComputingContextDemo.cs # Explicit parameters vs Scope priority

@@ -57,7 +57,7 @@ var c = a * b;
 signal.TransformToFrequencyDomain(ComputingContext.Parallel, WindowType.Hamming);
 FastFourierTransform.Forward(input, output, ComputingContext.Simd);
 var sum = span.Sum(ComputingContext.Parallel);
-var product = Matrix.Multiply(a, b, ComputingContext.Parallel);
+var product = MatrixFp32.Multiply(a, b, ComputingContext.Parallel);
 ```
 
 ### 3. Scope (multiple calls in a pipeline)
@@ -112,8 +112,8 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 
 ### Linear algebra
 
-- `Matrix.Multiply(a, b, context)`, `Matrix<T>.Multiply(...)`
-- `Matrix.Multiply(vector, result, context)`
+- `MatrixFp32.Multiply(a, b, context)`, `Matrix<T>.Multiply(...)`
+- `MatrixFp32.Multiply(vector, result, context)`
 - `VectorSpan.Dot / Sum / Norm / Add / Subtract / Axpy / Scale(..., context)`
 - `MatrixDecomposition.SingularValueDecomposition(matrix, tolerance, context, cancellationToken)` — Householder apply + factor combine honor context; bidiagonal QR iteration remains sequential (cancel polled each sweep)
 
@@ -121,7 +121,7 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 
 APIs that accept `ComputingContext? context` call `ComputingContext.Resolve(null)` when `context == null`, so **`ComputingScope` applies even when `null` is passed explicitly** (consistent with the resolution order above). Legacy overloads without a `context` parameter are unchanged.
 
-### Tensor statistics
+### TensorFp32 statistics
 
 - `TensorStatistics.MeanAlongAxis / StandardDeviationAlongAxis / NormalizeAlongAxis / MeanAlongDepth` (optional `context`)
 - `Basic.WeightedAverage(values, weights, context)` (generic floating-point)
@@ -145,7 +145,7 @@ APIs that accept `ComputingContext? context` call `ComputingContext.Resolve(null
 
 > Every backward parallel kernel is partitioned to avoid shared write contention (gradient-input by sample/spatial position, weight gradients by output channel/unit), producing results **bit-for-bit identical** to the serial path — see `ComputingContext_equivalence_test` (forward/backward parallel==serial equivalence across layers).
 
-### Tensor GEMM (Phase 4)
+### TensorFp32 GEMM (Phase 4)
 
 - `TensorOps.GemmTransposeRight(..., ComputingContext?)` — im2col convolution GEMM row parallelism
 
@@ -253,7 +253,7 @@ Pointer / in-place overloads without an explicit `context` argument pass `null`,
 | Constant | Value | Use |
 |----------|-------|-----|
 | `ParallelReductionThreshold` | 65536 | Sum, variance, dot product, etc. |
-| `ParallelMatrixMultiplyThreshold` | 262144 | Matrix multiply |
+| `ParallelMatrixMultiplyThreshold` | 262144 | MatrixFp32 multiply |
 
 `ForEach(context, from, to, body, workPerItem, …, cancellationToken)` honors the same `UseParallelIndexed` gate. When parallel, `CancellationToken` is attached to `ParallelOptions`; when serial, it is polled before each index.
 
@@ -262,7 +262,7 @@ Pointer / in-place overloads without an explicit `context` argument pass `null`,
 ## APIs that do not read `ComputingContext` (intentional)
 
 - **Cached properties** such as `Signal.Rms` / `Amplitude` — fixed SIMD path; use `GetRms(context)` etc. for policy-aware behavior
-- `Matrix operator *`, parameterless `values.Sum()` — library default; use `Multiply(..., context)` / `Sum(context)` when needed
+- `MatrixFp32 operator *`, parameterless `values.Sum()` — library default; use `Multiply(..., context)` / `Sum(context)` when needed
 
 ## Not yet integrated (intentional or low ROI)
 
@@ -287,7 +287,7 @@ The main package executes on **CPU only** today. These enums describe a future e
 | `GPU` | Graphics / compute GPU |
 | `FPGA` | Field-programmable gate array |
 | `ASIC` | Application-specific integrated circuit |
-| `TPU` | Tensor processing unit |
+| `TPU` | TensorFp32 processing unit |
 | `NPU` | Neural processing unit |
 
 ### `ComputingMethodPriority`

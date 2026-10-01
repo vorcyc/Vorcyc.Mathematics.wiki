@@ -95,7 +95,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 }
 
 values.Sum(ComputingContext.Simd);
-Matrix.Multiply(a, b, ComputingContext.Parallel);
+MatrixFp32.Multiply(a, b, ComputingContext.Parallel);
 trainer.FitBatchSequential(..., computingContext: ComputingContext.Parallel);
 ```
 

@@ -57,7 +57,7 @@ var c = a * b;
 signal.TransformToFrequencyDomain(ComputingContext.Parallel, WindowType.Hamming);
 FastFourierTransform.Forward(input, output, ComputingContext.Simd);
 var sum = span.Sum(ComputingContext.Parallel);
-var product = Matrix.Multiply(a, b, ComputingContext.Parallel);
+var product = MatrixFp32.Multiply(a, b, ComputingContext.Parallel);
 ```
 
 ### 3. 作用域（管道内多次调用）
@@ -112,8 +112,8 @@ ComputingContext.ConfigureDefault(ComputingContext.Auto);
 
 ### 线性代数
 
-- `Matrix.Multiply(a, b, context)`、`Matrix<T>.Multiply(...)`
-- `Matrix.Multiply(vector, result, context)`
+- `MatrixFp32.Multiply(a, b, context)`、`Matrix<T>.Multiply(...)`
+- `MatrixFp32.Multiply(vector, result, context)`
 - `VectorSpan.Dot / Sum / Norm / Add / Subtract / Axpy / Scale(..., context)`
 - `MatrixDecomposition.SingularValueDecomposition(matrix, tolerance, context, cancellationToken)` — Householder 应用与因子合成尊重 context；双对角 QR 迭代仍串行（每轮轮询取消）
 
@@ -262,7 +262,7 @@ using (ComputingScope.Enter(ComputingContext.Parallel))
 ## 不读 `ComputingContext` 的 API（有意保留）
 
 - `Signal.Rms` / `Amplitude` 等**缓存属性** — 固定 SIMD 路径；需策略感知时请用 `GetRms(context)` 等扩展
-- `Matrix operator *`、`values.Sum()` 无参重载 — 走库默认行为；需要时用 `Multiply(..., context)` / `Sum(context)`
+- `MatrixFp32 operator *`、`values.Sum()` 无参重载 — 走库默认行为；需要时用 `Multiply(..., context)` / `Sum(context)`
 
 ## 尚未接入（有意保留或低收益）
 

@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.19
+0.10.22
 
 :ledger:[Full navigation](NavTree)
 
@@ -66,7 +66,7 @@ Also includes SVM, KNN regression, clustering (DBSCAN, GMM, KMeans, etc.), dimen
 
 ---
 
-**Signal processing module**: Rich signal processing across audio effects, feature extraction, filtering (`IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / FDA-in-`T` from 0.10.18), Fourier transforms (`Fft<T>` / `RealFft<T>` from 0.10.18), convolution (`Convolver<T>` / `Operation.Convolve<T>` from 0.10.19), common operations, signal definition and manipulation, transforms (mode decomposition stays in `T` from 0.10.18), and window functions. **From 0.9, `Signal` / `SignalSegment` are the primary time-domain APIs** (`float` sample rate, zero-copy slicing, `ReadOnlySpan` hot paths); `DiscreteSignal` remains but is obsolete. See [Signal definition and related operations](Module_SignalProcessing_Signals).  
+**Signal processing module**: Rich signal processing across audio effects, feature extraction, filtering (`IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / FDA-in-`T` from 0.10.18; empty zpk `ZpToTf([])` → `[1]` from 0.10.20), Fourier transforms (`Fft<T>` / `RealFft<T>` from 0.10.18), convolution (`Convolver<T>` / `Operation.Convolve<T>` from 0.10.19), common operations, signal definition and manipulation, transforms (mode decomposition stays in `T` from 0.10.18), and window functions. **From 0.9, `Signal` / `SignalSegment` are the primary time-domain APIs** (`float` sample rate, zero-copy slicing, `ReadOnlySpan` hot paths); `DiscreteSignal` remains but is obsolete. See [Signal definition and related operations](Module_SignalProcessing_Signals).  
 :blue_book:[Manual](Module_SignalProcessing)
 
 ---
@@ -88,7 +88,7 @@ Also includes SVM, KNN regression, clustering (DBSCAN, GMM, KMeans, etc.), dimen
 
 ## Extension packages
 
-***FFTW extension*** (separate NuGet package: `Vorcyc.Mathematics.Extensions.FFTW`, 0.10.19; no FFTW API change): .NET wrapper over the native FFTW library for high-performance discrete Fourier transforms. Supports single- and double-precision 1D / 2D / 3D / N-D complex-to-complex (C2C), real-to-complex (R2C), complex-to-real (C2R), and real-to-real (R2R) transforms. Also includes FFT-based Hilbert transform, envelope computation, and extension methods to convert experimental signal types to the frequency domain.  
+***FFTW extension*** (separate NuGet package: `Vorcyc.Mathematics.Extensions.FFTW`, 0.10.22; no FFTW API change): .NET wrapper over the native FFTW library for high-performance discrete Fourier transforms. Supports single- and double-precision 1D / 2D / 3D / N-D complex-to-complex (C2C), real-to-complex (R2C), complex-to-real (C2R), and real-to-real (R2R) transforms. Also includes FFT-based Hilbert transform, envelope computation, and extension methods to convert experimental signal types to the frequency domain.  
 :blue_book:[Manual](Module_Extensions_FFTW)
 
 ---

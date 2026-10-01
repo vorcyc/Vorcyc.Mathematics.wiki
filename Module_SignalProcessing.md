@@ -14,6 +14,8 @@ This module provides rich signal processing across audio effects, feature extrac
 > **0.10.18:** `Fft<T>` / `RealFft<T>` / `HilbertTransform<T>` facades; mode-decomposition sample buffers stay in `T`; filter kernels + FDA in `T` (`IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / `TransferFunction<T>` / `DesignFilter.*<T>` / BiQuad / OnePole / analog prototypes).
 >
 > **0.10.19:** `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` and `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` keep FFT conv / xcorr / block / complex in `T`. Classic float types unchanged (OLA/OLS `IEnumerable<double>` ctors still cast).
+>
+> **0.10.20:** `TransferFunction.ZpToTf` / `TransferFunction<T>.ZpToTf` treat empty or null zeros/poles as the identity polynomial `[1]`. `new TransferFunction([], poles, gain)` (all-pole) no longer throws `IndexOutOfRangeException`.
 
 > Root namespace for all types in this module: `Vorcyc.Mathematics.SignalProcessing`
 

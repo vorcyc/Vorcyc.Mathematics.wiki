@@ -2,7 +2,7 @@ Location: [Home](HOME) / [Linear algebra](Module_LinearAlgebra)
 
 # Linear algebra module
 
-The `Vorcyc.Mathematics.LinearAlgebra` namespace includes linear algebra types such as `BasisTransformation`, `LinearEquationSolver`, `Matrix`, `Matrix<T>`, `MatrixDecomposition`, `MatrixDiagnostics`, `MatrixHelper`, `MatrixOperations`, `Quaternion<T>`, `Tensor`, `Tensor<T>`, `Tensor4D<T>`, `TensorOps`, and `VectorSpan`. Math vectors are represented as `ReadOnlySpan<T>` / `Span<T>` / `T[]`; `VectorSpan` provides dot products, norms, and related operations while avoiding naming clashes with BCL `System.Numerics.Vector<T>` (SIMD). 4D data is stored in layout-neutral `Tensor4D<T>`; the deep learning module's `BatchTensor<T>` (NHWC) wraps batch semantics on top.
+The `Vorcyc.Mathematics.LinearAlgebra` namespace includes linear algebra types such as `BasisTransformation`, `LinearEquationSolver`, `MatrixFp32`, `Matrix<T>`, `MatrixDecomposition`, `MatrixDiagnostics`, `MatrixHelper`, `MatrixOperations`, `Quaternion<T>`, `TensorFp32`, `Tensor<T>`, `Tensor4D<T>`, `TensorOps`, and `VectorSpan`. Math vectors are represented as `ReadOnlySpan<T>` / `Span<T>` / `T[]`; `VectorSpan` provides dot products, norms, and related operations while avoiding naming clashes with BCL `System.Numerics.Vector<T>` (SIMD). 4D data is stored in layout-neutral `Tensor4D<T>`; the deep learning module's `BatchTensor<T>` (NHWC) wraps batch semantics on top.
 
 
 > All types below are in the namespace `Vorcyc.Mathematics.LinearAlgebra`
@@ -11,13 +11,13 @@ The `Vorcyc.Mathematics.LinearAlgebra` namespace includes linear algebra types s
 :ledger: Contents  
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.BasisTransformation class](#vorcycmathematicslinearalgebrabasistransformation-class)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.LinearEquationSolver class](#vorcycmathematicslinearalgebralinearequationsolver-class)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Matrix class](#vorcycmathematicslinearalgebramatrix-class)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Matrix&lt;T> class](#vorcycmathematicslinearalgebramatrixt-class)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixFp32 class](#vorcycmathematicslinearalgebramatrix-class)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixFp32&lt;T> class](#vorcycmathematicslinearalgebramatrixt-class)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixHelper class](#vorcycmathematicslinearalgebramatrixhelper-class)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixOperations class](#vorcycmathematicslinearalgebramatrixoperations-class)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Quaternion&lt;T> struct](#vorcycmathematicslinearalgebraquaterniont-struct)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Tensor class](#vorcycmathematicslinearalgebratensor-class)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> class](#vorcycmathematicslinearalgebratensort-class)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.TensorFp32 class](#vorcycmathematicslinearalgebratensor-class)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.TensorFp32&lt;T> class](#vorcycmathematicslinearalgebratensort-class)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.VectorSpan class](#vorcycmathematicslinearalgebravectorspan-class)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixDecomposition class](#vorcycmathematicslinearalgebramatrixdecomposition-class)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixDiagnostics class](#vorcycmathematicslinearalgebramatrixdiagnostics-class)
@@ -166,8 +166,8 @@ public class LinearEquationSolverExample
 ```
 
 
-## Vorcyc.Mathematics.LinearAlgebra.Matrix class
-`Matrix` represents a 2D matrix with basic operations.
+## Vorcyc.Mathematics.LinearAlgebra.MatrixFp32 class
+`MatrixFp32` represents a 2D matrix with basic operations.
 
 ### Properties
 
@@ -181,21 +181,21 @@ public class LinearEquationSolverExample
 
 ### Constructors
 
-#### 1. Matrix(int rows, int columns)
-- `public Matrix(int rows, int columns)`
+#### 1. MatrixFp32(int rows, int columns)
+- `public MatrixFp32(int rows, int columns)`
   - Constructs matrix with given rows and columns.
   - Parameters:
     - `rows`: Row count.
     - `columns`: Column count.
 
-#### 2. Matrix(int size)
-- `public Matrix(int size)`
+#### 2. MatrixFp32(int size)
+- `public MatrixFp32(int size)`
   - Constructs square matrix of given size.
   - Parameters:
-    - `size`: Matrix size (rows and columns).
+    - `size`: MatrixFp32 size (rows and columns).
 
-#### 3. Matrix(float[,] initialValues)
-- `public Matrix(float[,] initialValues)`
+#### 3. MatrixFp32(float[,] initialValues)
+- `public MatrixFp32(float[,] initialValues)`
   - Constructs matrix from 2D array.
   - Parameters:
     - `initialValues`: Initial values as 2D array.
@@ -213,69 +213,69 @@ public class LinearEquationSolverExample
 ### Implicit conversions
 
 #### 1. Implicit conversion to 2D array
-- ``public static implicit operator float[,](Matrix matrix)``
+- ``public static implicit operator float[,](MatrixFp32 matrix)``
   - Implicitly converts matrix to 2D array.
   - Parameters:
-    - `matrix`: Matrix to convert.
+    - `matrix`: MatrixFp32 to convert.
 
 #### 2. Implicit conversion to jagged array
-- ``public static implicit operator float[][](Matrix matrix)``
+- ``public static implicit operator float[][](MatrixFp32 matrix)``
   - Implicitly converts matrix to jagged array.
   - Parameters:
-    - `matrix`: Matrix to convert.
+    - `matrix`: MatrixFp32 to convert.
 
 #### 3. Implicit conversion to matrix
-- `public static implicit operator Matrix(float[][] values)`
+- `public static implicit operator MatrixFp32(float[][] values)`
   - Implicitly converts jagged array to matrix.
   - Parameters:
     - `values`: Jagged array to convert.
 
-- `public static implicit operator Matrix(float[,] values)`
+- `public static implicit operator MatrixFp32(float[,] values)`
   - Implicitly converts 2D array to matrix.
   - Parameters:
     - `values`: 2D array to convert.
 
 ### Operators
 
-#### 1. Matrix addition
-- `public static Matrix operator +(Matrix a, Matrix b)`
-  - Matrix addition operator.
+#### 1. MatrixFp32 addition
+- `public static MatrixFp32 operator +(MatrixFp32 a, MatrixFp32 b)`
+  - MatrixFp32 addition operator.
   - Parameters:
     - `a`: First matrix.
     - `b`: Second matrix.
   - Returns: Sum of two matrices.
 
-#### 2. Matrix subtraction
-- `public static Matrix operator -(Matrix a, Matrix b)`
-  - Matrix subtraction operator.
+#### 2. MatrixFp32 subtraction
+- `public static MatrixFp32 operator -(MatrixFp32 a, MatrixFp32 b)`
+  - MatrixFp32 subtraction operator.
   - Parameters:
     - `a`: First matrix.
     - `b`: Second matrix.
   - Returns: Difference of two matrices.
 
-#### 3. Matrix multiplication
-- `public static Matrix operator *(Matrix a, Matrix b)`
-  - Matrix multiplication operator.
+#### 3. MatrixFp32 multiplication
+- `public static MatrixFp32 operator *(MatrixFp32 a, MatrixFp32 b)`
+  - MatrixFp32 multiplication operator.
   - Parameters:
     - `a`: First matrix.
     - `b`: Second matrix.
   - Returns: Product of two matrices.
 
-#### 4. Matrix–scalar multiplication
-- `public static Matrix operator *(Matrix matrix, float scalar)`
-  - Matrix–scalar multiplication operator.
+#### 4. MatrixFp32–scalar multiplication
+- `public static MatrixFp32 operator *(MatrixFp32 matrix, float scalar)`
+  - MatrixFp32–scalar multiplication operator.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
     - `scalar`: Scalar.
-  - Returns: Matrix times scalar.
+  - Returns: MatrixFp32 times scalar.
 
-#### 5. Matrix–scalar division
-- `public static Matrix operator /(Matrix matrix, float scalar)`
-  - Matrix–scalar division operator.
+#### 5. MatrixFp32–scalar division
+- `public static MatrixFp32 operator /(MatrixFp32 matrix, float scalar)`
+  - MatrixFp32–scalar division operator.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
     - `scalar`: Scalar.
-  - Returns: Matrix divided by scalar.
+  - Returns: MatrixFp32 divided by scalar.
 
 ### Methods
 
@@ -294,7 +294,7 @@ public class LinearEquationSolverExample
   - Returns: `ReadOnlySpan` of column elements.
 
 #### 3. Transpose
-- `public Matrix Transpose()`
+- `public MatrixFp32 Transpose()`
   - Transposes the matrix.
   - Returns: Transposed matrix.
 
@@ -304,12 +304,12 @@ public class LinearEquationSolverExample
   - Returns: Determinant.
 
 #### 5. Inverse
-- `public Matrix Inverse()`
+- `public MatrixFp32 Inverse()`
   - Computes the matrix inverse.
   - Returns: Inverse matrix.
 
 #### 6. LUDecomposition
-- `public void LUDecomposition(out Matrix L, out Matrix U, out int[] P)`
+- `public void LUDecomposition(out MatrixFp32 L, out MatrixFp32 U, out int[] P)`
   - LU decomposition with partial pivoting.
   - Parameters:
     - `L`: Output lower triangular matrix.
@@ -317,26 +317,26 @@ public class LinearEquationSolverExample
     - `P`: Output pivot permutation array.
 
 #### 7. QRDecomposition
-- `public void QRDecomposition(out Matrix Q, out Matrix R)`
+- `public void QRDecomposition(out MatrixFp32 Q, out MatrixFp32 R)`
   - QR decomposition.
   - Parameters:
     - `Q`: Output orthogonal matrix.
     - `R`: Output upper triangular matrix.
 
 #### 8. CholeskyDecomposition
-- `public Matrix CholeskyDecomposition()`
+- `public MatrixFp32 CholeskyDecomposition()`
   - Cholesky decomposition.
   - Returns: Lower triangular matrix.
 
 #### 9. Eye
-- `public static Matrix Eye(int size)`
+- `public static MatrixFp32 Eye(int size)`
   - Creates an identity matrix.
   - Parameters:
-    - `size`: Matrix size (rows and columns).
+    - `size`: MatrixFp32 size (rows and columns).
   - Returns: Identity matrix.
 
 #### 10. Companion
-- `public static Matrix Companion(float[] a)`
+- `public static MatrixFp32 Companion(float[] a)`
   - Creates a companion matrix.
   - Parameters:
     - `a`: Polynomial coefficients.
@@ -349,7 +349,7 @@ public class LinearEquationSolverExample
   - Fills matrix with random values.
 
 #### 12. Clone
-- `public Matrix Clone()`
+- `public MatrixFp32 Clone()`
   - Creates a deep copy.
   - Returns: Deep copy.
 
@@ -359,7 +359,7 @@ public class LinearEquationSolverExample
   - Returns: String representation.
 
 ### Code example
-The following example uses  Matrix with comments:
+The following example uses  MatrixFp32 with comments:
 
 ```csharp
 using System; 
@@ -370,26 +370,26 @@ public class MatrixExample
     public static void Main() 
     { 
         // Construct matrix from 2D array 
-        Matrix matrixA = new Matrix(new float[,] { { 1.0f, 2.0f, 3.0f }, { 4.0f, 5.0f, 6.0f }, { 7.0f, 8.0f, 9.0f } });
+        MatrixFp32 matrixA = new MatrixFp32(new float[,] { { 1.0f, 2.0f, 3.0f }, { 4.0f, 5.0f, 6.0f }, { 7.0f, 8.0f, 9.0f } });
 
         // Construct matrix by size
-        Matrix matrixB = new Matrix(3, 3);
+        MatrixFp32 matrixB = new MatrixFp32(3, 3);
         matrixB.FillRandom();
 
-        // Matrix addition
-        Matrix sum = matrixA + matrixB;
+        // MatrixFp32 addition
+        MatrixFp32 sum = matrixA + matrixB;
         Console.WriteLine("Sum of matrices:\n" + sum);
 
-        // Matrix subtraction
-        Matrix difference = matrixA - matrixB;
+        // MatrixFp32 subtraction
+        MatrixFp32 difference = matrixA - matrixB;
         Console.WriteLine("Difference of matrices:\n" + difference);
 
-        // Matrix multiplication
-        Matrix product = matrixA * matrixB;
+        // MatrixFp32 multiplication
+        MatrixFp32 product = matrixA * matrixB;
         Console.WriteLine("Product of matrices:\n" + product);
 
         // Transpose
-        Matrix transpose = matrixA.Transpose();
+        MatrixFp32 transpose = matrixA.Transpose();
         Console.WriteLine("Transpose of matrixA:\n" + transpose);
 
         // Determinant
@@ -397,39 +397,39 @@ public class MatrixExample
         Console.WriteLine("Determinant of matrixA: " + determinant);
 
         // Inverse
-        Matrix inverse = matrixA.Inverse();
+        MatrixFp32 inverse = matrixA.Inverse();
         Console.WriteLine("Inverse of matrixA:\n" + inverse);
 
         // LU decomposition
-        matrixA.LUDecomposition(out Matrix L, out Matrix U, out int[] P);
+        matrixA.LUDecomposition(out MatrixFp32 L, out MatrixFp32 U, out int[] P);
         Console.WriteLine("L matrix from LU decomposition:\n" + L);
         Console.WriteLine("U matrix from LU decomposition:\n" + U);
 
         // QR decomposition
-        matrixA.QRDecomposition(out Matrix Q, out Matrix R);
+        matrixA.QRDecomposition(out MatrixFp32 Q, out MatrixFp32 R);
         Console.WriteLine("Q matrix from QR decomposition:\n" + Q);
         Console.WriteLine("R matrix from QR decomposition:\n" + R);
 
         // Cholesky decomposition
-        Matrix cholesky = matrixA.CholeskyDecomposition();
+        MatrixFp32 cholesky = matrixA.CholeskyDecomposition();
         Console.WriteLine("Cholesky decomposition of matrixA:\n" + cholesky);
 
         // Identity matrix
-        Matrix identity = Matrix.Eye(3);
+        MatrixFp32 identity = MatrixFp32.Eye(3);
         Console.WriteLine("Identity matrix:\n" + identity);
 
         // Companion matrix
-        Matrix companion = Matrix.Companion(new float[] { 1.0f, -6.0f, 11.0f, -6.0f });
+        MatrixFp32 companion = MatrixFp32.Companion(new float[] { 1.0f, -6.0f, 11.0f, -6.0f });
         Console.WriteLine("Companion matrix:\n" + companion);
 
         // Deep copy
-        Matrix clone = matrixA.Clone();
+        MatrixFp32 clone = matrixA.Clone();
         Console.WriteLine("Clone of matrixA:\n" + clone);
     }
 }
 ```
 
-## Vorcyc.Mathematics.LinearAlgebra.Matrix&lt;T> class
+## Vorcyc.Mathematics.LinearAlgebra.MatrixFp32&lt;T> class
 `Matrix<T>` is a generic 2D matrix with basic operations.
 
 ### Properties
@@ -444,21 +444,21 @@ public class MatrixExample
 
 ### Constructors
 
-#### 1. Matrix(int rows, int columns)
-- `public Matrix(int rows, int columns)`
+#### 1. MatrixFp32(int rows, int columns)
+- `public MatrixFp32(int rows, int columns)`
   - Constructs matrix with given rows and columns.
   - Parameters:
     - `rows`: Row count.
     - `columns`: Column count.
 
-#### 2. Matrix(int size)
-- `public Matrix(int size)`
+#### 2. MatrixFp32(int size)
+- `public MatrixFp32(int size)`
   - Constructs square matrix of given size.
   - Parameters:
-    - `size`: Matrix size (rows and columns).
+    - `size`: MatrixFp32 size (rows and columns).
 
-#### 3. Matrix(T[,] initialValues)
-- `public Matrix(T[,] initialValues)`
+#### 3. MatrixFp32(T[,] initialValues)
+- `public MatrixFp32(T[,] initialValues)`
   - Constructs matrix from 2D array.
   - Parameters:
     - `initialValues`: Initial values as 2D array.
@@ -479,13 +479,13 @@ public class MatrixExample
 - ``public static implicit operator T[,](Matrix<T> matrix)``
   - Implicitly converts matrix to 2D array.
   - Parameters:
-    - `matrix`: Matrix to convert.
+    - `matrix`: MatrixFp32 to convert.
 
 #### 2. Implicit conversion to jagged array
 - ``public static implicit operator T[][](Matrix<T> matrix)``
   - Implicitly converts matrix to jagged array.
   - Parameters:
-    - `matrix`: Matrix to convert.
+    - `matrix`: MatrixFp32 to convert.
 
 #### 3. Implicit conversion to matrix
 - `public static implicit operator Matrix<T>(T[][] values)`
@@ -500,45 +500,45 @@ public class MatrixExample
 
 ### Operators
 
-#### 1. Matrix addition
+#### 1. MatrixFp32 addition
 - `public static Matrix<T> operator +(Matrix<T> a, Matrix<T> b)`
-  - Matrix addition operator.
+  - MatrixFp32 addition operator.
   - Parameters:
     - `a`: First matrix.
     - `b`: Second matrix.
   - Returns: Sum of two matrices.
 
-#### 2. Matrix subtraction
+#### 2. MatrixFp32 subtraction
 - `public static Matrix<T> operator -(Matrix<T> a, Matrix<T> b)`
-  - Matrix subtraction operator.
+  - MatrixFp32 subtraction operator.
   - Parameters:
     - `a`: First matrix.
     - `b`: Second matrix.
   - Returns: Difference of two matrices.
 
-#### 3. Matrix multiplication
+#### 3. MatrixFp32 multiplication
 - `public static Matrix<T> operator *(Matrix<T> a, Matrix<T> b)`
-  - Matrix multiplication operator.
+  - MatrixFp32 multiplication operator.
   - Parameters:
     - `a`: First matrix.
     - `b`: Second matrix.
   - Returns: Product of two matrices.
 
-#### 4. Matrix–scalar multiplication
+#### 4. MatrixFp32–scalar multiplication
 - `public static Matrix<T> operator *(Matrix<T> matrix, T scalar)`
-  - Matrix–scalar multiplication operator.
+  - MatrixFp32–scalar multiplication operator.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
     - `scalar`: Scalar.
-  - Returns: Matrix times scalar.
+  - Returns: MatrixFp32 times scalar.
 
-#### 5. Matrix–scalar division
+#### 5. MatrixFp32–scalar division
 - `public static Matrix<T> operator /(Matrix<T> matrix, T scalar)`
-  - Matrix–scalar division operator.
+  - MatrixFp32–scalar division operator.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
     - `scalar`: Scalar.
-  - Returns: Matrix divided by scalar.
+  - Returns: MatrixFp32 divided by scalar.
 
 ### Methods
 
@@ -595,7 +595,7 @@ public class MatrixExample
 - `public static Matrix<T> Eye(int size)`
   - Creates an identity matrix.
   - Parameters:
-    - `size`: Matrix size (rows and columns).
+    - `size`: MatrixFp32 size (rows and columns).
   - Returns: Identity matrix.
 
 #### 10. Companion
@@ -622,7 +622,7 @@ public class MatrixExample
   - Returns: String representation.
 
 ### Code example
-The following example uses  Matrix&lt;T> with comments:
+The following example uses  MatrixFp32&lt;T> with comments:
 
 ```csharp
 using System; 
@@ -639,15 +639,15 @@ public class MatrixExample
         Matrix<double> matrixB = new Matrix<double>(3, 3);
         matrixB.FillRandom();
 
-        // Matrix addition
+        // MatrixFp32 addition
         Matrix<double> sum = matrixA + matrixB;
         Console.WriteLine("Sum of matrices:\n" + sum);
 
-        // Matrix subtraction
+        // MatrixFp32 subtraction
         Matrix<double> difference = matrixA - matrixB;
         Console.WriteLine("Difference of matrices:\n" + difference);
 
-        // Matrix multiplication
+        // MatrixFp32 multiplication
         Matrix<double> product = matrixA * matrixB;
         Console.WriteLine("Product of matrices:\n" + product);
 
@@ -849,13 +849,13 @@ Vorcyc.Mathematics.LinearAlgebra.MatrixHelper is a static helper for matrix and 
 - `public static T[,] Transpose<T>(this T[,] matrix)`
   - Gets matrix transpose.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
   - Returns: Transposed matrix.
 
 - `public static T[,] Transpose<T>(this T[,] matrix, bool inPlace)`
   - Gets matrix transpose.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
     - `inPlace`: Whether to transpose in place。
   - Returns: Transposed matrix.
 
@@ -869,20 +869,20 @@ Vorcyc.Mathematics.LinearAlgebra.MatrixHelper is a static helper for matrix and 
   - Gets transpose of row vector.
   - Parameters:
     - `rowVector`: Row vector。
-    - `result`: Matrix to store transpose result。
+    - `result`: MatrixFp32 to store transpose result。
   - Returns: Transposed matrix.
 
 - `public static Array Transpose(this Array array, int[] order)`
   - Gets generalized tensor transpose.
   - Parameters:
-    - `array`: Tensor。
+    - `array`: TensorFp32。
     - `order`: New dimension order。
   - Returns: Transposed tensor.
 
 - `public static T Transpose<T>(this T array, int[] order) where T : class, IList`
   - Gets generalized tensor transpose.
   - Parameters:
-    - `array`: Tensor。
+    - `array`: TensorFp32。
     - `order`: New dimension order。
   - Returns: Transposed tensor.
 
@@ -901,7 +901,7 @@ Vorcyc.Mathematics.LinearAlgebra.MatrixHelper is a static helper for matrix and 
   - Returns extracted submatrix.
   - Parameters:
     - `source`: Source matrix。
-    - `destination`: Matrix to store result。
+    - `destination`: MatrixFp32 to store result。
     - `startRow`: Start row index。
     - `endRow`: End row index。
     - `startColumn`: Start column index。
@@ -914,7 +914,7 @@ Vorcyc.Mathematics.LinearAlgebra.MatrixHelper is a static helper for matrix and 
     - `source`: Source matrix。
     - `rowIndexes`: Row index array。
     - `columnIndexes`: Column index array。
-    - `result`: Matrix to store result。
+    - `result`: MatrixFp32 to store result。
   - Returns: Extracted submatrix.
 
 - `public static T[,] Get<T>(this T[,] source, bool[] rowMask, bool[] columnMask, T[,] result = null)`
@@ -923,7 +923,7 @@ Vorcyc.Mathematics.LinearAlgebra.MatrixHelper is a static helper for matrix and 
     - `source`: Source matrix。
     - `rowMask`: Row mask array。
     - `columnMask`: Column mask array。
-    - `result`: Matrix to store result。
+    - `result`: MatrixFp32 to store result。
   - Returns: Extracted submatrix.
 
 - `public static T[,] Get<T>(this T[,] source, int[] rowIndexes)`
@@ -970,15 +970,15 @@ Vorcyc.Mathematics.LinearAlgebra.MatrixHelper is a static helper for matrix and 
     - `startColumn`: Start column index。
     - `endColumn`: End column index。
     - `values`: Submatrix values。
-  - Returns: Matrix after set.
+  - Returns: MatrixFp32 after set.
 
 - `public static T[][] Set<T>(this T[][] values, Func<T, bool> match, T value)`
   - Sets matching elements in matrix.
   - Parameters:
-    - `values`: Matrix。
+    - `values`: MatrixFp32。
     - `match`: Function that decides whether to change elements。
     - `value`: Value to set。
-  - Returns: Matrix after set.
+  - Returns: MatrixFp32 after set.
 
 - `public static T[][] Get<T>(this T[][] source, int[] rowIndexes, int[] columnIndexes, bool reuseMemory = false, T[][] result = null)`
   - Returns extracted subarray from jagged array.
@@ -1064,14 +1064,14 @@ Vorcyc.Mathematics.LinearAlgebra.MatrixHelper is a static helper for matrix and 
 - `public static int Rows<T>(this T[,] matrix)`
   - Gets row count.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
   - Returns: Row count.
 
 #### 12. Columns
 - `public static int Columns<T>(this T[,] matrix)`
   - Gets column count.
   - Parameters:
-    - `matrix`: Matrix.
+    - `matrix`: MatrixFp32.
   - Returns: Column count.
 
 #### 13. Count
@@ -1232,7 +1232,7 @@ public class MatrixOperationsExample
             { 3, 2, 1 }
         };
 
-        // Matrix multiplication
+        // MatrixFp32 multiplication
         int[,] product = MatrixOperations.Multiply(matrixA, matrixB);
         Console.WriteLine("Product of matrixA and matrixB:");
         PrintMatrix(product);
@@ -1458,8 +1458,8 @@ public class QuaternionExample
 ```
 
 
-## Vorcyc.Mathematics.LinearAlgebra.Tensor class
-Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
+## Vorcyc.Mathematics.LinearAlgebra.TensorFp32 class
+Vorcyc.Mathematics.LinearAlgebra.TensorFp32 is a 3D tensor with basic operations。
 
 ### Properties
 
@@ -1481,16 +1481,16 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
 
 ### Constructors
 
-#### 1. Tensor(int w, int h, int d)
-- `public Tensor(int w, int h, int d)`
+#### 1. TensorFp32(int w, int h, int d)
+- `public TensorFp32(int w, int h, int d)`
   - Initializes tensor with given size.
   - Parameters:
     - `w`: Width。
     - `h`: Height。
     - `d`: Depth。
 
-#### 2. Tensor(int w, int h, int d, float initialValue)
-- `public Tensor(int w, int h, int d, float initialValue)`
+#### 2. TensorFp32(int w, int h, int d, float initialValue)
+- `public TensorFp32(int w, int h, int d, float initialValue)`
   - Initializes tensor with size and initial value.
   - Parameters:
     - `w`: Width。
@@ -1498,8 +1498,8 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
     - `d`: Depth。
     - `initialValue`: Initial value for all elements。
 
-#### 3. Tensor(float[,,] array)
-- `public Tensor(float[,,] array)`
+#### 3. TensorFp32(float[,,] array)
+- `public TensorFp32(float[,,] array)`
   - Initializes tensor from 3D array.
   - Parameters:
     - `array`: 3D array used to initialize the tensor。
@@ -1524,16 +1524,16 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
     - `value`: Value to fill the tensor with。
 
 #### 2. Add
-- `public void Add(Tensor other)`
+- `public void Add(TensorFp32 other)`
   - Adds another tensor to this tensor.
   - Parameters:
-    - `other`: Tensor to add。
+    - `other`: TensorFp32 to add。
 
 #### 3. Subtract
-- `public void Subtract(Tensor other)`
+- `public void Subtract(TensorFp32 other)`
   - Subtracts another tensor from this tensor.
   - Parameters:
-    - `other`: Tensor to subtract。
+    - `other`: TensorFp32 to subtract。
 
 #### 4. Multiply
 - `public void Multiply(float scalar)`
@@ -1542,7 +1542,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
     - `scalar`: Scalar multiplier。
 
 #### 5. Transpose
-- `public Tensor Transpose(int axis1, int axis2)`
+- `public TensorFp32 Transpose(int axis1, int axis2)`
   - Transposes tensor along axes.
   - Parameters:
     - `axis1`: First axis。
@@ -1555,7 +1555,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
   - Returns: Sum of all tensor elements.
 
 #### 7. Dot
-- `public float Dot(Tensor other)`
+- `public float Dot(TensorFp32 other)`
   - Computes the dot product of two tensors.
   - Parameters:
     - `other`: Other tensor。
@@ -1568,10 +1568,10 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
 #### 9. Norm
 - `public float Norm()`
   - Computes the tensor norm.
-  - Returns: Tensor norm.
+  - Returns: TensorFp32 norm.
 
 #### 10. Slice
-- `public Tensor Slice(int axis, int index)`
+- `public TensorFp32 Slice(int axis, int index)`
   - Slices tensor along axis.
   - Parameters:
     - `axis`: Axis to slice along。
@@ -1579,14 +1579,14 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
   - Returns: Sliced tensor.
 
 #### 11. Clone
-- `public Tensor Clone()`
+- `public TensorFp32 Clone()`
   - Clones tensor.
   - Returns: A new tensor copy.
 
 ### Operators
 
 #### 1. Addition operator
-- `public static Tensor operator +(Tensor a, Tensor b)`
+- `public static TensorFp32 operator +(TensorFp32 a, TensorFp32 b)`
   - Addition operator for two tensors.
   - Parameters:
     - `a`: First tensor。
@@ -1594,7 +1594,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
   - Returns: Sum of two tensors.
 
 #### 2. Subtraction operator
-- `public static Tensor operator -(Tensor a, Tensor b)`
+- `public static TensorFp32 operator -(TensorFp32 a, TensorFp32 b)`
   - Subtraction operator for one tensor minus another.
   - Parameters:
     - `a`: First tensor。
@@ -1602,22 +1602,22 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
   - Returns: Difference of two tensors.
 
 #### 3. Multiplication operator
-- `public static Tensor operator *(Tensor tensor, float scalar)`
+- `public static TensorFp32 operator *(TensorFp32 tensor, float scalar)`
   - Multiplication operator for tensor times scalar.
   - Parameters:
-    - `tensor`: Tensor。
+    - `tensor`: TensorFp32。
     - `scalar`: Scalar value。
-  - Returns: Tensor times scalar.
+  - Returns: TensorFp32 times scalar.
 
-- `public static Tensor operator *(float scalar, Tensor tensor)`
+- `public static TensorFp32 operator *(float scalar, TensorFp32 tensor)`
   - Multiplication operator for tensor times scalar.
   - Parameters:
     - `scalar`: Scalar value。
-    - `tensor`: Tensor。
-  - Returns: Tensor times scalar.
+    - `tensor`: TensorFp32。
+  - Returns: TensorFp32 times scalar.
 
 #### 4. Equality operator
-- `public static bool operator ==(Tensor a, Tensor b)`
+- `public static bool operator ==(TensorFp32 a, TensorFp32 b)`
   - Equality operator for two tensors.
   - Parameters:
     - `a`: First tensor。
@@ -1625,7 +1625,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
   - Returns: `true` if tensors are equal.
 
 #### 5. Inequality operator
-- `public static bool operator !=(Tensor a, Tensor b)`
+- `public static bool operator !=(TensorFp32 a, TensorFp32 b)`
   - Inequality operator for two tensors.
   - Parameters:
     - `a`: First tensor。
@@ -1652,7 +1652,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor is a 3D tensor with basic operations。
   - Returns: Hash code.
 
 ### Code example
-The following example uses  Tensor with comments:
+The following example uses  TensorFp32 with comments:
 
 ```csharp
 using System; 
@@ -1662,31 +1662,31 @@ public class TensorExample
 {
     public static void Main()
     { 
-        // Tensor
-        Tensor tensorA = new Tensor(2, 2, 2, 1.0f); 
-        Tensor tensorB = new Tensor(new float[,,] { { { 1.0f, 2.0f }, { 3.0f, 4.0f } }, { { 5.0f, 6.0f }, { 7.0f, 8.0f } } });
+        // TensorFp32
+        TensorFp32 tensorA = new TensorFp32(2, 2, 2, 1.0f); 
+        TensorFp32 tensorB = new TensorFp32(new float[,,] { { { 1.0f, 2.0f }, { 3.0f, 4.0f } }, { { 5.0f, 6.0f }, { 7.0f, 8.0f } } });
 
-        // Tensor add
-        Tensor sum = tensorA + tensorB;
+        // TensorFp32 add
+        TensorFp32 sum = tensorA + tensorB;
         Console.WriteLine("Sum of tensorA and tensorB: " + sum);
 
-        // Tensor subtract
-        Tensor difference = tensorA - tensorB;
+        // TensorFp32 subtract
+        TensorFp32 difference = tensorA - tensorB;
         Console.WriteLine("Difference of tensorA and tensorB: " + difference);
 
-        // Tensor multiply
-        Tensor product = tensorA * 2.0f;
+        // TensorFp32 multiply
+        TensorFp32 product = tensorA * 2.0f;
         Console.WriteLine("Product of tensorA and scalar: " + product);
 
         // Transpose tensor
-        Tensor transposed = tensorB.Transpose(0, 1);
+        TensorFp32 transposed = tensorB.Transpose(0, 1);
         Console.WriteLine("Transposed tensorB: " + transposed);
 
-        // Tensor sum
+        // TensorFp32 sum
         float sumOfElements = tensorB.Sum();
         Console.WriteLine("Sum of elements in tensorB: " + sumOfElements);
 
-        // Tensor dot product
+        // TensorFp32 dot product
         float dotProduct = tensorA.Dot(tensorB);
         Console.WriteLine("Dot product of tensorA and tensorB: " + dotProduct);
 
@@ -1694,24 +1694,24 @@ public class TensorExample
         tensorB.Normalize();
         Console.WriteLine("Normalized tensorB: " + tensorB);
 
-        // Tensor norm
+        // TensorFp32 norm
         float norm = tensorB.Norm();
         Console.WriteLine("Norm of tensorB: " + norm);
 
-        // Tensor slice
-        Tensor slice = tensorB.Slice(0, 1);
+        // TensorFp32 slice
+        TensorFp32 slice = tensorB.Slice(0, 1);
         Console.WriteLine("Slice of tensorB along axis 0 at index 1: " + slice);
 
         // Clone tensor
-        Tensor clone = tensorB.Clone();
+        TensorFp32 clone = tensorB.Clone();
         Console.WriteLine("Clone of tensorB: " + clone);
     }
 }
 ```
 
 
-## Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> class
-Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> is a generic 3D tensor with basic operations。
+## Vorcyc.Mathematics.LinearAlgebra.TensorFp32&lt;T> class
+Vorcyc.Mathematics.LinearAlgebra.TensorFp32&lt;T> is a generic 3D tensor with basic operations。
 
 ### Properties
 
@@ -1733,16 +1733,16 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> is a generic 3D tensor with basic 
 
 ### Constructors
 
-#### 1. Tensor(int w, int h, int d)
-- `public Tensor(int w, int h, int d)`
+#### 1. TensorFp32(int w, int h, int d)
+- `public TensorFp32(int w, int h, int d)`
   - Initializes tensor with given size.
   - Parameters:
     - `w`: Width。
     - `h`: Height。
     - `d`: Depth。
 
-#### 2. Tensor(int w, int h, int d, T initialValue)
-- `public Tensor(int w, int h, int d, T initialValue)`
+#### 2. TensorFp32(int w, int h, int d, T initialValue)
+- `public TensorFp32(int w, int h, int d, T initialValue)`
   - Initializes tensor with size and initial value.
   - Parameters:
     - `w`: Width。
@@ -1750,8 +1750,8 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> is a generic 3D tensor with basic 
     - `d`: Depth。
     - `initialValue`: Initial value for all elements。
 
-#### 3. Tensor(T[,,] array)
-- `public Tensor(T[,,] array)`
+#### 3. TensorFp32(T[,,] array)
+- `public TensorFp32(T[,,] array)`
   - Initializes tensor from 3D array.
   - Parameters:
     - `array`: 3D array used to initialize the tensor。
@@ -1779,13 +1779,13 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> is a generic 3D tensor with basic 
 - `public void Add(Tensor<T> other)`
   - Adds another tensor to this tensor.
   - Parameters:
-    - `other`: Tensor to add。
+    - `other`: TensorFp32 to add。
 
 #### 3. Subtract
 - `public void Subtract(Tensor<T> other)`
   - Subtracts another tensor from this tensor.
   - Parameters:
-    - `other`: Tensor to subtract。
+    - `other`: TensorFp32 to subtract。
 
 #### 4. Multiply
 - `public void Multiply(T scalar)`
@@ -1820,7 +1820,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> is a generic 3D tensor with basic 
 #### 9. Norm
 - `public T Norm()`
   - Computes the tensor norm.
-  - Returns: Tensor norm.
+  - Returns: TensorFp32 norm.
 
 #### 10. Slice
 - `public Tensor<T> Slice(int axis, int index)`
@@ -1857,16 +1857,16 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> is a generic 3D tensor with basic 
 - `public static Tensor<T> operator *(Tensor<T> tensor, T scalar)`
   - Multiplication operator for tensor times scalar.
   - Parameters:
-    - `tensor`: Tensor。
+    - `tensor`: TensorFp32。
     - `scalar`: Scalar value。
-  - Returns: Tensor times scalar.
+  - Returns: TensorFp32 times scalar.
 
 - `public static Tensor<T> operator *(T scalar, Tensor<T> tensor)`
   - Multiplication operator for tensor times scalar.
   - Parameters:
     - `scalar`: Scalar value。
-    - `tensor`: Tensor。
-  - Returns: Tensor times scalar.
+    - `tensor`: TensorFp32。
+  - Returns: TensorFp32 times scalar.
 
 #### 4. Equality operator
 - `public static bool operator ==(Tensor<T> a, Tensor<T> b)`
@@ -1904,7 +1904,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> is a generic 3D tensor with basic 
   - Returns: Hash code.
 
 ### Code example
-The following example uses  Tensor&lt;T> with comments:
+The following example uses  TensorFp32&lt;T> with comments:
 
 ```csharp
 using System; 
@@ -1914,19 +1914,19 @@ public class TensorExample
 { 
     public static void Main() 
     { 
-        // Tensor
+        // TensorFp32
         Tensor<double> tensorA = new Tensor<double>(2, 2, 2, 1.0); 
         Tensor<double> tensorB = new Tensor<double>(new double[,,] { { { 1.0, 2.0 }, { 3.0, 4.0 } }, { { 5.0, 6.0 }, { 7.0, 8.0 } } });
 
-        // Tensor add
+        // TensorFp32 add
         Tensor<double> sum = tensorA + tensorB;
         Console.WriteLine("Sum of tensorA and tensorB: " + sum);
 
-        // Tensor subtract
+        // TensorFp32 subtract
         Tensor<double> difference = tensorA - tensorB;
         Console.WriteLine("Difference of tensorA and tensorB: " + difference);
 
-        // Tensor multiply
+        // TensorFp32 multiply
         Tensor<double> product = tensorA * 2.0;
         Console.WriteLine("Product of tensorA and scalar: " + product);
 
@@ -1934,11 +1934,11 @@ public class TensorExample
         Tensor<double> transposed = tensorB.Transpose(0, 1);
         Console.WriteLine("Transposed tensorB: " + transposed);
 
-        // Tensor sum
+        // TensorFp32 sum
         double sumOfElements = tensorB.Sum();
         Console.WriteLine("Sum of elements in tensorB: " + sumOfElements);
 
-        // Tensor dot product
+        // TensorFp32 dot product
         double dotProduct = tensorA.Dot(tensorB);
         Console.WriteLine("Dot product of tensorA and tensorB: " + dotProduct);
 
@@ -1946,11 +1946,11 @@ public class TensorExample
         tensorB.Normalize();
         Console.WriteLine("Normalized tensorB: " + tensorB);
 
-        // Tensor norm
+        // TensorFp32 norm
         double norm = tensorB.Norm();
         Console.WriteLine("Norm of tensorB: " + norm);
 
-        // Tensor slice
+        // TensorFp32 slice
         Tensor<double> slice = tensorB.Slice(0, 1);
         Console.WriteLine("Slice of tensorB along axis 0 at index 1: " + slice);
 
@@ -2029,7 +2029,7 @@ var x = LinearEquationSolver.SolveLeastSquaresSvd(design, new double[] { 6, 8, 1
 
 
 ## Vorcyc.Mathematics.LinearAlgebra.MatrixDiagnostics class
-Matrix numerical diagnostics utilities.
+MatrixFp32 numerical diagnostics utilities.
 
 ### Methods
 
@@ -2039,7 +2039,7 @@ Matrix numerical diagnostics utilities.
 
 `Matrix<T>` also provides instance methods: `ConditionNumber()`, `IsIllConditioned(threshold)`, `IsSymmetric()`, and linear solvers: `Solve(b)`, `Solve(b, x)`, `SolveSymmetricPositiveDefinite(b)`, `SolveLeastSquares(y)`, `SolveLeastSquaresSvd(y)`, `SolveRidgeLeastSquares(y, lambda)`.
 
-Legacy single-precision `Matrix` (`Matrix_f.cs`) exposes the same solve/diagnostics APIs and interoperates with `Matrix<float>` via `ToGeneric()` / implicit conversion.
+Legacy single-precision `MatrixFp32` (`MatrixFp32.cs`) exposes the same solve/diagnostics APIs and interoperates with `Matrix<float>` via `ToGeneric()` / implicit conversion.
 
 
 ## Vorcyc.Mathematics.LinearAlgebra.Tensor4D&lt;T> class

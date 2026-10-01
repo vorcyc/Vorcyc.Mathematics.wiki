@@ -116,7 +116,7 @@ Examples/Audio_example/
 
 ## Core_example — 核心与 ComputingContext
 
-演示 **ComputingContext**、**Matrix.Multiply**、**Span 统计扩展**与 **VectorSpan** 热点 API。无额外 NuGet，跨平台可运行。与 [`Module_ComputingContext`](Module_ComputingContext_zh) 手册互补。
+演示 **ComputingContext**、**MatrixFp32.Multiply**、**Span 统计扩展**与 **VectorSpan** 热点 API。无额外 NuGet，跨平台可运行。与 [`Module_ComputingContext`](Module_ComputingContext_zh) 手册互补。
 
 ### 命令行用法
 
@@ -134,7 +134,7 @@ dotnet run --project Examples/Core_example -- help
 ```
 Examples/Core_example/
 ├── Program.cs
-├── MatrixDemo.cs           # Matrix.Multiply + ComputingScope
+├── MatrixDemo.cs           # MatrixFp32.Multiply + ComputingScope
 ├── StatisticsDemo.cs       # Sum / Average / StandardDeviation
 ├── VectorDemo.cs           # Dot / Norm / Axpy
 └── ComputingContextDemo.cs # 显式参数 vs Scope 优先级

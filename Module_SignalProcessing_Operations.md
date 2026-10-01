@@ -5,7 +5,7 @@ Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Operati
 
 The `Vorcyc.Mathematics.SignalProcessing.Operations` namespace includes common signal-processing operations: convolution (`ComplexConvolver`, `Convolver`, `OlaBlockConvolver`, `OlsBlockConvolver`), dynamics (`DynamicsProcessor`), envelope following (`EnvelopeFollower`), reconstruction (`GriffinLimReconstructor`), harmonic/percussive separation (`HarmonicPercussiveSeparator`), modulation (`Modulator`), general utilities (`Operation`), resampling (`Resampler`), spectral subtraction (`SpectralSubtractor`), and waveshaping (`WaveShaper`). These types support a wide range of audio and signal-processing tasks.
 
-> **0.9 API note**: Preferred overloads for the types below **accept `Signal`** (return `Signal` or write to `Signal.Samples`). `Operation.Convolve`, `CrossCorrelate`, `BlockConvolve`, `Resample`, `TimeStretch`, `Envelope`, `FullRectify`, `HalfRectify`, `SpectralSubtract`, and others have `Signal` versions; `Convolver` / `Modulator` / `SpectralSubtractor` use zero-copy `ReadOnlySpan<float>` internally. `DiscreteSignal` is `[Obsolete]`; use `Signal` (sample rate as `float`). `ComplexDiscreteSignal` is retained for complex-valued operations.
+> **0.9 API note**: Preferred overloads for the types below **accept `Signal`** (return `Signal` or write to `Signal.Samples`). `Operation.Convolve`, `CrossCorrelate`, `BlockConvolve`, `Resample`, `TimeStretch`, `Envelope`, `FullRectify`, `HalfRectify`, `SpectralSubtract`, and others have `Signal` versions; `Convolver` / `Modulator` / `SpectralSubtractor` use zero-copy `ReadOnlySpan<float>` internally. `DiscreteSignal` is `[Obsolete]`; use `Signal` (sample rate as `float`). `ComplexDiscreteSignalFp32` is retained for complex-valued operations.
 
 > **0.10.19**: `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` and `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` take `float` / `double` (`N+M-1`). Classic float types unchanged; OLA/OLS `IEnumerable<double>` ctors still cast.
 
@@ -42,31 +42,31 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver perf
 ### Methods
 
 #### 1. Convolve
-- `public ComplexDiscreteSignal Convolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
+- `public ComplexDiscreteSignalFp32 Convolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel, int fftSize = 0)`
   - Uses FFT for fast convolution of `signal` and `kernel`.
   - Parameters:
     - `signal`: input signal.
     - `kernel`: kernel.
     - `fftSize`: FFT size; default 0.
-  - Returns: `ComplexDiscreteSignal` convolution result.
+  - Returns: `ComplexDiscreteSignalFp32` convolution result.
 
 #### 2. CrossCorrelate
-- `public ComplexDiscreteSignal CrossCorrelate(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
+- `public ComplexDiscreteSignalFp32 CrossCorrelate(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel, int fftSize = 0)`
   - Uses FFT for fast cross-correlation of `signal` and `kernel`.
   - Parameters:
     - `signal`: input signal.
     - `kernel`: kernel.
     - `fftSize`: FFT size; default 0.
-  - Returns: `ComplexDiscreteSignal` cross-correlation result.
+  - Returns: `ComplexDiscreteSignalFp32` cross-correlation result.
 
 #### 3. Deconvolve
-- `public ComplexDiscreteSignal Deconvolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
+- `public ComplexDiscreteSignalFp32 Deconvolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel, int fftSize = 0)`
   - Uses polynomial division and FFT for fast deconvolution of `signal` and `kernel`.
   - Parameters:
     - `signal`: input signal.
     - `kernel`: kernel.
     - `fftSize`: FFT size; default 0.
-  - Returns: `ComplexDiscreteSignal` deconvolution result.
+  - Returns: `ComplexDiscreteSignalFp32` deconvolution result.
 
 ### Code example
 The following example uses `ComplexConvolver` with comments:
@@ -84,8 +84,8 @@ public class ComplexConvolverExample
         var convolver = new ComplexConvolver();
 
         // Define input signal and kernel
-        var signal = new ComplexDiscreteSignal(44100, new float[] { 0.5f, 0.6f, 0.55f }, new float[] { 0.1f, 0.2f, 0.15f });
-        var kernel = new ComplexDiscreteSignal(44100, new float[] { 0.3f, 0.4f }, new float[] { 0.05f, 0.1f });
+        var signal = new ComplexDiscreteSignalFp32(44100, new float[] { 0.5f, 0.6f, 0.55f }, new float[] { 0.1f, 0.2f, 0.15f });
+        var kernel = new ComplexDiscreteSignalFp32(44100, new float[] { 0.3f, 0.4f }, new float[] { 0.05f, 0.1f });
 
         // Run convolution
         var convolvedSignal = convolver.Convolve(signal, kernel);
@@ -935,12 +935,12 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
     - `kernel`: kernel.
   - Returns: convolution result  `Signal`.
 
-- `public static ComplexDiscreteSignal Convolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel)`
+- `public static ComplexDiscreteSignalFp32 Convolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel)`
   - Uses FFT for fast convolution of `signal` and `kernel`.
   - Parameters:
     - `signal`: input signal.
     - `kernel`: kernel.
-  - Returns: `ComplexDiscreteSignal` convolution result.
+  - Returns: `ComplexDiscreteSignalFp32` convolution result.
 
 - `public static float[] Convolve(float[] signal, float[] kernel)`
   - Uses FFT for fast convolution of `signal` and `kernel`.
@@ -960,12 +960,12 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
     - `signal2`: input signal2.
   - Returns: cross-correlation result  `Signal`.
 
-- `public static ComplexDiscreteSignal CrossCorrelate(ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 CrossCorrelate(ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - Uses FFT for fast cross-correlation of `signal1` and `signal2`.
   - Parameters:
     - `signal1`: input signal1.
     - `signal2`: input signal2.
-  - Returns: `ComplexDiscreteSignal` cross-correlation result.
+  - Returns: `ComplexDiscreteSignalFp32` cross-correlation result.
 
 - `public static float[] CrossCorrelate(float[] signal1, float[] signal2)`
 - `public static T[] CrossCorrelate<T>(T[] signal1, T[] signal2, ComputingContext? context = null)`
@@ -982,12 +982,12 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
   - Returns: block convolution result  `Signal`.
 
 #### 4. Deconvolve
-- `public static ComplexDiscreteSignal Deconvolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel)`
+- `public static ComplexDiscreteSignalFp32 Deconvolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel)`
   - Deconvolves `signal` and `kernel`.
   - Parameters:
     - `signal`: input signal.
     - `kernel`: kernel.
-  - Returns: `ComplexDiscreteSignal` deconvolution result.
+  - Returns: `ComplexDiscreteSignalFp32` deconvolution result.
 
 #### 5. Interpolate
 - `public static Signal Interpolate(Signal signal, int factor, FirFilter? filter = null)`

@@ -21,6 +21,8 @@ double[] y = f64.ApplyTo(x);
 
 系数、零极点（`Zeros` / `Poles` / `ZpToTf` / `TfToZp`）、`StateSpace` / `StateSpace<T>`、`Zi`、冲激响应、频响（`Fft<T>`）、`GroupDelay` / `PhaseDelay`、`Normalize` / `NormalizeAt`、串联 `*` / 并联 `+`。
 
+> **0.10.20**：空 / null zpk → 恒等多项式 `[1]`。全极点 `new TransferFunction([], poles, gain)` 合法。
+
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter&lt;T&gt; / ZiFilter&lt;T&gt;
 
 `FirFilter<T>` 是 delay-line FIR 核；`ZiFilter<T>` 带状态向量和 `ZeroPhase`（filtfilt）。`FirFilter64` / `ZiFilter64` 是 `double` 别名。
@@ -1079,7 +1081,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction 是一个用�
     - `poles`: 极点。
     - `gain`: 增益，默认为 1。
 
-- `public TransferFunction(ComplexDiscreteSignal zeros, ComplexDiscreteSignal poles, float gain = 1)`
+- `public TransferFunction(ComplexDiscreteSignalFp32 zeros, ComplexDiscreteSignalFp32 poles, float gain = 1)`
   - 从零点、极点和增益构造 TransferFunction 实例。
   - 参数:
     - `zeros`: 零点。
@@ -1099,11 +1101,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction 是一个用�
   - 返回值: 脉冲响应数组。
 
 #### 3. FrequencyResponse
-- `public ComplexDiscreteSignal FrequencyResponse(int length = 512)`
+- `public ComplexDiscreteSignalFp32 FrequencyResponse(int length = 512)`
   - 计算给定长度的频率响应。
   - 参数:
     - `length`: 频率响应的长度。
-  - 返回值: 频率响应的 `ComplexDiscreteSignal` 对象。
+  - 返回值: 频率响应的 `ComplexDiscreteSignalFp32` 对象。
 
 #### 4. GroupDelay
 - `public float[] GroupDelay(int length = 512)`

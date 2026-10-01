@@ -5,7 +5,7 @@
 
 `Vorcyc.Mathematics.SignalProcessing.Operations` 命名空间包含多种常用的信号处理操作类，包括卷积操作类（如 `ComplexConvolver`、`Convolver`、`OlaBlockConvolver`、`OlsBlockConvolver`）、动态处理类（如 `DynamicsProcessor`）、包络跟随器类（如 `EnvelopeFollower`）、信号重建类（如 `GriffinLimReconstructor`）、谐波/打击乐分离器类（如 `HarmonicPercussiveSeparator`）、调制类（如 `Modulator`）、通用操作类（如 `Operation`）、重采样类（如 `Resampler`）、谱减法滤波类（如 `SpectralSubtractor`）和波形整形类（如 `WaveShaper`）。这些类提供了丰富的信号处理功能，适用于各种音频和信号处理需求。
 
-> **0.9 API 说明**：下列各类的 **首选重载均接受 `Signal`**（返回 `Signal` 或写入 `Signal.Samples`）。`Operation.Convolve`、`CrossCorrelate`、`BlockConvolve`、`Resample`、`TimeStretch`、`Envelope`、`FullRectify`、`HalfRectify`、`SpectralSubtract` 等均已提供 `Signal` 版本；`Convolver` / `Modulator` / `SpectralSubtractor` 内部使用 `ReadOnlySpan<float>` 零拷贝路径。`DiscreteSignal` 已标记 `[Obsolete]`，请使用 `Signal`（采样率改为 `float`）。`ComplexDiscreteSignal` 保留用于复数值操作。
+> **0.9 API 说明**：下列各类的 **首选重载均接受 `Signal`**（返回 `Signal` 或写入 `Signal.Samples`）。`Operation.Convolve`、`CrossCorrelate`、`BlockConvolve`、`Resample`、`TimeStretch`、`Envelope`、`FullRectify`、`HalfRectify`、`SpectralSubtract` 等均已提供 `Signal` 版本；`Convolver` / `Modulator` / `SpectralSubtractor` 内部使用 `ReadOnlySpan<float>` 零拷贝路径。`DiscreteSignal` 已标记 `[Obsolete]`，请使用 `Signal`（采样率改为 `float`）。`ComplexDiscreteSignalFp32` 保留用于复数值操作。
 
 > **0.10.19**：`Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` 与 `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` 接受 `float` / `double`（长度 `N+M-1`）。现有 float 类型不动；OLA/OLS 的 `IEnumerable<double>` 旧构造函数仍会窄化。
 
@@ -42,31 +42,31 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Convolution.ComplexConvolver 是�
 ### 方法
 
 #### 1. Convolve
-- `public ComplexDiscreteSignal Convolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
+- `public ComplexDiscreteSignalFp32 Convolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel, int fftSize = 0)`
   - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
   - 参数:
     - `signal`: 输入信号。
     - `kernel`: 卷积核。
     - `fftSize`: FFT 大小，默认为 0。
-  - 返回值: 卷积结果的 `ComplexDiscreteSignal`。
+  - 返回值: 卷积结果的 `ComplexDiscreteSignalFp32`。
 
 #### 2. CrossCorrelate
-- `public ComplexDiscreteSignal CrossCorrelate(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
+- `public ComplexDiscreteSignalFp32 CrossCorrelate(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel, int fftSize = 0)`
   - 使用 FFT 对 `signal` 和 `kernel` 进行快速互相关。
   - 参数:
     - `signal`: 输入信号。
     - `kernel`: 卷积核。
     - `fftSize`: FFT 大小，默认为 0。
-  - 返回值: 互相关结果的 `ComplexDiscreteSignal`。
+  - 返回值: 互相关结果的 `ComplexDiscreteSignalFp32`。
 
 #### 3. Deconvolve
-- `public ComplexDiscreteSignal Deconvolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel, int fftSize = 0)`
+- `public ComplexDiscreteSignalFp32 Deconvolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel, int fftSize = 0)`
   - 使用多项式除法和 FFT 对 `signal` 和 `kernel` 进行快速反卷积。
   - 参数:
     - `signal`: 输入信号。
     - `kernel`: 卷积核。
     - `fftSize`: FFT 大小，默认为 0。
-  - 返回值: 反卷积结果的 `ComplexDiscreteSignal`。
+  - 返回值: 反卷积结果的 `ComplexDiscreteSignalFp32`。
 
 ### 代码示例
 以下是一个使用 ComplexConvolver 类中多个方法的示例，并在示例中加入了注释：
@@ -84,8 +84,8 @@ public class ComplexConvolverExample
         var convolver = new ComplexConvolver();
 
         // 定义输入信号和卷积核
-        var signal = new ComplexDiscreteSignal(44100, new float[] { 0.5f, 0.6f, 0.55f }, new float[] { 0.1f, 0.2f, 0.15f });
-        var kernel = new ComplexDiscreteSignal(44100, new float[] { 0.3f, 0.4f }, new float[] { 0.05f, 0.1f });
+        var signal = new ComplexDiscreteSignalFp32(44100, new float[] { 0.5f, 0.6f, 0.55f }, new float[] { 0.1f, 0.2f, 0.15f });
+        var kernel = new ComplexDiscreteSignalFp32(44100, new float[] { 0.3f, 0.4f }, new float[] { 0.05f, 0.1f });
 
         // 执行卷积
         var convolvedSignal = convolver.Convolve(signal, kernel);
@@ -935,12 +935,12 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
     - `kernel`: 卷积核。
   - 返回值: 卷积结果的 `Signal`。
 
-- `public static ComplexDiscreteSignal Convolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel)`
+- `public static ComplexDiscreteSignalFp32 Convolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel)`
   - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
   - 参数:
     - `signal`: 输入信号。
     - `kernel`: 卷积核。
-  - 返回值: 卷积结果的 `ComplexDiscreteSignal`。
+  - 返回值: 卷积结果的 `ComplexDiscreteSignalFp32`。
 
 - `public static float[] Convolve(float[] signal, float[] kernel)`
   - 使用 FFT 对 `signal` 和 `kernel` 进行快速卷积。
@@ -960,12 +960,12 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
     - `signal2`: 输入信号2。
   - 返回值: 互相关结果的 `Signal`。
 
-- `public static ComplexDiscreteSignal CrossCorrelate(ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 CrossCorrelate(ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - 使用 FFT 对 `signal1` 和 `signal2` 进行快速互相关。
   - 参数:
     - `signal1`: 输入信号1。
     - `signal2`: 输入信号2。
-  - 返回值: 互相关结果的 `ComplexDiscreteSignal`。
+  - 返回值: 互相关结果的 `ComplexDiscreteSignalFp32`。
 
 - `public static float[] CrossCorrelate(float[] signal1, float[] signal2)`
 - `public static T[] CrossCorrelate<T>(T[] signal1, T[] signal2, ComputingContext? context = null)`
@@ -982,12 +982,12 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
   - 返回值: 块卷积结果的 `Signal`。
 
 #### 4. Deconvolve
-- `public static ComplexDiscreteSignal Deconvolve(ComplexDiscreteSignal signal, ComplexDiscreteSignal kernel)`
+- `public static ComplexDiscreteSignalFp32 Deconvolve(ComplexDiscreteSignalFp32 signal, ComplexDiscreteSignalFp32 kernel)`
   - 对 `signal` 和 `kernel` 进行反卷积。
   - 参数:
     - `signal`: 输入信号。
     - `kernel`: 卷积核。
-  - 返回值: 反卷积结果的 `ComplexDiscreteSignal`。
+  - 返回值: 反卷积结果的 `ComplexDiscreteSignalFp32`。
 
 #### 5. Interpolate
 - `public static Signal Interpolate(Signal signal, int factor, FirFilter? filter = null)`

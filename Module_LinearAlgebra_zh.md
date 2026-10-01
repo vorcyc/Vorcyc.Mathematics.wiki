@@ -2,7 +2,7 @@
 
 # 线性代数模块 - Linear Algebra Module
 
-`Vorcyc.Mathematics.LinearAlgebra` 命名空间包含多种线性代数类和结构，包括 `BasisTransformation`、`LinearEquationSolver`、`Matrix`、`Matrix<T>`、`MatrixDecomposition`、`MatrixDiagnostics`、`MatrixHelper`、`MatrixOperations`、`Quaternion<T>`、`Tensor`、`Tensor<T>`、`Tensor4D<T>`、`TensorOps` 和 `VectorSpan`。数学向量以 `ReadOnlySpan<T>` / `Span<T>` / `T[]` 表示，由 `VectorSpan` 提供点积、范数等运算，避免与 BCL 的 `System.Numerics.Vector<T>`（SIMD）命名冲突。4 维数据由布局中性的 `Tensor4D<T>` 存储；深度学习模块中的 `BatchTensor<T>`（NHWC）在其上封装 batch 语义。
+`Vorcyc.Mathematics.LinearAlgebra` 命名空间包含多种线性代数类和结构，包括 `BasisTransformation`、`LinearEquationSolver`、`MatrixFp32`、`Matrix<T>`、`MatrixDecomposition`、`MatrixDiagnostics`、`MatrixHelper`、`MatrixOperations`、`Quaternion<T>`、`TensorFp32`、`Tensor<T>`、`Tensor4D<T>`、`TensorOps` 和 `VectorSpan`。数学向量以 `ReadOnlySpan<T>` / `Span<T>` / `T[]` 表示，由 `VectorSpan` 提供点积、范数等运算，避免与 BCL 的 `System.Numerics.Vector<T>`（SIMD）命名冲突。4 维数据由布局中性的 `Tensor4D<T>` 存储；深度学习模块中的 `BatchTensor<T>`（NHWC）在其上封装 batch 语义。
 
 
 > 以下所有类型都位于命名空间 ：Vorcyc.Mathematics.LinearAlgebra
@@ -11,13 +11,13 @@
 :ledger:目录  
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.BasisTransformation 类](#vorcycmathematicslinearalgebrabasistransformation-类)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.LinearEquationSolver 类](#vorcycmathematicslinearalgebralinearequationsolver-类)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Matrix 类](#vorcycmathematicslinearalgebramatrix-类)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Matrix&lt;T> 类](#vorcycmathematicslinearalgebramatrixt-类)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixFp32 类](#vorcycmathematicslinearalgebramatrix-类)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixFp32&lt;T> 类](#vorcycmathematicslinearalgebramatrixt-类)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixHelper 类](#vorcycmathematicslinearalgebramatrixhelper-类)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixOperations 类](#vorcycmathematicslinearalgebramatrixoperations-类)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Quaternion&lt;T> 结构](#vorcycmathematicslinearalgebraquaterniont-结构)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Tensor 类](#vorcycmathematicslinearalgebratensor-类)
-- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> 类](#vorcycmathematicslinearalgebratensort-类)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.TensorFp32 类](#vorcycmathematicslinearalgebratensor-类)
+- :bookmark: [Vorcyc.Mathematics.LinearAlgebra.TensorFp32&lt;T> 类](#vorcycmathematicslinearalgebratensort-类)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.VectorSpan 类](#vorcycmathematicslinearalgebravectorspan-类)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixDecomposition 类](#vorcycmathematicslinearalgebramatrixdecomposition-类)
 - :bookmark: [Vorcyc.Mathematics.LinearAlgebra.MatrixDiagnostics 类](#vorcycmathematicslinearalgebramatrixdiagnostics-类)
@@ -168,9 +168,9 @@ public class LinearEquationSolverExample
 ```
 
 
-## Vorcyc.Mathematics.LinearAlgebra.Matrix 类
+## Vorcyc.Mathematics.LinearAlgebra.MatrixFp32 类
 
-Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提供了矩阵的基本操作和运算方法。
+Vorcyc.Mathematics.LinearAlgebra.MatrixFp32 是一个表示二维矩阵的类，提供了矩阵的基本操作和运算方法。
 
 ### 属性
 
@@ -184,21 +184,21 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
 
 ### 构造器
 
-#### 1. Matrix(int rows, int columns)
-- `public Matrix(int rows, int columns)`
+#### 1. MatrixFp32(int rows, int columns)
+- `public MatrixFp32(int rows, int columns)`
   - 使用指定的行数和列数构造一个矩阵。
   - 参数:
     - `rows`: 行数。
     - `columns`: 列数。
 
-#### 2. Matrix(int size)
-- `public Matrix(int size)`
+#### 2. MatrixFp32(int size)
+- `public MatrixFp32(int size)`
   - 使用指定的大小构造一个方阵。
   - 参数:
     - `size`: 矩阵的大小（行数和列数）。
 
-#### 3. Matrix(float[,] initialValues)
-- `public Matrix(float[,] initialValues)`
+#### 3. MatrixFp32(float[,] initialValues)
+- `public MatrixFp32(float[,] initialValues)`
   - 使用二维数组构造一个矩阵。
   - 参数:
     - `initialValues`: 二维数组形式的初始值。
@@ -216,24 +216,24 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
 ### 隐式转换
 
 #### 1. 隐式转换为二维数组
-- `public static implicit operator float[,](Matrix matrix)`
+- `public static implicit operator float[,](MatrixFp32 matrix)`
   - 将矩阵隐式转换为二维数组。
   - 参数:
     - `matrix`: 要转换的矩阵。
 
 #### 2. 隐式转换为锯齿数组
-- `public static implicit operator float[][](Matrix matrix)`
+- `public static implicit operator float[][](MatrixFp32 matrix)`
   - 将矩阵隐式转换为锯齿数组。
   - 参数:
     - `matrix`: 要转换的矩阵。
 
 #### 3. 隐式转换为矩阵
-- `public static implicit operator Matrix(float[][] values)`
+- `public static implicit operator MatrixFp32(float[][] values)`
   - 将锯齿数组隐式转换为矩阵。
   - 参数:
     - `values`: 要转换的锯齿数组。
 
-- `public static implicit operator Matrix(float[,] values)`
+- `public static implicit operator MatrixFp32(float[,] values)`
   - 将二维数组隐式转换为矩阵。
   - 参数:
     - `values`: 要转换的二维数组。
@@ -241,7 +241,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
 ### 运算符
 
 #### 1. 矩阵加法
-- `public static Matrix operator +(Matrix a, Matrix b)`
+- `public static MatrixFp32 operator +(MatrixFp32 a, MatrixFp32 b)`
   - 矩阵加法运算符。
   - 参数:
     - `a`: 第一个矩阵。
@@ -249,7 +249,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 返回值: 两个矩阵的和。
 
 #### 2. 矩阵减法
-- `public static Matrix operator -(Matrix a, Matrix b)`
+- `public static MatrixFp32 operator -(MatrixFp32 a, MatrixFp32 b)`
   - 矩阵减法运算符。
   - 参数:
     - `a`: 第一个矩阵。
@@ -257,7 +257,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 返回值: 两个矩阵的差。
 
 #### 3. 矩阵乘法
-- `public static Matrix operator *(Matrix a, Matrix b)`
+- `public static MatrixFp32 operator *(MatrixFp32 a, MatrixFp32 b)`
   - 矩阵乘法运算符。
   - 参数:
     - `a`: 第一个矩阵。
@@ -265,7 +265,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 返回值: 两个矩阵的积。
 
 #### 4. 矩阵与标量乘法
-- `public static Matrix operator *(Matrix matrix, float scalar)`
+- `public static MatrixFp32 operator *(MatrixFp32 matrix, float scalar)`
   - 矩阵与标量乘法运算符。
   - 参数:
     - `matrix`: 矩阵。
@@ -273,7 +273,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 返回值: 矩阵与标量的积。
 
 #### 5. 矩阵与标量除法
-- `public static Matrix operator /(Matrix matrix, float scalar)`
+- `public static MatrixFp32 operator /(MatrixFp32 matrix, float scalar)`
   - 矩阵与标量除法运算符。
   - 参数:
     - `matrix`: 矩阵。
@@ -297,7 +297,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 返回值: 指定列的元素的 ReadOnlySpan。
 
 #### 3. Transpose
-- `public Matrix Transpose()`
+- `public MatrixFp32 Transpose()`
   - 矩阵转置。
   - 返回值: 转置后的矩阵。
 
@@ -307,12 +307,12 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 返回值: 矩阵的行列式。
 
 #### 5. Inverse
-- `public Matrix Inverse()`
+- `public MatrixFp32 Inverse()`
   - 计算矩阵的逆矩阵。
   - 返回值: 矩阵的逆矩阵。
 
 #### 6. LUDecomposition
-- `public void LUDecomposition(out Matrix L, out Matrix U, out int[] P)`
+- `public void LUDecomposition(out MatrixFp32 L, out MatrixFp32 U, out int[] P)`
   - LU 分解（带部分主元选择）。
   - 参数:
     - `L`: 输出的下三角矩阵。
@@ -320,26 +320,26 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
     - `P`: 输出的置换向量，表示行交换顺序。
 
 #### 7. QRDecomposition
-- `public void QRDecomposition(out Matrix Q, out Matrix R)`
+- `public void QRDecomposition(out MatrixFp32 Q, out MatrixFp32 R)`
   - QR 分解。
   - 参数:
     - `Q`: 输出的正交矩阵。
     - `R`: 输出的上三角矩阵。
 
 #### 8. CholeskyDecomposition
-- `public Matrix CholeskyDecomposition()`
+- `public MatrixFp32 CholeskyDecomposition()`
   - Cholesky 分解。
   - 返回值: 下三角矩阵。
 
 #### 9. Eye
-- `public static Matrix Eye(int size)`
+- `public static MatrixFp32 Eye(int size)`
   - 创建一个单位矩阵。
   - 参数:
     - `size`: 矩阵的大小（行数和列数）。
   - 返回值: 单位矩阵。
 
 #### 10. Companion
-- `public static Matrix Companion(float[] a)`
+- `public static MatrixFp32 Companion(float[] a)`
   - 创建一个伴随矩阵。
   - 参数:
     - `a`: 输入数组，表示多项式的系数。
@@ -352,7 +352,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 用随机数填充矩阵。
 
 #### 12. Clone
-- `public Matrix Clone()`
+- `public MatrixFp32 Clone()`
   - 创建矩阵的深拷贝。
   - 返回值: 矩阵的深拷贝。
 
@@ -362,7 +362,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix 是一个表示二维矩阵的类，提�
   - 返回值: 矩阵的字符串表示形式。
 
 ### 代码示例
-以下是一个使用 Matrix 类中多个方法的示例，并在示例中加入了注释：
+以下是一个使用 MatrixFp32 类中多个方法的示例，并在示例中加入了注释：
 
 ```csharp
 using System; 
@@ -373,26 +373,26 @@ public class MatrixExample
     public static void Main() 
     { 
         // 使用二维数组构造矩阵 
-        Matrix matrixA = new Matrix(new float[,] { { 1.0f, 2.0f, 3.0f }, { 4.0f, 5.0f, 6.0f }, { 7.0f, 8.0f, 9.0f } });
+        MatrixFp32 matrixA = new MatrixFp32(new float[,] { { 1.0f, 2.0f, 3.0f }, { 4.0f, 5.0f, 6.0f }, { 7.0f, 8.0f, 9.0f } });
 
         // 使用行数和列数构造矩阵
-        Matrix matrixB = new Matrix(3, 3);
+        MatrixFp32 matrixB = new MatrixFp32(3, 3);
         matrixB.FillRandom();
 
         // 矩阵加法
-        Matrix sum = matrixA + matrixB;
+        MatrixFp32 sum = matrixA + matrixB;
         Console.WriteLine("Sum of matrices:\n" + sum);
 
         // 矩阵减法
-        Matrix difference = matrixA - matrixB;
+        MatrixFp32 difference = matrixA - matrixB;
         Console.WriteLine("Difference of matrices:\n" + difference);
 
         // 矩阵乘法
-        Matrix product = matrixA * matrixB;
+        MatrixFp32 product = matrixA * matrixB;
         Console.WriteLine("Product of matrices:\n" + product);
 
         // 矩阵转置
-        Matrix transpose = matrixA.Transpose();
+        MatrixFp32 transpose = matrixA.Transpose();
         Console.WriteLine("Transpose of matrixA:\n" + transpose);
 
         // 计算行列式
@@ -400,41 +400,41 @@ public class MatrixExample
         Console.WriteLine("Determinant of matrixA: " + determinant);
 
         // 计算逆矩阵
-        Matrix inverse = matrixA.Inverse();
+        MatrixFp32 inverse = matrixA.Inverse();
         Console.WriteLine("Inverse of matrixA:\n" + inverse);
 
         // LU 分解
-        matrixA.LUDecomposition(out Matrix L, out Matrix U, out int[] P);
+        matrixA.LUDecomposition(out MatrixFp32 L, out MatrixFp32 U, out int[] P);
         Console.WriteLine("L matrix from LU decomposition:\n" + L);
         Console.WriteLine("U matrix from LU decomposition:\n" + U);
 
         // QR 分解
-        matrixA.QRDecomposition(out Matrix Q, out Matrix R);
+        matrixA.QRDecomposition(out MatrixFp32 Q, out MatrixFp32 R);
         Console.WriteLine("Q matrix from QR decomposition:\n" + Q);
         Console.WriteLine("R matrix from QR decomposition:\n" + R);
 
         // Cholesky 分解
-        Matrix cholesky = matrixA.CholeskyDecomposition();
+        MatrixFp32 cholesky = matrixA.CholeskyDecomposition();
         Console.WriteLine("Cholesky decomposition of matrixA:\n" + cholesky);
 
         // 创建单位矩阵
-        Matrix identity = Matrix.Eye(3);
+        MatrixFp32 identity = MatrixFp32.Eye(3);
         Console.WriteLine("Identity matrix:\n" + identity);
 
         // 创建伴随矩阵
-        Matrix companion = Matrix.Companion(new float[] { 1.0f, -6.0f, 11.0f, -6.0f });
+        MatrixFp32 companion = MatrixFp32.Companion(new float[] { 1.0f, -6.0f, 11.0f, -6.0f });
         Console.WriteLine("Companion matrix:\n" + companion);
 
         // 矩阵深拷贝
-        Matrix clone = matrixA.Clone();
+        MatrixFp32 clone = matrixA.Clone();
         Console.WriteLine("Clone of matrixA:\n" + clone);
     }
 }
 ```
 
-## Vorcyc.Mathematics.LinearAlgebra.Matrix&lt;T> 类
+## Vorcyc.Mathematics.LinearAlgebra.MatrixFp32&lt;T> 类
 
-Vorcyc.Mathematics.LinearAlgebra.Matrix&lt;T> 是一个表示二维矩阵的泛型类，提供了矩阵的基本操作和运算方法。
+Vorcyc.Mathematics.LinearAlgebra.MatrixFp32&lt;T> 是一个表示二维矩阵的泛型类，提供了矩阵的基本操作和运算方法。
 
 ### 属性
 
@@ -448,21 +448,21 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix&lt;T> 是一个表示二维矩阵的泛�
 
 ### 构造器
 
-#### 1. Matrix(int rows, int columns)
-- `public Matrix(int rows, int columns)`
+#### 1. MatrixFp32(int rows, int columns)
+- `public MatrixFp32(int rows, int columns)`
   - 使用指定的行数和列数构造一个矩阵。
   - 参数:
     - `rows`: 行数。
     - `columns`: 列数。
 
-#### 2. Matrix(int size)
-- `public Matrix(int size)`
+#### 2. MatrixFp32(int size)
+- `public MatrixFp32(int size)`
   - 使用指定的大小构造一个方阵。
   - 参数:
     - `size`: 矩阵的大小（行数和列数）。
 
-#### 3. Matrix(T[,] initialValues)
-- `public Matrix(T[,] initialValues)`
+#### 3. MatrixFp32(T[,] initialValues)
+- `public MatrixFp32(T[,] initialValues)`
   - 使用二维数组构造一个矩阵。
   - 参数:
     - `initialValues`: 二维数组形式的初始值。
@@ -626,7 +626,7 @@ Vorcyc.Mathematics.LinearAlgebra.Matrix&lt;T> 是一个表示二维矩阵的泛�
   - 返回值: 矩阵的字符串表示形式。
 
 ### 代码示例
-以下是一个使用 Matrix&lt;T> 类中多个方法的示例，并在示例中加入了注释：
+以下是一个使用 MatrixFp32&lt;T> 类中多个方法的示例，并在示例中加入了注释：
 
 ```csharp
 using System; 
@@ -1465,9 +1465,9 @@ public class QuaternionExample
 ```
 
 
-## Vorcyc.Mathematics.LinearAlgebra.Tensor 类
+## Vorcyc.Mathematics.LinearAlgebra.TensorFp32 类
 
-Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提供了张量的基本操作和运算方法。
+Vorcyc.Mathematics.LinearAlgebra.TensorFp32 是一个表示三维张量的类，提供了张量的基本操作和运算方法。
 
 ### 属性
 
@@ -1489,16 +1489,16 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
 
 ### 构造器
 
-#### 1. Tensor(int w, int h, int d)
-- `public Tensor(int w, int h, int d)`
+#### 1. TensorFp32(int w, int h, int d)
+- `public TensorFp32(int w, int h, int d)`
   - 使用指定的大小初始化张量。
   - 参数:
     - `w`: 宽度。
     - `h`: 高度。
     - `d`: 深度。
 
-#### 2. Tensor(int w, int h, int d, float initialValue)
-- `public Tensor(int w, int h, int d, float initialValue)`
+#### 2. TensorFp32(int w, int h, int d, float initialValue)
+- `public TensorFp32(int w, int h, int d, float initialValue)`
   - 使用指定的大小和初始值初始化张量。
   - 参数:
     - `w`: 宽度。
@@ -1506,8 +1506,8 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
     - `d`: 深度。
     - `initialValue`: 所有元素的初始值。
 
-#### 3. Tensor(float[,,] array)
-- `public Tensor(float[,,] array)`
+#### 3. TensorFp32(float[,,] array)
+- `public TensorFp32(float[,,] array)`
   - 从三维数组初始化张量。
   - 参数:
     - `array`: 用于初始化张量的三维数组。
@@ -1532,13 +1532,13 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
     - `value`: 用于填充张量的值。
 
 #### 2. Add
-- `public void Add(Tensor other)`
+- `public void Add(TensorFp32 other)`
   - 将另一个张量加到此张量。
   - 参数:
     - `other`: 要加的张量。
 
 #### 3. Subtract
-- `public void Subtract(Tensor other)`
+- `public void Subtract(TensorFp32 other)`
   - 从此张量中减去另一个张量。
   - 参数:
     - `other`: 要减去的张量。
@@ -1550,7 +1550,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
     - `scalar`: 要乘以的标量值。
 
 #### 5. Transpose
-- `public Tensor Transpose(int axis1, int axis2)`
+- `public TensorFp32 Transpose(int axis1, int axis2)`
   - 沿指定轴转置张量。
   - 参数:
     - `axis1`: 第一个轴。
@@ -1563,7 +1563,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 张量中所有元素的和。
 
 #### 7. Dot
-- `public float Dot(Tensor other)`
+- `public float Dot(TensorFp32 other)`
   - 计算两个张量的点积。
   - 参数:
     - `other`: 另一个张量。
@@ -1579,7 +1579,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 张量的范数。
 
 #### 10. Slice
-- `public Tensor Slice(int axis, int index)`
+- `public TensorFp32 Slice(int axis, int index)`
   - 沿指定轴切片张量。
   - 参数:
     - `axis`: 要切片的轴。
@@ -1587,14 +1587,14 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 切片后的新张量。
 
 #### 11. Clone
-- `public Tensor Clone()`
+- `public TensorFp32 Clone()`
   - 克隆张量。
   - 返回值: 一个新的张量，它是当前张量的副本。
 
 ### 运算符
 
 #### 1. 加法运算符
-- `public static Tensor operator +(Tensor a, Tensor b)`
+- `public static TensorFp32 operator +(TensorFp32 a, TensorFp32 b)`
   - 加法运算符，用于两个张量相加。
   - 参数:
     - `a`: 第一个张量。
@@ -1602,7 +1602,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 两个张量的和。
 
 #### 2. 减法运算符
-- `public static Tensor operator -(Tensor a, Tensor b)`
+- `public static TensorFp32 operator -(TensorFp32 a, TensorFp32 b)`
   - 减法运算符，用于一个张量减去另一个张量。
   - 参数:
     - `a`: 第一个张量。
@@ -1610,14 +1610,14 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 两个张量的差。
 
 #### 3. 乘法运算符
-- `public static Tensor operator *(Tensor tensor, float scalar)`
+- `public static TensorFp32 operator *(TensorFp32 tensor, float scalar)`
   - 乘法运算符，用于张量乘以一个标量值。
   - 参数:
     - `tensor`: 张量。
     - `scalar`: 标量值。
   - 返回值: 张量乘以标量值的结果。
 
-- `public static Tensor operator *(float scalar, Tensor tensor)`
+- `public static TensorFp32 operator *(float scalar, TensorFp32 tensor)`
   - 乘法运算符，用于张量乘以一个标量值。
   - 参数:
     - `scalar`: 标量值。
@@ -1625,7 +1625,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 张量乘以标量值的结果。
 
 #### 4. 相等运算符
-- `public static bool operator ==(Tensor a, Tensor b)`
+- `public static bool operator ==(TensorFp32 a, TensorFp32 b)`
   - 相等运算符，用于判断两个张量是否相等。
   - 参数:
     - `a`: 第一个张量。
@@ -1633,7 +1633,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 如果两个张量相等，则返回 true；否则返回 false。
 
 #### 5. 不相等运算符
-- `public static bool operator !=(Tensor a, Tensor b)`
+- `public static bool operator !=(TensorFp32 a, TensorFp32 b)`
   - 不相等运算符，用于判断两个张量是否不相等。
   - 参数:
     - `a`: 第一个张量。
@@ -1660,7 +1660,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor 是一个表示三维张量的类，提�
   - 返回值: 当前张量的哈希代码。
 
 ### 代码示例
-以下是一个使用 Tensor 类中多个方法的示例，并在示例中加入了注释：
+以下是一个使用 TensorFp32 类中多个方法的示例，并在示例中加入了注释：
 
 ```csharp
 using System; 
@@ -1671,23 +1671,23 @@ public class TensorExample
     public static void Main()
     { 
         // 定义张量 
-        Tensor tensorA = new Tensor(2, 2, 2, 1.0f); 
-        Tensor tensorB = new Tensor(new float[,,] { { { 1.0f, 2.0f }, { 3.0f, 4.0f } }, { { 5.0f, 6.0f }, { 7.0f, 8.0f } } });
+        TensorFp32 tensorA = new TensorFp32(2, 2, 2, 1.0f); 
+        TensorFp32 tensorB = new TensorFp32(new float[,,] { { { 1.0f, 2.0f }, { 3.0f, 4.0f } }, { { 5.0f, 6.0f }, { 7.0f, 8.0f } } });
 
         // 张量加法
-        Tensor sum = tensorA + tensorB;
+        TensorFp32 sum = tensorA + tensorB;
         Console.WriteLine("Sum of tensorA and tensorB: " + sum);
 
         // 张量减法
-        Tensor difference = tensorA - tensorB;
+        TensorFp32 difference = tensorA - tensorB;
         Console.WriteLine("Difference of tensorA and tensorB: " + difference);
 
         // 张量乘法
-        Tensor product = tensorA * 2.0f;
+        TensorFp32 product = tensorA * 2.0f;
         Console.WriteLine("Product of tensorA and scalar: " + product);
 
         // 张量转置
-        Tensor transposed = tensorB.Transpose(0, 1);
+        TensorFp32 transposed = tensorB.Transpose(0, 1);
         Console.WriteLine("Transposed tensorB: " + transposed);
 
         // 张量和
@@ -1707,20 +1707,20 @@ public class TensorExample
         Console.WriteLine("Norm of tensorB: " + norm);
 
         // 张量切片
-        Tensor slice = tensorB.Slice(0, 1);
+        TensorFp32 slice = tensorB.Slice(0, 1);
         Console.WriteLine("Slice of tensorB along axis 0 at index 1: " + slice);
 
         // 张量克隆
-        Tensor clone = tensorB.Clone();
+        TensorFp32 clone = tensorB.Clone();
         Console.WriteLine("Clone of tensorB: " + clone);
     }
 }
 ```
 
 
-## Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> 类
+## Vorcyc.Mathematics.LinearAlgebra.TensorFp32&lt;T> 类
 
-Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> 是一个表示三维张量的泛型类，提供了张量的基本操作和运算方法。
+Vorcyc.Mathematics.LinearAlgebra.TensorFp32&lt;T> 是一个表示三维张量的泛型类，提供了张量的基本操作和运算方法。
 
 ### 属性
 
@@ -1742,16 +1742,16 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> 是一个表示三维张量的泛�
 
 ### 构造器
 
-#### 1. Tensor(int w, int h, int d)
-- `public Tensor(int w, int h, int d)`
+#### 1. TensorFp32(int w, int h, int d)
+- `public TensorFp32(int w, int h, int d)`
   - 使用指定的大小初始化张量。
   - 参数:
     - `w`: 宽度。
     - `h`: 高度。
     - `d`: 深度。
 
-#### 2. Tensor(int w, int h, int d, T initialValue)
-- `public Tensor(int w, int h, int d, T initialValue)`
+#### 2. TensorFp32(int w, int h, int d, T initialValue)
+- `public TensorFp32(int w, int h, int d, T initialValue)`
   - 使用指定的大小和初始值初始化张量。
   - 参数:
     - `w`: 宽度。
@@ -1759,8 +1759,8 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> 是一个表示三维张量的泛�
     - `d`: 深度。
     - `initialValue`: 所有元素的初始值。
 
-#### 3. Tensor(T[,,] array)
-- `public Tensor(T[,,] array)`
+#### 3. TensorFp32(T[,,] array)
+- `public TensorFp32(T[,,] array)`
   - 从三维数组初始化张量。
   - 参数:
     - `array`: 用于初始化张量的三维数组。
@@ -1913,7 +1913,7 @@ Vorcyc.Mathematics.LinearAlgebra.Tensor&lt;T> 是一个表示三维张量的泛�
   - 返回值: 当前张量的哈希代码。
 
 ### 代码示例
-以下是一个使用 Tensor&lt;T> 类中多个方法的示例，并在示例中加入了注释：
+以下是一个使用 TensorFp32&lt;T> 类中多个方法的示例，并在示例中加入了注释：
 
 ```csharp
 using System; 
@@ -2051,7 +2051,7 @@ var x = LinearEquationSolver.SolveLeastSquaresSvd(design, new double[] { 6, 8, 1
 
 `Matrix<T>` 亦提供同名实例方法：`ConditionNumber()`、`IsIllConditioned(threshold)`、`IsSymmetric()`，以及线性求解：`Solve(b)`、`Solve(b, x)`、`SolveSymmetricPositiveDefinite(b)`、`SolveLeastSquares(y)`、`SolveLeastSquaresSvd(y)`、`SolveRidgeLeastSquares(y, lambda)`。
 
-单精度遗留类型 `Matrix`（`Matrix_f.cs`）提供相同求解/诊断 API，并通过 `ToGeneric()` / 隐式转换与 `Matrix<float>` 互操作。
+单精度遗留类型 `MatrixFp32`（`MatrixFp32.cs`）提供相同求解/诊断 API，并通过 `ToGeneric()` / 隐式转换与 `Matrix<float>` 互操作。
 
 
 ## Vorcyc.Mathematics.LinearAlgebra.Tensor4D&lt;T> 类

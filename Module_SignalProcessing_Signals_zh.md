@@ -12,7 +12,7 @@
 | `Signal` | 单线程时域实信号主类型：`float` 采样率、固定针脚缓冲、`Samples` 为 `Span<float>`，实现 `ISingleThreadTimeDomainSignal` |
 | `SignalSegment` | 对父 `Signal` 的零拷贝片段 `signal[start, length]`，用于帧级 SIMD 统计与特征 |
 | `SignalExtensions` | 信号编辑与帧统计扩展（替代已过时的 `DiscreteSignalExtensions`） |
-| `ComplexDiscreteSignal` | 复数离散信号（卷积、频域运算等） |
+| `ComplexDiscreteSignalFp32` | 复数离散信号（卷积、频域运算等） |
 | `Signals.Generators.*` | **0.9+** 逐样本生成器（`ISampleGenerator`）及 `ToSignal` / `Fill` 离线填充 |
 
 **兼容 / 过时**
@@ -93,7 +93,7 @@ chirp.GenerateWave(WaveShape.Chirp, frequency: 100f);
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.Signal 类](#vorcycmathematicssignalprocessingsignalssignal-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.SignalSegment 结构](#vorcycmathematicssignalprocessingsignalssignalsegment-结构)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.SignalExtensions 类](#vorcycmathematicssignalprocessingsignalssignalextensions-类)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 类](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignal-类)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32 类](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignal-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal<T> 类](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignalt-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 类](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignalextensions-类)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.DiscreteSignal 类](#vorcycmathematicssignalprocessingsignalsdiscretesignal-类)
@@ -182,7 +182,7 @@ var copy = signal.CloneRange(0, 256);
 | `FullRectify` / `HalfRectify` | 原地整流 |
 | `FadeIn` / `FadeOut` / `FadeInFadeOut` | 线性淡入淡出（`double` 秒或 `TimeSpan`） |
 | `Crossfade` | 两信号交叉淡化 |
-| `ToComplex` | 转为 `ComplexDiscreteSignal`（虚部为零） |
+| `ToComplex` | 转为 `ComplexDiscreteSignalFp32`（虚部为零） |
 | `Energy` / `Rms` / `ZeroCrossingRate` / `Entropy` | 区间统计（`Signal` 或 `ReadOnlySpan<float>`） |
 
 ```csharp
@@ -199,9 +199,9 @@ var joined = a.Crossfade(b, 0.005);
 > 以下类型均位于 Vorcyc.Mathematics.SignalProcessing.Signals 命名空间。
 
 
-## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 类
+## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32 类
 
-Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用于表示有限复数值离散时间信号的类。信号以一定的采样率存储为两个数据数组（实部和虚部）。
+Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32 是一个用于表示有限复数值离散时间信号的类。信号以一定的采样率存储为两个数据数组（实部和虚部）。
 
 ### 属性
 
@@ -239,29 +239,29 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
 
 ### 方法
 
-#### 1. ComplexDiscreteSignal 构造函数
-- `public ComplexDiscreteSignal(int samplingRate, float[] real, float[] imag = null, bool allocateNew = false)`
-  - 使用实部和虚部数组构造 ComplexDiscreteSignal 实例。
+#### 1. ComplexDiscreteSignalFp32 构造函数
+- `public ComplexDiscreteSignalFp32(int samplingRate, float[] real, float[] imag = null, bool allocateNew = false)`
+  - 使用实部和虚部数组构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `real`: 复数值信号的实部数组。
     - `imag`: 复数值信号的虚部数组，默认为 null。
     - `allocateNew`: 如果应为数据分配新内存，则设置为 true，默认为 false。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<float> real, IEnumerable<float> imag = null)`
-  - 使用实部和虚部集合构造 ComplexDiscreteSignal 实例。
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<float> real, IEnumerable<float> imag = null)`
+  - 使用实部和虚部集合构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `real`: 复数值信号的实部集合。
     - `imag`: 复数值信号的虚部集合，默认为 null。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<ComplexFp32> samples)`
-  - 使用复数值样本集合构造 ComplexDiscreteSignal 实例。
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<ComplexFp32> samples)`
+  - 使用复数值样本集合构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `samples`: 复数值样本集合。
 
-- `public ComplexDiscreteSignal(int samplingRate, int length, float real = 0.0f, float imag = 0.0f)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, int length, float real = 0.0f, float imag = 0.0f)`
   - 构造具有指定长度并填充指定值的信号。
   - 参数:
     - `samplingRate`: 信号的采样率。
@@ -269,7 +269,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
     - `real`: 每个样本的实部值，默认为 0.0。
     - `imag`: 每个样本的虚部值，默认为 0.0。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<int> samples, float normalizeFactor = 1.0f)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<int> samples, float normalizeFactor = 1.0f)`
   - 使用整数样本集合构造信号，并在给定采样率下进行归一化。
   - 参数:
     - `samplingRate`: 信号的采样率。
@@ -277,7 +277,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
     - `normalizeFactor`: 每个样本将除以此值，默认为 1.0。
 
 #### 2. Copy
-- `public ComplexDiscreteSignal Copy()`
+- `public ComplexDiscreteSignalFp32 Copy()`
   - 创建信号的深拷贝。
   - 返回值: 信号的深拷贝。
 
@@ -288,7 +288,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
     - `index`: 样本索引。
   - 返回值: 样本的实部值。
 
-- `public ComplexDiscreteSignal this[int startPos, int endPos] { get; }`
+- `public ComplexDiscreteSignalFp32 this[int startPos, int endPos] { get; }`
   - 创建信号的切片。
   - 参数:
     - `startPos`: 第一个样本的索引（包含）。
@@ -298,14 +298,14 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
 ### 重载运算符
 
 #### 1. operator +
-- `public static ComplexDiscreteSignal operator +(ComplexDiscreteSignal s1, ComplexDiscreteSignal s2)`
+- `public static ComplexDiscreteSignalFp32 operator +(ComplexDiscreteSignalFp32 s1, ComplexDiscreteSignalFp32 s2)`
   - 通过叠加信号 s1 和 s2 创建新信号。如果大小不同，则较小的信号将广播以适应较大的信号大小。
   - 参数:
     - `s1`: 第一个信号。
     - `s2`: 第二个信号。
   - 返回值: 叠加后的新信号。
 
-- `public static ComplexDiscreteSignal operator +(ComplexDiscreteSignal s, float constant)`
+- `public static ComplexDiscreteSignalFp32 operator +(ComplexDiscreteSignalFp32 s, float constant)`
   - 通过将常数添加到信号 s 创建新信号。
   - 参数:
     - `s`: 信号。
@@ -313,7 +313,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
   - 返回值: 添加常数后的新信号。
 
 #### 2. operator -
-- `public static ComplexDiscreteSignal operator -(ComplexDiscreteSignal s, float constant)`
+- `public static ComplexDiscreteSignalFp32 operator -(ComplexDiscreteSignalFp32 s, float constant)`
   - 通过从信号 s 中减去常数创建新信号。
   - 参数:
     - `s`: 信号。
@@ -321,7 +321,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
   - 返回值: 减去常数后的新信号。
 
 #### 3. operator *
-- `public static ComplexDiscreteSignal operator *(ComplexDiscreteSignal s, float coeff)`
+- `public static ComplexDiscreteSignalFp32 operator *(ComplexDiscreteSignalFp32 s, float coeff)`
   - 通过将信号 s 乘以系数（放大/衰减）创建新信号。
   - 参数:
     - `s`: 信号。
@@ -329,7 +329,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal 是一个用�
   - 返回值: 乘以系数后的新信号。
 
 ### 代码示例
-以下是一个使用 ComplexDiscreteSignal 类中多个方法的示例，并在示例中加入了注释：
+以下是一个使用 ComplexDiscreteSignalFp32 类中多个方法的示例，并在示例中加入了注释：
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Signals;
@@ -345,8 +345,8 @@ public class ComplexDiscreteSignalExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // 创建 ComplexDiscreteSignal 实例
-        var signal = new ComplexDiscreteSignal(samplingRate, real, imag);
+        // 创建 ComplexDiscreteSignalFp32 实例
+        var signal = new ComplexDiscreteSignalFp32(samplingRate, real, imag);
 
         // 输出信号的实部和虚部
         Console.WriteLine("Real Parts:");
@@ -396,7 +396,7 @@ public class ComplexDiscreteSignalExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal&lt;T> 类
+## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32&lt;T> 类
 
 `Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal<T>` 是一个用于表示有限复数值离散时间信号的类。信号以一定的采样率存储为两个数据数组（实部和虚部）。
 
@@ -436,29 +436,29 @@ public class ComplexDiscreteSignalExample
 
 ### 方法
 
-#### 1. ComplexDiscreteSignal 构造函数
-- `public ComplexDiscreteSignal(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
-  - 使用实部和虚部数组构造 ComplexDiscreteSignal 实例。
+#### 1. ComplexDiscreteSignalFp32 构造函数
+- `public ComplexDiscreteSignalFp32(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
+  - 使用实部和虚部数组构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `real`: 复数值信号的实部数组。
     - `imag`: 复数值信号的虚部数组，默认为 null。
     - `allocateNew`: 如果应为数据分配新内存，则设置为 true，默认为 false。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
-  - 使用实部和虚部集合构造 ComplexDiscreteSignal 实例。
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
+  - 使用实部和虚部集合构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `real`: 复数值信号的实部集合。
     - `imag`: 复数值信号的虚部集合，默认为 null。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<Complex<T>> samples)`
-  - 使用复数值样本集合构造 ComplexDiscreteSignal 实例。
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<Complex<T>> samples)`
+  - 使用复数值样本集合构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `samples`: 复数值样本集合。
 
-- `public ComplexDiscreteSignal(int samplingRate, int length, T real = default, T imag = default)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, int length, T real = default, T imag = default)`
   - 构造具有指定长度并填充指定值的信号。
   - 参数:
     - `samplingRate`: 信号的采样率。
@@ -466,7 +466,7 @@ public class ComplexDiscreteSignalExample
     - `real`: 每个样本的实部值，默认为 0.0。
     - `imag`: 每个样本的虚部值，默认为 0.0。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
   - 使用整数样本集合构造信号，并在给定采样率下进行归一化。
   - 参数:
     - `samplingRate`: 信号的采样率。
@@ -541,7 +541,7 @@ public class ComplexDiscreteSignalExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // 创建 ComplexDiscreteSignal 实例
+        // 创建 ComplexDiscreteSignalFp32 实例
         var signal = new ComplexDiscreteSignal<float>(samplingRate, real, imag);
 
         // 输出信号的实部和虚部
@@ -601,12 +601,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
 ### 方法
 
 #### 1. Delay
-- `public static ComplexDiscreteSignal Delay(this ComplexDiscreteSignal signal, int delay)`
+- `public static ComplexDiscreteSignalFp32 Delay(this ComplexDiscreteSignalFp32 signal, int delay)`
   - 创建 `signal` 的延迟副本，通过将其向右（正 `delay`）或向左（负 `delay`）移动。
   - 参数:
     - `signal`: 信号。
     - `delay`: 延迟（正数或负数的延迟样本数）。
-  - 返回值: 延迟后的 `ComplexDiscreteSignal`。
+  - 返回值: 延迟后的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> Delay<T>(this ComplexDiscreteSignal<T> signal, int delay) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 创建 `signal` 的延迟副本，通过将其向右（正 `delay`）或向左（负 `delay`）移动。
@@ -616,12 +616,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 延迟后的 `ComplexDiscreteSignal<T>`。
 
 #### 2. Superimpose
-- `public static ComplexDiscreteSignal Superimpose(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Superimpose(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - 叠加 `signal1` 和 `signal2`。如果大小不同，则较小的信号将广播以适应较大的信号大小。
   - 参数:
     - `signal1`: 第一个信号。
     - `signal2`: 第二个信号。
-  - 返回值: 叠加后的 `ComplexDiscreteSignal`。
+  - 返回值: 叠加后的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> Superimpose<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 叠加 `signal1` 和 `signal2`。如果大小不同，则较小的信号将广播以适应较大的信号大小。
@@ -631,12 +631,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 叠加后的 `ComplexDiscreteSignal<T>`。
 
 #### 3. Concatenate
-- `public static ComplexDiscreteSignal Concatenate(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Concatenate(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - 连接 `signal1` 和 `signal2`。
   - 参数:
     - `signal1`: 第一个信号。
     - `signal2`: 第二个信号。
-  - 返回值: 连接后的 `ComplexDiscreteSignal`。
+  - 返回值: 连接后的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> Concatenate<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 连接 `signal1` 和 `signal2`。
@@ -646,12 +646,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 连接后的 `ComplexDiscreteSignal<T>`。
 
 #### 4. Repeat
-- `public static ComplexDiscreteSignal Repeat(this ComplexDiscreteSignal signal, int n)`
+- `public static ComplexDiscreteSignalFp32 Repeat(this ComplexDiscreteSignalFp32 signal, int n)`
   - 创建 `signal` 的副本，并重复 `n` 次。
   - 参数:
     - `signal`: 信号。
     - `n`: 重复次数。
-  - 返回值: 重复后的 `ComplexDiscreteSignal`。
+  - 返回值: 重复后的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> Repeat<T>(this ComplexDiscreteSignal<T> signal, int n) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 创建 `signal` 的副本，并重复 `n` 次。
@@ -661,7 +661,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 重复后的 `ComplexDiscreteSignal<T>`。
 
 #### 5. Amplify
-- `public static void Amplify(this ComplexDiscreteSignal signal, float coeff)`
+- `public static void Amplify(this ComplexDiscreteSignalFp32 signal, float coeff)`
   - 按 `coeff` 放大 `signal`。
   - 参数:
     - `signal`: 信号。
@@ -674,7 +674,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
     - `coeff`: 放大系数。
 
 #### 6. Attenuate
-- `public static void Attenuate(this ComplexDiscreteSignal signal, float coeff)`
+- `public static void Attenuate(this ComplexDiscreteSignalFp32 signal, float coeff)`
   - 按 `coeff` 衰减 `signal`。
   - 参数:
     - `signal`: 信号。
@@ -687,12 +687,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
     - `coeff`: 衰减系数。
 
 #### 7. First
-- `public static ComplexDiscreteSignal First(this ComplexDiscreteSignal signal, int n)`
+- `public static ComplexDiscreteSignalFp32 First(this ComplexDiscreteSignalFp32 signal, int n)`
   - 从 `signal` 的前 `n` 个样本创建新信号。
   - 参数:
     - `signal`: 信号。
     - `n`: 样本数。
-  - 返回值: 新的 `ComplexDiscreteSignal`。
+  - 返回值: 新的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> First<T>(this ComplexDiscreteSignal<T> signal, int n) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 从 `signal` 的前 `n` 个样本创建新信号。
@@ -702,12 +702,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 新的 `ComplexDiscreteSignal<T>`。
 
 #### 8. Last
-- `public static ComplexDiscreteSignal Last(this ComplexDiscreteSignal signal, int n)`
+- `public static ComplexDiscreteSignalFp32 Last(this ComplexDiscreteSignalFp32 signal, int n)`
   - 从 `signal` 的后 `n` 个样本创建新信号。
   - 参数:
     - `signal`: 信号。
     - `n`: 样本数。
-  - 返回值: 新的 `ComplexDiscreteSignal`。
+  - 返回值: 新的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> Last<T>(this ComplexDiscreteSignal<T> signal, int n) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 从 `signal` 的后 `n` 个样本创建新信号。
@@ -717,12 +717,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 新的 `ComplexDiscreteSignal<T>`。
 
 #### 9. ZeroPadded
-- `public static ComplexDiscreteSignal ZeroPadded(this ComplexDiscreteSignal signal, int length)`
+- `public static ComplexDiscreteSignalFp32 ZeroPadded(this ComplexDiscreteSignalFp32 signal, int length)`
   - 从 `signal` 创建新的零填充复数离散信号。
   - 参数:
     - `signal`: 信号。
     - `length`: 零填充信号的长度。
-  - 返回值: 零填充后的 `ComplexDiscreteSignal`。
+  - 返回值: 零填充后的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> ZeroPadded<T>(this ComplexDiscreteSignal<T> signal, int length) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 从 `signal` 创建新的零填充复数离散信号。
@@ -732,12 +732,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 零填充后的 `ComplexDiscreteSignal<T>`。
 
 #### 10. Multiply
-- `public static ComplexDiscreteSignal Multiply(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Multiply(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - 执行 `signal1` 和 `signal2` 的复数乘法（按长度归一化）。
   - 参数:
     - `signal1`: 第一个信号。
     - `signal2`: 第二个信号。
-  - 返回值: 乘法后的 `ComplexDiscreteSignal`。
+  - 返回值: 乘法后的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> Multiply<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 执行 `signal1` 和 `signal2` 的复数乘法（按长度归一化）。
@@ -747,12 +747,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 乘法后的 `ComplexDiscreteSignal<T>`。
 
 #### 11. Divide
-- `public static ComplexDiscreteSignal Divide(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Divide(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - 执行 `signal1` 和 `signal2` 的复数除法（按长度归一化）。
   - 参数:
     - `signal1`: 第一个信号。
     - `signal2`: 第二个信号。
-  - 返回值: 除法后的 `ComplexDiscreteSignal`。
+  - 返回值: 除法后的 `ComplexDiscreteSignalFp32`。
 
 - `public static ComplexDiscreteSignal<T> Divide<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - 执行 `signal1` 和 `signal2` 的复数除法（按长度归一化）。
@@ -777,7 +777,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions 提�
   - 返回值: 展开后的相位数组。
 
 #### 13. ToComplexNumbers
-- `public static IEnumerable<ComplexFp32> ToComplexNumbers(this ComplexDiscreteSignal signal)`
+- `public static IEnumerable<ComplexFp32> ToComplexNumbers(this ComplexDiscreteSignalFp32 signal)`
   - 从 `signal` 样本中生成复数。
   - 参数:
     - `signal`: 复数离散信号。
@@ -806,8 +806,8 @@ public class ComplexDiscreteSignalExtensionsExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // 创建 ComplexDiscreteSignal 实例
-        var signal = new ComplexDiscreteSignal(samplingRate, real, imag);
+        // 创建 ComplexDiscreteSignalFp32 实例
+        var signal = new ComplexDiscreteSignalFp32(samplingRate, real, imag);
 
         // 创建延迟信号
         var delayedSignal = signal.Delay(2);
@@ -908,7 +908,7 @@ public class ComplexDiscreteSignalExtensionsExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal&lt;T> 类
+## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32&lt;T> 类
 
 `Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal<T>` 是一个用于表示有限复数值离散时间信号的类。信号以一定的采样率存储为两个数据数组（实部和虚部）。
 
@@ -948,29 +948,29 @@ public class ComplexDiscreteSignalExtensionsExample
 
 ### 方法
 
-#### 1. ComplexDiscreteSignal 构造函数
-- `public ComplexDiscreteSignal(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
-  - 使用实部和虚部数组构造 ComplexDiscreteSignal 实例。
+#### 1. ComplexDiscreteSignalFp32 构造函数
+- `public ComplexDiscreteSignalFp32(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
+  - 使用实部和虚部数组构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `real`: 复数值信号的实部数组。
     - `imag`: 复数值信号的虚部数组，默认为 null。
     - `allocateNew`: 如果应为数据分配新内存，则设置为 true，默认为 false。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
-  - 使用实部和虚部集合构造 ComplexDiscreteSignal 实例。
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
+  - 使用实部和虚部集合构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `real`: 复数值信号的实部集合。
     - `imag`: 复数值信号的虚部集合，默认为 null。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<Complex<T>> samples)`
-  - 使用复数值样本集合构造 ComplexDiscreteSignal 实例。
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<Complex<T>> samples)`
+  - 使用复数值样本集合构造 ComplexDiscreteSignalFp32 实例。
   - 参数:
     - `samplingRate`: 信号的采样率。
     - `samples`: 复数值样本集合。
 
-- `public ComplexDiscreteSignal(int samplingRate, int length, T real = default, T imag = default)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, int length, T real = default, T imag = default)`
   - 构造具有指定长度并填充指定值的信号。
   - 参数:
     - `samplingRate`: 信号的采样率。
@@ -978,7 +978,7 @@ public class ComplexDiscreteSignalExtensionsExample
     - `real`: 每个样本的实部值，默认为 0.0。
     - `imag`: 每个样本的虚部值，默认为 0.0。
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
   - 使用整数样本集合构造信号，并在给定采样率下进行归一化。
   - 参数:
     - `samplingRate`: 信号的采样率。
@@ -1054,7 +1054,7 @@ public class ComplexDiscreteSignalExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // 创建 ComplexDiscreteSignal 实例
+        // 创建 ComplexDiscreteSignalFp32 实例
         var signal = new ComplexDiscreteSignal<float>(samplingRate, real, imag);
 
         // 输出信号的实部和虚部
@@ -1808,11 +1808,11 @@ public class DiscreteSignalExample
     - `bitsPerSample`: 采样位深，默认为 0。
 
 #### 15. ToComplex
-- `public static ComplexDiscreteSignal ToComplex(this DiscreteSignal signal)`
-  - 从 `DiscreteSignal` 创建 `ComplexDiscreteSignal`，虚部将填充为零。
+- `public static ComplexDiscreteSignalFp32 ToComplex(this DiscreteSignal signal)`
+  - 从 `DiscreteSignal` 创建 `ComplexDiscreteSignalFp32`，虚部将填充为零。
   - 参数:
     - `signal`: 实值信号。
-  - 返回值: 复数值信号 `ComplexDiscreteSignal`。
+  - 返回值: 复数值信号 `ComplexDiscreteSignalFp32`。
 
 #### 16. FadeInFadeOut
 - `public static void FadeInFadeOut(this DiscreteSignal signal, double fadeInDuration, double fadeOutDuration)`

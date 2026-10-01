@@ -21,6 +21,8 @@ double[] y = f64.ApplyTo(x);
 
 Coefficients, zpk (`Zeros` / `Poles` / `ZpToTf` / `TfToZp`), `StateSpace` / `StateSpace<T>`, `Zi`, `ImpulseResponse`, `FrequencyResponse` (`Fft<T>`), `GroupDelay` / `PhaseDelay`, `Normalize` / `NormalizeAt`, series / parallel `*` / `+`.
 
+> **0.10.20**: empty / null zpk → identity `[1]`. All-pole `new TransferFunction([], poles, gain)` is valid.
+
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter&lt;T&gt; / ZiFilter&lt;T&gt;
 
 `FirFilter<T>` is the delay-line FIR kernel; `ZiFilter<T>` keeps a state vector and `ZeroPhase` (filtfilt). `FirFilter64` / `ZiFilter64` are the `double` aliases.
@@ -1079,7 +1081,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction is used for re
     - `poles`: poles.
     - `gain`: gain, default 1.
 
-- `public TransferFunction(ComplexDiscreteSignal zeros, ComplexDiscreteSignal poles, float gain = 1)`
+- `public TransferFunction(ComplexDiscreteSignalFp32 zeros, ComplexDiscreteSignalFp32 poles, float gain = 1)`
   - constructs `TransferFunction` from zeros, poles, and gain.
   - Parameters:
     - `zeros`: zeros.
@@ -1099,11 +1101,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction is used for re
   - Returns: impulse response array.
 
 #### 3. FrequencyResponse
-- `public ComplexDiscreteSignal FrequencyResponse(int length = 512)`
+- `public ComplexDiscreteSignalFp32 FrequencyResponse(int length = 512)`
   - computes frequency response of given length.
   - Parameters:
     - `length`: frequency response length..
-  - Returns: `ComplexDiscreteSignal` of frequency response.
+  - Returns: `ComplexDiscreteSignalFp32` of frequency response.
 
 #### 4. GroupDelay
 - `public float[] GroupDelay(int length = 512)`

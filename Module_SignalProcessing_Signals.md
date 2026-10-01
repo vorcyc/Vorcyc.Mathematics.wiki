@@ -12,7 +12,7 @@ The `Vorcyc.Mathematics.SignalProcessing.Signals` namespace provides time-domain
 | `Signal` | Primary single-threaded real time-domain type: `float` sample rate, pinned buffer, `Samples` as `Span<float>`, implements `ISingleThreadTimeDomainSignal` |
 | `SignalSegment` | Zero-copy slice `signal[start, length]` of parent `Signal`; frame-level SIMD statistics and features |
 | `SignalExtensions` | Signal editing and frame statistics extensions (replaces obsolete `DiscreteSignalExtensions`) |
-| `ComplexDiscreteSignal` | Complex discrete signal (convolution, frequency-domain ops, etc.) |
+| `ComplexDiscreteSignalFp32` | Complex discrete signal (convolution, frequency-domain ops, etc.) |
 | `Signals.Generators.*` | **0.9+** sample-by-sample generators (`ISampleGenerator`) and offline `ToSignal` / `Fill` helpers |
 
 **Compatibility / obsolete**
@@ -93,7 +93,7 @@ chirp.GenerateWave(WaveShape.Chirp, frequency: 100f);
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.Signal class](#vorcycmathematicssignalprocessingsignalssignal-class)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.SignalSegment struct](#vorcycmathematicssignalprocessingsignalssignalsegment-struct)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.SignalExtensions class](#vorcycmathematicssignalprocessingsignalssignalextensions-class)
-- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal class](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignal-class)
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32 class](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignal-class)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal<T> class](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignalt-class)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions class](#vorcycmathematicssignalprocessingsignalscomplexdiscretesignalextensions-class)
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Signals.DiscreteSignal class](#vorcycmathematicssignalprocessingsignalsdiscretesignal-class)
@@ -182,7 +182,7 @@ Static extensions migrated from `DiscreteSignalExtensions` (**use this class in 
 | `FullRectify` / `HalfRectify` | In-place rectification |
 | `FadeIn` / `FadeOut` / `FadeInFadeOut` | Linear fade in/out (`double` seconds or `TimeSpan`) |
 | `Crossfade` | Crossfade two signals |
-| `ToComplex` | Convert to `ComplexDiscreteSignal` (zero imaginary part) |
+| `ToComplex` | Convert to `ComplexDiscreteSignalFp32` (zero imaginary part) |
 | `Energy` / `Rms` / `ZeroCrossingRate` / `Entropy` | Range statistics (`Signal` or `ReadOnlySpan<float>`) |
 
 ```csharp
@@ -199,9 +199,9 @@ var joined = a.Crossfade(b, 0.005);
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Signals
 
 
-## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal class
+## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32 class
 
-Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a finite complex discrete-time signal stored as real and imaginary arrays at a given sample rate.
+Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32 represents a finite complex discrete-time signal stored as real and imaginary arrays at a given sample rate.
 
 ### Properties
 
@@ -239,29 +239,29 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
 
 ### Methods
 
-#### 1. ComplexDiscreteSignal constructor
-- `public ComplexDiscreteSignal(int samplingRate, float[] real, float[] imag = null, bool allocateNew = false)`
-  - Constructs from real and imaginary arrays ComplexDiscreteSignal instance.
+#### 1. ComplexDiscreteSignalFp32 constructor
+- `public ComplexDiscreteSignalFp32(int samplingRate, float[] real, float[] imag = null, bool allocateNew = false)`
+  - Constructs from real and imaginary arrays ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `real`: real-part array of complex signal..
     - `imag`: imaginary-part array of complex signal; default null..
     - `allocateNew`: if new memory should be allocated for data, set to true; default false..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<float> real, IEnumerable<float> imag = null)`
-  - Constructs from real and imaginary sets ComplexDiscreteSignal instance.
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<float> real, IEnumerable<float> imag = null)`
+  - Constructs from real and imaginary sets ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `real`: real-part set of complex signal..
     - `imag`: imaginary-part set of complex signal; default null..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<ComplexFp32> samples)`
-  - Constructs from complex sample set ComplexDiscreteSignal instance.
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<ComplexFp32> samples)`
+  - Constructs from complex sample set ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `samples`: complex sample set..
 
-- `public ComplexDiscreteSignal(int samplingRate, int length, float real = 0.0f, float imag = 0.0f)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, int length, float real = 0.0f, float imag = 0.0f)`
   - Constructssignal with specified length filled with specified value.
   - Parameters:
     - `samplingRate`: signal sample rate..
@@ -269,7 +269,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
     - `real`: real part value per sample; default 0.0..
     - `imag`: imaginary part value per sample; default 0.0..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<int> samples, float normalizeFactor = 1.0f)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<int> samples, float normalizeFactor = 1.0f)`
   - constructs signal from integer sample set and normalizes at given sample rate.
   - Parameters:
     - `samplingRate`: signal sample rate..
@@ -277,7 +277,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
     - `normalizeFactor`: each sample is divided by this value; default 1.0..
 
 #### 2. Copy
-- `public ComplexDiscreteSignal Copy()`
+- `public ComplexDiscreteSignalFp32 Copy()`
   - Creates a deep copy of the signal.
   - Returns: deep copy of the signal.
 
@@ -288,7 +288,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
     - `index`: sample index..
   - Returns: real part value of sample.
 
-- `public ComplexDiscreteSignal this[int startPos, int endPos] { get; }`
+- `public ComplexDiscreteSignalFp32 this[int startPos, int endPos] { get; }`
   - Creates a slice of the signal.
   - Parameters:
     - `startPos`: index of first sample (inclusive)..
@@ -298,14 +298,14 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
 ### Operator overloads
 
 #### 1. operator +
-- `public static ComplexDiscreteSignal operator +(ComplexDiscreteSignal s1, ComplexDiscreteSignal s2)`
+- `public static ComplexDiscreteSignalFp32 operator +(ComplexDiscreteSignalFp32 s1, ComplexDiscreteSignalFp32 s2)`
   - creates new signal by superimposing s1 and s2; if sizes differ, smaller signal is broadcast to match larger.
   - Parameters:
     - `s1`: first signal..
     - `s2`: second signal..
   - Returns: new superimposed signal.
 
-- `public static ComplexDiscreteSignal operator +(ComplexDiscreteSignal s, float constant)`
+- `public static ComplexDiscreteSignalFp32 operator +(ComplexDiscreteSignalFp32 s, float constant)`
   - creates new signal by adding constant to signal s.
   - Parameters:
     - `s`: signal.
@@ -313,7 +313,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
   - Returns: new signal after adding constant.
 
 #### 2. operator -
-- `public static ComplexDiscreteSignal operator -(ComplexDiscreteSignal s, float constant)`
+- `public static ComplexDiscreteSignalFp32 operator -(ComplexDiscreteSignalFp32 s, float constant)`
   - creates new signal by subtracting constant from signal s.
   - Parameters:
     - `s`: signal.
@@ -321,7 +321,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
   - Returns: new signal after subtracting constant.
 
 #### 3. operator *
-- `public static ComplexDiscreteSignal operator *(ComplexDiscreteSignal s, float coeff)`
+- `public static ComplexDiscreteSignalFp32 operator *(ComplexDiscreteSignalFp32 s, float coeff)`
   - creates new signal by multiplying signal s by coefficient (amplify/attenuate).
   - Parameters:
     - `s`: signal.
@@ -329,7 +329,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal represents a f
   - Returns: new signal after multiplying by coefficient.
 
 ### Code example
-The following example uses `ComplexDiscreteSignal` with comments:
+The following example uses `ComplexDiscreteSignalFp32` with comments:
 ```csharp
 using System;
 using Vorcyc.Mathematics.SignalProcessing.Signals;
@@ -345,8 +345,8 @@ public class ComplexDiscreteSignalExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // Create ComplexDiscreteSignal instance
-        var signal = new ComplexDiscreteSignal(samplingRate, real, imag);
+        // Create ComplexDiscreteSignalFp32 instance
+        var signal = new ComplexDiscreteSignalFp32(samplingRate, real, imag);
 
         // Print signal real and imaginary parts
         Console.WriteLine("Real Parts:");
@@ -396,7 +396,7 @@ public class ComplexDiscreteSignalExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal&lt;T> class
+## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32&lt;T> class
 
 `Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal<T>` represents a finite complex discrete-time signal stored as real and imaginary arrays at a given sample rate.
 
@@ -436,29 +436,29 @@ public class ComplexDiscreteSignalExample
 
 ### Methods
 
-#### 1. ComplexDiscreteSignal constructor
-- `public ComplexDiscreteSignal(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
-  - Constructs from real and imaginary arrays ComplexDiscreteSignal instance.
+#### 1. ComplexDiscreteSignalFp32 constructor
+- `public ComplexDiscreteSignalFp32(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
+  - Constructs from real and imaginary arrays ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `real`: real-part array of complex signal..
     - `imag`: imaginary-part array of complex signal; default null..
     - `allocateNew`: if new memory should be allocated for data, set to true; default false..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
-  - Constructs from real and imaginary sets ComplexDiscreteSignal instance.
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
+  - Constructs from real and imaginary sets ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `real`: real-part set of complex signal..
     - `imag`: imaginary-part set of complex signal; default null..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<Complex<T>> samples)`
-  - Constructs from complex sample set ComplexDiscreteSignal instance.
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<Complex<T>> samples)`
+  - Constructs from complex sample set ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `samples`: complex sample set..
 
-- `public ComplexDiscreteSignal(int samplingRate, int length, T real = default, T imag = default)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, int length, T real = default, T imag = default)`
   - Constructssignal with specified length filled with specified value.
   - Parameters:
     - `samplingRate`: signal sample rate..
@@ -466,7 +466,7 @@ public class ComplexDiscreteSignalExample
     - `real`: real part value per sample; default 0.0..
     - `imag`: imaginary part value per sample; default 0.0..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
   - constructs signal from integer sample set and normalizes at given sample rate.
   - Parameters:
     - `samplingRate`: signal sample rate..
@@ -541,7 +541,7 @@ public class ComplexDiscreteSignalExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // Create ComplexDiscreteSignal instance
+        // Create ComplexDiscreteSignalFp32 instance
         var signal = new ComplexDiscreteSignal<float>(samplingRate, real, imag);
 
         // Print signal real and imaginary parts
@@ -601,12 +601,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
 ### Methods
 
 #### 1. Delay
-- `public static ComplexDiscreteSignal Delay(this ComplexDiscreteSignal signal, int delay)`
+- `public static ComplexDiscreteSignalFp32 Delay(this ComplexDiscreteSignalFp32 signal, int delay)`
   - Creates a delayed copy of `signal` by shifting right (positive `delay`) or left (negative `delay`).
   - Parameters:
     - `signal`: signal.
     - `delay`: delay in samples (positive or negative)..
-  - Returns: delayed  `ComplexDiscreteSignal`.
+  - Returns: delayed  `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> Delay<T>(this ComplexDiscreteSignal<T> signal, int delay) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Creates a delayed copy of `signal` by shifting right (positive `delay`) or left (negative `delay`).
@@ -616,12 +616,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: delayed  `ComplexDiscreteSignal<T>`.
 
 #### 2. Superimpose
-- `public static ComplexDiscreteSignal Superimpose(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Superimpose(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - Superimposes `signal1` and `signal2`; if sizes differ, the smaller signal is broadcast to match the larger.
   - Parameters:
     - `signal1`: first signal..
     - `signal2`: second signal..
-  - Returns: superimposed  `ComplexDiscreteSignal`.
+  - Returns: superimposed  `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> Superimpose<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Superimposes `signal1` and `signal2`; if sizes differ, the smaller signal is broadcast to match the larger.
@@ -631,12 +631,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: superimposed  `ComplexDiscreteSignal<T>`.
 
 #### 3. Concatenate
-- `public static ComplexDiscreteSignal Concatenate(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Concatenate(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - Concatenates `signal1` and `signal2`.
   - Parameters:
     - `signal1`: first signal..
     - `signal2`: second signal..
-  - Returns: concatenated  `ComplexDiscreteSignal`.
+  - Returns: concatenated  `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> Concatenate<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Concatenates `signal1` and `signal2`.
@@ -646,12 +646,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: concatenated  `ComplexDiscreteSignal<T>`.
 
 #### 4. Repeat
-- `public static ComplexDiscreteSignal Repeat(this ComplexDiscreteSignal signal, int n)`
+- `public static ComplexDiscreteSignalFp32 Repeat(this ComplexDiscreteSignalFp32 signal, int n)`
   - Creates a copy of `signal` repeated `n` times.
   - Parameters:
     - `signal`: signal.
     - `n`: repeat count..
-  - Returns: repeated  `ComplexDiscreteSignal`.
+  - Returns: repeated  `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> Repeat<T>(this ComplexDiscreteSignal<T> signal, int n) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Creates a copy of `signal` repeated `n` times.
@@ -661,7 +661,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: repeated  `ComplexDiscreteSignal<T>`.
 
 #### 5. Amplify
-- `public static void Amplify(this ComplexDiscreteSignal signal, float coeff)`
+- `public static void Amplify(this ComplexDiscreteSignalFp32 signal, float coeff)`
   - Amplifies `signal` by `coeff`.
   - Parameters:
     - `signal`: signal.
@@ -674,7 +674,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
     - `coeff`: amplification coefficient..
 
 #### 6. Attenuate
-- `public static void Attenuate(this ComplexDiscreteSignal signal, float coeff)`
+- `public static void Attenuate(this ComplexDiscreteSignalFp32 signal, float coeff)`
   - Attenuates `signal` by `coeff`.
   - Parameters:
     - `signal`: signal.
@@ -687,12 +687,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
     - `coeff`: attenuation coefficient..
 
 #### 7. First
-- `public static ComplexDiscreteSignal First(this ComplexDiscreteSignal signal, int n)`
+- `public static ComplexDiscreteSignalFp32 First(this ComplexDiscreteSignalFp32 signal, int n)`
   - Creates a new signal from the first `n` samples of `signal`.
   - Parameters:
     - `signal`: signal.
     - `n`: sample count.
-  - Returns: new `ComplexDiscreteSignal`.
+  - Returns: new `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> First<T>(this ComplexDiscreteSignal<T> signal, int n) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Creates a new signal from the first `n` samples of `signal`.
@@ -702,12 +702,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: new `ComplexDiscreteSignal<T>`.
 
 #### 8. Last
-- `public static ComplexDiscreteSignal Last(this ComplexDiscreteSignal signal, int n)`
+- `public static ComplexDiscreteSignalFp32 Last(this ComplexDiscreteSignalFp32 signal, int n)`
   - Creates a new signal from the last `n` samples of `signal`.
   - Parameters:
     - `signal`: signal.
     - `n`: sample count.
-  - Returns: new `ComplexDiscreteSignal`.
+  - Returns: new `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> Last<T>(this ComplexDiscreteSignal<T> signal, int n) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Creates a new signal from the last `n` samples of `signal`.
@@ -717,12 +717,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: new `ComplexDiscreteSignal<T>`.
 
 #### 9. ZeroPadded
-- `public static ComplexDiscreteSignal ZeroPadded(this ComplexDiscreteSignal signal, int length)`
+- `public static ComplexDiscreteSignalFp32 ZeroPadded(this ComplexDiscreteSignalFp32 signal, int length)`
   - Creates a new zero-padded complex discrete signal from `signal`.
   - Parameters:
     - `signal`: signal.
     - `length`: length of zero-padded signal..
-  - Returns: zero-padded  `ComplexDiscreteSignal`.
+  - Returns: zero-padded  `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> ZeroPadded<T>(this ComplexDiscreteSignal<T> signal, int length) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Creates a new zero-padded complex discrete signal from `signal`.
@@ -732,12 +732,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: zero-padded  `ComplexDiscreteSignal<T>`.
 
 #### 10. Multiply
-- `public static ComplexDiscreteSignal Multiply(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Multiply(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - Performs complex multiplication of `signal1` and `signal2` (normalized by length).
   - Parameters:
     - `signal1`: first signal..
     - `signal2`: second signal..
-  - Returns: multiplied  `ComplexDiscreteSignal`.
+  - Returns: multiplied  `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> Multiply<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Performs complex multiplication of `signal1` and `signal2` (normalized by length).
@@ -747,12 +747,12 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: multiplied  `ComplexDiscreteSignal<T>`.
 
 #### 11. Divide
-- `public static ComplexDiscreteSignal Divide(this ComplexDiscreteSignal signal1, ComplexDiscreteSignal signal2)`
+- `public static ComplexDiscreteSignalFp32 Divide(this ComplexDiscreteSignalFp32 signal1, ComplexDiscreteSignalFp32 signal2)`
   - Performs complex division of `signal1` and `signal2` (normalized by length).
   - Parameters:
     - `signal1`: first signal..
     - `signal2`: second signal..
-  - Returns: divided  `ComplexDiscreteSignal`.
+  - Returns: divided  `ComplexDiscreteSignalFp32`.
 
 - `public static ComplexDiscreteSignal<T> Divide<T>(this ComplexDiscreteSignal<T> signal1, ComplexDiscreteSignal<T> signal2) where T : unmanaged, IFloatingPointIeee754<T>, IMinMaxValue<T>`
   - Performs complex division of `signal1` and `signal2` (normalized by length).
@@ -777,7 +777,7 @@ Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalExtensions prov
   - Returns: unwrapped phase array.
 
 #### 13. ToComplexNumbers
-- `public static IEnumerable<ComplexFp32> ToComplexNumbers(this ComplexDiscreteSignal signal)`
+- `public static IEnumerable<ComplexFp32> ToComplexNumbers(this ComplexDiscreteSignalFp32 signal)`
   - Generates complex numbers from `signal` samples.
   - Parameters:
     - `signal`: complexdiscretesignal.
@@ -806,8 +806,8 @@ public class ComplexDiscreteSignalExtensionsExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // Create ComplexDiscreteSignal instance
-        var signal = new ComplexDiscreteSignal(samplingRate, real, imag);
+        // Create ComplexDiscreteSignalFp32 instance
+        var signal = new ComplexDiscreteSignalFp32(samplingRate, real, imag);
 
         // Createsdelaysignal
         var delayedSignal = signal.Delay(2);
@@ -908,7 +908,7 @@ public class ComplexDiscreteSignalExtensionsExample
 }
 ```
 
-## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal&lt;T> class
+## Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignalFp32&lt;T> class
 
 `Vorcyc.Mathematics.SignalProcessing.Signals.ComplexDiscreteSignal<T>` represents a finite complex discrete-time signal stored as real and imaginary arrays at a given sample rate.
 
@@ -948,29 +948,29 @@ public class ComplexDiscreteSignalExtensionsExample
 
 ### Methods
 
-#### 1. ComplexDiscreteSignal constructor
-- `public ComplexDiscreteSignal(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
-  - Constructs from real and imaginary arrays ComplexDiscreteSignal instance.
+#### 1. ComplexDiscreteSignalFp32 constructor
+- `public ComplexDiscreteSignalFp32(int samplingRate, T[] real, T[]? imag = null, bool allocateNew = false)`
+  - Constructs from real and imaginary arrays ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `real`: real-part array of complex signal..
     - `imag`: imaginary-part array of complex signal; default null..
     - `allocateNew`: if new memory should be allocated for data, set to true; default false..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
-  - Constructs from real and imaginary sets ComplexDiscreteSignal instance.
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> real, IEnumerable<T>? imag = null)`
+  - Constructs from real and imaginary sets ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `real`: real-part set of complex signal..
     - `imag`: imaginary-part set of complex signal; default null..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<Complex<T>> samples)`
-  - Constructs from complex sample set ComplexDiscreteSignal instance.
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<Complex<T>> samples)`
+  - Constructs from complex sample set ComplexDiscreteSignalFp32 instance.
   - Parameters:
     - `samplingRate`: signal sample rate..
     - `samples`: complex sample set..
 
-- `public ComplexDiscreteSignal(int samplingRate, int length, T real = default, T imag = default)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, int length, T real = default, T imag = default)`
   - Constructssignal with specified length filled with specified value.
   - Parameters:
     - `samplingRate`: signal sample rate..
@@ -978,7 +978,7 @@ public class ComplexDiscreteSignalExtensionsExample
     - `real`: real part value per sample; default 0.0..
     - `imag`: imaginary part value per sample; default 0.0..
 
-- `public ComplexDiscreteSignal(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
+- `public ComplexDiscreteSignalFp32(int samplingRate, IEnumerable<T> samples, T? normalizeFactor = null)`
   - constructs signal from integer sample set and normalizes at given sample rate.
   - Parameters:
     - `samplingRate`: signal sample rate..
@@ -1054,7 +1054,7 @@ public class ComplexDiscreteSignalExample
         float[] real = { 0.5f, 0.6f, 0.55f };
         float[] imag = { 0.1f, 0.2f, 0.15f };
 
-        // Create ComplexDiscreteSignal instance
+        // Create ComplexDiscreteSignalFp32 instance
         var signal = new ComplexDiscreteSignal<float>(samplingRate, real, imag);
 
         // Print signal real and imaginary parts
@@ -1808,11 +1808,11 @@ public class DiscreteSignalExample
     - `bitsPerSample`: bits per sample; default 0..
 
 #### 15. ToComplex
-- `public static ComplexDiscreteSignal ToComplex(this DiscreteSignal signal)`
-  - Creates `ComplexDiscreteSignal` from `DiscreteSignal` with zero imaginary part.
+- `public static ComplexDiscreteSignalFp32 ToComplex(this DiscreteSignal signal)`
+  - Creates `ComplexDiscreteSignalFp32` from `DiscreteSignal` with zero imaginary part.
   - Parameters:
     - `signal`: real-valued signal..
-  - Returns: complexValuesignal `ComplexDiscreteSignal`.
+  - Returns: complexValuesignal `ComplexDiscreteSignalFp32`.
 
 #### 16. FadeInFadeOut
 - `public static void FadeInFadeOut(this DiscreteSignal signal, double fadeInDuration, double fadeOutDuration)`
