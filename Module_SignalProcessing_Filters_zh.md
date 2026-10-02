@@ -31,6 +31,8 @@ double[] y = f64.ApplyTo(x);
 
 `DesignFilter.IirLpTf<T>` / `IirHpTf` / `IirBpTf` / `IirBsTf`、notch / peak / comb、SOS、`FirWin*` / `Fir` / `FirEquiripple*` / `Remez<T>`。原型：`PrototypeButterworth.Poles<T>`、Chebyshev I/II、椭圆、Bessel。设计包装（`Butterworth.LowPassFilter<T>`、BiQuad / OnePole cookbook 等）继承 `ZiFilter<T>` 或 `IirFilter<T>`。
 
+极点滤波器设计的增益归一点：低通在 DC，高通在 Nyquist，带阻在 DC，带通在原型 DC 映射到的预畸变几何中心 `2*atan(sqrt(tan(pi*fLow) * tan(pi*fHigh)))`（不是边沿的算术中心；0.10.24 之前用的是算术中心）。因此偶数阶 Chebyshev I / 椭圆设计在该点的增益为 1，而 SciPy / MATLAB 是 `10^(-Rp/20)`。
+
 
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Filters
 
@@ -3245,7 +3247,7 @@ public class PrototypeChebyshevIExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter 类
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter 是一个用于实现带通切比雪夫-II型滤波器的类。
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter 是一个用于实现带通切比雪夫-II型滤波器的类。`ripple` 是**阻带衰减量（dB）**（对应 MATLAB `cheby2` 的 `Rs`；默认 20，必须为正）；`frequencyLow` / `frequencyHigh` 为阻带边缘。
 
 ### 属性
 
@@ -3259,7 +3261,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter 是一个
 
 #### 3. Ripple
 - `public float Ripple { get; private set; }`
-  - 获取纹波（以 dB 为单位）。
+  - 获取阻带衰减量（以 dB 为单位）。
 
 #### 4. Order
 - `public int Order { get; }`
@@ -3268,31 +3270,31 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter 是一个
 ### 方法
 
 #### 1. BandPassFilter
-- `public BandPassFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `public BandPassFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - 构造 BandPassFilter 实例。
   - 参数:
     - `frequencyLow`: 归一化低截止频率，范围 [0..0.5]。
     - `frequencyHigh`: 归一化高截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位，必须为正），默认为 20f。
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - 生成传递函数。
   - 参数:
     - `frequencyLow`: 归一化低截止频率，范围 [0..0.5]。
     - `frequencyHigh`: 归一化高截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
   - 返回值: 传递函数。
 
 #### 3. Change
-- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 0.1f)`
+- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 20f)`
   - 在线更改滤波器系数（保持滤波器状态）。
   - 参数:
     - `frequencyLow`: 归一化低截止频率，范围 [0..0.5]。
     - `frequencyHigh`: 归一化高截止频率，范围 [0..0.5]。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
 
 ### 代码示例
 以下是一个使用 BandPassFilter 类中多个方法的示例，并在示例中加入了注释：
@@ -3305,11 +3307,11 @@ public class BandPassFilterExample
 {
     public static void Main()
     {
-        // 定义低截止频率、高截止频率、滤波器阶数和纹波
+        // 定义低截止频率、高截止频率、滤波器阶数和阻带衰减（dB）
         float frequencyLow = 0.1f;
         float frequencyHigh = 0.3f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // 创建 BandPassFilter 实例
         BandPassFilter filter = new BandPassFilter(frequencyLow, frequencyHigh, order, ripple);
@@ -3324,8 +3326,8 @@ public class BandPassFilterExample
             Console.WriteLine($"Input: {sample}, Output: {output}");
         }
 
-        // 更改滤波器的低截止频率、高截止频率和纹波
-        filter.Change(0.2f, 0.4f, 0.2f);
+        // 更改滤波器的低截止频率、高截止频率和阻带衰减
+        filter.Change(0.2f, 0.4f, 30f);
 
         // 处理信号并输出结果
         foreach (var sample in inputSignal)
@@ -3338,7 +3340,7 @@ public class BandPassFilterExample
 ```
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter 类
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter 是一个用于实现带阻切比雪夫-II型滤波器的类。
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter 是一个用于实现带阻切比雪夫-II型滤波器的类。`ripple` 是**阻带衰减量（dB）**（对应 MATLAB `cheby2` 的 `Rs`；默认 20，必须为正）。
 
 ### 属性
 
@@ -3352,7 +3354,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter 是一个
 
 #### 3. Ripple
 - `public float Ripple { get; private set; }`
-  - 获取纹波（以 dB 为单位）。
+  - 获取阻带衰减量（以 dB 为单位）。
 
 #### 4. Order
 - `public int Order { get; }`
@@ -3361,31 +3363,31 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter 是一个
 ### 方法
 
 #### 1. BandStopFilter
-- `public BandStopFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `public BandStopFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - 构造 BandStopFilter 实例。
   - 参数:
     - `frequencyLow`: 归一化低截止频率，范围 [0..0.5]。
     - `frequencyHigh`: 归一化高截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位，必须为正），默认为 20f。
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - 生成传递函数。
   - 参数:
     - `frequencyLow`: 归一化低截止频率，范围 [0..0.5]。
     - `frequencyHigh`: 归一化高截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
   - 返回值: 传递函数。
 
 #### 3. Change
-- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 0.1f)`
+- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 20f)`
   - 在线更改滤波器系数（保持滤波器状态）。
   - 参数:
     - `frequencyLow`: 归一化低截止频率，范围 [0..0.5]。
     - `frequencyHigh`: 归一化高截止频率，范围 [0..0.5]。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
 
 ### 代码示例
 以下是一个使用 BandStopFilter 类中多个方法的示例，并在示例中加入了注释：
@@ -3398,11 +3400,11 @@ public class BandStopFilterExample
 {
     public static void Main()
     {
-        // 定义低截止频率、高截止频率、滤波器阶数和纹波
+        // 定义低截止频率、高截止频率、滤波器阶数和阻带衰减（dB）
         float frequencyLow = 0.1f;
         float frequencyHigh = 0.3f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // 创建 BandStopFilter 实例
         BandStopFilter filter = new BandStopFilter(frequencyLow, frequencyHigh, order, ripple);
@@ -3417,8 +3419,8 @@ public class BandStopFilterExample
             Console.WriteLine($"Input: {sample}, Output: {output}");
         }
 
-        // 更改滤波器的低截止频率、高截止频率和纹波
-        filter.Change(0.2f, 0.4f, 0.2f);
+        // 更改滤波器的低截止频率、高截止频率和阻带衰减
+        filter.Change(0.2f, 0.4f, 30f);
 
         // 处理信号并输出结果
         foreach (var sample in inputSignal)
@@ -3432,7 +3434,7 @@ public class BandStopFilterExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter 类
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter 是一个用于实现高通切比雪夫-II型滤波器的类。
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter 是一个用于实现高通切比雪夫-II型滤波器的类。`ripple` 是**阻带衰减量（dB）**（对应 MATLAB `cheby2` 的 `Rs`；默认 20，必须为正）；`frequency` 为阻带边缘。
 
 ### 属性
 
@@ -3442,7 +3444,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter 是一个
 
 #### 2. Ripple
 - `public float Ripple { get; private set; }`
-  - 获取纹波（以 dB 为单位）。
+  - 获取阻带衰减量（以 dB 为单位）。
 
 #### 3. Order
 - `public int Order { get; }`
@@ -3451,28 +3453,28 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter 是一个
 ### 方法
 
 #### 1. HighPassFilter
-- `public HighPassFilter(float frequency, int order, float ripple = 0.1f)`
+- `public HighPassFilter(float frequency, int order, float ripple = 20f)`
   - 构造 HighPassFilter 实例。
   - 参数:
     - `frequency`: 归一化截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位，必须为正），默认为 20f。
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 20f)`
   - 生成传递函数。
   - 参数:
     - `frequency`: 归一化截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
   - 返回值: 传递函数。
 
 #### 3. Change
-- `public void Change(float frequency, float ripple = 0.1f)`
+- `public void Change(float frequency, float ripple = 20f)`
   - 在线更改滤波器系数（保持滤波器状态）。
   - 参数:
     - `frequency`: 归一化截止频率，范围 [0..0.5]。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
 
 ### 代码示例
 以下是一个使用 HighPassFilter 类中多个方法的示例，并在示例中加入了注释：
@@ -3485,10 +3487,10 @@ public class HighPassFilterExample
 {
     public static void Main()
     {
-        // 定义截止频率、滤波器阶数和纹波
+        // 定义截止频率、滤波器阶数和阻带衰减（dB）
         float frequency = 0.2f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // 创建 HighPassFilter 实例
         HighPassFilter filter = new HighPassFilter(frequency, order, ripple);
@@ -3503,8 +3505,8 @@ public class HighPassFilterExample
             Console.WriteLine($"Input: {sample}, Output: {output}");
         }
 
-        // 更改滤波器的截止频率和纹波
-        filter.Change(0.3f, 0.2f);
+        // 更改滤波器的截止频率和阻带衰减
+        filter.Change(0.3f, 30f);
 
         // 处理信号并输出结果
         foreach (var sample in inputSignal)
@@ -3518,7 +3520,7 @@ public class HighPassFilterExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter 类
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter 是一个用于实现低通切比雪夫-II型滤波器的类。
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter 是一个用于实现低通切比雪夫-II型滤波器的类。`ripple` 是**阻带衰减量（dB）**（对应 MATLAB `cheby2` 的 `Rs`；默认 20，必须为正）；`frequency` 为阻带边缘，响应在该处恰为 `-ripple` dB（直流增益为 1）。
 
 ### 属性
 
@@ -3528,7 +3530,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter 是一个�
 
 #### 2. Ripple
 - `public float Ripple { get; private set; }`
-  - 获取纹波（以 dB 为单位）。
+  - 获取阻带衰减量（以 dB 为单位）。
 
 #### 3. Order
 - `public int Order { get; }`
@@ -3537,28 +3539,28 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter 是一个�
 ### 方法
 
 #### 1. LowPassFilter
-- `public LowPassFilter(float frequency, int order, float ripple = 0.1f)`
+- `public LowPassFilter(float frequency, int order, float ripple = 20f)`
   - 构造 LowPassFilter 实例。
   - 参数:
     - `frequency`: 归一化截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位，必须为正），默认为 20f。
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 20f)`
   - 生成传递函数。
   - 参数:
     - `frequency`: 归一化截止频率，范围 [0..0.5]。
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
   - 返回值: 传递函数。
 
 #### 3. Change
-- `public void Change(float frequency, float ripple = 0.1f)`
+- `public void Change(float frequency, float ripple = 20f)`
   - 在线更改滤波器系数（保持滤波器状态）。
   - 参数:
     - `frequency`: 归一化截止频率，范围 [0..0.5]。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位），默认为 20f。
 
 ### 代码示例
 以下是一个使用 LowPassFilter 类中多个方法的示例，并在示例中加入了注释：
@@ -3571,10 +3573,10 @@ public class LowPassFilterExample
 {
     public static void Main()
     {
-        // 定义截止频率、滤波器阶数和纹波
+        // 定义截止频率、滤波器阶数和阻带衰减（dB）
         float frequency = 0.2f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // 创建 LowPassFilter 实例
         LowPassFilter filter = new LowPassFilter(frequency, order, ripple);
@@ -3589,8 +3591,8 @@ public class LowPassFilterExample
             Console.WriteLine($"Input: {sample}, Output: {output}");
         }
 
-        // 更改滤波器的截止频率和纹波
-        filter.Change(0.3f, 0.2f);
+        // 更改滤波器的截止频率和阻带衰减
+        filter.Change(0.3f, 30f);
 
         // 处理信号并输出结果
         foreach (var sample in inputSignal)
@@ -3604,16 +3606,16 @@ public class LowPassFilterExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.PrototypeChebyshevII 类
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.PrototypeChebyshevII 是一个用于生成切比雪夫-II型滤波器原型的静态类。
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.PrototypeChebyshevII 是一个用于生成切比雪夫-II型滤波器原型的静态类（采用 MATLAB / SciPy `cheb2ap` 约定：阻带边缘位于 1 rad/s）。
 
 ### 方法
 
 #### 1. Poles
-- `public static ComplexFp32[] Poles(int order, float ripple = 0.1f)`
+- `public static ComplexFp32[] Poles(int order, float ripple = 20f)`
   - 计算给定阶数的切比雪夫-II型滤波器的模拟极点。
   - 参数:
     - `order`: 滤波器阶数。
-    - `ripple`: 纹波（以 dB 为单位），默认为 0.1f。
+    - `ripple`: 阻带衰减量（以 dB 为单位，必须为正，否则抛出 `ArgumentOutOfRangeException`），默认为 20f。
   - 返回值: 包含切比雪夫-II型滤波器极点的 ComplexFp32 数组。
 
 #### 2. Zeros
@@ -3634,9 +3636,9 @@ public class PrototypeChebyshevIIExample
 {
     public static void Main()
     {
-        // 定义滤波器阶数和纹波
+        // 定义滤波器阶数和阻带衰减（dB）
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // 计算切比雪夫-II型滤波器的极点
         ComplexFp32[] poles = PrototypeChebyshevII.Poles(order, ripple);
@@ -4079,11 +4081,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Elliptic.PrototypeElliptic 是一个
   - 返回值: 包含椭圆滤波器零点的 ComplexFp32 数组。
 
 #### 3. Landen
-- `public static float[] Landen(float k, int iterCount = 5)`
+- `public static float[] Landen(float k, int iterCount = 12)`
   - 计算 Landen 序列。
   - 参数:
     - `k`: 参数 K。
-    - `iterCount`: 迭代次数，默认为 5。
+    - `iterCount`: 迭代次数，默认为 12（改前为 5，在 Rs/Rp 比很大或阶数很高时会留下约 1e-6 的相对误差）。
   - 返回值: Landen 序列的浮点数组。
 
 #### 4. Cde
@@ -4103,12 +4105,12 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Elliptic.PrototypeElliptic 是一个
   - 返回值: 计算结果的 ComplexFp32 值。
 
 #### 6. Asne
-- `public static ComplexFp32 Asne(ComplexFp32 x, float k, int iterCount = 5)`
+- `public static ComplexFp32 Asne(ComplexFp32 x, float k, int iterCount = 12)`
   - 计算逆 Sne。
   - 参数:
     - `x`: 参数 X。
     - `k`: 参数 K。
-    - `iterCount`: 迭代次数，默认为 5。
+    - `iterCount`: 迭代次数，默认为 12。
   - 返回值: 计算结果的 ComplexFp32 值。
 
 ### 代码示例

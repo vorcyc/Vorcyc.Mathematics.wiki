@@ -31,6 +31,8 @@ Coefficients, zpk (`Zeros` / `Poles` / `ZpToTf` / `TfToZp`), `StateSpace` / `Sta
 
 `DesignFilter.IirLpTf<T>` / `IirHpTf` / `IirBpTf` / `IirBsTf`, notch / peak / comb, SOS, `FirWin*` / `Fir` / `FirEquiripple*` / `Remez<T>`. Prototypes: `PrototypeButterworth.Poles<T>`, Chebyshev I/II, elliptic, Bessel. Designed wrappers (`Butterworth.LowPassFilter<T>`, BiQuad / OnePole cookbook, …) inherit `ZiFilter<T>` or `IirFilter<T>`.
 
+Gain normalisation of the pole-filter designs: low-pass at DC, high-pass at Nyquist, band-stop at DC, and band-pass at the image of the prototype's DC, the pre-warped geometric centre `2*atan(sqrt(tan(pi*fLow) * tan(pi*fHigh)))` (not the arithmetic centre of the edges, which was used before 0.10.24). Chebyshev I / elliptic designs of even order therefore have unit gain at that point, where SciPy / MATLAB have `10^(-Rp/20)`.
+
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters
 
@@ -3245,7 +3247,7 @@ public class PrototypeChebyshevIExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implements a band-pass Chebyshev type II filter.
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implements a band-pass Chebyshev type II filter. `ripple` is the **stopband attenuation in dB** (MATLAB `cheby2` `Rs`; default 20, must be positive); `frequencyLow` / `frequencyHigh` are the stopband edges.
 
 ### Properties
 
@@ -3259,7 +3261,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implement
 
 #### 3. Ripple
 - `public float Ripple { get; private set; }`
-  - Gets ripple (dB).
+  - Gets the stopband attenuation (dB).
 
 #### 4. Order
 - `public int Order { get; }`
@@ -3268,31 +3270,31 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implement
 ### Methods
 
 #### 1. BandPassFilter
-- `public BandPassFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `public BandPassFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Constructs BandPassFilter instance.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5]..
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5]..
+    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
+    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5]..
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5]..
+    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
+    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
 #### 3. Change
-- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 0.1f)`
+- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5]..
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5]..
-    - `ripple`: ripple (dB); default 0.1f..
+    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
+    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
+    - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
 The following example uses `BandPassFilter` with comments:
@@ -3305,11 +3307,11 @@ public class BandPassFilterExample
 {
     public static void Main()
     {
-        // Define low/high cutoff, order, and ripple
+        // Define low/high cutoff, order, and ripple (stopband attenuation in dB)
         float frequencyLow = 0.1f;
         float frequencyHigh = 0.3f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // Create BandPassFilter instance
         BandPassFilter filter = new BandPassFilter(frequencyLow, frequencyHigh, order, ripple);
@@ -3325,7 +3327,7 @@ public class BandPassFilterExample
         }
 
         // Change filter low/high cutoff and ripple
-        filter.Change(0.2f, 0.4f, 0.2f);
+        filter.Change(0.2f, 0.4f, 30f);
 
         // Process signal and print result
         foreach (var sample in inputSignal)
@@ -3338,7 +3340,7 @@ public class BandPassFilterExample
 ```
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implements a band-stop Chebyshev type II filter.
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implements a band-stop Chebyshev type II filter. `ripple` is the **stopband attenuation in dB** (MATLAB `cheby2` `Rs`; default 20, must be positive).
 
 ### Properties
 
@@ -3352,7 +3354,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implement
 
 #### 3. Ripple
 - `public float Ripple { get; private set; }`
-  - Gets ripple (dB).
+  - Gets the stopband attenuation (dB).
 
 #### 4. Order
 - `public int Order { get; }`
@@ -3361,31 +3363,31 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implement
 ### Methods
 
 #### 1. BandStopFilter
-- `public BandStopFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `public BandStopFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Constructs BandStopFilter instance.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5]..
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5]..
+    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
+    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5]..
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5]..
+    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
+    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
 #### 3. Change
-- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 0.1f)`
+- `public void Change(float frequencyLow, float frequencyHigh, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5]..
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5]..
-    - `ripple`: ripple (dB); default 0.1f..
+    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
+    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
+    - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
 The following example uses `BandStopFilter` with comments:
@@ -3398,11 +3400,11 @@ public class BandStopFilterExample
 {
     public static void Main()
     {
-        // Define low/high cutoff, order, and ripple
+        // Define low/high cutoff, order, and ripple (stopband attenuation in dB)
         float frequencyLow = 0.1f;
         float frequencyHigh = 0.3f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // Create BandStopFilter instance
         BandStopFilter filter = new BandStopFilter(frequencyLow, frequencyHigh, order, ripple);
@@ -3418,7 +3420,7 @@ public class BandStopFilterExample
         }
 
         // Change filter low/high cutoff and ripple
-        filter.Change(0.2f, 0.4f, 0.2f);
+        filter.Change(0.2f, 0.4f, 30f);
 
         // Process signal and print result
         foreach (var sample in inputSignal)
@@ -3432,7 +3434,7 @@ public class BandStopFilterExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implements a high-pass Chebyshev type II filter.
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implements a high-pass Chebyshev type II filter. `ripple` is the **stopband attenuation in dB** (MATLAB `cheby2` `Rs`; default 20, must be positive); `frequency` is the stopband edge.
 
 ### Properties
 
@@ -3442,7 +3444,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implement
 
 #### 2. Ripple
 - `public float Ripple { get; private set; }`
-  - Gets ripple (dB).
+  - Gets the stopband attenuation (dB).
 
 #### 3. Order
 - `public int Order { get; }`
@@ -3451,28 +3453,28 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implement
 ### Methods
 
 #### 1. HighPassFilter
-- `public HighPassFilter(float frequency, int order, float ripple = 0.1f)`
+- `public HighPassFilter(float frequency, int order, float ripple = 20f)`
   - Constructs HighPassFilter instance.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5]..
+    - `frequency`: normalized cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5]..
+    - `frequency`: normalized cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
 #### 3. Change
-- `public void Change(float frequency, float ripple = 0.1f)`
+- `public void Change(float frequency, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5]..
-    - `ripple`: ripple (dB); default 0.1f..
+    - `frequency`: normalized cutoff frequency, range [0..0.5].
+    - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
 The following example uses `HighPassFilter` with comments:
@@ -3485,10 +3487,10 @@ public class HighPassFilterExample
 {
     public static void Main()
     {
-        // Define cutoff frequency, order, and ripple
+        // Define cutoff frequency, order, and ripple (stopband attenuation in dB)
         float frequency = 0.2f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // Create HighPassFilter instance
         HighPassFilter filter = new HighPassFilter(frequency, order, ripple);
@@ -3504,7 +3506,7 @@ public class HighPassFilterExample
         }
 
         // Change filter cutoff frequency and ripple
-        filter.Change(0.3f, 0.2f);
+        filter.Change(0.3f, 30f);
 
         // Process signal and print result
         foreach (var sample in inputSignal)
@@ -3518,7 +3520,7 @@ public class HighPassFilterExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements a low-pass Chebyshev type II filter.
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements a low-pass Chebyshev type II filter. `ripple` is the **stopband attenuation in dB** (MATLAB `cheby2` `Rs`; default 20, must be positive); `frequency` is the stopband edge, where the response is exactly `-ripple` dB (DC gain is 1).
 
 ### Properties
 
@@ -3528,7 +3530,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements
 
 #### 2. Ripple
 - `public float Ripple { get; private set; }`
-  - Gets ripple (dB).
+  - Gets the stopband attenuation (dB).
 
 #### 3. Order
 - `public int Order { get; }`
@@ -3537,28 +3539,28 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements
 ### Methods
 
 #### 1. LowPassFilter
-- `public LowPassFilter(float frequency, int order, float ripple = 0.1f)`
+- `public LowPassFilter(float frequency, int order, float ripple = 20f)`
   - Constructs LowPassFilter instance.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5]..
+    - `frequency`: normalized cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
 
 #### 2. MakeTf
-- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 0.1f)`
+- `private static TransferFunction MakeTf(float frequency, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5]..
+    - `frequency`: normalized cutoff frequency, range [0..0.5].
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
 #### 3. Change
-- `public void Change(float frequency, float ripple = 0.1f)`
+- `public void Change(float frequency, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5]..
-    - `ripple`: ripple (dB); default 0.1f..
+    - `frequency`: normalized cutoff frequency, range [0..0.5].
+    - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
 The following example uses `LowPassFilter` with comments:
@@ -3571,10 +3573,10 @@ public class LowPassFilterExample
 {
     public static void Main()
     {
-        // Define cutoff frequency, order, and ripple
+        // Define cutoff frequency, order, and ripple (stopband attenuation in dB)
         float frequency = 0.2f;
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // Create LowPassFilter instance
         LowPassFilter filter = new LowPassFilter(frequency, order, ripple);
@@ -3590,7 +3592,7 @@ public class LowPassFilterExample
         }
 
         // Change filter cutoff frequency and ripple
-        filter.Change(0.3f, 0.2f);
+        filter.Change(0.3f, 30f);
 
         // Process signal and print result
         foreach (var sample in inputSignal)
@@ -3604,16 +3606,16 @@ public class LowPassFilterExample
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.PrototypeChebyshevII class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.PrototypeChebyshevII is a static class that generates Chebyshev type II filter prototypes.
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.PrototypeChebyshevII is a static class that generates Chebyshev type II filter prototypes (MATLAB / SciPy `cheb2ap` convention: stopband edge at 1 rad/s).
 
 ### Methods
 
 #### 1. Poles
-- `public static ComplexFp32[] Poles(int order, float ripple = 0.1f)`
+- `public static ComplexFp32[] Poles(int order, float ripple = 20f)`
   - computes analog poles of Chebyshev type II filter of given order.
   - Parameters:
     - `order`: filterorder.
-    - `ripple`: ripple (dB); default 0.1f..
+    - `ripple`: stopband attenuation (dB), must be positive (`ArgumentOutOfRangeException` otherwise); default 20f.
   - Returns: `ComplexFp32` array of Chebyshev type II filter poles.
 
 #### 2. Zeros
@@ -3634,9 +3636,9 @@ public class PrototypeChebyshevIIExample
 {
     public static void Main()
     {
-        // Define filter order and ripple
+        // Define filter order and ripple (stopband attenuation in dB)
         int order = 4;
-        float ripple = 0.1f;
+        float ripple = 40f;
 
         // Compute Chebyshev type II filter poles
         ComplexFp32[] poles = PrototypeChebyshevII.Poles(order, ripple);
@@ -4079,11 +4081,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Elliptic.PrototypeElliptic generates
   - Returns: `ComplexFp32` array of elliptic filter zeros.
 
 #### 3. Landen
-- `public static float[] Landen(float k, int iterCount = 5)`
+- `public static float[] Landen(float k, int iterCount = 12)`
   - Computes Landen sequence.
   - Parameters:
     - `k`: parameters K.
-    - `iterCount`: Iteration count; default 5.
+    - `iterCount`: Iteration count; default 12 (5 left up to ~1e-6 relative error for large Rs/Rp ratios or high orders).
   - Returns: float array of Landen sequence.
 
 #### 4. Cde
@@ -4103,12 +4105,12 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Elliptic.PrototypeElliptic generates
   - Returns: `ComplexFp32` value of computation result.
 
 #### 6. Asne
-- `public static ComplexFp32 Asne(ComplexFp32 x, float k, int iterCount = 5)`
+- `public static ComplexFp32 Asne(ComplexFp32 x, float k, int iterCount = 12)`
   - Computes inverse Sne.
   - Parameters:
     - `x`: parameters X.
     - `k`: parameters K.
-    - `iterCount`: Iteration count; default 5.
+    - `iterCount`: Iteration count; default 12.
   - Returns: `ComplexFp32` value of computation result.
 
 ### Code example

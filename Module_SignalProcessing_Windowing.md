@@ -311,7 +311,7 @@ public class WindowApplierExample
 
 #### 7. Gaussian
 - `public static float[] Gaussian(int length)`
-  - Generates Gaussian window.
+  - Generates Gaussian window. The window is symmetric for every length (including even lengths); a length of 1 returns `[1]`.
   - Parameters:
     - `length`: Window length。
   - Returns: Window coefficient array。

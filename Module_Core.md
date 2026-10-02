@@ -1072,7 +1072,7 @@ Computes the binomial coefficient.
 Computes the discrete difference.
 #### 3. InterpolateLinear
 `public static void InterpolateLinear(float[] x, float[] y, float[] arg, float[] interp)`  
-Performs linear interpolation.
+Performs linear interpolation. Requires at least two knots (`x.Length >= 2`) and `y.Length >= x.Length`; otherwise throws `ArgumentException`.
 #### 4. BilinearTransform
 `public static void BilinearTransform(double[] re, double[] im)`  
 `public static void BilinearTransform(float[] re, float[] im)`  
@@ -1089,7 +1089,7 @@ Wraps phase values.
 #### 7. FindNth
 `public static float FindNth(float[] a, int n, int start, int end)`  
 `public static T FindNth<T>(Span<T> values, int n) where T : INumber<T>`  
-Finds the nth order statistic in an array.
+Finds the nth order statistic in an array. `n` must lie in `[start, end]` (array overload) or `[0, values.Length - 1]` (span overload); otherwise throws `ArgumentOutOfRangeException` (it used to loop forever).
 #### 8. I0
 `public static double I0(double x)`  
 `public static float I0(float x)`  
@@ -1118,13 +1118,13 @@ Divides one polynomial by another.
 Computes the greatest common divisor (GCD) of two integers using the Euclidean algorithm.
 #### 14. Hcf
 `public static int Hcf(int a, int b)`  
-Computes the highest common factor (HCF) of two integers using a recursive method.
+Computes the highest common factor (HCF) of two integers with the iterative Euclidean algorithm. The result is non-negative and `Hcf(0, 0) == 0`.
 #### 15. Lcm
 `public static int Lcm(int a, int b)`  
-Computes the least common multiple (LCM) of two integers.
+Computes the least common multiple (LCM) of two integers. Returns 0 when either argument is 0; the result is non-negative and computed without intermediate overflow (`OverflowException` only if the true LCM does not fit in `int`).
 #### 16. SimplestIntegerRatioOfFraction
 `public static (int numerator, int denominator) SimplestIntegerRatioOfFraction(int numerator, int denominator)`  
-Reduces a fraction to its simplest integer ratio.
+Reduces a fraction to its simplest integer ratio. The denominator of the result is positive; throws `DivideByZeroException` when the denominator is 0.
 #### 17. Hypotenuse
 `public static double Hypotenuse(double a, double b)`  
 `public static float Hypotenuse(float a, float b)`  

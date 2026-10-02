@@ -1060,7 +1060,7 @@ Vorcyc.Mathematics.VMath 是一个静态类，提供了多种数学函数和操�
 计算离散差分。
 #### 3.	InterpolateLinear
 `public static void InterpolateLinear(float[] x, float[] y, float[] arg, float[] interp)`  
-进行线性插值。
+进行线性插值。至少需要两个节点（`x.Length >= 2`），且 `y.Length >= x.Length`；否则抛出 `ArgumentException`。
 #### 4.	BilinearTransform
 `public static void BilinearTransform(double[] re, double[] im)`  
 `public static void BilinearTransform(float[] re, float[] im)`  
@@ -1077,7 +1077,7 @@ Vorcyc.Mathematics.VMath 是一个静态类，提供了多种数学函数和操�
 #### 7.	FindNth
 `public static float FindNth(float[] a, int n, int start, int end)`  
 `public static T FindNth<T>(Span<T> values, int n) where T : INumber<T>`  
-查找数组中的第 n 个顺序统计量。
+查找数组中的第 n 个顺序统计量。`n` 必须落在 `[start, end]`（数组重载）或 `[0, values.Length - 1]`（Span 重载）内，否则抛出 `ArgumentOutOfRangeException`（此前会死循环）。
 #### 8.	I0
 `public static double I0(double x)`  
 `public static float I0(float x)`  
@@ -1106,13 +1106,13 @@ Vorcyc.Mathematics.VMath 是一个静态类，提供了多种数学函数和操�
 使用欧几里得算法计算两个整数的最大公约数（GCD）。
 #### 14.	Hcf
 `public static int Hcf(int a, int b)`  
-计算两个整数的最大公约数（HCF），使用递归方法。
+计算两个整数的最大公约数（HCF），使用迭代欧几里得算法。结果非负，且 `Hcf(0, 0) == 0`。
 #### 15.	Lcm
 `public static int Lcm(int a, int b)`  
-计算两个整数的最小公倍数（LCM）。
+计算两个整数的最小公倍数（LCM）。任一参数为 0 时返回 0；结果非负且中间过程不会溢出（仅当真实最小公倍数超出 `int` 范围时抛出 `OverflowException`）。
 #### 16.	SimplestIntegerRatioOfFraction
 `public static (int numerator, int denominator) SimplestIntegerRatioOfFraction(int numerator, int denominator)`  
-取分数的最简整数比。
+取分数的最简整数比。结果的分母恒为正；分母为 0 时抛出 `DivideByZeroException`。
 #### 17.	Hypotenuse
 `public static double Hypotenuse(double a, double b)`  
 `public static float Hypotenuse(float a, float b)`  

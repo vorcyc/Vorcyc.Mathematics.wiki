@@ -311,7 +311,7 @@ public class WindowApplierExample
 
 #### 7. Gaussian
 - `public static float[] Gaussian(int length)`
-  - 生成给定长度的高斯窗函数。
+  - 生成给定长度的高斯窗函数。任意长度（包括偶数长度）下窗函数都严格对称；长度为 1 时返回 `[1]`。
   - 参数:
     - `length`: 窗函数长度。
   - 返回值: 窗函数系数数组。
