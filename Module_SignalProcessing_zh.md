@@ -16,6 +16,10 @@
 > **0.10.19：** `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` 与 `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` 让 FFT conv / xcorr / 块卷积 / 复数路径留在 `T`。现有 float 类型不动（OLA/OLS 的 `IEnumerable<double>` 旧构造函数仍会窄化）。
 >
 > **0.10.20：** `TransferFunction.ZpToTf` / `TransferFunction<T>.ZpToTf` 对空或 null 零点/极点返回恒等多项式 `[1]`。`new TransferFunction([], poles, gain)`（全极点）不再抛 `IndexOutOfRangeException`。
+>
+> **0.11.0：** `Operation` 上的 Welch 族与参数谱（[常用操作](Module_SignalProcessing_Operations_zh#19-谱估计0110)），以及单输入单输出系统辨识（[系统辨识](Module_SignalProcessing_Identification_zh)）。
+>
+> **0.11.1：** [自适应滤波器](Module_SignalProcessing_Filters_zh#自适应滤波器0111)：修复 `RlsFilter` / `NlmsFilter`，新增 30 余种算法（LMS 族、RLS / QRD-RLS / 最小二乘格型 / 滑动窗口 RLS、频域、复数值、多通道、Volterra 与核滤波器、谱线增强器、自适应陷波、工频干扰消除、FxLMS）。`ZiFilter.Change` 现在会同步 `Tf`，带阻设计在大衰减下不再丢失有效数字（复查 Chebyshev II 时发现）。
 
 > 本模块的所有类型均的根命名空间为：Vorcyc.Mathematics.SignalProcessing
 
@@ -28,6 +32,7 @@
 - :bookmark: [滤波器](Module_SignalProcessing_Filters_zh)
 - :bookmark: [傅立叶变换](Module_SignalProcessing_Fourier_zh)
 - :bookmark: [常用操作](Module_SignalProcessing_Operations_zh)
+- :bookmark: [系统辨识](Module_SignalProcessing_Identification_zh)
 - :bookmark: [信号定义和相关操作](Module_SignalProcessing_Signals_zh)
 - :bookmark: [变换操作](Module_SignalProcessing_Transforms_zh)
 - :bookmark: [窗函数](Module_SignalProcessing_Windowing_zh)

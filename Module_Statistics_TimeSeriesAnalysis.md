@@ -3,7 +3,7 @@ Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Time series a
 # Statistics module — Statistics Module
 ## Time series analysis — Time Series Analysis
 
-`Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis` provides time series analysis methods including smoothing, decomposition, forecasting, autocorrelation, partial autocorrelation, moving average, and exponential smoothing.
+`Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis` provides time series analysis methods including smoothing, decomposition, forecasting, autocorrelation, partial autocorrelation, moving average, and exponential smoothing. **0.11.0** adds estimated Holt and Holt–Winters models, multiplicative seasons, ARIMA / SARIMA, GARCH, and VAR.
 
 > All methods below are on class: `Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis`
 
@@ -18,12 +18,13 @@ Location: [Home](HOME) / [Statistics module](Module_Statistics) / [Time series a
 - :bookmark: [MovingAverage method](#6-movingaverage-method)  
 - :bookmark: [ExponentialSmoothing method](#7-exponentialsmoothing-method)  
 - :bookmark: [Holt / Holt–Winters (0.10.18)](#8-holt--holt–winters-01018)  
+- :bookmark: [Estimated models (0.11.0)](#9-estimated-models-0110)  
 
 ---
 
 ## Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis class
 
-`Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis` provides time series analysis methods including smoothing, decomposition, forecasting, autocorrelation, partial autocorrelation, moving average, and exponential smoothing.
+`Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis` provides time series analysis methods including smoothing, decomposition, forecasting, autocorrelation, partial autocorrelation, moving average, and exponential smoothing. **0.11.0** adds estimated Holt and Holt–Winters models, multiplicative seasons, ARIMA / SARIMA, GARCH, and VAR.
 
 ### Methods
 
@@ -101,6 +102,41 @@ These live on the same `TimeSeriesAnalysis` partial class (`TimeSeriesAnalysis_E
 var (fitted, state) = series.HoltWithState(0.8, 0.3);
 double[] ahead = series.ForecastHolt(5, 0.8, 0.3);
 var (hwFit, hwFc, hwState) = series.HoltWintersWithState(12, 6, 0.4, 0.1, 0.2);
+```
+
+#### 9. Estimated models (0.11.0)
+These types live in `Vorcyc.Mathematics.Statistics`. The smoothing methods above still take caller-supplied weights. The models below choose those weights, or estimate a linear process, and then forecast.
+
+- `public static (T[] Fitted, T[] Forecast) HoltWintersMultiplicative<T>(this ReadOnlySpan<T> series, int seasonLength, int forecastPeriod, T alpha, T beta, T gamma)`
+- `public static (T[] Fitted, T[] Forecast, HoltWintersState<T> State) HoltWintersMultiplicativeWithState<T>(...)`
+  - Multiplicative Holt–Winters. Needs at least two seasons and a positive series. Fitted values are the filtered `(level + trend) * season` after each update. The forecast is `(L + h T) * S`. `LastSeasonal[0]` is the factor for the next step. Weights are clamped to `[0, 1]`.
+- `public static HoltModel<T> HoltModel<T>.Estimate(ReadOnlySpan<T> series)`
+  - Searches α and β on a 0.05 grid in `(0, 1)`, then a 0.01 neighborhood, by one-step squared error of the same recurrence as `HoltWithState`. `Forecast(horizon)` is `LastLevel + h * LastTrend`. `HoltModel<T>.OneStepSse` exposes that criterion.
+- `public static HoltWintersModel<T> HoltWintersModel<T>.Estimate(ReadOnlySpan<T> series, int seasonLength, HoltWintersSeasonality seasonality = HoltWintersSeasonality.Additive)`
+  - Searches α, β, γ on `0.1 … 0.9` by one-step squared error. `HoltWintersSeasonality` is `Additive` or `Multiplicative`. `Forecast` reruns the matching public smoother.
+- `public static ArimaModel<T> ArimaModel<T>.Estimate(ReadOnlySpan<T> series, int p, int d, int q, int seasonLength = 1, int seasonalP = 0, int seasonalD = 0, int seasonalQ = 0, bool? includeConstant = null)`
+  - ARIMA / SARIMA on the differenced series, in regression form `w_t = c + Σ φ w_{t-k} + Σ θ e_{t-k} + e_t`. An AR(1) stores `φ`, not `−φ`. A constant is included when both difference orders are zero, unless `includeConstant` says otherwise. A seasonal order needs `seasonLength > 1`; an unused season length is stored as 1. When a nonseasonal order and a seasonal order are both positive, the product lags are estimated too. Pure AR is least squares; MA uses Hannan–Rissanen. `Forecast` sets future innovations to zero and integrates the stored tails. `Residuals` line up with the original series (leading warmup zeros).
+- `public static GarchModel<T> GarchModel<T>.Estimate(ReadOnlySpan<T> series, int garchOrder = 1, int archOrder = 1)`
+  - Gaussian GARCH on a demeaned series, at least 30 samples. `garchOrder` counts lagged variances and `archOrder` counts lagged squared innovations. The intercept uses variance targeting. Parameters stay in `[0, 0.999)` and persistence stays below `0.999`. `ForecastVariance(horizon)` uses `E[ε²] = σ²` for future steps.
+- `public static VarModel<T> VarModel<T>.Estimate(T[,] series, int order, bool includeConstant = true)`
+  - Vector autoregression, rows = time and columns = variables. Each equation is least squares. `Coefficients[lag]` maps lagged variables (columns) into equations (rows). `Forecast(horizon)` returns a time-by-variable matrix from the last `order` rows. The panel must be longer than `order + dimension`.
+
+```csharp
+using Vorcyc.Mathematics.Statistics;
+
+var holt = HoltModel<double>.Estimate(series);
+double[] ahead = holt.Forecast(5);
+
+var seasonal = series.HoltWintersMultiplicative(seasonLength: 12, forecastPeriod: 6, alpha: 0.4, beta: 0.1, gamma: 0.2);
+
+var arima = ArimaModel<double>.Estimate(series, p: 1, d: 0, q: 0);
+double[] arAhead = arima.Forecast(8);
+
+var garch = GarchModel<double>.Estimate(returns);
+double[] variance = garch.ForecastVariance(5);
+
+var varModel = VarModel<double>.Estimate(panel, order: 1);
+double[,] panelAhead = varModel.Forecast(4);
 ```
 
 ### Code example

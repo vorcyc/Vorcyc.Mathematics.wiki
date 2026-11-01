@@ -9,6 +9,8 @@ The `Vorcyc.Mathematics.SignalProcessing.Operations` namespace includes common s
 
 > **0.10.19**: `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` and `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` take `float` / `double` (`N+M-1`). Classic float types unchanged; OLA/OLS `IEnumerable<double>` ctors still cast.
 
+> **0.11.0**: `Operation.Cpsd` / `Mscohere` / `TfEstimate` / `Pmtm` / `Pyulear` / `Pburg` / `Pcov` sit next to `Welch`. See [spectral estimates](#19-spectral-estimates-0110). Parametric transfer-function estimation is [system identification](Module_SignalProcessing_Identification), not `TfEstimate`.
+
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Operations
 
 ---
@@ -1157,6 +1159,22 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation provides DSP/audio oper
     - `subtractMean`: subtract mean from values before evaluating periodogram..
     - `normalize`: normalize periodogram by residuals around constant reference model (zero)..
   - Returns: periodogram array.
+
+#### 19. Spectral estimates (0.11.0)
+These methods do not take a `ComputingContext`. Welch-family methods average **complete** windows only and use the same onesided scale as `Welch`: density `2 / (sum(w²) · fs)` when `samplingRate > 0`, otherwise spectrum `2 / (sum(w)²)`; DC and Nyquist get half that scale. The cross spectrum is `Pxy = conj(X) Y`, so coherence and the transfer-function ratio cancel the common scale. `fftSize` must be a power of two; a non-power is raised to the next one.
+
+- `public static ComplexFp32[] Cpsd(Signal x, Signal y, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
+  - Onesided cross power spectral density of `x` and `y`.
+- `public static float[] Mscohere(Signal x, Signal y, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
+  - Magnitude-squared coherence `|Pxy|² / (Pxx Pyy)`, in `[0, 1]`.
+- `public static ComplexFp32[] TfEstimate(Signal input, Signal output, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
+  - Nonparametric `H = Pxy / Pxx` from input to output. For a parametric transfer function use [Tfest](Module_SignalProcessing_Identification).
+- `public static float[] Pmtm(Signal signal, double timeBandwidth = 4, int taperCount = 0, int windowSize = 0, int hopSize = 0, int fftSize = 0, int samplingRate = 0)`
+  - Thomson multitaper spectrum. `taperCount <= 0` uses `2 * floor(timeBandwidth) - 1`. `windowSize <= 0` uses the full record when it is at most 512 samples, otherwise 512. Default hop is half the window. Slepian tapers, adaptive weights, then a segment average. Onesided interior bins are doubled; divide by `fs` when `samplingRate > 0`.
+- `public static float[] Pyulear(Signal signal, int order, int fftSize = 256, int samplingRate = 0)`
+- `public static float[] Pburg(Signal signal, int order, int fftSize = 256, int samplingRate = 0)`
+- `public static float[] Pcov(Signal signal, int order, int fftSize = 256, int samplingRate = 0)`
+  - Demeaned autoregressive spectra (Yule–Walker, Burg, covariance). The polynomial is `1 + a1 z^{-1} + …` and the spectrum is `σ² / |A|²`. Onesided interior bins are doubled; divide by `fs` when `samplingRate > 0`.
 
 ### Code example
 The following example uses `Operation` with comments:

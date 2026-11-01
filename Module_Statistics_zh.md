@@ -4,7 +4,7 @@
 
 Vorcyc.Mathematics.Statistics 命名空间提供了全面的统计分析工具，包括基本统计函数、高级统计函数、概率分布计算、序列比较与查找、协方差与相关系数分析、极值查找、数值操作扩展和时间序列分析。
 
-> **0.10.18**：Holt / Holt–Winters 暴露末状态（`HoltWithState` / `HoltWintersWithState`）；`ForecastHolt` 使用递推末趋势。详见 [时间序列分析](Module_Statistics_TimeSeriesAnalysis_zh)。
+> **0.10.18**：Holt / Holt–Winters 暴露末状态（`HoltWithState` / `HoltWintersWithState`）；`ForecastHolt` 使用递推末趋势。**0.11.0** 增加 `HoltModel<T>`、乘法 Holt–Winters、`HoltWintersModel<T>`、`ArimaModel<T>`、`GarchModel<T>` 和 `VarModel<T>`。详见 [时间序列分析](Module_Statistics_TimeSeriesAnalysis_zh#9-估计后的模型0110)。
 
 > 本模块所有类型的根命名空间为 ：Vorcyc.Mathematics.Statistics
 
@@ -28,5 +28,5 @@ Vorcyc.Mathematics.Statistics 命名空间提供了全面的统计分析工具�
 - Vorcyc.Mathematics.Statistics.Others: 包含其他统计函数，如协方差、相关系数和简单线性回归分析。
 - Vorcyc.Mathematics.Statistics.ExtremeValueFinder: 包含查找序列中最大值和最小值的方法。
 - Vorcyc.Mathematics.Statistics.INumberExtension: 提供数值操作的扩展方法，支持SIMD优化，包括在跨度中查找最大值和最小值。
-- Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis: 提供时间序列分析的方法，包括平滑、分解、预测、自相关、偏自相关、移动平均和指数平滑。
+- Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis: 提供时间序列分析的方法，包括平滑、分解、预测、自相关、偏自相关、移动平均和指数平滑，以及会估计系数的 Holt / Holt–Winters、ARIMA、GARCH 和 VAR（0.11.0）。
 

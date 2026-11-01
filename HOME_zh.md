@@ -3,7 +3,7 @@
 ## A high performance math library.
 
 ![VMath logo](https://raw.githubusercontent.com/vorcyc/Vorcyc.Mathematics/main/docs/logos/logo1.png "logo")
-0.10.24
+0.11.1
 
 :ledger:[完整导航](NavTree_zh)
 
@@ -60,12 +60,12 @@ Vorcyc® Mathematics 是一套主要面向.NET的数学库，旨在充分利用.
 
 ---
 
-另含 SVM、KNN 回归、聚类（DBSCAN、GMM、KMeans 等）、降维（PCA 样本外 `Transform` 自 0.10.18、t-SNE、LDA）、盲源分离（ICA / FastICA）、Isolation Forest 异常检测与 JSON 快照（0.10.11）、GPR 预测标准差/方差（0.10.10）、曲线拟合 SIMD 大 N `StackOverflow` 修复（0.10.16）、经典拟合 `CancellationToken`（0.10.17）、扩展模型 JSON 持久化与多种距离度量。可运行示例见 `Examples/MachineLearning_example/`。  
+另含 SVM、KNN 回归、聚类（DBSCAN、GMM、KMeans 等）、降维（PCA 样本外 `Transform` 自 0.10.18、t-SNE、LDA）、盲源分离（ICA / FastICA）、Isolation Forest 异常检测与 JSON 快照（0.10.11）、GPR 预测标准差/方差（0.10.10）、曲线拟合 SIMD 大 N `StackOverflow` 修复（0.10.16）、经典拟合 `CancellationToken`（0.10.17）、扩展模型 JSON 持久化与多种距离度量。**0.11.0** 增加单类支持向量机、局部离群因子、ECOC、核朴素贝叶斯、神经网络分类器，以及可以 `Predict` 的 `CrossValidatedClassifier<T>`。可运行示例见 `Examples/MachineLearning_example/`。  
 :blue_book:[手册](Module_MachineLearning_zh)
 
 ---
 
-**信号处理模块**：该模块提供了丰富的信号处理功能，涵盖了音效处理、特征提取、滤波（0.10.18 起 `IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / FDA 留在 `T`；0.10.20 起空 zpk `ZpToTf([])` → `[1]`）、傅里叶变换（0.10.18 起 `Fft<T>` / `RealFft<T>`）、卷积（0.10.19 起 `Convolver<T>` / `Operation.Convolve<T>`）、常用操作、信号定义与操作、变换操作（0.10.18 起模态分解样本缓冲留在 `T`）和窗函数等多个方面。**0.9 起以 `Signal` / `SignalSegment` 作为时域信号主 API**（`float` 采样率、零拷贝切片、`ReadOnlySpan` 热路径）；`DiscreteSignal` 保留但已标记过时。详见 [信号定义和相关操作](Module_SignalProcessing_Signals_zh)。  
+**信号处理模块**：该模块提供了丰富的信号处理功能，涵盖了音效处理、特征提取、滤波（0.10.18 起 `IirFilter<T>` / `FirFilter<T>` / `ZiFilter<T>` / FDA 留在 `T`；0.10.20 起空 zpk `ZpToTf([])` → `[1]`）、傅里叶变换（0.10.18 起 `Fft<T>` / `RealFft<T>`）、卷积（0.10.19 起 `Convolver<T>` / `Operation.Convolve<T>`）、常用操作、信号定义与操作、变换操作（0.10.18 起模态分解样本缓冲留在 `T`）和窗函数等多个方面。**0.9 起以 `Signal` / `SignalSegment` 作为时域信号主 API**（`float` 采样率、零拷贝切片、`ReadOnlySpan` 热路径）；`DiscreteSignal` 保留但已标记过时。**0.11.0** 增加 Welch 族互谱（`Cpsd`、`Mscohere`、`TfEstimate`）、多窗与参数谱（`Pmtm`、`Pyulear`、`Pburg`、`Pcov`），以及系统辨识（`IdData`、`Arx` / `Armax` / `Oe` / `Bj`、`N4Sid` / `Ssest`、`Tfest`、`Sim` / `Resid` / `Compare`）。**0.11.1** 增加自适应滤波器（`Filters.Adaptive`：修复 `RlsFilter` / `NlmsFilter`，新增 30 余种算法——LMS 族、RLS / QRD-RLS / 最小二乘格型 / 滑动窗口 RLS、频域、复数值、多通道、Volterra 与核滤波器、谱线增强器、自适应陷波、工频干扰消除、FxLMS；见 [滤波器](Module_SignalProcessing_Filters_zh#自适应滤波器0111)），并修复 `ZiFilter.Change` 与带阻设计（复查 Chebyshev II 时发现）。详见 [信号定义和相关操作](Module_SignalProcessing_Signals_zh)。  
 :blue_book:[手册](Module_SignalProcessing_zh)
 
 ---
@@ -75,7 +75,7 @@ Vorcyc® Mathematics 是一套主要面向.NET的数学库，旨在充分利用.
 
 ---
 
-**统计模块**：用于对数值数据进行统计分析，支持多种数据结构和数值类型。它包括查找极值、计算总和、平均值、方差，以及识别最大值和最小值及其索引的方法。该类在可能的情况下利用硬件加速以优化性能。  
+**统计模块**：用于对数值数据进行统计分析，支持多种数据结构和数值类型。它包括查找极值、计算总和、平均值、方差，以及识别最大值和最小值及其索引的方法。该类在可能的情况下利用硬件加速以优化性能。**0.11.0** 增加会估计平滑系数的 `HoltModel<T>`、乘法 Holt–Winters、ARIMA / SARIMA、GARCH 与 VAR。  
 :blue_book:[手册](Module_Statistics_zh)
 
 ---
@@ -87,7 +87,7 @@ Vorcyc® Mathematics 是一套主要面向.NET的数学库，旨在充分利用.
 
 ## 扩展库
 
-***FFTW 扩展***（独立 NuGet 包：`Vorcyc.Mathematics.Extensions.FFTW`，0.10.24；FFTW API 无变更）：基于 FFTW 本地库的 .NET 封装，提供高性能的离散傅里叶变换。支持单精度与双精度的 1D / 2D / 3D / N-D 复数到复数 (C2C)、实数到复数 (R2C)、复数到实数 (C2R) 以及实数到实数 (R2R) 变换。还包括基于 FFT 的希尔伯特变换、包络计算以及将实验性信号类型转换到频域的扩展方法。  
+***FFTW 扩展***（独立 NuGet 包：`Vorcyc.Mathematics.Extensions.FFTW`，0.11.1；FFTW API 无变更）：基于 FFTW 本地库的 .NET 封装，提供高性能的离散傅里叶变换。支持单精度与双精度的 1D / 2D / 3D / N-D 复数到复数 (C2C)、实数到复数 (R2C)、复数到实数 (C2R) 以及实数到实数 (R2R) 变换。还包括基于 FFT 的希尔伯特变换、包络计算以及将实验性信号类型转换到频域的扩展方法。  
 :blue_book:[手册](Module_Extensions_FFTW_zh)
 
 ---

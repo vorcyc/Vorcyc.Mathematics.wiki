@@ -8,16 +8,16 @@ factor analysis, principal component analysis (PCA), t-SNE dimensionality reduct
 |--------|-----------------|------|
 | Interfaces | `IClassifier<T>`, `IRegressor<T>`, `IPreprocessor<T>` | Unified contracts for classification, regression, preprocessing |
 | Pipelines | `ClassificationPipeline<T>`, `RegressionPipeline<T>` | Preprocessor chain + model |
-| Classification | `Classfication.*`, `KnnClassifier`, `NumericDecisionTree`, `NumericRandomForest` | Softmax, KNN, logistic regression, OvR, GNB, numeric trees/forests |
+| Classification | `Classfication.*`, `KnnClassifier`, `NumericDecisionTree`, `NumericRandomForest` | Softmax, KNN, logistic regression, OvR, GNB, numeric trees/forests; ECOC, kernel naive Bayes, and a one-hidden-layer network (0.11.0) |
 | Ensembles | `AdaBoostClassifier<T>`, `GradientBoostingClassifier<T>` | SAMME decision stumps, gradient boosting multiclass |
 | Regression | `Regression.*`, `KnnRegressor` | Multivariate linear/ridge regression, KNN regression; MLR/MVR/KnnRegressor implement `IBatchRegressor` |
 | Preprocessing | `Preprocessing.*` | `StandardScaler`, `MinMaxScaler`, `LabelEncoder`, `OneHotEncoder` |
 | Evaluation | `EvaluationMetrics`, `ClassificationMetrics` | MSE/RMSE/accuracy, confusion matrix, P/R/F1 |
-| Utilities | `DataSplit`, `CrossValidation`, `GridSearch`, `ModelBatchExtensions`, `IBatchClassifier` / `IBatchRegressor` | Split, K-fold CV, grid search, batch prediction |
+| Utilities | `DataSplit`, `CrossValidation`, `GridSearch`, `ModelBatchExtensions`, `IBatchClassifier` / `IBatchRegressor`, `CrossValidatedClassifier<T>` | Split, K-fold CV, grid search, batch prediction; 0.11.0 also keeps a refit that can `Predict` |
 | Dimensionality reduction | `DimensionalityReduction.LDA`, `PCA<TSelf>` | LDA; PCA with out-of-sample `Transform` (0.10.18) |
 | Source separation | `Decomposition.ICA` | FastICA blind source separation (log-cosh / exp / cube, symmetric / deflation) |
 | Serialization | `Serialization.ModelJsonPersistence` | Scaler / Softmax / scaler-chain / kNN / RF / SVM / IsolationForest JSON persistence (IF Save/Load: 0.10.11) |
-| Anomaly detection | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot (persist: 0.10.11) |
+| Anomaly detection | `IsolationForest<T>`, `OneClassSvm<T>`, `LocalOutlierFactor<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot (persist: 0.10.11); one-class SVM and LOF (0.11.0) |
 
 ### Quick examples
 
@@ -269,6 +269,35 @@ float[] scores = forest.Score(featureMatrix); // higher ≈ more anomalous
 int[] flags = forest.Predict(featureMatrix, threshold: 0.6f); // 1 = anomaly
 ModelJsonPersistence.SaveIsolationForest(forest, "iforest.json"); // 0.10.11
 var loaded = ModelJsonPersistence.LoadIsolationForest("iforest.json");
+```
+
+### Classifiers and anomaly detectors (0.11.0)
+
+`OneClassSvm<T>` and `LocalOutlierFactor<T>` follow Isolation Forest: `MachineLearningTask.AnomalyDetection`, a higher `Score` is more anomalous, and `Predict(x, threshold)` returns 1 when the score is at or above the threshold.
+
+- `new OneClassSvm<T>(nu: 0.1, gamma: default, iterations: 200)` — Schölkopf dual, RBF kernel. `nu` is in `(0, 1]`. A missing `gamma` uses `1 / nFeatures`. `Score` is `-f(x)`.
+- `new LocalOutlierFactor<T>(neighbors: 20)` — classic LOF. `k` is capped at `n - 1`. Scores on the training rows are leave-one-out; a new point is scored against the training set. Scores near 1 are inliers.
+- `new ErrorCorrectingOutputCode<T>(binaryLearnerFactory, coding)` — `EcocCoding.OneVersusOne` (default) or `OneVersusAll`. The factory default is `LogisticRegression<T>(learningRate: 0.1, epochs: 800, seed: 1)`. Codes are `-1 / 0 / +1`; Hamming decode ignores zeros, and a tie takes the smallest class index. `CodeMatrix` returns a copy.
+- `new KernelNaiveBayes<T>(bandwidthScale: 1)` — one Gaussian kernel density per class and feature. Bandwidth is Scott's `σ n^{-1/5}` times `bandwidthScale`, with a floor of `1e-3`.
+- `new NeuralNetworkClassifier<T>(hiddenUnits: 16, epochs: 400, learningRate: 0.05, seed: 1)` — one tanh hidden layer, softmax output, full-batch cross-entropy.
+- `new CrossValidatedClassifier<T>(factory, folds: 5, seed)` — runs `CrossValidation.KFold`, stores `Validation` and `OutOfFoldPredictions`, then fits a fresh model on every row so `Predict` works. Fold accuracy is `EvaluationMetrics.Accuracy`; fold macro F1 is `ClassificationMetrics.MacroF1`. `CrossValidation` itself still returns fold scores only.
+
+```csharp
+using Vorcyc.Mathematics.MachineLearning;
+using Vorcyc.Mathematics.MachineLearning.Classfication;
+
+var ecoc = new ErrorCorrectingOutputCode<double>();
+ecoc.Fit(xTrain, yTrain);
+int label = ecoc.Predict(sample);
+
+var checkedModel = new CrossValidatedClassifier<double>(() => new GaussianNaiveBayes<double>(), folds: 4, seed: 1);
+checkedModel.Fit(x, y);
+double meanAccuracy = checkedModel.Validation!.MeanAccuracy;
+
+var lof = new LocalOutlierFactor<double>(neighbors: 5);
+lof.Fit(xTrain);
+double score = lof.Score(sample);          // larger = more isolated
+int[] flags = lof.Predict(xTrain, threshold: 1.5);
 ```
 
 **Linear discriminant analysis (LDA)**

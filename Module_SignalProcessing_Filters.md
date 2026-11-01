@@ -3,7 +3,7 @@ Location: [Home](HOME) / [Signal processing](Module_SignalProcessing) / [Filters
 # Signal Processing Module
 ## Filters
 
-The `Vorcyc.Mathematics.SignalProcessing.Filters` namespace includes 1D filters: adaptive (`LmfFilter`, `LmsFilter`, `NlmfFilter`, `NlmsFilter`, `RlsFilter`, etc.), base types (`FilterChain`, `FirFilter`, `IirFilter`, `StereoFilter`, etc.), Bessel, biquad, Butterworth, Chebyshev, elliptic, FIR design (`Fda`), one-pole, polyphase, comb, DC removal, de-emphasis, Hilbert, median, moving average, pre-emphasis, RASTA, Savitzky–Golay, Thiran, and Wiener filters.
+The `Vorcyc.Mathematics.SignalProcessing.Filters` namespace includes 1D filters: adaptive (LMS, NLMS, sign, LMF, variable step size, proportionate, affine projection, RLS, QRD-RLS, sliding-window RLS, lattice, frequency-domain, FxLMS, complex-valued, multichannel, Volterra, kernel, line enhancer, adaptive notch, sinusoid canceller, etc., see [Adaptive filters](#adaptive-filters-0111)), base types (`FilterChain`, `FirFilter`, `IirFilter`, `StereoFilter`, etc.), Bessel, biquad, Butterworth, Chebyshev, elliptic, FIR design (`Fda`), one-pole, polyphase, comb, DC removal, de-emphasis, Hilbert, median, moving average, pre-emphasis, RASTA, Savitzky–Golay, Thiran, and Wiener filters.
 
 > **0.10.18**: Filter kernels, FDA, and analog prototypes have a `T` track (`float` / `double`) alongside the existing float types. `new IirFilter(IEnumerable<double>, …)` / `FirFilter(IEnumerable<double>)` / `ZiFilter(IEnumerable<double>, …)` still cast to float — use the generic / `*64` types to keep precision.
 
@@ -33,19 +33,129 @@ Coefficients, zpk (`Zeros` / `Poles` / `ZpToTf` / `TfToZp`), `StateSpace` / `Sta
 
 Gain normalisation of the pole-filter designs: low-pass at DC, high-pass at Nyquist, band-stop at DC, and band-pass at the image of the prototype's DC, the pre-warped geometric centre `2*atan(sqrt(tan(pi*fLow) * tan(pi*fHigh)))` (not the arithmetic centre of the edges, which was used before 0.10.24). Chebyshev I / elliptic designs of even order therefore have unit gain at that point, where SciPy / MATLAB have `10^(-Rp/20)`.
 
+## Adaptive filters (0.11.1)
+
+All adaptive filters live in `Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive`. The sample-by-sample classes derive from `AdaptiveFilter` (a `FirFilter`, so `Kernel` returns the weights): `Process(input, desired)` returns the **a priori** output `y = wᵀx` of the current weights, the error is `desired - y`, and the weights are adapted for the next sample. The other classes have a structure of their own and their own `Process…` methods: `FrequencyDomainAdaptiveFilter`, `GalLatticeFilter`, `LslLatticeFilter`, `FxLmsFilter`, `AdaptiveLineEnhancer`, `AdaptiveNotchFilter`, `SinusoidalInterferenceCanceller`, `MultichannelNlmsFilter`, `KernelLmsFilter` and the complex-valued filters (`ComplexAdaptiveFilter`).
+
+| Family | Classes | Typical use |
+|---|---|---|
+| LMS | `LmsFilter`, `SignLmsFilter` (sign-sign), `SignErrorLmsFilter`, `SignDataLmsFilter`, `NssLmsFilter` (normalized sign-sign), `LmfFilter`, `BlockLmsFilter`, `VariableStepLmsFilter` (fixed per-tap steps) | cheapest; the step has to match the input power |
+| normalized | `NlmsFilter`, `NlmfFilter`, `GngdFilter` | the step does not depend on the input scale (0 &lt; mu &lt; 2) |
+| offset-robust | `OcNlmsFilter` (online-centered NLMS) | input / target with a (drifting) DC offset |
+| variable step size | `VssLmsFilter`, `GassLmsFilter` | fast start and small misadjustment |
+| robust | `SignErrorLmsFilter`, `LlncoshFilter`, `GmccFilter` | outliers / impulsive noise in the desired signal |
+| proportionate | `PnlmsFilter`, `IpnlmsFilter` | sparse impulse responses (e.g. echo paths) |
+| affine projection | `ApaFilter` | colored (correlated) input; between NLMS and RLS |
+| least squares | `RlsFilter`, `QrdRlsFilter`, `SlidingWindowRlsFilter` | fastest convergence, O(order²) per sample; the QR form is numerically more robust; the sliding window forgets exactly after `window` samples |
+| frequency domain | `FrequencyDomainAdaptiveFilter` | long filters (thousands of taps), colored input |
+| lattice | `GalLatticeFilter` (gradient), `LslLatticeFilter` (exact least squares) | colored input, O(stages) per sample; the LSL lattice equals RLS without a matrix |
+| active noise control | `FxLmsFilter` | the controller output reaches the error sensor through a secondary path |
+| narrowband signals | `AdaptiveLineEnhancer`, `AdaptiveNotchFilter`, `SinusoidalInterferenceCanceller` | extract / remove a sinusoid in noise: unknown frequency (tracking) or known frequency (50 / 60 Hz hum) |
+| complex-valued | `ComplexLmsFilter`, `ComplexNlmsFilter`, `ComplexRlsFilter` | I/Q (baseband) signals: equalizers, beamformers |
+| multichannel | `MultichannelNlmsFilter` | several reference channels, one desired signal (stereo echo cancellation, multi-sensor noise cancellation, MISO identification) |
+| nonlinear | `VolterraNlmsFilter` (second-order Volterra), `KernelLmsFilter` (quantized kernel LMS) | weakly nonlinear systems; arbitrary smooth nonlinear maps, time-series prediction |
+
+Members shared by all `AdaptiveFilter`s:
+
+- `Order` – number of taps; `Kernel` – a copy of the weights.
+- `Init(float[] weights)` – sets the weights and restarts the adaptation state of the algorithm (inverse correlation matrix, running step sizes, …); the signal history is kept.
+- `Reset()` – restarts the signal history (the whole delay line and the history kept by the algorithm) and the adaptation state; the weights are preserved.
+- `Process(input, desired, out error)` – the same as `Process`, additionally returns the a priori error.
+- `ProcessAll(input, desired, output, error)` – adaptive processing of whole buffers (`output` and `error` may be empty if they are not needed; `output` may be the same buffer as `desired`). Unlike this, `ProcessAllSamples`, `ApplyTo` and `Process(sample)` filter with the **frozen** current weights; adaptation can be resumed afterwards. Like every `FirFilter`, `ProcessAllSamples` and `ApplyTo` flush the filter with `order - 1` zeros (the output is `order - 1` samples longer than the input), so adaptation after them starts with a zero-filled delay line; to continue a stream, filter it sample by sample with `Process(sample)`. `FirFilter.ProcessAllSamples` is virtual since 0.11.1, so this also holds when an adaptive filter is used through a `FirFilter` reference.
+
+```csharp
+// 1. system identification: the weights converge to the impulse response of the unknown system
+var nlms = new NlmsFilter(32, 0.5f, 1e-3f);
+nlms.ProcessAll(excitation, measured, default, default);
+float[] impulseResponse = nlms.Kernel;
+
+// 2. adaptive noise cancellation: reference = noise pickup, primary = signal + noise
+var anc = new NlmsFilter(64);
+for (int n = 0; n < primary.Length; n++)
+{
+    anc.Process(reference[n], primary[n], out float cleaned);   // the error is the cleaned signal
+    result[n] = cleaned;
+}
+
+// 3. adaptive line enhancer: predict the signal from its own delayed copy
+var ale = new AdaptiveLineEnhancer(order: 32, delay: 8);
+ale.ProcessAll(x, enhanced, residual);                          // enhanced = the narrowband (periodic) part
+
+// 4. 50 Hz hum (fs = 1000 Hz) with two harmonics: a known frequency gives the simplest and the sharpest notch
+var hum = new SinusoidalInterferenceCanceller(frequency: 50.0 / 1000, harmonics: 3, mu: 0.02);
+hum.ProcessAll(ecg, cleanedEcg);
+
+// 5. a sinusoid of unknown (and drifting) frequency: adaptive notch, Frequency is its current estimate in cycles per sample
+var notch = new AdaptiveNotchFilter(initialFrequency: 0.2, poleRadius: 0.95, mu: 0.01);
+notch.ProcessAll(x, y);
+double f = notch.Frequency;
+
+// 6. complex baseband: train an equalizer on known symbols, then filter with the frozen taps
+var eq = new ComplexNlmsFilter(order: 11, mu: 0.5f);
+for (int n = 0; n < training.Length; n++)
+    eq.Process(received[n], training[n], out ComplexFp32 error);
+ComplexFp32 equalized = eq.Process(nextReceivedSample);         // no adaptation
+
+// 7. nonlinear systems
+var volterra = new VolterraNlmsFilter(order: 16, quadraticOrder: 4);                       // linear + second-order Volterra
+var klms = new KernelLmsFilter(order: 3, mu: 0.5f, kernelWidth: 0.5f);                     // one-step prediction: klms.Process(x[n], x[n + 1])
+```
+
+Choosing the step size: LMS-type steps (`LmsFilter`, `LmfFilter`, the sign filters, `BlockLmsFilter`, `VssLmsFilter`, `GassLmsFilter`, `LlncoshFilter`, `GmccFilter`, `ComplexLmsFilter`) depend on the scale of the input and must be small compared to `2 / (order · input power)`, otherwise the filter diverges; a good start is `0.01 … 0.1 / (order · input power)`. `NssLmsFilter` moves every weight by `mu / (eps + ‖x‖²)` per sample, so the step per tap shrinks with the input power (and a very small input makes the steps large): scale the input or choose `mu` accordingly. The normalized and projection algorithms (`NlmsFilter`, `GngdFilter`, `PnlmsFilter`, `IpnlmsFilter`, `ApaFilter`, `OcNlmsFilter`, `MultichannelNlmsFilter`, `ComplexNlmsFilter`, `FrequencyDomainAdaptiveFilter`, the ladder of `GalLatticeFilter`) are stable for `0 < mu < 2` whatever the scale is (`VolterraNlmsFilter`: `mu + quadraticMu < 2`). Colored (correlated) inputs slow down all LMS-type algorithms; use `ApaFilter`, `FrequencyDomainAdaptiveFilter`, `GalLatticeFilter` or the least-squares filters (`RlsFilter`, `QrdRlsFilter`, `LslLatticeFilter`) there.
+
+Changes in 0.11.1:
+
+- `RlsFilter` is fixed (it diverged for forgetting factors below 1 and cost O(order³) per sample), see its section.
+- `NlmsFilter` / `NlmfFilter`: the normalization uses the power of the `order` taps only. Earlier versions divided by twice that power, so `mu` acted as `mu / 2`. The default step size of `NlmfFilter` is now 0.05 (it was 0.75).
+- The default step size of `LmsFilter`, `LmfFilter`, `SignLmsFilter` and `VariableStepLmsFilter` is now 0.001 (it was 0.75, which made them diverge for inputs of unit scale).
+- `Reset()` clears the whole delay line (the duplicated half was left stale before) and `Init()` restarts the adaptation state; `ProcessAllSamples` / `ApplyTo` keep the algorithm history in sync, so filtering with frozen weights can be followed by adaptation. To make this hold through a `FirFilter` reference as well, the two `FirFilter.ProcessAllSamples` overloads are now `virtual` (no behaviour change for the other `FirFilter`s).
+- `SignLmsFilter` no longer throws `ArithmeticException` for a NaN sample (`Math.Sign` did); NaN counts as 0.
+- `GassLmsFilter` follows the ordering of Mathews and Xie: the step size of a sample already contains the gradient of that sample and is used for its own weight update (it was applied one sample late). The `Mathews` variant reproduces padasip's `FilterVSLMS_Mathews` weights.
+- Every constructor validates the order (`ArgumentException`); the new classes validate their other arguments as well.
+
+Comparison with [padasip](https://github.com/matousc89/padasip) 1.2.2 (double precision, the same data; the test `AdaptiveExt_011_test` embeds the reference values): `LmsFilter`, `NlmsFilter`, `SignLmsFilter`, `NssLmsFilter`, `RlsFilter` (`mu` = lambda, `eps` = 1 / `initCorrMatrix`), `GngdFilter`, `GmccFilter` (padasip's step is `mu · lambda · alpha` and its kernel width `lambda^(-1/alpha)`), `LlncoshFilter`, `ApaFilter` and `GassLmsFilter` (`Mathews`) give the same weights. `LmfFilter` / `NlmfFilter` keep the factor 4 of the derivative of `e⁴` in the update (`4 · mu · e³ · x`), padasip does not: pass `mu / 4` to get padasip's trajectory.
+
+Not included: fast transversal filters (numerically unstable in finite precision; `LslLatticeFilter` and `QrdRlsFilter` solve the same least-squares problem stably), IIR adaptive filters with an adaptive recursive part (output error, SHARF; `AdaptiveNotchFilter` is the special second-order case), multichannel RLS and complex-valued lattice filters.
+
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters
 
 ---
 
 :ledger: Contents  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.AdaptiveLineEnhancer class](#vorcycmathematicssignalprocessingfiltersadaptiveadaptivelineenhancer-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.AdaptiveNotchFilter class](#vorcycmathematicssignalprocessingfiltersadaptiveadaptivenotchfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.ApaFilter class](#vorcycmathematicssignalprocessingfiltersadaptiveapafilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.BlockLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptiveblocklmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.ComplexAdaptiveFilter class](#vorcycmathematicssignalprocessingfiltersadaptivecomplexadaptivefilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.FrequencyDomainAdaptiveFilter class](#vorcycmathematicssignalprocessingfiltersadaptivefrequencydomainadaptivefilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.FxLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivefxlmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GalLatticeFilter class](#vorcycmathematicssignalprocessingfiltersadaptivegallatticefilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GassLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivegasslmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GmccFilter class](#vorcycmathematicssignalprocessingfiltersadaptivegmccfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GngdFilter class](#vorcycmathematicssignalprocessingfiltersadaptivegngdfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.IpnlmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptiveipnlmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.KernelLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivekernellmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LlncoshFilter class](#vorcycmathematicssignalprocessingfiltersadaptivellncoshfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LmfFilter class](#vorcycmathematicssignalprocessingfiltersadaptivelmffilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivelmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LslLatticeFilter class](#vorcycmathematicssignalprocessingfiltersadaptivelsllatticefilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.MultichannelNlmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivemultichannelnlmsfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.NlmfFilter class](#vorcycmathematicssignalprocessingfiltersadaptivenlmffilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.NlmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivenlmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.NssLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivensslmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.OcNlmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptiveocnlmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.PnlmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivepnlmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.QrdRlsFilter class](#vorcycmathematicssignalprocessingfiltersadaptiveqrdrlsfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.RlsFilter class](#vorcycmathematicssignalprocessingfiltersadaptiverlsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignDataLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivesigndatalmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignErrorLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivesignerrorlmsfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivesignlmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SinusoidalInterferenceCanceller class](#vorcycmathematicssignalprocessingfiltersadaptivesinusoidalinterferencecanceller-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SlidingWindowRlsFilter class](#vorcycmathematicssignalprocessingfiltersadaptiveslidingwindowrlsfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VariableStepLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivevariablesteplmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VolterraNlmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivevolterranlmsfilter-class)  
+- :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VssLmsFilter class](#vorcycmathematicssignalprocessingfiltersadaptivevsslmsfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.FilterChain class](#vorcycmathematicssignalprocessingfiltersbasefilterchain-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter class](#vorcycmathematicssignalprocessingfiltersbasefirfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter class](#vorcycmathematicssignalprocessingfiltersbaseiirfilter-class)  
@@ -117,6 +227,11 @@ Gain normalisation of the pole-filter designs: low-pass at DC, high-pass at Nyqu
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive
 
+**Arguments, sizes and non-finite samples (0.11.1).**
+- Numeric arguments (step sizes, `eps`, `leakage`, forgetting factors, regularization, kernel widths, the weights passed to `Init`) must be finite: NaN and infinity throw `ArgumentOutOfRangeException` (`ArgumentException` for `Init`, which leaves the filter unchanged), and so do a `mu` that is not positive, a negative `eps` or `leakage`, and a `leakage` whose product with the step size exceeds 1. A size that an array cannot hold (for example the `order · order` matrix of `RlsFilter`) throws `ArgumentOutOfRangeException` before anything is allocated.
+- A sample of the input or of the desired signal that is NaN or infinite does not adapt the filter and never reaches the weights or the state; the filter goes on as soon as the sample has left it. While a non-finite input sample is inside the delay line the output and the error are not finite. `GalLatticeFilter` and `LslLatticeFilter` skip such a sample as a whole and return NaN for it, `AdaptiveNotchFilter` passes it through.
+- `ComplexAdaptiveFilter.Weights` and `MultichannelNlmsFilter.GetWeights` return copies of the taps.
+
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LmfFilter class
 
 Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LmfFilter implements the least-mean-fourth (LMF) adaptive filtering algorithm.
@@ -134,11 +249,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LmfFilter implements the le
 ### Methods
 
 #### 1. Constructor
-- `public LmfFilter(int order, float mu = 0.75f, float leakage = 0)`
+- `public LmfFilter(int order, float mu = 0.001f, float leakage = 0)`
   - Constructs `LmfFilter` with given order.
   - Parameters:
     - `order`: filterorder.
-    - `mu`: step size, default 0.75.
+    - `mu`: step size, default 0.001 (before 0.11.1: 0.75, which made the filter diverge for inputs of unit scale). The update is proportional to the cube of the error, so keep it small.
     - `leakage`: leakage factor, default 0.
 
 #### 2. Process
@@ -161,7 +276,7 @@ public class LmfFilterExample
     {
         // Define filter order, step size, and leakage factor
         int order = 4;
-        float mu = 0.75f;
+        float mu = 0.001f;
         float leakage = 0.01f;
 
         // Create LmfFilter instance
@@ -197,11 +312,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LmsFilter implements the le
 ### Methods
 
 #### 1. Constructor
-- `public LmsFilter(int order, float mu = 0.75f, float leakage = 0)`
+- `public LmsFilter(int order, float mu = 0.001f, float leakage = 0)`
   - Constructs `LmsFilter` with given order.
   - Parameters:
     - `order`: filterorder.
-    - `mu`: step size, default 0.75.
+    - `mu`: step size, default 0.001 (before 0.11.1: 0.75, which made the filter diverge for inputs of unit scale). It has to be small compared to 2 / (order · input power); use `NlmsFilter` when the input scale is unknown.
     - `leakage`: leakage factor, default 0.
 
 #### 2. Process
@@ -224,7 +339,7 @@ public class LmsFilterExample
     {
         // Define filter order, step size, and leakage factor
         int order = 4;
-        float mu = 0.75f;
+        float mu = 0.001f;
         float leakage = 0.01f;
 
         // Create LmsFilter instance
@@ -265,12 +380,12 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.NlmfFilter implements the n
 ### Methods
 
 #### 1. Constructor
-- `public NlmfFilter(int order, float mu = 0.75f, float eps = 1, float leakage = 0)`
+- `public NlmfFilter(int order, float mu = 0.05f, float eps = 1, float leakage = 0)`
   - Constructs `NlmfFilter` with given order.
   - Parameters:
     - `order`: filterorder.
-    - `mu`: step size, default 0.75.
-    - `eps`: normalization factor; default 1..
+    - `mu`: step size, default 0.05 (before 0.11.1: 0.75). The update is proportional to the cube of the error: the filter diverges when 4 · mu · error² gets close to 2, so keep it small.
+    - `eps`: normalization factor, added to the power of the regressor (the `order` most recent input samples); default 1.
     - `leakage`: leakage factor, default 0.
 
 #### 2. Process
@@ -293,7 +408,7 @@ public class NlmfFilterExample
     {
         // Define filter order, step size, normalization factor, and leakage factor
         int order = 4;
-        float mu = 0.75f;
+        float mu = 0.05f;
         float eps = 1.0f;
         float leakage = 0.01f;
 
@@ -339,9 +454,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.NlmsFilter implements the n
   - Constructs `NlmsFilter` with given order.
   - Parameters:
     - `order`: filterorder.
-    - `mu`: step size, default 0.75.
-    - `eps`: normalization factor; default 1..
+    - `mu`: step size, default 0.75; stable for 0 &lt; mu &lt; 2 whatever the scale of the input is.
+    - `eps`: normalization factor, added to the power of the regressor (the `order` most recent input samples); default 1. Keep it small compared to the expected power of the input.
     - `leakage`: leakage factor, default 0.
+
+> **0.11.1**: the normalization uses the power of the `order` taps only. Earlier versions summed the squares over the duplicated (double length) delay line, i.e. divided by twice the power, so `mu` acted as `mu / 2`. `NlmfFilter` is fixed the same way.
 
 #### 2. Process
 - `public override float Process(float input, float desired)`
@@ -385,25 +502,27 @@ public class NlmsFilterExample
 ```
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.RlsFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.RlsFilter implements the recursive least squares (Recursive-Least-Squares) adaptive filtering algorithm.
+Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.RlsFilter implements the recursive least squares (Recursive-Least-Squares) adaptive filtering algorithm with exponential forgetting. The inverse correlation matrix is kept in double precision and updated in O(order²) per sample.
+
+> **0.11.1**: fixed. The previous implementation did not accumulate the matrix product of the inverse correlation matrix update (it kept only its last term), so the matrix never shrank: for lambda &lt; 1 it grew exponentially and the output overflowed to NaN after about 83 / (1 - lambda) samples (8300 samples for the default 0.99), and the update cost O(order³) per sample. The filter is now identical to the textbook algorithm and about 100 times faster for 64 taps. A regressor of zeros (digital silence) is skipped, so a gap leaves the filter (weights and matrix) untouched, and the growth of the matrix is bounded (to 1e16 times its initial trace, far above what any signal of a reasonable level produces: the matrix grows to about `(1 - lambda) / input power` per tap), so an input that never excites part of the input space (a constant, a pure tone) cannot overflow it. The result does not depend on the amplitude of the input.
 
 ### Properties
 
 #### 1. Lambda
-- `private readonly float _lambda`
+- `private readonly double _lambda`
   - Gets or sets filter forgetting factor.
 
 #### 2. InverseCorrMatrix
-- `private readonly float[,] _p`
-  - Gets or sets filter inverse correlation matrix.
+- `private readonly double[] _p`
+  - Gets or sets filter inverse correlation matrix (row-major, symmetric).
 
 #### 3. Gains
-- `private readonly float[] _gains`
-  - Gets or sets filter gain coefficient matrix.
+- `private readonly double[] _gains`
+  - Gets or sets filter gain coefficient vector.
 
-#### 4. TemporaryMatrices
-- `private readonly float[,] _dp, _tmp`
-  - Gets or sets temporary matrix for filter computation.
+#### 4. Regressor
+- `private readonly double[] _x`
+  - Gets or sets the regressor (the last `order` input samples) in double precision.
 
 ### Methods
 
@@ -412,8 +531,8 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.RlsFilter implements the re
   - Constructs `RlsFilter` with given order.
   - Parameters:
     - `order`: filterorder.
-    - `lambda`: forgetting factor; default 0.99..
-    - `initCorrMatrix`: initial inverse correlation matrix value; default 1e2f..
+    - `lambda`: forgetting factor in (0, 1]; default 0.99.
+    - `initCorrMatrix`: initial inverse correlation matrix value (the matrix is `initCorrMatrix · I`); default 1e2f.
 
 #### 2. Process
 - `public override float Process(float input, float desired)`
@@ -456,7 +575,7 @@ public class RlsFilterExample
 ```
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignLmsFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignLmsFilter implements the sign least-mean-squares adaptive filtering algorithm.
+Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignLmsFilter implements the sign-sign least-mean-squares adaptive filtering algorithm: every weight moves by ±`mu` per sample, `w += mu · sign(e) · sign(x)`. See `SignErrorLmsFilter` and `SignDataLmsFilter` for the other two sign variants.
 
 ### Properties
 
@@ -471,11 +590,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignLmsFilter implements th
 ### Methods
 
 #### 1. Constructor
-- `public SignLmsFilter(int order, float mu = 0.75f, float leakage = 0)`
+- `public SignLmsFilter(int order, float mu = 0.001f, float leakage = 0)`
   - Constructs `SignLmsFilter` with given order.
   - Parameters:
     - `order`: filterorder.
-    - `mu`: step size, default 0.75.
+    - `mu`: step size, default 0.001 (before 0.11.1: 0.75). It is the absolute change of every weight per sample, so it has to be small compared to the weight magnitudes.
     - `leakage`: leakage factor, default 0.
 
 #### 2. Process
@@ -498,7 +617,7 @@ public class SignLmsFilterExample
     {
         // Define filter order, step size, and leakage factor
         int order = 4;
-        float mu = 0.75f;
+        float mu = 0.001f;
         float leakage = 0.01f;
 
         // Create SignLmsFilter instance
@@ -519,7 +638,7 @@ public class SignLmsFilterExample
 ```
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VariableStepLmsFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VariableStepLmsFilter implements LMS adaptive filtering with variable step size.
+Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VariableStepLmsFilter implements LMS adaptive filtering with an individual, **fixed** step size for every tap (`w[i] += mu[i] · e · x[i]`). The steps do not change over time; for step sizes that adapt to the error see `VssLmsFilter` and `GassLmsFilter`.
 
 ### Properties
 
@@ -534,11 +653,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VariableStepLmsFilter imple
 ### Methods
 
 #### 1. Constructor
-- `public VariableStepLmsFilter(int order, float[] mu = null, float leakage = 0)`
+- `public VariableStepLmsFilter(int order, float[]? mu = null, float leakage = 0)`
   - Constructs `VariableStepLmsFilter` with given order.
   - Parameters:
     - `order`: filterorder.
-    - `mu`: step-size array; default 0.75 per order..
+    - `mu`: step-size array (one value per tap); default 0.001 for every tap (before 0.11.1: 0.75).
     - `leakage`: leakage factor, default 0.
 
 #### 2. Process
@@ -561,7 +680,7 @@ public class VariableStepLmsFilterExample
     {
         // Define filter order, step-size array, and leakage factor
         int order = 4;
-        float[] mu = { 0.75f, 0.8f, 0.85f, 0.9f };
+        float[] mu = { 0.001f, 0.0008f, 0.0006f, 0.0004f };
         float leakage = 0.01f;
 
         // Create VariableStepLmsFilter instance
@@ -580,6 +699,253 @@ public class VariableStepLmsFilterExample
     }
 }
 ```
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.AdaptiveLineEnhancer class
+
+`AdaptiveLineEnhancer` (ALE) separates the narrowband (periodic) part of a signal from its broadband (noise) part. An adaptive predictor estimates the current sample from the samples that are at least `delay` samples old: a sinusoid stays predictable over such a gap, noise that is uncorrelated over `delay` samples does not. The **output** of the predictor is the enhanced narrowband signal and the prediction **error** is the broadband residual (`input - enhanced`). The delay has to be longer than the correlation length of the noise (1 for white noise) and the filter longer than the period of the lowest frequency that has to be enhanced; a longer filter gives a narrower pass band (for a sinusoid in white noise at −3 dB SNR a 32-tap enhancer gains about 10 dB, a 64-tap one about 12 dB with `mu` = 0.05).
+
+- `public AdaptiveLineEnhancer(int order, int delay = 1, float mu = 0.05f, float eps = 1e-3f)` – the predictor is an `NlmsFilter`; a small `mu` gives a narrow pass band and a slow start.
+- `public AdaptiveLineEnhancer(AdaptiveFilter filter, int delay = 1)` – any adaptive filter can be the predictor (e.g. `RlsFilter` for faster tracking).
+- `public float Process(float input)`, `public float Process(float input, out float residual)` – return the enhanced sample.
+- `public void ProcessAll(ReadOnlySpan<float> input, Span<float> enhanced, Span<float> residual = default)`
+- `public AdaptiveFilter Filter { get; }` (its `Kernel` is the predictor), `public int Delay { get; }`, `public void Reset()` (restarts the history and the adaptation state, keeps the weights).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.AdaptiveNotchFilter class
+
+`AdaptiveNotchFilter` is the adaptive IIR notch filter of Nehorai: the constrained second-order section `H(z) = (1 + a z⁻¹ + z⁻²) / (1 + r a z⁻¹ + r² z⁻²)`, `a = −2 cos(2π f)`, has its zeros on the unit circle at the frequency `f` and its poles at the radius `r`. The coefficient `a` follows a normalized gradient descent of the output power, so the notch moves to the frequency of the strongest sinusoid and removes it, while the rest of the spectrum passes with almost unit gain (0.2 dB for white noise). It locks to the frequency from far away (0.2 → 0.1, 0.03 or 0.4 cycles per sample within a few hundred samples) and follows a changing frequency. The pole radius sets the width of the notch, about `2π(1 − r)` rad/sample at −3 dB: a radius close to 1 gives a narrow notch that removes little more than the sinusoid, but adapts more slowly. For a **known** frequency use `SinusoidalInterferenceCanceller`.
+
+- `public AdaptiveNotchFilter(double initialFrequency = 0.1, double poleRadius = 0.95, double mu = 0.01, double averaging = 0.99)`
+  - `initialFrequency`: starting frequency in cycles per sample, in (0, 0.5). `poleRadius`: pole radius in (0, 1). `mu`: normalized step of the frequency adaptation, usually 0.001 … 0.05 (larger values track faster and jitter more). `averaging`: forgetting factor in [0, 1) of the power estimate used for the normalization.
+- `public float Process(float input)`, `public void ProcessAll(ReadOnlySpan<float> input, Span<float> output)`
+- `public double Frequency { get; }` – the current frequency of the notch in cycles per sample (multiply by the sampling rate to get Hz), `public double PoleRadius { get; }`, `public void Reset()` (restores the starting frequency and clears the history).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.ApaFilter class
+
+`ApaFilter` is the affine projection algorithm (APA). One update reduces the a posteriori errors of the last `projectionOrder` regressors at once: `w += mu · U (UᵀU + delta·I)⁻¹ e`. It converges much faster than `NlmsFilter` for colored (correlated) inputs and costs O(order · projectionOrder²) per sample; `projectionOrder = 1` is NLMS (with `eps = delta`).
+
+- `public ApaFilter(int order, int projectionOrder = 4, float mu = 0.5f, float delta = 1e-3f)`
+  - `projectionOrder`: number of regressors used by one update, usually 2 … 16.
+  - `mu`: step size, stable for 0 &lt; mu &lt; 2.
+  - `delta`: regularization of the projection matrix; keep it small compared to the expected power of the input over `order` samples.
+- `public int ProjectionOrder { get; }`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.BlockLmsFilter class
+
+`BlockLmsFilter` accumulates the gradient `e · x` over a block and updates the weights once per block with the average gradient: `w += mu · (1 / blockSize) · Σ e · x`. The weights stay constant inside a block. The stability rules are those of `LmsFilter` whatever the block size is; `blockSize = 1` is exactly LMS. For a frequency-domain implementation of long filters see `FrequencyDomainAdaptiveFilter`.
+
+- `public BlockLmsFilter(int order, int blockSize = 16, float mu = 0.005f, float leakage = 0)`
+- `public int BlockSize { get; }`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.ComplexAdaptiveFilter class
+
+`ComplexAdaptiveFilter` is the base class of the adaptive filters for complex-valued signals (`ComplexFp32`): I/Q streams, channel equalizers, beamformers. The filter is the FIR filter `y(n) = Σ h[k] · x(n−k)` with complex taps `h`, and the error is `e = d − y` (not conjugated). It is not a `FirFilter`: it works on `ComplexFp32`. Derived classes:
+
+| Class | Update |
+|---|---|
+| `ComplexLmsFilter` | `h += μ · e · conj(x)` |
+| `ComplexNlmsFilter` | `h += μ · e · conj(x) / (ε + ‖x‖²)` |
+| `ComplexRlsFilter` | exponentially weighted least squares with a Hermitian inverse correlation matrix (double precision, O(order²) per sample; silence skipped and growth bounded as in `RlsFilter`) |
+
+The taps move along the **conjugate** of the regressor: rotating the input by `e^{jθ}` and the desired signal by `e^{jφ}` rotates the taps by `e^{j(φ−θ)}`. For real-valued data (zero imaginary parts) the filters are exactly `LmsFilter`, `NlmsFilter` and `RlsFilter`.
+
+- `public ComplexLmsFilter(int order, float mu = 0.001f, float leakage = 0)`
+- `public ComplexNlmsFilter(int order, float mu = 0.5f, float eps = 1e-3f, float leakage = 0)` – stable for 0 &lt; mu &lt; 2.
+- `public ComplexRlsFilter(int order, float lambda = 0.99f, float initCorrMatrix = 1e2f)` – `lambda` in (0, 1].
+- Members of the base class: `Order`; `ComplexFp32[] Weights` (a copy of the taps `h[0]`, `h[1]`, …); `Init(ReadOnlySpan<ComplexFp32> weights)` (sets the taps and restarts the adaptation state, keeps the history); `Reset()` (restarts the history and the adaptation state, keeps the taps); `ComplexFp32 Process(ComplexFp32 input)` (filtering with the current taps, no adaptation); `Process(input, desired)` (adapts, returns the a priori output); `Process(input, desired, out error)`; `ProcessAll(input, desired, output, error)` (`output` and `error` may be empty).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.FrequencyDomainAdaptiveFilter class
+
+`FrequencyDomainAdaptiveFilter` is the partitioned block frequency-domain adaptive filter (PBFDAF / multidelay filter, overlap-save). The signals are processed in blocks of `blockSize` samples; the filter of `blockSize · partitions` taps is split into `partitions` sub-filters that are convolved and adapted in the frequency domain, and every frequency bin is normalized by the power of the input in this bin. It converges like `NlmsFilter` for white input and much faster for colored input, and its cost per sample grows with log(blockSize) instead of the filter order, which makes it the choice for long filters (e.g. acoustic echo paths with thousands of taps). With `partitions = 1` it is the classic FDAF. It is not an `AdaptiveFilter`: it works on blocks and the output of a block does not depend on the following samples (no latency).
+
+- `public FrequencyDomainAdaptiveFilter(int blockSize, int partitions = 1, float mu = 0.5f, float forgetting = 0.9f, float eps = 1e-3f, bool constrained = true)`
+  - `blockSize`: samples per block, a power of two; also the length of every partition and the number of samples per weight update.
+  - `partitions`: number of partitions; the filter order is `blockSize · partitions`.
+  - `mu`: step size with the same meaning as for `NlmsFilter` (0 &lt; mu &lt; 2).
+  - `forgetting`: forgetting factor of the power estimate of every bin, in [0, 1).
+  - `eps`: regularization of the per-bin normalization.
+  - `constrained`: constrains the gradient of every partition to its own length. Turning it off saves two FFTs per partition and block, but the weights are biased unless the impulse response is much shorter than the filter.
+- `public void ProcessBlock(ReadOnlySpan<float> input, ReadOnlySpan<float> desired, Span<float> output)` – processes exactly one block, adapts the weights and returns the output computed with the weights before this adaptation.
+- `public int ProcessAll(ReadOnlySpan<float> input, ReadOnlySpan<float> desired, Span<float> output)` – processes all whole blocks and returns the number of processed samples (a multiple of `BlockSize`).
+- `public float[] Kernel { get; }`, `public void Init(ReadOnlySpan<float> weights)`, `public void Reset()`, `Order`, `BlockSize`, `Partitions`.
+
+```csharp
+// 1024-tap model of an echo path: 8 partitions of 128 samples
+var fdaf = new FrequencyDomainAdaptiveFilter(blockSize: 128, partitions: 8, mu: 0.5f);
+int processed = fdaf.ProcessAll(farEnd, microphone, estimate);
+float[] impulseResponse = fdaf.Kernel;
+```
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.FxLmsFilter class
+
+`FxLmsFilter` is the filtered-x LMS algorithm of active noise control (ANC). The controller output `y` reaches the error sensor through a secondary path `S`, so the reference signal is filtered by an estimate of `S` before it is used in the LMS update. `x` is the reference (noise pickup), `y` the controller output that has to be **subtracted** from the disturbance, and the error `e = d - S * y` is the residual noise measured by the error sensor. `Process(reference, error)` adapts the weights with the error sample and returns the controller output for the new reference sample; the error at the time `n` only depends on the outputs of the previous samples when the secondary path has a delay of at least one sample.
+
+- `public FxLmsFilter(int order, ReadOnlySpan<float> secondaryPath, float mu = 0.1f, bool normalized = true, float eps = 1e-3f, float leakage = 0)`
+  - `secondaryPath`: impulse response of the estimate of the secondary path.
+  - `normalized`: normalizes the step by the power of the filtered reference (FxNLMS).
+- `public float Process(float reference, float error)`, `Kernel`, `Init(ReadOnlySpan<float>)`, `Reset()`, `Order`.
+
+```csharp
+var anc = new FxLmsFilter(order: 32, secondaryPath: estimatedS, mu: 0.1f);
+for (int n = 0; n < length; n++)
+{
+    float e = d[n] - secondaryPathOutput(n);   // residual noise: e = d - (s * y)
+    y[n] = anc.Process(x[n], e);
+}
+```
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GalLatticeFilter class
+
+`GalLatticeFilter` is the gradient adaptive lattice (GAL) filter in the lattice-ladder form (joint-process estimator): a lattice of `stages` stages decorrelates the input into the backward prediction errors and an adaptive ladder combines them to estimate the desired signal; both are adapted by normalized gradient steps. The convergence does not depend on the eigenvalue spread of the input, so it is much faster than `LmsFilter` for colored input, at O(stages) cost per sample. The noise of the gradient steps of the reflection coefficients limits the accuracy: for very clean (high SNR) system identification prefer `RlsFilter` / `QrdRlsFilter`. The equivalent transversal filter has `stages + 1` taps. It is not an `AdaptiveFilter`.
+
+- `public GalLatticeFilter(int stages, float muLattice = 0.001f, float muLadder = 0.3f, float beta = 0.99f, float eps = 1e-6f)`
+  - `muLattice`: step size of the reflection coefficients; the noise of the coefficients grows with its square root, so keep it small (0.0005 … 0.01).
+  - `muLadder`: step size of the ladder coefficients, with the same meaning as for `NlmsFilter` (0 &lt; muLadder &lt; 2).
+  - `beta`: forgetting factor of the energy estimates, in [0, 1).
+- `public float Process(float input, float desired)` – returns the a priori output.
+- `public float[] ReflectionCoefficients { get; }`, `public float[] LadderCoefficients { get; }`, `Stages`, `public void Reset()` (restarts the filter from scratch).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GassLmsFilter class
+
+`GassLmsFilter` is the gradient adaptive step-size LMS filter: the step size follows a gradient descent on the squared error, `mu(n) = mu(n-1) + rho · e(n) · x(n)ᵀ psi(n)`, where `psi(n)` tracks the derivative of the weights with respect to the step size; the new step is used for the weight update of the same sample (the ordering of Mathews and Xie). The step is kept within [`muMin`, `muMax`]; `Mu` returns the current step.
+
+| `GassVariant` | `psi(n+1)` |
+|---|---|
+| `Benveniste` | `(I - mu x xᵀ) psi + e x` (exact; the best choice for colored input) |
+| `Ang` | `alpha · psi + e x` |
+| `Mathews` | `e x` (i.e. `mu(n) = mu(n-1) + rho · e(n) e(n-1) x(n)ᵀ x(n-1)`; the same weights as padasip's `FilterVSLMS_Mathews`) |
+
+- `public GassLmsFilter(int order, GassVariant variant = GassVariant.Benveniste, float? mu = null, float? rho = null, float alpha = 0.9f, float? muMin = null, float? muMax = null, float leakage = 0)`
+  - `mu`: initial step, `muMax / 2` if omitted. `rho`: meta step, `0.01 / order²` if omitted. `muMax`: `0.1 / order` if omitted (unit input power); it has to be small compared to `2 / (order · input power)`. `muMin`: `muMax / 10` if omitted. `alpha` is used by `Ang` only.
+- `public float Mu { get; }`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GmccFilter class
+
+`GmccFilter` is the generalized maximum correntropy criterion (GMCC) filter: `w += mu · |e|^(alpha-1) · sign(e) · exp(-(|e| / beta)^alpha) · x`. Errors much larger than `beta` (outliers) get a vanishing weight, so the filter is robust against impulsive noise; `alpha = 2` is the classic maximum correntropy criterion (MCC) algorithm.
+
+- `public GmccFilter(int order, float mu = 0.001f, float alpha = 2, float beta = 1, float leakage = 0)`
+  - `alpha`: shape of the kernel, at least 1. `beta`: width of the kernel; errors above it are suppressed.
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.GngdFilter class
+
+`GngdFilter` is the generalized normalized gradient descent algorithm (Mandic 2004): an NLMS whose regularization term is itself adapted by a gradient descent, `w += mu / (epsilon(n) + ‖x‖²) · e · x`. It stays stable for non-stationary and nonlinear inputs. With `rho = 0` it is NLMS.
+
+- `public GngdFilter(int order, float mu = 0.75f, float eps = 1, float rho = 0.1f, float leakage = 0)`
+  - `eps`: initial value of `epsilon(n)`. `rho`: step of the epsilon adaptation.
+- `public float Epsilon { get; }`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.IpnlmsFilter class
+
+`IpnlmsFilter` is the improved proportionate NLMS (Benesty and Gay 2002): the step size of every tap is a mix of an equal share (NLMS) and a share proportional to the magnitude of its weight (PNLMS), so it is fast for sparse and robust for dispersive impulse responses. `alpha = -1` is NLMS.
+
+- `public IpnlmsFilter(int order, float mu = 0.5f, float alpha = 0, float eps = 1e-3f)`
+  - `alpha`: proportionality in [-1, 1); 0 is a good compromise (at 1 every gain would be proportional to the weight, which is zero at the start, so the filter could never move).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.KernelLmsFilter class
+
+`KernelLmsFilter` is the quantized kernel LMS (QKLMS, Chen et al. 2012), a nonlinear adaptive filter that learns an arbitrary smooth mapping from the newest `order` input samples `u(n) = [x(n), …, x(n−order+1)]` to the desired signal: `y(n) = Σ αᵢ · exp(−‖u(n) − cᵢ‖² / (2σ²))`, a growing sum of Gaussian kernels centred at stored input vectors `cᵢ`. The error `e = d − y` is learned by the LMS rule in the feature space of the kernel: the new input vector becomes a new centre with the coefficient `μ · e`, unless an existing centre is closer than the quantization size, in which case the coefficient of the nearest centre is updated instead. This keeps the dictionary small (a quantization size of 0 gives the plain KLMS that stores every input); when `MaxDictionarySize` is reached the dictionary stops growing and only the nearest centre is updated. The kernel width and the quantization size are in the units of the input signal, so scale the signal to a level around 1. A sample costs O(`DictionarySize` · `order`). It is not an `AdaptiveFilter` (there is no weight vector). It learns, for example, the one-step prediction of the Hénon map `x(n+1) = 1 − 1.4 x(n)² + 0.3 x(n−1)` to about −30 dB, where a linear predictor stays at +2 dB.
+
+- `public KernelLmsFilter(int order, float mu = 0.5f, float kernelWidth = 1f, float quantizationSize = 0.1f, int maxDictionarySize = 2000)`
+  - `order`: embedding dimension. `mu`: step size, usually 0.1 … 1. `kernelWidth`: σ; the smaller the width the more detail the filter can learn and the slower it generalizes. `quantizationSize`: typically 0.1σ … σ.
+- `public float Process(float input)` – the output of the current dictionary, no adaptation; `public float Process(float input, float desired)` – adapts, returns the a priori output; `public float Process(float input, float desired, out float error)`; `public void ProcessAll(ReadOnlySpan<float> input, ReadOnlySpan<float> desired, Span<float> output, Span<float> error = default)`. For one-step prediction feed the next sample as the desired signal: `klms.Process(x[n], x[n + 1])`.
+- `Order`, `DictionarySize`, `MaxDictionarySize`; `public void Reset()` restarts the signal history and keeps the dictionary; `public void ClearDictionary()` forgets everything that has been learned.
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LlncoshFilter class
+
+`LlncoshFilter` is the least-lncosh filter: `w += mu · tanh(lambda · e) · x`, the gradient step of the cost `ln(cosh(lambda · e)) / lambda`. For small errors it behaves like `LmsFilter` (with the step `mu · lambda`), for large errors like `SignErrorLmsFilter`, which makes it robust against impulsive noise.
+
+- `public LlncoshFilter(int order, float mu = 0.001f, float lambda = 1, float leakage = 0)`
+  - `lambda`: scale of the error: errors well above `1 / lambda` are treated like outliers.
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.LslLatticeFilter class
+
+`LslLatticeFilter` is the least-squares lattice filter (recursive least-squares lattice with a posteriori errors, joint-process form; Haykin): the lattice computes the exact exponentially weighted least-squares forward and backward predictions of every order, and a ladder of the cross-correlations of the backward errors with the desired signal gives the least-squares estimate of the desired signal. It solves the same problem as `RlsFilter` with the same convergence (the outputs and the equivalent weights agree to about 1e-6, and the weights also agree with the exact solution of the normal equations), but needs O(`stages`) operations per sample instead of O(order²) and no matrix. All recursions run in double precision. A regressor of zeros (digital silence) is skipped like in `RlsFilter`, and the prediction error energies are kept above a tiny share (1e-12) of the input energy, so a constant or noise-free sinusoidal input (whose higher-order errors decay below the rounding noise) cannot turn the recursions into NaN. The initial energies `initialEnergy` play the role of the regularization `1 / initCorrMatrix` of RLS and fade with the forgetting. The equivalent transversal filter has `stages + 1` taps. Fast transversal filters (FTF) are not provided: they are numerically unstable in finite precision, this class gives the same solution stably.
+
+- `public LslLatticeFilter(int stages, float lambda = 0.99f, float initialEnergy = 1e-2f)` – `lambda` in (0, 1].
+- `public float Process(float input, float desired)` – returns the a priori output of the least-squares solution before this sample; `public float Process(float input, float desired, out float error)`.
+- `public float[] GetKernel()` – the weights `w[i]` of the equivalent transversal filter `y(n) = Σ w[i] · x(n−i)`, the least-squares solution after the last sample. They are reconstructed from the reflection coefficients of the last `stages` samples: O(stages³), for inspection and system identification, not for every sample.
+- `Stages`, `Order` (= `stages + 1`), `public void Reset()` (restarts the filter from scratch). It is not an `AdaptiveFilter`; it keeps the reflection coefficients of the last `stages` samples (2 · stages² values).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.MultichannelNlmsFilter class
+
+`MultichannelNlmsFilter` estimates one desired signal from several input channels, each filtered by its own FIR filter of the same order: `y(n) = Σc Σk wc[k] · xc(n−k)`. All taps of all channels are adapted together by one NLMS step normalized by the power of the whole multichannel regressor: `wc[k] += μ · e · xc(n−k) / (ε + Σc Σk xc(n−k)²)`. Typical uses are stereo / multichannel echo cancellation (the reference channels are the loudspeaker signals), multi-sensor noise cancellation and identification of multiple-input single-output systems. It is stable for 0 &lt; mu &lt; 2 regardless of the level of the inputs; with one channel it is `NlmsFilter`. Strongly correlated channels (as in stereo echo cancellation) make the problem ill-conditioned and the convergence slow.
+
+- `public MultichannelNlmsFilter(int channels, int order, float mu = 0.5f, float eps = 1e-3f)`
+- `public float Process(ReadOnlySpan<float> inputs)` – one sample of every channel, filtering with the current taps (no adaptation); `public float Process(ReadOnlySpan<float> inputs, float desired)` – adapts, returns the a priori output; `public float Process(ReadOnlySpan<float> inputs, float desired, out float error)`.
+- `public void ProcessAll(float[][] inputs, ReadOnlySpan<float> desired, Span<float> output, Span<float> error = default)` – `inputs` has one array per channel, all as long as `desired`.
+- `Channels`, `Order`, `public float[] GetWeights(int channel)` (a copy of the taps of the channel), `public void Init(ReadOnlySpan<float> weights)` (the taps of all channels, channel after channel), `public void Reset()` (restarts the history, keeps the taps).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.NssLmsFilter class
+
+`NssLmsFilter` is the normalized sign-sign LMS: `w += mu / (eps + ‖x‖²) · sign(e) · sign(x)`, the sign-sign LMS (`SignLmsFilter`) with a step divided by the power of the regressor. Despite the name the filter is **not** independent of the input scale: every weight moves by `mu / (eps + ‖x‖²)` per sample, i.e. about `mu / (order · input power)` per tap, so a large input slows the filter down and a very small input (below `sqrt(eps / order)`) makes the steps large. Choose `eps` small compared to the power of the input over `order` samples and `mu` to the magnitude of the weights; `NlmsFilter` is the choice for an unknown scale. It reproduces the weights of padasip's `FilterNSSLMS`.
+
+- `public NssLmsFilter(int order, float mu = 0.1f, float eps = 1e-3f, float leakage = 0)`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.OcNlmsFilter class
+
+`OcNlmsFilter` is the online-centered NLMS (OCNLMS, Cejnek and Vrba): the regressor and the target are centered by their running means over the last `memory` samples before the NLMS update, so the filter becomes independent of the (possibly drifting) non-zero mean of the signals: `y = wᵀ(x − mₓ) + m_d`, `w += mu · e · (x − mₓ) / (eps + ‖x − mₓ‖²)`. `mₓ` is the mean of the `memory` regressors and `m_d` the mean of the `memory` desired samples that precede the current sample (as long as fewer samples have been seen the means are taken over the available ones, and they are zero for the very first sample). The running means of a delay-line regressor are moving averages of the input at the lags 0 … order − 1, so they cost O(order) per sample. A plain NLMS fed with a large DC offset (121 on a unit-variance input) stays at about −6 dB weight error, `OcNlmsFilter` reaches −72 dB; without an offset both behave the same. `Kernel` is the weight vector `w`; the output of the filter for a given regressor additionally contains the mean terms, so `ApplyTo` always runs the sample loop (its `method` argument is ignored).
+
+- `public OcNlmsFilter(int order, float mu = 0.1f, float eps = 1, int memory = 100)`
+  - `memory`: number of the preceding samples used for the centering, at least 2: a longer memory estimates a constant offset more accurately, a shorter one follows a drifting offset faster.
+- `public int Memory { get; }`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.PnlmsFilter class
+
+`PnlmsFilter` is the proportionate NLMS (Duttweiler 2000): every tap gets a step size proportional to the magnitude of its current weight, so the few large taps of a sparse impulse response (e.g. an echo path) converge much faster than with `NlmsFilter` (proportionate algorithms are faster at the start and slower later). `rho = 1` is NLMS.
+
+- `public PnlmsFilter(int order, float mu = 0.5f, float rho = 0.01f, float delta = 0.01f, float eps = 1e-3f)`
+  - `rho`: minimal share of the largest weight that every tap gets, in (0, 1]. `delta`: floor of the largest weight, it lets the taps start adapting while all weights are near zero.
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.QrdRlsFilter class
+
+`QrdRlsFilter` is the QR-decomposition based RLS: the Cholesky factor of the correlation matrix is updated with Givens rotations and the weights are obtained by back substitution. It solves the same problem as `RlsFilter` (same `lambda` and `initCorrMatrix`) but never forms the inverse correlation matrix, so it stays numerically stable for ill-conditioned (strongly colored) inputs. Cost O(order²) per sample. It agrees with `RlsFilter` (also for any amplitude of the input) after the start-up transient (the initial regularization is forgotten at slightly different times). A regressor of zeros (digital silence) is skipped, so a gap leaves the filter untouched; a row of the factor that is never excited is kept from decaying below 1e-100 (underflow). The weights are the solution of `R w = p`: `Init` / `Reset` regularize towards the current weights, and weights replaced from outside with `ChangeKernel` are honoured (the factor is kept and fitted to them).
+
+- `public QrdRlsFilter(int order, float lambda = 0.99f, float initCorrMatrix = 1e2f)`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignDataLmsFilter class
+
+`SignDataLmsFilter` is the sign-data LMS: `w += mu · e · sign(x)`. The regressor enters the update only through its sign.
+
+- `public SignDataLmsFilter(int order, float mu = 0.001f, float leakage = 0)`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SignErrorLmsFilter class
+
+`SignErrorLmsFilter` is the sign-error LMS: `w += mu · sign(e) · x`. The update does not depend on the magnitude of the error, which makes the filter robust against impulsive noise in the desired signal.
+
+- `public SignErrorLmsFilter(int order, float mu = 0.001f, float leakage = 0)`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SinusoidalInterferenceCanceller class
+
+`SinusoidalInterferenceCanceller` removes a sinusoidal interference of a **known** frequency (Widrow's adaptive canceller): the interference and its harmonics are modeled as a sum of sines and cosines of the known frequencies with unknown, slowly varying amplitudes and phases, which an LMS filter estimates and subtracts. It is the standard remedy for power line (50 / 60 Hz) hum: the notch is exactly as narrow as it is needed to follow the amplitude and the phase of the interference (the −3 dB width is about `mu / (2π K)` cycles per sample for `K` harmonics: 0.0032 for `mu` = 0.02 and one harmonic), and the rest of the spectrum is not touched (0.1 dB at 0.05 cycles per sample from the notch). The amplitudes converge within about `2 K / mu` samples. The frequency may be changed while the filter is running.
+
+- `public SinusoidalInterferenceCanceller(double frequency, int harmonics = 1, double mu = 0.02)`
+  - `frequency`: in cycles per sample (the frequency in Hz divided by the sampling rate), in (0, 0.5). `harmonics`: number of cancelled harmonics (1 = the fundamental only), all of them have to be below the Nyquist frequency. `mu`: normalized step, 0 &lt; mu &lt; 2: larger values converge and track faster but also remove more of the signal around the interference.
+- `public float Process(float input)`, `public float Process(float input, out float interference)` (the estimate that was subtracted), `public void ProcessAll(ReadOnlySpan<float> input, Span<float> output)`
+- `public double Frequency { get; set; }`, `public int Harmonics { get; }`, `public double Amplitude(int harmonic)` (1 = the fundamental, in the units of the signal), `public void Reset()` (forgets the amplitudes and restarts the reference oscillator).
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.SlidingWindowRlsFilter class
+
+`SlidingWindowRlsFilter` is the sliding-window RLS: after every adapted sample the weights are the exact least-squares solution over the last `window` adapted samples only (a rectangular window, no exponential forgetting): `w = argmin Σ (d(i) − wᵀx(i))² + delta · ‖w − w₀‖²`. A sample that leaves the window is removed from the solution again (a rank-one downdate), so a change of the system is tracked exactly `window` samples later and a burst of outliers disappears completely once it has left the window, while the exponential window of `RlsFilter` fades it out only gradually. The inverse correlation matrix is updated in double precision in O(order²) per sample, and the last `window` regressors and targets are stored (`window · order` values). A downdate is numerically delicate, so the matrix and the weights are recomputed from the window every `refreshInterval` samples (a Cholesky solve); even without any refresh the solution agrees with the exact windowed solution to about 1e-7 after 200 000 samples. `w₀` are the weights at the last `Init` or `Reset` (zero for a new filter): the small regularization `delta` pulls the solution towards them when the window does not excite all directions. Only adapted samples enter the window; frozen filtering (`Process(sample)`, `ProcessAllSamples`) changes neither the weights nor the window.
+
+- `public SlidingWindowRlsFilter(int order, int window, float delta = 1e-3f, int? refreshInterval = null)`
+  - `window`: length of the window in samples, at least `order`. `delta`: regularization, a small positive value compared to the energy of the regressor over the window. `refreshInterval`: recompute from the window every this number of samples (0 for never); `window` if omitted.
+- `public int Window { get; }`
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VolterraNlmsFilter class
+
+`VolterraNlmsFilter` is the second-order Volterra NLMS filter: a truncated Volterra series with a linear FIR part and a quadratic part, `y(n) = Σᵢ h[i] · x(n−i) + Σ_{i≤j} q[i,j] · x(n−i) · x(n−j)`, so it can learn weakly nonlinear systems (loudspeaker and amplifier distortion, nonlinear channels) that a linear filter cannot (−136 dB against −2 dB for a linear NLMS on a quadratic test system). The filter is linear in its coefficients: both blocks are adapted by the NLMS algorithm, each normalized by the power of its own regressor. After an adaptation step the a posteriori error is `e · (1 − mu − quadraticMu)`, so the algorithm is stable for `mu + quadraticMu < 2`. The linear part has `Order` taps (`Kernel`), the quadratic part uses the newest `QuadraticOrder` samples and has `QuadraticOrder · (QuadraticOrder + 1) / 2` coefficients. The quadratic regressor is a product of input samples, so its power depends on the 4th power of the level of the input; for a nearly constant (DC) input the two parts cannot be told apart.
+
+- `public VolterraNlmsFilter(int order, int quadraticOrder, float mu = 0.3f, float quadraticMu = 0.3f, float eps = 1e-3f)`
+  - `quadraticOrder`: memory of the quadratic part, from 1 to `order`.
+- `public int QuadraticOrder { get; }`, `public float[] QuadraticKernel { get; }` (a copy of the coefficients `q[i, j]`, `i ≤ j`, row by row: (0,0), (0,1), …, (0,M−1), (1,1), …), `public int QuadraticIndex(int i, int j)` (the position of `x(n−i)·x(n−j)` in `QuadraticKernel`; the order of the indexes does not matter), `public void InitQuadratic(ReadOnlySpan<float> weights)`.
+- The quadratic coefficients are part of the output, but the inherited `Tf` and the frequency response describe the linear part only. `Reset` and `Init(float[])` do not touch the quadratic coefficients (use `InitQuadratic`), and `ApplyTo` always runs the sample loop.
+
+## Vorcyc.Mathematics.SignalProcessing.Filters.Adaptive.VssLmsFilter class
+
+`VssLmsFilter` is the variable step-size LMS of Kwong and Johnston: the step size follows the instantaneous error power, `mu(n+1) = alpha · mu(n) + gamma · e(n)²`, and is kept within [`muMin`, `muMax`]. A large error gives a large step (fast convergence), a small error a small step (low misadjustment). `Mu` returns the current step.
+
+- `public VssLmsFilter(int order, float? mu = null, float alpha = 0.97f, float gamma = 4.8e-4f, float? muMin = null, float? muMax = null, float leakage = 0)`
+  - `mu`: initial step, `muMax / 2` if omitted. `muMax`: `0.1 / order` if omitted (unit input power); it has to be small compared to `2 / (order · input power)`. `muMin`: `muMax / 10` if omitted.
+- `public float Mu { get; }`
 
 ---
 
@@ -753,7 +1119,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.FirFilter implements a finite i
 
 #### 6. ChangeKernel
 - `public void ChangeKernel(float[] kernel)`
-  - changes filter kernel.
+  - changes filter kernel (the length must equal the current one, otherwise the call is ignored). `Tf` describes the new kernel.
   - Parameters:
     - `kernel`: New kernel.
 
@@ -879,19 +1245,19 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.IirFilter implements a infinite
 
 #### 5. ChangeNumeratorCoeffs
 - `public void ChangeNumeratorCoeffs(float[] b)`
-  - Changes filter numerator coefficients.
+  - Changes filter numerator coefficients (the length must equal the current one, otherwise the call is ignored). `Tf` describes the new coefficients.
   - Parameters:
     - `b`: new numerator coefficients..
 
 #### 6. ChangeDenominatorCoeffs
 - `public void ChangeDenominatorCoeffs(float[] a)`
-  - Changes filter denominator coefficients.
+  - Changes filter denominator coefficients (the length must equal the current one, otherwise the call is ignored). `Tf` describes the new coefficients.
   - Parameters:
     - `a`: new denominator coefficients..
 
 #### 7. Change
 - `public void Change(TransferFunction tf)`
-  - Changes filter transfer function.
+  - Changes filter transfer function: each part is applied when its length equals the current one. `Tf` becomes `tf` when both parts were applied, and describes the coefficients that are running when only one was.
   - Parameters:
     - `tf`: new transfer function..
 
@@ -1125,9 +1491,10 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.TransferFunction is used for re
 
 #### 6. NormalizeAt
 - `public void NormalizeAt(float freq)`
-  - normalizes frequency response at given frequency (maps to [0, 1]).
+  - normalizes frequency response at given frequency (maps to [0, 1]). The gain is that of the stored coefficients; when the transfer function was created from zeros and poles and the expanded coefficients no longer agree with them to within 1 dB (narrow-band or high-order designs in single precision lose the response in the rounding), the gain of the zeros and poles is used instead, so the result is never NaN.
   - Parameters:
-    - `freq`: frequency.
+    - `freq`: frequency (radians).
+  - Throws `InvalidOperationException` when the response is zero, infinite or not defined at `freq` (the transfer function is left unchanged) and `ArgumentOutOfRangeException` when `freq` is not finite.
 
 #### 7. Normalize
 - `public void Normalize()`
@@ -1281,19 +1648,19 @@ Vorcyc.Mathematics.SignalProcessing.Filters.Base.ZiFilter is a state-vector-base
 
 #### 5. ChangeNumeratorCoeffs
 - `public void ChangeNumeratorCoeffs(float[] b)`
-  - Changes filter numerator coefficients.
+  - Changes filter numerator coefficients (the length must equal the current one, otherwise the call is ignored). `Tf` describes the new coefficients.
   - Parameters:
     - `b`: new numerator coefficients..
 
 #### 6. ChangeDenominatorCoeffs
 - `public void ChangeDenominatorCoeffs(float[] a)`
-  - Changes filter denominator coefficients.
+  - Changes filter denominator coefficients (the length must equal the current one, otherwise the call is ignored). `Tf` describes the new coefficients.
   - Parameters:
     - `a`: new denominator coefficients..
 
 #### 7. Change
 - `public void Change(TransferFunction tf)`
-  - Changes filter transfer function.
+  - Changes filter transfer function. The shorter part of `tf` is padded with zeros like in the constructor, a transfer function of a higher order than the filter has is ignored. `Tf` becomes `tf`.
   - Parameters:
     - `tf`: new transfer function..
 
@@ -1354,6 +1721,8 @@ public class ZiFilterExample
 ---
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters.Bassel
+
+**Frequencies and order.** Wherever the parameter lists below say "range [0..0.5]" for a cutoff frequency, the range is the open interval (0, 0.5): the end points 0 and 0.5, NaN and infinity throw `ArgumentException`. `order` must be at least 1 (`ArgumentOutOfRangeException`; order 0 used to give a degenerate filter and a negative order failed with an unrelated exception). The band-pass design calculates the second root of each pole pair from the product of the roots, so wide bands such as 0.001..0.49 keep their accuracy in single precision. `Change(...)` makes the design first: when it is rejected, the filter and its properties (`Frequency`, `Ripple`, …) stay as they were.
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Bessel.BandPassFilter class
 
@@ -2476,6 +2845,8 @@ public class PeakFilterExample
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters.Butterworth
 
+**Frequencies and order.** Wherever the parameter lists below say "range [0..0.5]" for a cutoff frequency, the range is the open interval (0, 0.5): the end points 0 and 0.5, NaN and infinity throw `ArgumentException`. `order` must be at least 1 (`ArgumentOutOfRangeException`; order 0 used to give a degenerate filter and a negative order failed with an unrelated exception). The band-pass design calculates the second root of each pole pair from the product of the roots, so wide bands such as 0.001..0.49 keep their accuracy in single precision. `Change(...)` makes the design first: when it is rejected, the filter and its properties (`Frequency`, `Ripple`, …) stay as they were.
+
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Butterworth.BandPassFilter class
 
 Vorcyc.Mathematics.SignalProcessing.Filters.Butterworth.BandPassFilter implements a band-pass Butterworth filter.
@@ -2843,6 +3214,8 @@ public class PrototypeButterworthExample
 ---
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevI
+
+**Frequencies and order.** Wherever the parameter lists below say "range [0..0.5]" for a cutoff frequency, the range is the open interval (0, 0.5): the end points 0 and 0.5, NaN and infinity throw `ArgumentException`. `order` must be at least 1 (`ArgumentOutOfRangeException`; order 0 used to give a degenerate filter and a negative order failed with an unrelated exception). The band-pass design calculates the second root of each pole pair from the product of the roots, so wide bands such as 0.001..0.49 keep their accuracy in single precision. `Change(...)` makes the design first: when it is rejected, the filter and its properties (`Frequency`, `Ripple`, …) stay as they were.
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevI.BandPassFilter class
 
@@ -3245,6 +3618,11 @@ public class PrototypeChebyshevIExample
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII
 
+**Frequencies, orders and single precision.**
+- The frequency arguments are the **stopband edges**: the gain first reaches `-ripple` dB there (the convention of SciPy and MATLAB `cheby2`); low-pass and high-pass have one edge, band-pass and band-stop two. They must lie in the open range (0, 0.5): the end points and NaN throw `ArgumentException`. `order` must be at least 1 and `ripple` a positive finite number (`ArgumentOutOfRangeException` otherwise). `Change(...)` makes the design first: when it is rejected, the filter and its properties (`Frequency`, `Ripple`, …) stay as they were.
+- For band-pass and band-stop, `order` is the order of the lowpass prototype, so the transfer function has degree `2 * order` (as in SciPy). Band-pass: the stopbands lie outside the two edges. Band-stop: the stopband lies between them.
+- The single-precision classes build their `TransferFunction` from `float` coefficients, and the direct form loses the response in the rounding of the coefficients for high orders, large attenuations and cutoffs close to 0 or 0.5. Roughly (criterion: the stopband edge within 0.1 dB of `-ripple` and unit gain within 0.01 dB, cutoffs 0.05–0.45): low-pass / high-pass work up to order 5–6 at 20–40 dB and order 3 at 80 dB, band-pass / band-stop up to order 3 at 20–40 dB and order 1–3 at 60–80 dB; nothing passes at 100 dB. Use the `*64` classes (`LowPassFilter64`, `HighPassFilter64`, `BandPassFilter64`, `BandStopFilter64`) or `LowPassFilter<double>` etc. for demanding designs: they follow SciPy's `cheby2` to 5e-7 up to order 8 at cutoffs 0.05–0.45, and the direct-form (`ba`) coefficients of SciPy itself have the same limit at narrow bands and high orders.
+
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter class
 
 Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implements a band-pass Chebyshev type II filter. `ripple` is the **stopband attenuation in dB** (MATLAB `cheby2` `Rs`; default 20, must be positive); `frequencyLow` / `frequencyHigh` are the stopband edges.
@@ -3253,11 +3631,11 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implement
 
 #### 1. FrequencyLow
 - `public float FrequencyLow { get; private set; }`
-  - Gets low cutoff frequency.
+  - Gets the low stopband edge frequency (normalized): the gain first reaches `-Ripple` dB there.
 
 #### 2. FrequencyHigh
 - `public float FrequencyHigh { get; private set; }`
-  - Gets high cutoff frequency.
+  - Gets the high stopband edge frequency (normalized): the gain first reaches `-Ripple` dB there.
 
 #### 3. Ripple
 - `public float Ripple { get; private set; }`
@@ -3265,7 +3643,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implement
 
 #### 4. Order
 - `public int Order { get; }`
-  - Getsfilterorder.
+  - Gets the filter order: the order of the lowpass prototype (the transfer function has degree `2 * Order`).
 
 ### Methods
 
@@ -3273,18 +3651,19 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implement
 - `public BandPassFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Constructs BandPassFilter instance.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
-    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
+    - `frequencyLow`: normalized low stopband edge frequency, range (0..0.5), the end points excluded.
+    - `frequencyHigh`: normalized high stopband edge frequency, range (0..0.5), the end points excluded; must be greater than `frequencyLow`.
+    - `order`: order of the lowpass prototype, at least 1 (the transfer function has degree `2 * order`).
+    - `ripple`: stopband attenuation (dB), must be a positive finite number; default 20f.
+  - Throws `ArgumentException` when a frequency is outside (0..0.5) or NaN, `frequencyLow` is not below `frequencyHigh`, `order` is below 1 or `ripple` is not a positive finite number.
 
 #### 2. MakeTf
 - `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
+    - `frequencyLow`: normalized low stopband edge frequency, range (0..0.5), the end points excluded.
+    - `frequencyHigh`: normalized high stopband edge frequency, range (0..0.5), the end points excluded.
+    - `order`: order of the lowpass prototype.
     - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
@@ -3292,8 +3671,8 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandPassFilter implement
 - `public void Change(float frequencyLow, float frequencyHigh, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
+    - `frequencyLow`: normalized low stopband edge frequency, range (0..0.5), the end points excluded.
+    - `frequencyHigh`: normalized high stopband edge frequency, range (0..0.5), the end points excluded.
     - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
@@ -3340,17 +3719,17 @@ public class BandPassFilterExample
 ```
 ## Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter class
 
-Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implements a band-stop Chebyshev type II filter. `ripple` is the **stopband attenuation in dB** (MATLAB `cheby2` `Rs`; default 20, must be positive).
+Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implements a band-stop Chebyshev type II filter. `ripple` is the **stopband attenuation in dB** (MATLAB `cheby2` `Rs`; default 20, must be positive); `frequencyLow` / `frequencyHigh` are the stopband edges (the stopband lies between them).
 
 ### Properties
 
 #### 1. FrequencyLow
 - `public float FrequencyLow { get; private set; }`
-  - Gets low cutoff frequency.
+  - Gets the low stopband edge frequency (normalized): the gain first reaches `-Ripple` dB there.
 
 #### 2. FrequencyHigh
 - `public float FrequencyHigh { get; private set; }`
-  - Gets high cutoff frequency.
+  - Gets the high stopband edge frequency (normalized): the gain first reaches `-Ripple` dB there.
 
 #### 3. Ripple
 - `public float Ripple { get; private set; }`
@@ -3358,7 +3737,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implement
 
 #### 4. Order
 - `public int Order { get; }`
-  - Getsfilterorder.
+  - Gets the filter order: the order of the lowpass prototype (the transfer function has degree `2 * Order`).
 
 ### Methods
 
@@ -3366,18 +3745,19 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implement
 - `public BandStopFilter(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Constructs BandStopFilter instance.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
-    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
+    - `frequencyLow`: normalized low stopband edge frequency, range (0..0.5), the end points excluded.
+    - `frequencyHigh`: normalized high stopband edge frequency, range (0..0.5), the end points excluded; must be greater than `frequencyLow`.
+    - `order`: order of the lowpass prototype, at least 1 (the transfer function has degree `2 * order`).
+    - `ripple`: stopband attenuation (dB), must be a positive finite number; default 20f.
+  - Throws `ArgumentException` when a frequency is outside (0..0.5) or NaN, `frequencyLow` is not below `frequencyHigh`, `order` is below 1 or `ripple` is not a positive finite number.
 
 #### 2. MakeTf
 - `private static TransferFunction MakeTf(float frequencyLow, float frequencyHigh, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
+    - `frequencyLow`: normalized low stopband edge frequency, range (0..0.5), the end points excluded.
+    - `frequencyHigh`: normalized high stopband edge frequency, range (0..0.5), the end points excluded.
+    - `order`: order of the lowpass prototype.
     - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
@@ -3385,8 +3765,8 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.BandStopFilter implement
 - `public void Change(float frequencyLow, float frequencyHigh, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequencyLow`: normalized low cutoff frequency, range [0..0.5].
-    - `frequencyHigh`: normalized high cutoff frequency, range [0..0.5].
+    - `frequencyLow`: normalized low stopband edge frequency, range (0..0.5), the end points excluded.
+    - `frequencyHigh`: normalized high stopband edge frequency, range (0..0.5), the end points excluded.
     - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
@@ -3440,7 +3820,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implement
 
 #### 1. Frequency
 - `public float Frequency { get; private set; }`
-  - Getscutoff frequency.
+  - Gets the stopband edge frequency (normalized): the gain first reaches `-Ripple` dB there.
 
 #### 2. Ripple
 - `public float Ripple { get; private set; }`
@@ -3448,7 +3828,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implement
 
 #### 3. Order
 - `public int Order { get; }`
-  - Getsfilterorder.
+  - Gets the filter order.
 
 ### Methods
 
@@ -3456,16 +3836,17 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implement
 - `public HighPassFilter(float frequency, int order, float ripple = 20f)`
   - Constructs HighPassFilter instance.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
-    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
+    - `frequency`: normalized stopband edge frequency, range (0..0.5), the end points excluded.
+    - `order`: filter order, at least 1.
+    - `ripple`: stopband attenuation (dB), must be a positive finite number; default 20f.
+  - Throws `ArgumentException` when `frequency` is outside (0..0.5) or NaN, `order` is below 1 or `ripple` is not a positive finite number.
 
 #### 2. MakeTf
 - `private static TransferFunction MakeTf(float frequency, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
+    - `frequency`: normalized stopband edge frequency, range (0..0.5), the end points excluded.
+    - `order`: filter order.
     - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
@@ -3473,7 +3854,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.HighPassFilter implement
 - `public void Change(float frequency, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5].
+    - `frequency`: normalized stopband edge frequency, range (0..0.5), the end points excluded.
     - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
@@ -3526,7 +3907,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements
 
 #### 1. Frequency
 - `public float Frequency { get; private set; }`
-  - Getscutoff frequency.
+  - Gets the stopband edge frequency (normalized): the gain first reaches `-Ripple` dB there.
 
 #### 2. Ripple
 - `public float Ripple { get; private set; }`
@@ -3534,7 +3915,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements
 
 #### 3. Order
 - `public int Order { get; }`
-  - Getsfilterorder.
+  - Gets the filter order.
 
 ### Methods
 
@@ -3542,16 +3923,17 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements
 - `public LowPassFilter(float frequency, int order, float ripple = 20f)`
   - Constructs LowPassFilter instance.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
-    - `ripple`: stopband attenuation (dB), must be positive; default 20f.
+    - `frequency`: normalized stopband edge frequency, range (0..0.5), the end points excluded.
+    - `order`: filter order, at least 1.
+    - `ripple`: stopband attenuation (dB), must be a positive finite number; default 20f.
+  - Throws `ArgumentException` when `frequency` is outside (0..0.5) or NaN, `order` is below 1 or `ripple` is not a positive finite number.
 
 #### 2. MakeTf
 - `private static TransferFunction MakeTf(float frequency, int order, float ripple = 20f)`
   - Generates transfer function.
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5].
-    - `order`: filterorder.
+    - `frequency`: normalized stopband edge frequency, range (0..0.5), the end points excluded.
+    - `order`: filter order.
     - `ripple`: stopband attenuation (dB); default 20f.
   - Returns: transfer function.
 
@@ -3559,7 +3941,7 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.LowPassFilter implements
 - `public void Change(float frequency, float ripple = 20f)`
   - changes filter coefficients online (preserves state).
   - Parameters:
-    - `frequency`: normalized cutoff frequency, range [0..0.5].
+    - `frequency`: normalized stopband edge frequency, range (0..0.5), the end points excluded.
     - `ripple`: stopband attenuation (dB); default 20f.
 
 ### Code example
@@ -3614,15 +3996,15 @@ Vorcyc.Mathematics.SignalProcessing.Filters.ChebyshevII.PrototypeChebyshevII is 
 - `public static ComplexFp32[] Poles(int order, float ripple = 20f)`
   - computes analog poles of Chebyshev type II filter of given order.
   - Parameters:
-    - `order`: filterorder.
-    - `ripple`: stopband attenuation (dB), must be positive (`ArgumentOutOfRangeException` otherwise); default 20f.
+    - `order`: filter order, at least 1 (`ArgumentOutOfRangeException` otherwise).
+    - `ripple`: stopband attenuation (dB), must be positive (`ArgumentOutOfRangeException` otherwise, also when it is infinite or so large that `10^(ripple/10)` overflows); default 20f.
   - Returns: `ComplexFp32` array of Chebyshev type II filter poles.
 
 #### 2. Zeros
 - `public static ComplexFp32[] Zeros(int order)`
-  - computes analog zeros of Chebyshev type II filter of given order.
+  - computes analog zeros of Chebyshev type II filter of given order. An odd order has a zero at infinity: it is returned as a finite stand-in far up the imaginary axis (about 2.3e7 in single, 1.6e16 in double precision), so the result always has `order` zeros (SciPy's `cheb2ap` leaves that zero out).
   - Parameters:
-    - `order`: filterorder.
+    - `order`: filter order, at least 1 (`ArgumentOutOfRangeException` otherwise).
   - Returns: `ComplexFp32` array of Chebyshev type II filter zeros.
 
 ### Code example
@@ -3665,6 +4047,8 @@ public class PrototypeChebyshevIIExample
 ---
 
 > All types below are in namespace: Vorcyc.Mathematics.SignalProcessing.Filters.Elliptic
+
+**Frequencies and order.** Wherever the parameter lists below say "range [0..0.5]" for a cutoff frequency, the range is the open interval (0, 0.5): the end points 0 and 0.5, NaN and infinity throw `ArgumentException`. `order` must be at least 1 (`ArgumentOutOfRangeException`; order 0 used to give a degenerate filter and a negative order failed with an unrelated exception). The band-pass design calculates the second root of each pole and zero pair from the product of the roots, so wide bands such as 0.001..0.49 keep their accuracy in single precision. `Change(...)` makes the design first: when it is rejected, the filter and its properties (`Frequency`, `Ripple`, …) stay as they were.
 
 ## Vorcyc.Mathematics.SignalProcessing.Filters.Elliptic.BandPassFilter class
 

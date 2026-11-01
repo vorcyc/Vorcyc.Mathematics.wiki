@@ -3,7 +3,7 @@
 # 统计模块 - Statistics Module
 ## 时间序列分析 - Time Series Analysis
 
-`Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis` 是一个提供时间序列分析方法的类，包括平滑、分解、预测、自相关、偏自相关、移动平均和指数平滑。
+`Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis` 是一个提供时间序列分析方法的类，包括平滑、分解、预测、自相关、偏自相关、移动平均和指数平滑。**0.11.0** 增加会估计系数的 Holt / Holt–Winters、乘法季节项、ARIMA / SARIMA、GARCH 和 VAR。
 
 > 以下方法均位于类 ：Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis
 
@@ -18,12 +18,13 @@
 - :bookmark: [MovingAverage 方法](#6-movingaverage-方法)  
 - :bookmark: [ExponentialSmoothing 方法](#7-exponentialsmoothing-方法)  
 - :bookmark: [Holt / Holt–Winters（0.10.18）](#8-holt--holt–winters01018)  
+- :bookmark: [估计后的模型（0.11.0）](#9-估计后的模型0110)  
 
 ---
 
 ## Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis 类
 
-Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis 是一个提供时间序列分析方法的类，包括平滑、分解、预测、自相关、偏自相关、移动平均和指数平滑。
+Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis 是一个提供时间序列分析方法的类，包括平滑、分解、预测、自相关、偏自相关、移动平均和指数平滑。**0.11.0** 增加会估计系数的 Holt / Holt–Winters、乘法季节项、ARIMA / SARIMA、GARCH 和 VAR。
 
 ### 方法
 
@@ -101,6 +102,41 @@ Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis 是一个提供时间序列分�
 var (fitted, state) = series.HoltWithState(0.8, 0.3);
 double[] ahead = series.ForecastHolt(5, 0.8, 0.3);
 var (hwFit, hwFc, hwState) = series.HoltWintersWithState(12, 6, 0.4, 0.1, 0.2);
+```
+
+#### 9. 估计后的模型（0.11.0）
+这些类型位于 `Vorcyc.Mathematics.Statistics`。上面的平滑方法仍由调用方给出系数。下面的模型会选出这些系数，或估计一个线性过程，然后再预报。
+
+- `public static (T[] Fitted, T[] Forecast) HoltWintersMultiplicative<T>(this ReadOnlySpan<T> series, int seasonLength, int forecastPeriod, T alpha, T beta, T gamma)`
+- `public static (T[] Fitted, T[] Forecast, HoltWintersState<T> State) HoltWintersMultiplicativeWithState<T>(...)`
+  - 乘法 Holt–Winters。至少两个季节，序列应为正。拟合值是每次更新后的 `(level + trend) * season`。预报是 `(L + h T) * S`。`LastSeasonal[0]` 是下一步的季节因子。权重被限制在 `[0, 1]`。
+- `public static HoltModel<T> HoltModel<T>.Estimate(ReadOnlySpan<T> series)`
+  - 在 `(0, 1)` 上以 0.05 搜索 α、β，再在邻域以 0.01 细化，准则是与 `HoltWithState` 相同递推的一步平方误差。`Forecast(horizon)` 是 `LastLevel + h * LastTrend`。`HoltModel<T>.OneStepSse` 公开这个准则。
+- `public static HoltWintersModel<T> HoltWintersModel<T>.Estimate(ReadOnlySpan<T> series, int seasonLength, HoltWintersSeasonality seasonality = HoltWintersSeasonality.Additive)`
+  - 在 `0.1 … 0.9` 上搜索 α、β、γ，准则是一步平方误差。`HoltWintersSeasonality` 为 `Additive` 或 `Multiplicative`。`Forecast` 再调用对应的公开平滑方法。
+- `public static ArimaModel<T> ArimaModel<T>.Estimate(ReadOnlySpan<T> series, int p, int d, int q, int seasonLength = 1, int seasonalP = 0, int seasonalD = 0, int seasonalQ = 0, bool? includeConstant = null)`
+  - 差分序列上的 ARIMA / SARIMA，回归形式 `w_t = c + Σ φ w_{t-k} + Σ θ e_{t-k} + e_t`。AR(1) 存的是 `φ`，不是 `−φ`。两个差分阶都是 0 时默认带常数，除非 `includeConstant` 另行指定。季节阶要求 `seasonLength > 1`；不用季节时存成 1。非季节阶和季节阶同时为正时，乘积滞后也一起估计。纯 AR 用最小二乘，MA 用 Hannan–Rissanen。`Forecast` 把未来新息置零，并用保存的尾部做积分。`Residuals` 与原序列对齐（开头预热为零）。
+- `public static GarchModel<T> GarchModel<T>.Estimate(ReadOnlySpan<T> series, int garchOrder = 1, int archOrder = 1)`
+  - 去均值序列上的高斯 GARCH，至少 30 个样本。`garchOrder` 是方差滞后个数，`archOrder` 是平方新息滞后个数。截距用方差定向。参数留在 `[0, 0.999)`，持续性低于 `0.999`。`ForecastVariance(horizon)` 对未来步使用 `E[ε²] = σ²`。
+- `public static VarModel<T> VarModel<T>.Estimate(T[,] series, int order, bool includeConstant = true)`
+  - 向量自回归。行是时间，列是变量。每个方程单独做最小二乘。`Coefficients[lag]` 把滞后变量（列）映到方程（行）。`Forecast(horizon)` 从最后 `order` 行出发，返回时间×变量矩阵。样本长度要大于 `order + 变量数`。
+
+```csharp
+using Vorcyc.Mathematics.Statistics;
+
+var holt = HoltModel<double>.Estimate(series);
+double[] ahead = holt.Forecast(5);
+
+var seasonal = series.HoltWintersMultiplicative(seasonLength: 12, forecastPeriod: 6, alpha: 0.4, beta: 0.1, gamma: 0.2);
+
+var arima = ArimaModel<double>.Estimate(series, p: 1, d: 0, q: 0);
+double[] arAhead = arima.Forecast(8);
+
+var garch = GarchModel<double>.Estimate(returns);
+double[] variance = garch.ForecastVariance(5);
+
+var varModel = VarModel<double>.Estimate(panel, order: 1);
+double[,] panelAhead = varModel.Forecast(4);
 ```
 
 ### 代码示例

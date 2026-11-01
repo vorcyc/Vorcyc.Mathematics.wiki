@@ -16,6 +16,10 @@ This module provides rich signal processing across audio effects, feature extrac
 > **0.10.19:** `Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` and `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` keep FFT conv / xcorr / block / complex in `T`. Classic float types unchanged (OLA/OLS `IEnumerable<double>` ctors still cast).
 >
 > **0.10.20:** `TransferFunction.ZpToTf` / `TransferFunction<T>.ZpToTf` treat empty or null zeros/poles as the identity polynomial `[1]`. `new TransferFunction([], poles, gain)` (all-pole) no longer throws `IndexOutOfRangeException`.
+>
+> **0.11.0:** Welch-family and parametric spectra on `Operation` ([Operations](Module_SignalProcessing_Operations#19-spectral-estimates-0110)), and SISO system identification ([System identification](Module_SignalProcessing_Identification)).
+>
+> **0.11.1:** [Adaptive filters](Module_SignalProcessing_Filters#adaptive-filters-0111): `RlsFilter` / `NlmsFilter` fixed and 30+ algorithms added (LMS family, RLS / QRD-RLS / least-squares lattice / sliding-window RLS, frequency-domain, complex-valued, multichannel, Volterra and kernel filters, line enhancer, adaptive notch, hum canceller, FxLMS). `ZiFilter.Change` keeps `Tf` in sync, and band-stop designs keep their digits for large attenuations (found while re-checking Chebyshev II).
 
 > Root namespace for all types in this module: `Vorcyc.Mathematics.SignalProcessing`
 
@@ -28,6 +32,7 @@ This module provides rich signal processing across audio effects, feature extrac
 - :bookmark: [Filters](Module_SignalProcessing_Filters)
 - :bookmark: [Fourier transforms](Module_SignalProcessing_Fourier)
 - :bookmark: [Common operations](Module_SignalProcessing_Operations)
+- :bookmark: [System identification](Module_SignalProcessing_Identification)
 - :bookmark: [Signal definition and related operations](Module_SignalProcessing_Signals)
 - :bookmark: [Transform operations](Module_SignalProcessing_Transforms)
 - :bookmark: [Window functions](Module_SignalProcessing_Windowing)

@@ -9,6 +9,8 @@
 
 > **0.10.19**：`Convolver<T>` / `OlaBlockConvolver<T>` / `OlsBlockConvolver<T>` / `ComplexConvolver<T>` 与 `Operation.Convolve<T>` / `CrossCorrelate<T>` / `BlockConvolve<T>` 接受 `float` / `double`（长度 `N+M-1`）。现有 float 类型不动；OLA/OLS 的 `IEnumerable<double>` 旧构造函数仍会窄化。
 
+> **0.11.0**：`Operation.Cpsd` / `Mscohere` / `TfEstimate` / `Pmtm` / `Pyulear` / `Pburg` / `Pcov` 放在 `Welch` 旁边。见 [谱估计](#19-谱估计0110)。参数传递函数估计在 [系统辨识](Module_SignalProcessing_Identification_zh)，不是 `TfEstimate`。
+
 > 以下类型均位于命名空间 ：Vorcyc.Mathematics.SignalProcessing.Operations
 
 ---
@@ -1157,6 +1159,22 @@ Vorcyc.Mathematics.SignalProcessing.Operations.Operation 提供了多种 DSP/音
     - `subtractMean`: 在评估周期图之前从值中减去均值。
     - `normalize`: 通过数据围绕常数参考模型（零）的残差来归一化周期图。
   - 返回值: 周期图数组。
+
+#### 19. 谱估计（0.11.0）
+这些方法没有 `ComputingContext` 参数。Welch 族只平均**完整**窗，互谱使用与 `Welch` 相同的单边缩放：`samplingRate > 0` 时为密度 `2 / (sum(w²) · fs)`，否则为功率谱 `2 / (sum(w)²)`；直流和奈奎斯特再乘一半。互谱是 `Pxy = conj(X) Y`，相干和传递函数比值会消掉公共缩放。`fftSize` 必须是 2 的幂；不是的话会升到下一个 2 的幂。
+
+- `public static ComplexFp32[] Cpsd(Signal x, Signal y, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
+  - `x` 与 `y` 的单边互功率谱密度。
+- `public static float[] Mscohere(Signal x, Signal y, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
+  - 幅值平方相干 `|Pxy|² / (Pxx Pyy)`，范围 `[0, 1]`。
+- `public static ComplexFp32[] TfEstimate(Signal input, Signal output, int windowSize = 1024, int hopSize = 256, WindowType window = WindowType.Hann, int fftSize = 0, int samplingRate = 0)`
+  - 非参数 `H = Pxy / Pxx`，方向是输入到输出。参数传递函数用 [Tfest](Module_SignalProcessing_Identification_zh)。
+- `public static float[] Pmtm(Signal signal, double timeBandwidth = 4, int taperCount = 0, int windowSize = 0, int hopSize = 0, int fftSize = 0, int samplingRate = 0)`
+  - Thomson 多窗谱。`taperCount <= 0` 时用 `2 * floor(timeBandwidth) - 1`。`windowSize <= 0` 时，记录不超过 512 点就用全长，否则用 512。默认步长是窗长的一半。Slepian 窗、自适应加权，再对分段取平均。单边内部频点乘 2；`samplingRate > 0` 时再除以 `fs`。
+- `public static float[] Pyulear(Signal signal, int order, int fftSize = 256, int samplingRate = 0)`
+- `public static float[] Pburg(Signal signal, int order, int fftSize = 256, int samplingRate = 0)`
+- `public static float[] Pcov(Signal signal, int order, int fftSize = 256, int samplingRate = 0)`
+  - 去均值后的自回归谱（Yule–Walker、Burg、协方差法）。多项式是 `1 + a1 z^{-1} + …`，谱是 `σ² / |A|²`。单边内部频点乘 2；`samplingRate > 0` 时再除以 `fs`。
 
 ### 代码示例
 以下是一个使用 Operation 类中多个方法的示例，并在示例中加入了注释：

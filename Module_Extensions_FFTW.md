@@ -6,7 +6,7 @@ Location: [Home](HOME) / [FFTW extension](Module_Extensions_FFTW)
 
 > Assembly name: Vorcyc.Mathematics.Extensions.FFTW  
 > Namespace: Vorcyc.Mathematics.Extensions.FFTW  
-> Package version: 0.10.20 (aligned with `Vorcyc.Mathematics`; no FFTW API change)  
+> Package version: 0.11.1 (aligned with `Vorcyc.Mathematics`; no FFTW API change)  
 > Dependencies: Vorcyc.Mathematics (main library) + FFTW native DLL (shipped with the package under `runtimes/win-x64/native`)
 
 ---

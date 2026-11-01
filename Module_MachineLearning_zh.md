@@ -8,16 +8,16 @@
 |--------|-----------------|------|
 | 接口 | `IClassifier<T>`、`IRegressor<T>`、`IPreprocessor<T>` | 分类、回归、预处理统一契约 |
 | 流水线 | `ClassificationPipeline<T>`、`RegressionPipeline<T>` | 预处理器链 + 模型 |
-| 分类 | `Classfication.*`、`KnnClassifier`、`NumericDecisionTree`、`NumericRandomForest` | Softmax、KNN、逻辑回归、OvR、GNB、数值树/森林 |
+| 分类 | `Classfication.*`、`KnnClassifier`、`NumericDecisionTree`、`NumericRandomForest` | Softmax、KNN、逻辑回归、OvR、GNB、数值树/森林；ECOC、核朴素贝叶斯、一层隐层网络（0.11.0） |
 | 集成 | `AdaBoostClassifier<T>`、`GradientBoostingClassifier<T>` | SAMME 决策桩、梯度提升多分类 |
 | 回归 | `Regression.*`、`KnnRegressor` | 多元线性/岭回归、KNN 回归；MLR/MVR/KnnRegressor 实现 `IBatchRegressor` |
 | 预处理 | `Preprocessing.*` | `StandardScaler`、`MinMaxScaler`、`LabelEncoder`、`OneHotEncoder` |
 | 评估 | `EvaluationMetrics`、`ClassificationMetrics` | MSE/RMSE/准确率、混淆矩阵、P/R/F1 |
-| 工具 | `DataSplit`、`CrossValidation`、`GridSearch`、`ModelBatchExtensions`、`IBatchClassifier` / `IBatchRegressor` | 划分、K 折 CV、网格搜索、批量预测 |
+| 工具 | `DataSplit`、`CrossValidation`、`GridSearch`、`ModelBatchExtensions`、`IBatchClassifier` / `IBatchRegressor`、`CrossValidatedClassifier<T>` | 划分、K 折 CV、网格搜索、批量预测；0.11.0 另有重训后可 `Predict` 的分类器 |
 | 降维 | `DimensionalityReduction.LDA`、`PCA<TSelf>` | LDA；PCA 样本外 `Transform`（0.10.18） |
 | 源分离 | `Decomposition.ICA` | FastICA 盲源分离（log-cosh / exp / cube，对称 / 逐次提取）|
 | 序列化 | `Serialization.ModelJsonPersistence` | Scaler / Softmax / Scaler 链 / kNN / RF / SVM / IsolationForest JSON 持久化（IF Save/Load：0.10.11） |
-| 异常检测 | `IsolationForest<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot（持久化：0.10.11） |
+| 异常检测 | `IsolationForest<T>`、`OneClassSvm<T>`、`LocalOutlierFactor<T>` | Isolation Forest Fit + Score / Predict + CaptureSnapshot（持久化：0.10.11）；单类 SVM 与 LOF（0.11.0） |
 
 ### 快速示例
 
@@ -269,6 +269,35 @@ float[] scores = forest.Score(featureMatrix); // 越高越异常
 int[] flags = forest.Predict(featureMatrix, threshold: 0.6f); // 1 = 异常
 ModelJsonPersistence.SaveIsolationForest(forest, "iforest.json"); // 0.10.11
 var loaded = ModelJsonPersistence.LoadIsolationForest("iforest.json");
+```
+
+### 分类器与异常检测（0.11.0）
+
+`OneClassSvm<T>` 和 `LocalOutlierFactor<T>` 与 Isolation Forest 同一套约定：`MachineLearningTask.AnomalyDetection`，`Score` 越高越异常，`Predict(x, threshold)` 在分数达到阈值时返回 1。
+
+- `new OneClassSvm<T>(nu: 0.1, gamma: default, iterations: 200)` — Schölkopf 对偶，RBF 核。`nu` 在 `(0, 1]`。未给 `gamma` 时用 `1 / nFeatures`。`Score` 是 `-f(x)`。
+- `new LocalOutlierFactor<T>(neighbors: 20)` — 经典 LOF。`k` 不超过 `n - 1`。训练行的分数是留一的；新点相对训练集打分。分数接近 1 是内点。
+- `new ErrorCorrectingOutputCode<T>(binaryLearnerFactory, coding)` — `EcocCoding.OneVersusOne`（默认）或 `OneVersusAll`。工厂默认是 `LogisticRegression<T>(learningRate: 0.1, epochs: 800, seed: 1)`。编码是 `-1 / 0 / +1`；汉明解码忽略 0，平局取最小类别下标。`CodeMatrix` 返回副本。
+- `new KernelNaiveBayes<T>(bandwidthScale: 1)` — 每个类别、每个特征一条高斯核密度。带宽是 Scott 的 `σ n^{-1/5}` 再乘 `bandwidthScale`，下限 `1e-3`。
+- `new NeuralNetworkClassifier<T>(hiddenUnits: 16, epochs: 400, learningRate: 0.05, seed: 1)` — 一层 tanh 隐层，softmax 输出，全批交叉熵。
+- `new CrossValidatedClassifier<T>(factory, folds: 5, seed)` — 用 `CrossValidation.KFold`，留下 `Validation` 和 `OutOfFoldPredictions`，再用全部样本重训，因此可以 `Predict`。折准确率是 `EvaluationMetrics.Accuracy`，折宏 F1 是 `ClassificationMetrics.MacroF1`。原来的 `CrossValidation` 仍然只返回折分数。
+
+```csharp
+using Vorcyc.Mathematics.MachineLearning;
+using Vorcyc.Mathematics.MachineLearning.Classfication;
+
+var ecoc = new ErrorCorrectingOutputCode<double>();
+ecoc.Fit(xTrain, yTrain);
+int label = ecoc.Predict(sample);
+
+var checkedModel = new CrossValidatedClassifier<double>(() => new GaussianNaiveBayes<double>(), folds: 4, seed: 1);
+checkedModel.Fit(x, y);
+double meanAccuracy = checkedModel.Validation!.MeanAccuracy;
+
+var lof = new LocalOutlierFactor<double>(neighbors: 5);
+lof.Fit(xTrain);
+double score = lof.Score(sample);          // 越大越孤立
+int[] flags = lof.Predict(xTrain, threshold: 1.5);
 ```
 
 **线性判别分析（LDA）**

@@ -4,7 +4,7 @@ Location: [Home](HOME) / [Statistics module](Module_Statistics)
 
 The `Vorcyc.Mathematics.Statistics` namespace provides comprehensive statistical analysis tools, including basic and advanced statistics, probability distributions, sequence comparison and search, covariance and correlation, extreme value finding, numeric extension methods, and time series analysis.
 
-> **0.10.18**: Holt / Holt–Winters expose terminal state (`HoltWithState` / `HoltWintersWithState`); `ForecastHolt` uses the last level+trend. See [Time series analysis](Module_Statistics_TimeSeriesAnalysis).
+> **0.10.18**: Holt / Holt–Winters expose terminal state (`HoltWithState` / `HoltWintersWithState`); `ForecastHolt` uses the last level+trend. **0.11.0** adds `HoltModel<T>`, multiplicative Holt–Winters, `HoltWintersModel<T>`, `ArimaModel<T>`, `GarchModel<T>`, and `VarModel<T>`. See [Time series analysis](Module_Statistics_TimeSeriesAnalysis#9-estimated-models-0110).
 
 > Root namespace for all types in this module: `Vorcyc.Mathematics.Statistics`
 
@@ -28,5 +28,5 @@ The `Vorcyc.Mathematics.Statistics` namespace provides comprehensive statistical
 - `Vorcyc.Mathematics.Statistics.Others`: Other statistics such as covariance, correlation, and simple linear regression.
 - `Vorcyc.Mathematics.Statistics.ExtremeValueFinder`: Methods to find max and min values in sequences.
 - `Vorcyc.Mathematics.Statistics.INumberExtension`: Numeric extension methods with SIMD optimization, including max/min search in spans.
-- `Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis`: Time series methods including smoothing, decomposition, forecasting, autocorrelation, partial autocorrelation, moving average, and exponential smoothing.
+- `Vorcyc.Mathematics.Statistics.TimeSeriesAnalysis`: Time series methods including smoothing, decomposition, forecasting, autocorrelation, partial autocorrelation, moving average, and exponential smoothing, plus estimated Holt / Holt–Winters, ARIMA, GARCH, and VAR (0.11.0).
 
