@@ -29,6 +29,10 @@ Namespace: `Vorcyc.Mathematics.SignalProcessing.Signals.Generators`
 
 Streaming / offline waveform synthesis. `ISampleGenerator.NextSample()` drives per-sample generation; `SampleGeneratorExtensions` fills a `Signal` or builds one via `ToSignal(length, samplingRate)`.
 
+### Phase in double (0.11.3)
+
+`SineOscillator`, `CosineOscillator`, `SquareOscillator`, `SawtoothOscillator` and `TriangleOscillator` compute the phase in `double` and still return `float` samples. `GenerateWave` does the same for `WaveShape.Sine`, `Cosine`, `Square`, `Sawtooth` and `Triangle`. A `float` phase loses its fraction after about 2^24 samples, so a long tone (10 000 s at 440 Hz) collapsed onto a few levels. Square, sawtooth and triangle keep the samples per cycle in `double`; a cycle shorter than one sample is clamped to 1. The sample index stays an `int`, so the remainder is exact. The other generators are unchanged.
+
 | Type | Description |
 |------|-------------|
 | `ISampleGenerator` | `NextSample()`, `Reset()` |
@@ -72,7 +76,7 @@ For one-shot fill of an existing `Signal` / `DiscreteSignal`, use `GenerateWave(
 
 | `WaveShape` | Notes |
 |-------------|--------|
-| `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | Periodic waves; `frequency` in Hz |
+| `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | Periodic waves; `frequency` in Hz. **0.11.3:** phase in `double`, samples stay `float` |
 | `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | Noise; `frequency` ignored (AWGN uses fixed default σ). **0.10.14**: `PinkNoise` uses Paul Kellet `PinkNoiseGenerator` (~±1; prior custom IIR removed) |
 | `Chirp` | Linear chirp; `frequency` is start Hz (end defaults to `min(f×10, 0.45×Nyquist)`) |
 | `Pulse` | Pulse train at `frequency` Hz, 50% duty |

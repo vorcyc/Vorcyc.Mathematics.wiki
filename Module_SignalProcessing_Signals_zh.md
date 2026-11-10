@@ -29,6 +29,10 @@
 
 流式 / 离线波形合成。`ISampleGenerator.NextSample()` 逐样本生成；`SampleGeneratorExtensions` 可填充 `Signal` 或通过 `ToSignal(length, samplingRate)` 创建信号。
 
+### 相位用 double（0.11.3）
+
+`SineOscillator`、`CosineOscillator`、`SquareOscillator`、`SawtoothOscillator` 和 `TriangleOscillator` 在 `double` 里计算相位，返回的样点仍是 `float`。`GenerateWave` 对 `WaveShape.Sine`、`Cosine`、`Square`、`Sawtooth`、`Triangle` 同样处理。`float` 相位在大约 2^24 个样本之后会丢掉小数部分，因此一段长音（440 Hz、一万秒）会塌成少数几个电平。方波、锯齿和三角波把每周期样点数放在 `double` 里；短于一个样点的周期钳到 1。样点下标仍是 `int`，取余是精确的。其余生成器没有改。
+
 | 类型 | 说明 |
 |------|------|
 | `ISampleGenerator` | `NextSample()`、`Reset()` |
@@ -72,7 +76,7 @@ Signal tone = gen.ToSignal(length: 48_000, samplingRate: 48_000f);
 
 | `WaveShape` | 说明 |
 |-------------|------|
-| `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | 周期波；`frequency` 为 Hz |
+| `Sine` / `Cosine` / `Square` / `Sawtooth` / `Triangle` | 周期波；`frequency` 为 Hz。**0.11.3：** 相位用 `double`，样点仍是 `float` |
 | `WhiteNoise` / `PinkNoise` / `RedNoise` / `Awgn` | 噪声；`frequency` 忽略（AWGN 使用固定默认 σ）。**0.10.14**：`PinkNoise` 走 Paul Kellet `PinkNoiseGenerator`（约 ±1；旧自定义 IIR 已移除） |
 | `Chirp` | 线性啁啾；`frequency` 为起始 Hz（终止默认为 `min(f×10, 0.45×Nyquist)`） |
 | `Pulse` | `frequency` Hz 脉冲串，占空比 50% |

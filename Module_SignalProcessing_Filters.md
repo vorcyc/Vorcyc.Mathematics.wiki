@@ -221,6 +221,7 @@ Not included: fast transversal filters (numerically unstable in finite precision
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.ThiranFilter class](#vorcycmathematicssignalprocessingfiltersthiranfilter-class)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.WienerFilter class](#vorcycmathematicssignalprocessingfilterswienerfilter-class)  
 - :bookmark: [Kalman filters](#kalman-filters)  
+- :bookmark: [Kalman trend filter and smoother (0.11.2)](#kalman-trend-filter-and-smoother-0112)  
 
 ---
 
@@ -6277,7 +6278,7 @@ public class WienerFilterExample
 
 ## Kalman filters
 
-The `Vorcyc.Mathematics.SignalProcessing.Filters.Kalman` namespace provides generic state-estimation filters. All types are generic over `T` (a floating-point type).
+The `Vorcyc.Mathematics.SignalProcessing.Filters.Kalman` namespace provides state-estimation filters. The types in the table are generic over `T` (a floating-point type); the ready-made trend filter and smoother (`float`, 0.11.2) are described after it.
 
 | Type | Description |
 |------|-------------|
@@ -6289,3 +6290,52 @@ The `Vorcyc.Mathematics.SignalProcessing.Filters.Kalman` namespace provides gene
 | `SquareRootKalmanFilter1D<T>` | 1D square-root Kalman filter; propagates the square root of the covariance for improved numerical stability. |
 | `InformationFilter1D<T>` | 1D information filter; represents uncertainty with the information matrix (inverse covariance). |
 | `ParticleFilter1D<T>` | 1D particle filter; represents the posterior with a weighted particle cloud and importance resampling (nonlinear/non-Gaussian). |
+
+### Kalman trend filter and smoother (0.11.2)
+
+`KalmanTrend` (whole signals) and `KalmanTrendFilter` (sample by sample) are ready-made Kalman estimators for the most common job: a slowly varying signal in white measurement noise, `z[t] = x[t] + v[t]`. Unlike a moving average or a Savitzky–Golay filter they bridge missing samples and say how sure they are, they can reject outliers, and they return the uncertainty of the estimate. They work on `float` samples; for a model of your own use the generic filters above. The model is fixed and the noise statistics are given (or estimated once), so this is not an adaptive filter in the sense of the `Adaptive` namespace.
+
+| `KalmanTrendModel` | State | The smoother is | Typical use |
+|---|---|---|---|
+| `LocalLevel` | level (a random walk) | a penalised-first-difference (Whittaker) smoother | follows steps and kinks at once; readings that jump between plateaus |
+| `LocalTrend` | level and slope (the slope is a random walk) | the discrete cubic smoothing spline (penalised second differences) | curved trends with far less bias, and the slope (derivative) |
+
+The estimate depends on **one number**: the ratio `processToMeasurementRatio` of the process-noise variance (of the level for `LocalLevel`, of the slope for `LocalTrend`) to the measurement-noise variance. A small ratio smooths strongly. `KalmanTrend.EquivalentWindow(model, ratio)` gives the number of samples that the smoother averages over (the length of a moving average that reduces white noise equally: about `4 / sqrt(ratio)` for `LocalLevel`, `3.77 / ratio^(1/4)` for `LocalTrend`; the causal filter averages over about half as many) and `KalmanTrend.RatioForWindow(model, window)` is its inverse. The measurement variance only scales the uncertainty and the gate; `double.NaN` (or 0) estimates it from the signal with `KalmanTrend.EstimateMeasurementVariance` (the robust spread of the first differences, which is too large for a signal that is not smooth compared with its noise, such as a tone).
+
+```csharp
+// causal; the smoother (Rauch–Tung–Striebel, zero phase) has the same parameters
+public static KalmanTrendResult Filter(ReadOnlySpan<float> samples, KalmanTrendModel model, double processToMeasurementRatio,
+    double measurementVariance = double.NaN, double gateSigma = 0, KalmanTrendOutputs outputs = KalmanTrendOutputs.None)
+public static KalmanTrendResult Smooth(ReadOnlySpan<float> samples, KalmanTrendModel model, double processToMeasurementRatio,
+    double measurementVariance = double.NaN, double gateSigma = 0, KalmanTrendOutputs outputs = KalmanTrendOutputs.None)
+public static double EstimateMeasurementVariance(ReadOnlySpan<float> samples)
+public static double EquivalentWindow(KalmanTrendModel model, double processToMeasurementRatio)
+public static double RatioForWindow(KalmanTrendModel model, double window)
+```
+
+- **Missing samples.** A sample that is NaN or infinite is missing: the filter coasts on the model (it stays put for `LocalLevel` and continues along the slope for `LocalTrend`), the smoother bridges the gap like penalised least squares, and `StdDev` grows over the gap. The filtered level is NaN before the first finite sample; a signal without any finite sample gives NaN everywhere.
+- **Outlier gate.** With `gateSigma` ≥ 1 (3 … 5 are usual; 0 switches the gate off) a sample whose innovation exceeds that many standard deviations is rejected and treated like a missing one. After 3 rejections in a row the estimator assumes that the signal has really moved (a *break*): it inflates its uncertainty and accepts the next sample. A step is therefore followed after 3 samples, while a single spike never gets in.
+- **Outputs.** The flags of `KalmanTrendOutputs`: `Slope` (units per sample, `LocalTrend` only; for the smoother `level[t + 1] - level[t]`), `StdDev` (standard deviation of the level estimate), `StandardizedInnovation` (the one-step prediction errors of the forward pass divided by their standard deviation: white with unit variance for a correct model, beyond 3 an outlier or a change) and `All`. Every output costs one array.
+- **Result.** `KalmanTrendResult`: `Level`, `Slope`, `StdDev` and `StandardizedInnovation` (null unless asked for), `MeasurementVariance` and `ProcessVariance` (the ones used), `MissingCount`, `RejectedCount`, `BreakCount`, `IsSmoothed`.
+- **Cost.** `Smooth` keeps a checkpoint of the state per 4096 samples and re-runs the filter block by block backwards: three passes, and besides the outputs memory in proportion to `n / 4096`. Two million samples take about 0.1 s.
+- **Streaming.** `KalmanTrendFilter(model, processToMeasurementRatio, measurementVariance, gateSigma)` implements `IOnlineFilter`: `Process(sample)` returns the level and updates `Level`, `Slope`, `LevelStdDev`, `StandardizedInnovation` and `LastSampleRejected`; `Reset()` restarts it with the next finite sample. A stream has no signal to estimate the measurement variance from, so give it (positive).
+
+```csharp
+using Vorcyc.Mathematics.SignalProcessing.Filters.Kalman;
+
+// smooth over about 100 samples, gate outliers at 4 sigma, 95 % band; NaN marks missing samples
+var ratio = KalmanTrend.RatioForWindow(KalmanTrendModel.LocalTrend, 100);
+var r = KalmanTrend.Smooth(signal, KalmanTrendModel.LocalTrend, ratio, gateSigma: 4,
+    outputs: KalmanTrendOutputs.Slope | KalmanTrendOutputs.StdDev);
+for (int t = 0; t < signal.Length; t++)
+{
+    float lower = r.Level[t] - 1.96f * r.StdDev![t];
+    float upper = r.Level[t] + 1.96f * r.StdDev![t];
+}
+Console.WriteLine($"R = {r.MeasurementVariance:G3}, missing {r.MissingCount}, rejected {r.RejectedCount}, breaks {r.BreakCount}");
+
+// sample by sample
+var kf = new KalmanTrendFilter(KalmanTrendModel.LocalLevel, processToMeasurementRatio: 1e-3, measurementVariance: 0.04, gateSigma: 4);
+foreach (var sample in stream)
+    Console.WriteLine($"{kf.Process(sample)} ± {kf.LevelStdDev}");
+```

@@ -221,6 +221,7 @@ var klms = new KernelLmsFilter(order: 3, mu: 0.5f, kernelWidth: 0.5f);          
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.ThiranFilter 类](#vorcycmathematicssignalprocessingfiltersthiranfilter-类)  
 - :bookmark: [Vorcyc.Mathematics.SignalProcessing.Filters.WienerFilter 类](#vorcycmathematicssignalprocessingfilterswienerfilter-类)  
 - :bookmark: [卡尔曼滤波器](#卡尔曼滤波器)  
+- :bookmark: [Kalman 趋势滤波与平滑（0.11.2）](#kalman-趋势滤波与平滑0112)  
 
 ---
 
@@ -6277,7 +6278,7 @@ public class WienerFilterExample
 
 ## 卡尔曼滤波器
 
-`Vorcyc.Mathematics.SignalProcessing.Filters.Kalman` 命名空间提供泛型状态估计滤波器。所有类型均为泛型（`T` 为浮点类型）。
+`Vorcyc.Mathematics.SignalProcessing.Filters.Kalman` 命名空间提供状态估计滤波器。表中的类型均为泛型（`T` 为浮点类型）；现成的趋势滤波与平滑（`float`，0.11.2）见表后。
 
 | 类型 | 说明 |
 |------|------|
@@ -6289,3 +6290,52 @@ public class WienerFilterExample
 | `SquareRootKalmanFilter1D<T>` | 一维平方根卡尔曼滤波器；传递协方差的平方根以提升数值稳定性。 |
 | `InformationFilter1D<T>` | 一维信息滤波器；以信息矩阵（协方差矩阵的逆）表示不确定性。 |
 | `ParticleFilter1D<T>` | 一维粒子滤波器；以加权粒子云表示后验分布并进行重要性重采样（非线性/非高斯）。 |
+
+### Kalman 趋势滤波与平滑（0.11.2）
+
+`KalmanTrend`（整段信号）与 `KalmanTrendFilter`（逐样本）是现成的卡尔曼估计器，针对最常见的任务：被白色测量噪声污染的缓变信号 `z[t] = x[t] + v[t]`。与滑动平均或 Savitzky–Golay 滤波器不同，它们能跨越缺失样本并给出把握程度，能剔除离群点，并返回估计的不确定度。它们处理 `float` 样本；需要自定义模型时请使用上表中的泛型滤波器。模型是固定的，噪声统计量由调用者给出（或估计一次），所以它不属于 `Adaptive` 命名空间意义上的自适应滤波器。
+
+| `KalmanTrendModel` | 状态 | 其平滑器是 | 典型用途 |
+|---|---|---|---|
+| `LocalLevel` | 水平（随机游走） | 一阶差分惩罚（Whittaker）平滑器 | 立即跟随阶跃与拐点；在平台之间跳变的读数 |
+| `LocalTrend` | 水平与斜率（斜率为随机游走） | 离散三次平滑样条（二阶差分惩罚） | 弯曲的趋势，偏差小得多，并可得到斜率（导数） |
+
+估计只取决于**一个数**：过程噪声方差（`LocalLevel` 为水平的，`LocalTrend` 为斜率的）与测量噪声方差之比 `processToMeasurementRatio`。比值越小，平滑越强。`KalmanTrend.EquivalentWindow(model, ratio)` 给出平滑器平均的样本数（对白噪声降低同样方差的滑动平均长度：`LocalLevel` 约 `4 / sqrt(ratio)`，`LocalTrend` 约 `3.77 / ratio^(1/4)`；因果滤波器约为其一半），`KalmanTrend.RatioForWindow(model, window)` 是其逆运算。测量方差只缩放不确定度与门限；传入 `double.NaN`（或 0）则用 `KalmanTrend.EstimateMeasurementVariance` 从信号估计（一阶差分的稳健离散度；对相对噪声并不平滑的信号，例如单频音，结果会偏大）。
+
+```csharp
+// 因果；平滑器（Rauch–Tung–Striebel，零相位）参数相同
+public static KalmanTrendResult Filter(ReadOnlySpan<float> samples, KalmanTrendModel model, double processToMeasurementRatio,
+    double measurementVariance = double.NaN, double gateSigma = 0, KalmanTrendOutputs outputs = KalmanTrendOutputs.None)
+public static KalmanTrendResult Smooth(ReadOnlySpan<float> samples, KalmanTrendModel model, double processToMeasurementRatio,
+    double measurementVariance = double.NaN, double gateSigma = 0, KalmanTrendOutputs outputs = KalmanTrendOutputs.None)
+public static double EstimateMeasurementVariance(ReadOnlySpan<float> samples)
+public static double EquivalentWindow(KalmanTrendModel model, double processToMeasurementRatio)
+public static double RatioForWindow(KalmanTrendModel model, double window)
+```
+
+- **缺失样本。** NaN 或无穷大的样本视为缺失：滤波器沿模型滑行（`LocalLevel` 保持不动，`LocalTrend` 沿斜率继续），平滑器像惩罚最小二乘那样跨过空缺，`StdDev` 在空缺处增大。第一个有限样本之前滤波后的水平为 NaN；没有任何有限样本的信号处处为 NaN。
+- **离群门限。** `gateSigma` ≥ 1（常用 3 … 5；0 表示关闭门限）时，新息超过该倍数标准差的样本被拒绝，按缺失处理。连续拒绝 3 次之后，估计器认为信号确实发生了移动（*断点*）：放大不确定度并接受下一个样本。因此阶跃在 3 个样本之后被跟上，而单个尖峰不会进入估计。
+- **输出。** `KalmanTrendOutputs` 的标志：`Slope`（每样本的单位数，仅 `LocalTrend`；对平滑器为 `level[t + 1] - level[t]`）、`StdDev`（水平估计的标准差）、`StandardizedInnovation`（前向传递的一步预测误差除以其标准差：模型正确时为单位方差白噪声，超过 3 则是离群点或变化）和 `All`。每个输出占用一个数组。
+- **结果。** `KalmanTrendResult`：`Level`、`Slope`、`StdDev`、`StandardizedInnovation`（未请求时为 null）、`MeasurementVariance` 与 `ProcessVariance`（实际使用的值）、`MissingCount`、`RejectedCount`、`BreakCount`、`IsSmoothed`。
+- **开销。** `Smooth` 每 4096 个样本保存一个状态检查点，再逐块向后重算滤波器：三遍扫描，除输出外内存与 `n / 4096` 成正比。两百万个样本约需 0.1 秒。
+- **流式。** `KalmanTrendFilter(model, processToMeasurementRatio, measurementVariance, gateSigma)` 实现 `IOnlineFilter`：`Process(sample)` 返回水平，并更新 `Level`、`Slope`、`LevelStdDev`、`StandardizedInnovation` 与 `LastSampleRejected`；`Reset()` 让它从下一个有限样本重新开始。数据流没有可供估计测量方差的整段信号，因此需要自行给出（正数）。
+
+```csharp
+using Vorcyc.Mathematics.SignalProcessing.Filters.Kalman;
+
+// 约 100 个样本的平滑，离群点按 4 sigma 门限，95 % 区间；NaN 表示缺失样本
+var ratio = KalmanTrend.RatioForWindow(KalmanTrendModel.LocalTrend, 100);
+var r = KalmanTrend.Smooth(signal, KalmanTrendModel.LocalTrend, ratio, gateSigma: 4,
+    outputs: KalmanTrendOutputs.Slope | KalmanTrendOutputs.StdDev);
+for (int t = 0; t < signal.Length; t++)
+{
+    float lower = r.Level[t] - 1.96f * r.StdDev![t];
+    float upper = r.Level[t] + 1.96f * r.StdDev![t];
+}
+Console.WriteLine($"R = {r.MeasurementVariance:G3}, missing {r.MissingCount}, rejected {r.RejectedCount}, breaks {r.BreakCount}");
+
+// 逐样本
+var kf = new KalmanTrendFilter(KalmanTrendModel.LocalLevel, processToMeasurementRatio: 1e-3, measurementVariance: 0.04, gateSigma: 4);
+foreach (var sample in stream)
+    Console.WriteLine($"{kf.Process(sample)} ± {kf.LevelStdDev}");
+```

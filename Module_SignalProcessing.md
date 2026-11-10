@@ -21,6 +21,10 @@ This module provides rich signal processing across audio effects, feature extrac
 >
 > **0.11.1:** [Adaptive filters](Module_SignalProcessing_Filters#adaptive-filters-0111): `RlsFilter` / `NlmsFilter` fixed and 30+ algorithms added (LMS family, RLS / QRD-RLS / least-squares lattice / sliding-window RLS, frequency-domain, complex-valued, multichannel, Volterra and kernel filters, line enhancer, adaptive notch, hum canceller, FxLMS). `ZiFilter.Change` keeps `Tf` in sync, and band-stop designs keep their digits for large attenuations (found while re-checking Chebyshev II).
 
+> **0.11.2:** [Kalman trend filter and smoother](Module_SignalProcessing_Filters#kalman-trend-filter-and-smoother-0112) (`KalmanTrend`, `KalmanTrendFilter`): local-level and local-trend models, missing samples bridged with their uncertainty, an outlier gate that gives way to real level changes, and equivalent-window helpers.
+>
+> **0.11.3:** [Sine, cosine, square, sawtooth and triangle generators](Module_SignalProcessing_Signals#phase-in-double-0113) compute the phase in double precision. The samples stay `float`. A float phase loses its fraction after about 2^24 samples.
+
 > Root namespace for all types in this module: `Vorcyc.Mathematics.SignalProcessing`
 
 ---

@@ -21,6 +21,10 @@
 >
 > **0.11.1：** [自适应滤波器](Module_SignalProcessing_Filters_zh#自适应滤波器0111)：修复 `RlsFilter` / `NlmsFilter`，新增 30 余种算法（LMS 族、RLS / QRD-RLS / 最小二乘格型 / 滑动窗口 RLS、频域、复数值、多通道、Volterra 与核滤波器、谱线增强器、自适应陷波、工频干扰消除、FxLMS）。`ZiFilter.Change` 现在会同步 `Tf`，带阻设计在大衰减下不再丢失有效数字（复查 Chebyshev II 时发现）。
 
+> **0.11.2：** [Kalman 趋势滤波与平滑](Module_SignalProcessing_Filters_zh#kalman-趋势滤波与平滑0112)（`KalmanTrend`、`KalmanTrendFilter`）：局部水平与局部趋势模型，跨越缺失样本并给出不确定度，遇到真实水平变化会让路的离群门限，以及等效窗长换算。
+>
+> **0.11.3：** [正弦、余弦、方波、锯齿和三角波](Module_SignalProcessing_Signals_zh#相位用-double0113)在 double 里计算相位，样点仍是 `float`。float 相位在大约 2^24 个样本之后会丢掉小数部分。
+
 > 本模块的所有类型均的根命名空间为：Vorcyc.Mathematics.SignalProcessing
 
 ---
